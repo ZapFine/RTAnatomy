@@ -1,3 +1,7 @@
 # Agent log (newest first)
 
+- 2026-12-16 Scan scout (new modules): added `mpelvis` (Male pelvis). CPTAC-STAD patient C3L-06707, series 1.3.6.1.4.1.14519.5.2.1.2099.3754.309848837545063969358025963748, CC BY 4.0, from IDC; 371 x 281 x 260 at 1 mm, L3 to upper thighs. 52 outlines; case added to the `rectal` and `prostate` modules (both still marked coming soon: no lessons yet). Nine new notes.
+  Outlines: TotalSegmentator `total` on CPU, run as two overlapping halves because the full volume ran out of memory. Seminal vesicles, anal canal and internal iliac arteries traced by density; bowel and vessel splits estimated; bone landmarks by geometry (details in the case's outlines text and REVIEW.md).
+  New keys `urinary_bladder_male`, `rectum_male`, `small_bowel_male` are used so the gynae notes and landmarks (uterus, vagina) do not show on the male scan. Candidates looked at and rejected: C3L-06706 (less pelvic fat), C3N-04162 (poor contrast), C3N-04167 (2 mm slices, older), C3N-02324 (stops above the pelvis).
+  Unfinished: no obturator internus, levator ani, piriformis, penile bulb or internal iliac veins (no open tool for them; added to BACKLOG under Spaces and nodes). Hosts blocked but not needed: download.pytorch.org, stats.totalsegmentator.com.
 - 2026-12-16 Setup: site copied from the Claude preview into this repo; Cloudflare worker with access code added; rulebook (CLAUDE.md), backlog and test script (tools/check.py) added.

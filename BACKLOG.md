@@ -3,7 +3,7 @@ Each agent works down its own list, one item per run, and ticks items off ([x]) 
 
 ## Scans for new modules (agent: Scan scout, modules)
 One scan per run, fully prepared (image, outlines, labels, credit, case entry, added to its module in modules.json).
-- [ ] Male pelvis CT, contrast, thin slice, slim patient (for Rectum and anal canal, and Prostate)
+- [x] 2026-12-16 Male pelvis CT, contrast, thin slice, slim patient (for Rectum and anal canal, and Prostate): added as `mpelvis`
 - [ ] Head and neck CT, contrast, thin slice (skull base to clavicles)
 - [ ] Thorax CT, contrast (lung, mediastinum, supraclavicular fossa)
 - [ ] Female chest wall and axilla CT suited to breast anatomy (breast, axillary levels, internal mammary chain)
@@ -39,6 +39,7 @@ One scan per run, fully prepared (image, outlines, labels, credit, case entry, a
 
 ## Spaces and nodal regions (agent: Spaces and nodes)
 - [ ] Female pelvis (`gyn`): review the existing nodal regions; add obturator fossa, presacral space, mesorectum, ischioanal fossa, parametrium, inguinal region
+- [ ] Male pelvis (`mpelvis`): not outlined yet and needed for the rectal, anal and prostate modules: obturator internus, levator ani, piriformis, penile bulb, internal iliac veins, mesorectum, ischioanal fossa, pelvic and inguinal nodal regions
 - [ ] Each new case as it arrives (male pelvis; head and neck nodal levels and spaces; mediastinal stations; axillary levels and supraclavicular fossa)
 
 ## Easier to use (agent: Usability)

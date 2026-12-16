@@ -1045,5 +1045,61 @@
 "relations": "Within the L1 body, just below the conus medullaris and near the T12/L1 level.",
 "rt": "Marrow replacement on T1 is how bone metastases are found on MRI; the whole involved vertebra is usually included in a palliative field.",
 "mri": "T1 is the key sequence: the lesion replaces bright fatty marrow, so it shows as dark."
+},
+"seminal_vesicles": {
+"what": "The paired seminal vesicles (draft outline). Each joins the vas deferens to form an ejaculatory duct, which runs through the prostate.",
+"identify": "A bow-tie of soft tissue behind the bladder base and just above the prostate, with fat on either side and the rectum behind.",
+"confuse": "Do not mistake them for the prostate base or for nodes. The bright dots at their tips on this scan are calcification in the vas deferens or small vessels.",
+"relations": "Bladder in front; rectum behind, separated by the rectovesical (Denonvilliers) fascia; prostate base below; ureters and vas deferens at their upper outer ends.",
+"rt": "Tumour reaching them is stage T3b. In intermediate and high risk prostate cancer the base of the seminal vesicles (about the first 1 to 2 cm) is usually included in the target; the whole vesicles if they are involved."
+},
+"urinary_bladder_male": {
+"what": "The bladder.",
+"identify": "Fluid-filled sac behind the pubic symphysis, near water density (about 0 to 20 HU) unless contrast has reached it. Its neck sits on the prostate base.",
+"confuse": "Contour the outer wall, not only the urine. The bladder base and prostate base merge on CT: MRI shows the border better.",
+"relations": "Pubic symphysis in front; prostate below; seminal vesicles and rectum behind; small bowel and sigmoid on its dome.",
+"rt": "Organ at risk in prostate and rectal radiotherapy. Its filling moves the prostate and pushes bowel out of the pelvis, so planning uses a bladder-filling protocol."
+},
+"rectum_male": {
+"what": "The rectum, from the anorectal junction to the rectosigmoid junction (split from the sigmoid by estimate, at about S3).",
+"identify": "Bowel in the hollow of the sacrum with gas or faeces, surrounded by a cuff of fat, the mesorectum. About 12 to 15 cm long.",
+"confuse": "The sigmoid loops forwards off the top of the rectum and has a mesentery, not a mesorectum. The lower limit is the top of the anal canal, where levator ani closes in around the bowel.",
+"relations": "Sacrum and coccyx behind; prostate and seminal vesicles in front of the lower rectum; bladder and the rectovesical pouch in front of the upper rectum; levator ani below.",
+"rt": "In rectal cancer the tumour, mesorectum, presacral and internal iliac nodes are the usual target. In prostate radiotherapy it is the main organ at risk: the anterior rectal wall touches the prostate, and rectal filling moves the prostate."
+},
+"anal_canal": {
+"what": "The anal canal with its internal and external sphincters (draft outline). It runs about 4 cm from the anorectal junction to the anal verge.",
+"identify": "A closed tube of soft tissue below the rectum, running down and back, with the fat of the ischioanal fossae on both sides.",
+"confuse": "The sphincters and the canal cannot be told apart on CT: MRI is needed. In front it blends with the perineal body and penile bulb.",
+"relations": "Ischioanal fossae at the sides; levator ani (puborectalis) at its top; perineal body, penile bulb and prostate apex in front; anococcygeal ligament behind.",
+"rt": "Target in anal cancer. Lymph from above the dentate line drains to the mesorectal and internal iliac nodes; from below it, to the inguinal nodes, so the groins are included."
+},
+"colon_sigmoid": {
+"what": "The sigmoid colon (split from the rectum and descending colon by estimate).",
+"identify": "A mobile S-shaped loop of large bowel on its own mesentery, running from the left pelvic brim to the top of the rectum at about S3.",
+"confuse": "Easily mistaken for small bowel: follow it down to the rectum. Its position changes from day to day.",
+"relations": "Often lies on the bladder dome and can dip between the bladder and rectum; left external iliac vessels and left ureter behind its mesentery.",
+"rt": "Organ at risk in pelvic radiotherapy. A loop lying against the prostate, seminal vesicles or bladder can limit the dose."
+},
+"small_bowel_male": {
+"what": "The small bowel.",
+"identify": "Many loops in the abdomen and upper pelvis with a feathery inner pattern and no faeces.",
+"confuse": "Loops can look like nodes: scroll to see the tube continue.",
+"relations": "Loops can drop into the rectovesical pouch between the bladder and rectum, more so when the bladder is empty.",
+"rt": "Organ at risk, often contoured as a bowel bag; it limits the dose to the pelvic nodes. A full bladder lifts it out of the pelvis."
+},
+"femoral_artery": {
+"what": "The femoral artery: the external iliac artery changes name as it passes under the inguinal ligament (the level here is an estimate).",
+"identify": "Bright round vessel in front of the femoral head, in the femoral triangle.",
+"confuse": "Inguinal nodes sit around it and do not continue from slice to slice.",
+"relations": "Femoral vein medial, femoral nerve lateral; iliopsoas and the hip joint behind.",
+"rt": "The inguinal nodes lie around the femoral vessels. They are treated in anal, vulval and penile cancer, and in low rectal cancer that reaches the anal canal."
+},
+"femoral_vein": {
+"what": "The femoral vein: becomes the external iliac vein under the inguinal ligament (the level here is an estimate).",
+"identify": "Oval vessel just medial to the femoral artery; less bright than the artery on this scan.",
+"confuse": "On one slice it can look like a node: scroll to see it continue. The great saphenous vein joins it from the front.",
+"relations": "Femoral artery lateral; the femoral canal and deep inguinal nodes medial; pectineus behind.",
+"rt": "Part of the vessel framework for the inguinal nodal volume."
 }
 }

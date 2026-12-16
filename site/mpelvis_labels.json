@@ -1,0 +1,630 @@
+[
+{
+"id": 1,
+"key": "vertebrae_L3",
+"name": "L3 vertebra",
+"cat": "Bones",
+"f": [
+0.4946,
+0.3327,
+0.9635
+],
+"tier": "sup"
+},
+{
+"id": 2,
+"key": "vertebrae_L4",
+"name": "L4 vertebra",
+"cat": "Bones",
+"f": [
+0.5,
+0.347,
+0.8519
+],
+"tier": "core"
+},
+{
+"id": 3,
+"key": "vertebrae_L5",
+"name": "L5 vertebra",
+"cat": "Bones",
+"f": [
+0.5,
+0.3221,
+0.725
+],
+"tier": "core"
+},
+{
+"id": 4,
+"key": "sacrum",
+"name": "Sacrum and coccyx",
+"cat": "Bones",
+"f": [
+0.5027,
+0.2011,
+0.5712
+],
+"tier": "core"
+},
+{
+"id": 5,
+"key": "sacroiliac_joint",
+"name": "Sacroiliac joints",
+"cat": "Bones",
+"f": [
+0.597,
+0.1619,
+0.6327
+],
+"tier": "sup"
+},
+{
+"id": 6,
+"key": "pubic_symphysis",
+"name": "Pubic symphysis",
+"cat": "Bones",
+"f": [
+0.4973,
+0.5036,
+0.1827
+],
+"tier": "core"
+},
+{
+"id": 7,
+"key": "hip_right",
+"name": "Right hip bone",
+"cat": "Bones",
+"f": [
+0.6968,
+0.3541,
+0.4596
+],
+"tier": "core"
+},
+{
+"id": 8,
+"key": "hip_left",
+"name": "Left hip bone",
+"cat": "Bones",
+"f": [
+0.3086,
+0.3434,
+0.4635
+],
+"tier": "core"
+},
+{
+"id": 9,
+"key": "femoral_head_right",
+"name": "Right femoral head",
+"cat": "Bones",
+"f": [
+0.7237,
+0.4004,
+0.275
+],
+"tier": "core"
+},
+{
+"id": 10,
+"key": "femoral_head_left",
+"name": "Left femoral head",
+"cat": "Bones",
+"f": [
+0.279,
+0.4004,
+0.2904
+],
+"tier": "core"
+},
+{
+"id": 11,
+"key": "femur_right",
+"name": "Right femur",
+"cat": "Bones",
+"f": [
+0.7965,
+0.3256,
+0.1365
+],
+"tier": "sup"
+},
+{
+"id": 12,
+"key": "femur_left",
+"name": "Left femur",
+"cat": "Bones",
+"f": [
+0.2116,
+0.3149,
+0.1519
+],
+"tier": "sup"
+},
+{
+"id": 13,
+"key": "ischial_tuberosity_right",
+"name": "Right ischial tuberosity",
+"cat": "Bones",
+"f": [
+0.6429,
+0.2295,
+0.1019
+],
+"tier": "core"
+},
+{
+"id": 14,
+"key": "ischial_tuberosity_left",
+"name": "Left ischial tuberosity",
+"cat": "Bones",
+"f": [
+0.3571,
+0.2295,
+0.1096
+],
+"tier": "core"
+},
+{
+"id": 15,
+"key": "aorta",
+"name": "Abdominal aorta",
+"cat": "Vessels",
+"f": [
+0.4838,
+0.5036,
+0.9712
+],
+"tier": "core"
+},
+{
+"id": 16,
+"key": "inferior_vena_cava",
+"name": "Inferior vena cava",
+"cat": "Vessels",
+"f": [
+0.5404,
+0.5,
+0.9327
+],
+"tier": "core"
+},
+{
+"id": 17,
+"key": "common_iliac_artery_right",
+"name": "Right common iliac artery",
+"cat": "Vessels",
+"f": [
+0.5512,
+0.5,
+0.7404
+],
+"tier": "core"
+},
+{
+"id": 18,
+"key": "common_iliac_artery_left",
+"name": "Left common iliac artery",
+"cat": "Vessels",
+"f": [
+0.4515,
+0.4893,
+0.7635
+],
+"tier": "core"
+},
+{
+"id": 19,
+"key": "external_iliac_artery_right",
+"name": "Right external iliac artery",
+"cat": "Vessels",
+"f": [
+0.6213,
+0.4786,
+0.4635
+],
+"tier": "core"
+},
+{
+"id": 20,
+"key": "external_iliac_artery_left",
+"name": "Left external iliac artery",
+"cat": "Vessels",
+"f": [
+0.3787,
+0.4715,
+0.4904
+],
+"tier": "core"
+},
+{
+"id": 21,
+"key": "internal_iliac_artery_right",
+"name": "Right internal iliac artery (draft)",
+"cat": "Vessels",
+"f": [
+0.5836,
+0.3434,
+0.5404
+],
+"tier": "core"
+},
+{
+"id": 22,
+"key": "internal_iliac_artery_left",
+"name": "Left internal iliac artery (draft)",
+"cat": "Vessels",
+"f": [
+0.4191,
+0.3505,
+0.5558
+],
+"tier": "core"
+},
+{
+"id": 23,
+"key": "femoral_artery_right",
+"name": "Right femoral artery",
+"cat": "Vessels",
+"f": [
+0.6887,
+0.589,
+0.2519
+],
+"tier": "core"
+},
+{
+"id": 24,
+"key": "femoral_artery_left",
+"name": "Left femoral artery",
+"cat": "Vessels",
+"f": [
+0.314,
+0.5783,
+0.2673
+],
+"tier": "core"
+},
+{
+"id": 25,
+"key": "common_iliac_vein_right",
+"name": "Right common iliac vein",
+"cat": "Vessels",
+"f": [
+0.5728,
+0.4288,
+0.7019
+],
+"tier": "core"
+},
+{
+"id": 26,
+"key": "common_iliac_vein_left",
+"name": "Left common iliac vein",
+"cat": "Vessels",
+"f": [
+0.4596,
+0.4359,
+0.7212
+],
+"tier": "core"
+},
+{
+"id": 27,
+"key": "external_iliac_vein_right",
+"name": "Right external iliac vein",
+"cat": "Vessels",
+"f": [
+0.624,
+0.4537,
+0.4327
+],
+"tier": "core"
+},
+{
+"id": 28,
+"key": "external_iliac_vein_left",
+"name": "Left external iliac vein",
+"cat": "Vessels",
+"f": [
+0.3787,
+0.4431,
+0.4673
+],
+"tier": "core"
+},
+{
+"id": 29,
+"key": "femoral_vein_right",
+"name": "Right femoral vein",
+"cat": "Vessels",
+"f": [
+0.659,
+0.5712,
+0.2558
+],
+"tier": "core"
+},
+{
+"id": 30,
+"key": "femoral_vein_left",
+"name": "Left femoral vein",
+"cat": "Vessels",
+"f": [
+0.3383,
+0.5641,
+0.2596
+],
+"tier": "core"
+},
+{
+"id": 31,
+"key": "prostate",
+"name": "Prostate",
+"cat": "Organs",
+"f": [
+0.5027,
+0.3577,
+0.2327
+],
+"c": "#fb923c",
+"tier": "core"
+},
+{
+"id": 32,
+"key": "seminal_vesicles",
+"name": "Seminal vesicles (draft)",
+"cat": "Organs",
+"f": [
+0.5027,
+0.3078,
+0.325
+],
+"c": "#22d3ee",
+"tier": "core"
+},
+{
+"id": 33,
+"key": "urinary_bladder_male",
+"name": "Bladder",
+"cat": "Organs",
+"f": [
+0.5,
+0.4537,
+0.3135
+],
+"tier": "core"
+},
+{
+"id": 34,
+"key": "rectum_male",
+"name": "Rectum",
+"cat": "Organs",
+"f": [
+0.5,
+0.194,
+0.3519
+],
+"tier": "core"
+},
+{
+"id": 35,
+"key": "anal_canal",
+"name": "Anal canal and sphincters (draft)",
+"cat": "Organs",
+"f": [
+0.4946,
+0.2651,
+0.1365
+],
+"c": "#f43f5e",
+"tier": "core"
+},
+{
+"id": 36,
+"key": "colon_sigmoid",
+"name": "Sigmoid colon",
+"cat": "Organs",
+"f": [
+0.4515,
+0.6068,
+0.4904
+],
+"c": "#a3e635",
+"tier": "core"
+},
+{
+"id": 37,
+"key": "colon_descending",
+"name": "Descending colon",
+"cat": "Organs",
+"f": [
+0.2008,
+0.5463,
+0.8481
+],
+"tier": "sup"
+},
+{
+"id": 38,
+"key": "colon_ascending",
+"name": "Caecum and ascending colon",
+"cat": "Organs",
+"f": [
+0.748,
+0.5427,
+0.8404
+],
+"tier": "sup"
+},
+{
+"id": 39,
+"key": "colon_transverse",
+"name": "Transverse colon",
+"cat": "Organs",
+"f": [
+0.5377,
+0.8167,
+0.9981
+],
+"tier": "sup"
+},
+{
+"id": 40,
+"key": "small_bowel_male",
+"name": "Small bowel",
+"cat": "Organs",
+"f": [
+0.5162,
+0.6352,
+0.7212
+],
+"tier": "core"
+},
+{
+"id": 42,
+"key": "kidney_left",
+"name": "Left kidney (lower pole)",
+"cat": "Organs",
+"f": [
+0.3086,
+0.4964,
+0.9481
+],
+"tier": "sup"
+},
+{
+"id": 43,
+"key": "thecal_sac",
+"name": "Thecal sac and cauda equina",
+"cat": "Nervous system",
+"f": [
+0.5027,
+0.2687,
+0.7827
+],
+"tier": "sup"
+},
+{
+"id": 44,
+"key": "iliopsoas_right",
+"name": "Right iliopsoas",
+"cat": "Muscles",
+"f": [
+0.6914,
+0.4537,
+0.5865
+],
+"tier": "sup"
+},
+{
+"id": 45,
+"key": "iliopsoas_left",
+"name": "Left iliopsoas",
+"cat": "Muscles",
+"f": [
+0.3059,
+0.4466,
+0.6019
+],
+"tier": "sup"
+},
+{
+"id": 46,
+"key": "gluteus_maximus_right",
+"name": "Right gluteus maximus",
+"cat": "Muscles",
+"f": [
+0.7534,
+0.137,
+0.325
+],
+"tier": "exp"
+},
+{
+"id": 47,
+"key": "gluteus_maximus_left",
+"name": "Left gluteus maximus",
+"cat": "Muscles",
+"f": [
+0.2493,
+0.1299,
+0.3212
+],
+"tier": "exp"
+},
+{
+"id": 48,
+"key": "gluteus_medius_right",
+"name": "Right gluteus medius",
+"cat": "Muscles",
+"f": [
+0.8315,
+0.3363,
+0.525
+],
+"tier": "exp"
+},
+{
+"id": 49,
+"key": "gluteus_medius_left",
+"name": "Left gluteus medius",
+"cat": "Muscles",
+"f": [
+0.1765,
+0.3221,
+0.5288
+],
+"tier": "exp"
+},
+{
+"id": 50,
+"key": "gluteus_minimus_right",
+"name": "Right gluteus minimus",
+"cat": "Muscles",
+"f": [
+0.8073,
+0.411,
+0.4596
+],
+"tier": "exp"
+},
+{
+"id": 51,
+"key": "gluteus_minimus_left",
+"name": "Left gluteus minimus",
+"cat": "Muscles",
+"f": [
+0.1954,
+0.4075,
+0.4519
+],
+"tier": "exp"
+},
+{
+"id": 52,
+"key": "autochthon_right",
+"name": "Right erector spinae",
+"cat": "Muscles",
+"f": [
+0.5916,
+0.1619,
+0.8365
+],
+"tier": "exp"
+},
+{
+"id": 53,
+"key": "autochthon_left",
+"name": "Left erector spinae",
+"cat": "Muscles",
+"f": [
+0.4084,
+0.1548,
+0.8481
+],
+"tier": "exp"
+}
+]
