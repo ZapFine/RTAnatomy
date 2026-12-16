@@ -1,0 +1,3144 @@
+[
+{
+"id": "intro-planes",
+"group": "Introduction",
+"title": "Planes and orientation",
+"mins": 4,
+"case": "gyn",
+"intro": "How a CT is laid out, and how to keep your bearings as you scroll.",
+"steps": [
+{
+"h": "Axial: looking up from the feet",
+"view": "ax",
+"at": {
+"key": "vertebrae_L1"
+},
+"win": "soft",
+"show": [
+"liver",
+"spleen",
+"aorta"
+],
+"text": "An axial slice is a cut across the body, viewed **from the patient's feet looking up**. So the patient's **right is on your left**, and the front of the body is at the top. This is how every planning system shows axial slices.",
+"notes": [
+{
+"arrow": "liver",
+"text": "Liver: patient's RIGHT"
+},
+{
+"arrow": "spleen",
+"text": "Spleen: patient's LEFT"
+}
+],
+"task": {
+"tap": "liver",
+"ask": "Tap the organ on the patient's right side.",
+"ok": "Right. The liver is on the patient's right, which is the left of the screen.",
+"no": "Not that one. The patient's right is on the left of the screen."
+}
+},
+{
+"h": "Scrolling up and down",
+"view": "ax",
+"at": {
+"key": "kidney_left"
+},
+"show": [
+"kidney_left",
+"kidney_right"
+],
+"text": "Scroll, drag up and down, or use the slider to move through the slices. Each slice here is 1 mm; planning CTs are usually 2 to 3 mm. The amber line on the body figure shows your level.",
+"notes": [
+{
+"arrow": "kidney_right",
+"text": "Right kidney"
+},
+{
+"arrow": "kidney_left",
+"text": "Left kidney"
+}
+],
+"task": {
+"scrollto": "urinary_bladder",
+"ask": "Scroll down (towards the feet) until the bladder appears.",
+"ok": "Well done. You moved down into the pelvis."
+}
+},
+{
+"h": "Coronal: facing the patient",
+"view": "cor",
+"at": {
+"key": "vertebrae_L3"
+},
+"show": [
+"liver",
+"spleen",
+"kidney_left",
+"kidney_right",
+"urinary_bladder"
+],
+"text": "A coronal slice divides front from back, as if you are **facing the patient**. Their right is still on your left. Head at the top, feet at the bottom. Coronal views are good for checking that a contour runs smoothly from slice to slice.",
+"notes": [
+{
+"arrow": "liver",
+"text": "Liver"
+},
+{
+"arrow": "urinary_bladder",
+"text": "Bladder"
+}
+]
+},
+{
+"h": "Sagittal: from the side",
+"view": "sag",
+"at": {
+"key": "aorta"
+},
+"show": [
+"aorta",
+"vertebrae_L1",
+"vertebrae_L5",
+"uterus",
+"urinary_bladder",
+"rectum"
+],
+"text": "A sagittal slice divides left from right, viewed **from the patient's left side**: the front of the body is on the left of the screen. It is the best view for the spine, and in the pelvis for the bladder, uterus and rectum one behind the other.",
+"notes": [
+{
+"arrow": "urinary_bladder",
+"text": "Bladder (front)"
+},
+{
+"arrow": "uterus",
+"text": "Uterus"
+},
+{
+"arrow": "rectum",
+"text": "Rectum (back)"
+}
+],
+"task": {
+"tap": "rectum",
+"ask": "Tap the rectum, the most posterior of the three pelvic organs.",
+"ok": "Correct: bladder in front, uterus in the middle, rectum behind.",
+"no": "The rectum sits just in front of the sacrum."
+}
+},
+{
+"h": "Keep all three in mind",
+"view": "ax",
+"at": {
+"key": "uterus"
+},
+"show": [
+"uterus"
+],
+"text": "Every point sits on one slice in each plane. Tap the **Ax / Cor / Sag** buttons to jump between them at the same point. When you contour, you draw on axial slices but check on coronal and sagittal, so the volume makes sense in 3D.",
+"notes": [
+{
+"arrow": "uterus",
+"text": "Uterus"
+}
+]
+}
+]
+},
+{
+"id": "intro-terms",
+"group": "Introduction",
+"title": "Anatomical terms and levels",
+"mins": 5,
+"case": "gyn",
+"intro": "The words used in every contouring guideline, and the vertebral levels that anchor them.",
+"steps": [
+{
+"h": "Anterior, posterior, medial, lateral",
+"view": "ax",
+"at": {
+"key": "vertebrae_L5"
+},
+"win": "soft",
+"show": [
+"iliopsoas_right",
+"iliopsoas_left",
+"vertebrae_L5",
+"common_iliac_artery_right",
+"common_iliac_artery_left"
+],
+"text": "**Anterior** is towards the front, **posterior** towards the back. **Medial** is towards the midline, **lateral** away from it. So psoas is **lateral** to the vertebral body, and the common iliac arteries sit **anterior and medial** to psoas.",
+"notes": [
+{
+"arrow": "iliopsoas_right",
+"text": "Psoas: lateral"
+},
+{
+"arrow": "vertebrae_L5",
+"text": "L5: midline"
+},
+{
+"arrow": "common_iliac_artery_left",
+"text": "Common iliac: anteromedial to psoas"
+}
+]
+},
+{
+"h": "Superior and inferior; cranial and caudal",
+"view": "cor",
+"at": {
+"key": "vertebrae_L4"
+},
+"show": [
+"aorta",
+"common_iliac_artery_right",
+"common_iliac_artery_left",
+"vertebrae_L4"
+],
+"text": "**Superior** (cranial) is towards the head, **inferior** (caudal) towards the feet. Guidelines give the **superior and inferior borders** of a volume, often as a vertebral level or a vessel: for example, the pelvic nodal CTV usually starts superiorly near the **aortic bifurcation**.",
+"notes": [
+{
+"arrow": "aorta",
+"text": "Aorta"
+},
+{
+"arrow": "vertebrae_L4",
+"text": "L4: usual bifurcation level"
+}
+]
+},
+{
+"h": "Retroperitoneal organs",
+"view": "ax",
+"at": {
+"key": "pancreas"
+},
+"show": [
+"kidney_right",
+"kidney_left",
+"pancreas",
+"duodenum",
+"aorta",
+"inferior_vena_cava"
+],
+"text": "**Retroperitoneal** structures lie behind the peritoneum, against the back wall: **kidneys, aorta, IVC, pancreas and most of the duodenum**. They move little with breathing compared with bowel, and the para-aortic nodes sit among them.",
+"notes": [
+{
+"arrow": "kidney_left",
+"text": "Kidney"
+},
+{
+"arrow": "pancreas",
+"text": "Pancreas"
+},
+{
+"arrow": "duodenum",
+"text": "Duodenum"
+}
+],
+"task": {
+"tap": "pancreas",
+"ask": "Tap the pancreas, lying across the front of the aorta.",
+"ok": "Yes. The pancreas is retroperitoneal, lying across the vessels.",
+"no": "Look for the soft tissue band in front of the aorta and the splenic vein."
+}
+},
+{
+"h": "Intraperitoneal organs",
+"view": "ax",
+"at": {
+"key": "small_bowel"
+},
+"show": [
+"small_bowel",
+"liver",
+"spleen",
+"stomach"
+],
+"text": "**Intraperitoneal** organs hang inside the peritoneal cavity: **small bowel, stomach, spleen, most of the liver**. The small bowel moves from day to day and with bladder filling, which is why it is outlined as a **bowel bag** (the space it can occupy) in pelvic radiotherapy.",
+"notes": [
+{
+"arrow": "small_bowel",
+"text": "Small bowel: mobile"
+}
+]
+},
+{
+"h": "Vertebral levels as landmarks",
+"view": "sag",
+"at": {
+"key": "vertebrae_L3"
+},
+"win": "bone",
+"show": [
+"vertebrae_T12",
+"vertebrae_L1",
+"vertebrae_L4",
+"vertebrae_L5",
+"sacral_promontory"
+],
+"text": "Count from the **sacrum upwards** (L5 sits on it), or find the lowest rib on **T12**. Useful levels: **L1\u2013L2** renal vessels and the end of the cord; **L4** aortic bifurcation; **L5/S1** sacral promontory, the boundary between the common iliac and pelvic node regions.",
+"notes": [
+{
+"arrow": "vertebrae_T12",
+"text": "T12"
+},
+{
+"arrow": "vertebrae_L1",
+"text": "L1"
+},
+{
+"arrow": "vertebrae_L4",
+"text": "L4"
+},
+{
+"arrow": "sacral_promontory",
+"text": "Sacral promontory"
+}
+],
+"task": {
+"tap": "vertebrae_L4",
+"ask": "Tap L4.",
+"ok": "Correct: second vertebra above the sacrum.",
+"no": "Start at the sacrum: L5 sits on it, L4 is next."
+}
+}
+]
+},
+{
+"id": "intro-ct",
+"group": "Introduction",
+"title": "CT: densities and windows",
+"mins": 5,
+"case": "gyn",
+"intro": "What Hounsfield units mean and how windows change what you see.",
+"steps": [
+{
+"h": "Hounsfield units",
+"view": "ax",
+"at": {
+"key": "vertebrae_L3"
+},
+"win": "soft",
+"show": [],
+"text": "CT measures how much each voxel blocks X-rays, in **Hounsfield units (HU)**. Water is 0 and air is \u22121000. Roughly: **fat \u2212100**, **fluid 0 to 20**, **soft tissue 30 to 60**, **blood with contrast 150 to 300**, **bone 400 to 1000+**. Move the pointer over the scan and the HU shows at the top right. Planning systems use these numbers (via electron density) to calculate dose.",
+"notes": [
+{
+"arrow": "aorta",
+"text": "Contrast in aorta"
+},
+{
+"arrow": "vertebrae_L3",
+"text": "Bone"
+}
+]
+},
+{
+"h": "Measure fat",
+"view": "ax",
+"at": {
+"key": "vertebrae_L3"
+},
+"show": [],
+"text": "Fat is darker than water. Find the dark grey layer just under the skin.",
+"task": {
+"hu": [
+-180,
+-40
+],
+"ask": "Tap some fat under the skin.",
+"ok": "Yes: fat measures around \u2212100 HU.",
+"no": "That isn't fat. Look for the dark grey layer just under the skin."
+}
+},
+{
+"h": "Measure fluid",
+"view": "ax",
+"at": {
+"key": "urinary_bladder"
+},
+"show": [
+"urinary_bladder"
+],
+"text": "Urine in the bladder is close to water, about 0 to 20 HU. (If the contrast has reached the bladder, urine becomes bright instead.)",
+"task": {
+"tap": "urinary_bladder",
+"ask": "Tap the bladder and read the HU.",
+"ok": "Good. Simple fluid sits close to 0 HU.",
+"no": "The bladder is the midline fluid-filled organ behind the pubic bone."
+}
+},
+{
+"h": "Soft tissue window",
+"view": "ax",
+"at": {
+"key": "pancreas"
+},
+"win": "soft",
+"show": [
+"pancreas"
+],
+"text": "A screen shows a limited range of greys, so we pick a **window**. The **soft tissue window** (level 40, width 400) spreads the greys over organs. It is the default for contouring organs and nodes.",
+"notes": [
+{
+"arrow": "pancreas",
+"text": "Pancreas"
+}
+]
+},
+{
+"h": "Bone window",
+"view": "sag",
+"at": {
+"key": "vertebrae_L3"
+},
+"win": "bone",
+"show": [],
+"text": "The **bone window** (level about 300, width 1500) shows cortex and marrow. Use it to judge vertebral levels and bony landmarks, and to contour bone metastases or the sacrum. Tap the window buttons under the scan to switch.",
+"task": {
+"window": "bone",
+"ask": "Make sure the bone window is on.",
+"ok": "That is the bone window."
+}
+},
+{
+"h": "Why it matters for planning",
+"view": "ax",
+"at": {
+"key": "uterus"
+},
+"win": "soft",
+"show": [
+"uterus",
+"urinary_bladder",
+"rectum"
+],
+"text": "Window choice changes where an edge seems to be: a narrow window makes an organ look smaller or bigger. Stick to a standard window for each structure (soft tissue for organs, bone for bones, lung for lung) so contours are consistent between people and between scans."
+}
+]
+},
+{
+"id": "intro-phases",
+"group": "Introduction",
+"title": "CT contrast and triple phase",
+"mins": 4,
+"case": "liver",
+"phase": 0,
+"intro": "Plain, arterial and portal venous: what lights up when, and which you plan on.",
+"steps": [
+{
+"h": "Plain (no contrast)",
+"phase": 0,
+"view": "ax",
+"at": {
+"key": "portal_vein_and_splenic_vein"
+},
+"win": "soft",
+"show": [
+"aorta",
+"liver"
+],
+"text": "Before contrast, blood and soft tissue are similar shades of grey. Plain scans show stones, bleeding and calcification, and are the baseline for judging enhancement.",
+"notes": [
+{
+"arrow": "aorta",
+"text": "Aorta: same grey as muscle"
+}
+]
+},
+{
+"h": "Arterial phase (about 25 to 35 s)",
+"phase": 1,
+"view": "ax",
+"at": {
+"key": "portal_vein_and_splenic_vein"
+},
+"show": [
+"aorta",
+"portal_vein_and_splenic_vein"
+],
+"text": "Soon after injection the **arteries are bright** and the portal vein is not yet filled. Used for vascular anatomy and tumours with a strong arterial supply, such as **hepatocellular carcinoma** and neuroendocrine tumours.",
+"notes": [
+{
+"arrow": "aorta",
+"text": "Aorta: very bright"
+},
+{
+"arrow": "portal_vein_and_splenic_vein",
+"text": "Portal vein: still dim"
+}
+]
+},
+{
+"h": "Portal venous phase (about 60 to 70 s)",
+"phase": 2,
+"view": "ax",
+"at": {
+"key": "portal_vein_and_splenic_vein"
+},
+"show": [
+"aorta",
+"portal_vein_and_splenic_vein",
+"liver"
+],
+"text": "Now the **portal vein and liver are enhanced**. This is the routine phase for staging CTs, and most **planning CTs with IV contrast** are timed around here so vessels (and the nodes beside them) are easy to see.",
+"notes": [
+{
+"arrow": "portal_vein_and_splenic_vein",
+"text": "Portal vein: now bright"
+},
+{
+"arrow": "liver",
+"text": "Liver: brighter"
+}
+]
+},
+{
+"h": "Triple phase: why all three?",
+"phase": 1,
+"view": "ax",
+"at": {
+"key": "liver"
+},
+"show": [
+"liver"
+],
+"text": "A **triple-phase liver CT** (plain, arterial, portal venous, sometimes a delayed phase) shows how a lesion behaves over time. HCC classically **lights up in the arterial phase and washes out** later. For liver SBRT the target is often clearest in one phase, so it is fused with the planning scan.",
+"task": {
+"tap": "liver",
+"ask": "Tap the liver.",
+"ok": "Now flip between the three phase buttons under the scan and watch it change."
+}
+},
+{
+"h": "Compare for yourself",
+"view": "ax",
+"at": {
+"key": "kidney_left"
+},
+"show": [
+"kidney_left",
+"kidney_right"
+],
+"text": "Use the **Plain / Arterial / Portal venous** buttons to flip between phases on the same slice. Watch the kidneys: the cortex lights up first, then the whole kidney. Remember that contrast changes HU, which slightly affects dose calculation; departments have rules on planning with or without it."
+}
+]
+},
+{
+"id": "intro-mri",
+"group": "Introduction",
+"title": "MRI: T1, T2 and STIR",
+"mins": 7,
+"case": "wspine",
+"phase": 0,
+"intro": "Tell the sequences apart on a whole-spine MRI, count levels and find the conus.",
+"steps": [
+{
+"h": "T2: fluid is bright",
+"text": "This is a **sagittal T2** of the whole spine, made from three scans joined together. **CSF is bright**, so the grey **cord** stands out inside it. Quick rule: **if CSF is white, it is T2**.",
+"phase": 0,
+"view": "sag",
+"at": {
+"key": "spinal_cord"
+},
+"win": "soft",
+"show": [
+"spinal_cord",
+"thecal_sac"
+],
+"notes": [
+{
+"arrow": "thecal_sac",
+"text": "CSF: bright on T2"
+},
+{
+"arrow": "spinal_cord",
+"text": "Cord: grey"
+}
+]
+},
+{
+"h": "T1: fat is bright",
+"text": "Switch to **T1** (buttons under the scan). **CSF is dark** and **fat is bright**: the fat under the skin and fatty bone marrow. T1 is the sequence for **marrow**: normal adult marrow should be **brighter than the discs**. Tumour replaces the fat and looks dark.",
+"phase": 1,
+"view": "sag",
+"at": {
+"key": "vertebrae_T8"
+},
+"show": [
+"vertebrae_T8",
+"disc_T8_9"
+],
+"notes": [
+{
+"arrow": "vertebrae_T8",
+"text": "Marrow on T1"
+},
+{
+"arrow": "disc_T8_9",
+"text": "Disc"
+}
+],
+"task": {
+"tap": "vertebrae_T8",
+"ask": "Tap the T8 vertebral body.",
+"ok": "Good. Compare its brightness with the disc below it.",
+"no": "Count down from C2, or use the T8 label."
+}
+},
+{
+"h": "STIR: fat switched off",
+"text": "**STIR** is a T2-type sequence with the **fat signal suppressed**. Fat goes dark, so anything with extra water in the marrow (**oedema, tumour, fracture, infection**) is bright. In palliative work T1 and STIR together are the pair to look at for bone metastases.",
+"phase": 2,
+"view": "sag",
+"at": {
+"key": "vertebrae_L1"
+},
+"show": [
+"vertebrae_L1",
+"thecal_sac"
+],
+"notes": [
+{
+"arrow": "thecal_sac",
+"text": "CSF still bright"
+},
+{
+"arrow": "vertebrae_L1",
+"text": "Marrow: dark if normal"
+}
+]
+},
+{
+"h": "Count the levels",
+"text": "Start at **C2**, the tall vertebra with the peg (dens) pointing up, and **count down**. Then check by counting **up from the sacrum**. Counting twice prevents treating or operating on the wrong level.",
+"phase": 0,
+"view": "sag",
+"at": {
+"key": "vertebrae_C2"
+},
+"show": [
+"vertebrae_C2",
+"vertebrae_C7",
+"vertebrae_T1",
+"vertebrae_T12",
+"vertebrae_L1",
+"vertebrae_L5"
+],
+"notes": [
+{
+"arrow": "vertebrae_C2",
+"text": "C2: start here"
+},
+{
+"arrow": "vertebrae_C7",
+"text": "C7"
+},
+{
+"arrow": "vertebrae_T12",
+"text": "T12"
+},
+{
+"arrow": "vertebrae_L5",
+"text": "L5"
+}
+],
+"task": {
+"tap": "vertebrae_C7",
+"ask": "Count down from C2 and tap C7.",
+"ok": "Correct: five vertebrae below C2.",
+"no": "C2 is the tall one with the peg. Count C3, C4, C5, C6, C7."
+}
+},
+{
+"h": "The conus and cauda equina",
+"text": "The cord ends at the **conus medullaris**, usually at **L1 to L2** (here at about L1/L2). Below that the sac holds the **cauda equina**: thin roots that settle at the back of the sac when lying supine. Compression above the conus gives cord signs; below it, cauda equina syndrome.",
+"phase": 0,
+"view": "sag",
+"at": {
+"key": "conus"
+},
+"show": [
+"conus",
+"cauda_equina",
+"vertebrae_L1",
+"vertebrae_L2"
+],
+"notes": [
+{
+"arrow": "conus",
+"text": "Conus"
+},
+{
+"arrow": "cauda_equina",
+"text": "Cauda equina"
+},
+{
+"arrow": "vertebrae_L1",
+"text": "L1"
+}
+],
+"task": {
+"tap": "conus",
+"ask": "Tap the lower tip of the cord.",
+"ok": "Yes, the conus.",
+"no": "Follow the grey cord down until it tapers to a point."
+}
+},
+{
+"h": "Discs",
+"text": "Discs are named by the vertebrae either side, for example **L4/5**. Healthy discs are **bright in the middle on T2**; degenerate ones lose water and go dark. Tumour usually **spares the disc**, while infection (discitis) **crosses** it: a useful clue.",
+"phase": 0,
+"view": "sag",
+"at": {
+"key": "disc_L4_5"
+},
+"show": [
+"disc_L4_5",
+"disc_L5_S1",
+"disc_L3_4"
+],
+"notes": [
+{
+"arrow": "disc_L4_5",
+"text": "L4/5"
+},
+{
+"arrow": "disc_L5_S1",
+"text": "L5/S1"
+}
+]
+},
+{
+"h": "Other sequences you will meet",
+"text": "**Gadolinium (T1 + contrast)**: enhancing tumour, often with fat suppression; key for brain and epidural disease. **DWI/ADC**: cellular tumour restricts water (bright on DWI, dark on ADC). **FLAIR**: T2 with CSF suppressed, for oedema in the brain. **Axial T2**: shows how much the canal is narrowed at each level (not included here).",
+"phase": 0,
+"view": "sag",
+"at": {
+"key": "thecal_sac"
+},
+"show": []
+},
+{
+"h": "MRI in radiotherapy",
+"text": "We plan on CT, because it gives electron density for dose. MRI is **fused** to it where soft tissue matters: **cord and epidural disease** (MSCC and spine SBRT), brain, prostate, cervix, rectum. For suspected **metastatic cord compression**, the test is **whole-spine MRI** within 24 hours, because disease is often at more than one level.",
+"phase": 1,
+"view": "sag",
+"at": {
+"key": "spinal_cord"
+},
+"show": [
+"spinal_cord",
+"conus"
+]
+}
+]
+},
+{
+"id": "intro-pet",
+"group": "Introduction",
+"title": "PET-CT: the basics",
+"mins": 6,
+"case": "pet",
+"intro": "What FDG PET shows, how to read SUV, and the two reference levels.",
+"steps": [
+{
+"h": "What PET shows",
+"text": "**FDG** is a glucose analogue labelled with fluorine-18. Cells that use a lot of glucose take it up and trap it: most cancers, but also **brain, heart muscle, active muscle, inflammation and infection**. It is **excreted in urine**. PET shows **function**; the CT shows **anatomy**. Fused, the colours sit on the CT.",
+"view": "ax",
+"at": {
+"key": "tumour"
+},
+"win": "soft",
+"pet": "fused",
+"show": [
+"tumour"
+],
+"notes": [
+{
+"arrow": "tumour",
+"text": "FDG-avid lung tumour"
+}
+]
+},
+{
+"h": "CT, fused and PET views",
+"text": "Use the **CT / Fused / PET** buttons. The PET alone is shown **black on white**. It is blurry: resolution is about **4 to 6 mm**, so PET finds disease but does not give a sharp edge.",
+"view": "cor",
+"at": {
+"key": "tumour"
+},
+"pet": "pet",
+"show": [],
+"task": {
+"tap": "tumour",
+"ask": "On the PET view, tap the abnormal hot spot in the chest.",
+"ok": "Yes. Now switch back to Fused to see what it sits on.",
+"no": "Look in the right side of the chest (left of the screen), beside the spine."
+},
+"win": "soft"
+},
+{
+"h": "SUV",
+"text": "Uptake is measured as **SUV** (standardised uptake value): activity corrected for injected dose and body weight. The readout at the top shows **HU and SUV** wherever you point or tap. **SUVmax** is the hottest voxel; it varies with scanner, timing and blood glucose, so use it as a guide, not a cut-off.",
+"view": "ax",
+"at": {
+"key": "tumour"
+},
+"pet": "fused",
+"show": [
+"tumour"
+],
+"task": {
+"tap": "tumour",
+"ask": "Tap inside the tumour and read the SUV.",
+"ok": "High: several times the liver."
+},
+"win": "soft"
+},
+{
+"h": "Reference 1: blood pool",
+"text": "The **blood in the aorta** (mediastinal blood pool) is the lower reference, about **1.7** here. Uptake at or below blood pool is generally not significant.",
+"view": "ax",
+"at": {
+"key": "aorta"
+},
+"pet": "fused",
+"show": [
+"aorta"
+],
+"notes": [
+{
+"arrow": "aorta",
+"text": "Blood pool \u2248 1.7"
+}
+],
+"task": {
+"tap": "aorta",
+"ask": "Tap the aorta and read its SUV.",
+"ok": "About 1.5 to 2: that is blood pool."
+},
+"win": "soft"
+},
+{
+"h": "Reference 2: liver",
+"text": "**Liver** is the upper reference, about **2.1** here (normally 2 to 3). **Uptake clearly above liver is suspicious**. In lymphoma, the **Deauville 5-point score** uses these two: 1 no uptake, 2 at or below blood pool, 3 above blood pool but not above liver, 4 moderately above liver, 5 markedly above liver or new lesions.",
+"view": "ax",
+"at": {
+"key": "liver"
+},
+"pet": "fused",
+"show": [
+"liver"
+],
+"notes": [
+{
+"arrow": "liver",
+"text": "Liver \u2248 2.1"
+}
+],
+"task": {
+"tap": "liver",
+"ask": "Tap the liver and read its SUV.",
+"ok": "About 2: the reference level."
+},
+"win": "soft"
+},
+{
+"h": "Is a spot abnormal? Four questions",
+"text": "1. Is it **focal** rather than following an organ's shape? 2. Is it **hotter than liver**? 3. Does it **match something on the CT** (mass, node, lytic bone)? 4. Is there a **normal explanation** (urine, bowel, muscle, brown fat, inflammation)? Next lesson: the normal map, organ by organ.",
+"view": "ax",
+"at": {
+"key": "tumour_2"
+},
+"pet": "fused",
+"show": [
+"tumour_2"
+],
+"notes": [
+{
+"arrow": "tumour_2",
+"text": "Second focus: right hilum"
+}
+],
+"win": "soft"
+}
+]
+},
+{
+"id": "intro-planning",
+"group": "Introduction",
+"title": "The planning CT",
+"mins": 3,
+"case": "gyn",
+"intro": "How a radiotherapy planning scan differs from a diagnostic one.",
+"steps": [
+{
+"h": "Treatment position",
+"view": "sag",
+"at": {
+"key": "uterus"
+},
+"win": "soft",
+"show": [
+"urinary_bladder",
+"uterus",
+"rectum"
+],
+"text": "A planning CT is done **in the treatment position**, on a flat couch with **immobilisation** (knee and foot rests for the pelvis, a mask for head and neck) and **tattoos or marks** for set-up. Slices are usually 2 to 3 mm. Diagnostic scans (often curved couch, arms up, different position) are fused to it rather than planned on.",
+"notes": [
+{
+"arrow": "urinary_bladder",
+"text": "Bladder"
+},
+{
+"arrow": "rectum",
+"text": "Rectum"
+}
+]
+},
+{
+"h": "Organ filling",
+"view": "sag",
+"at": {
+"key": "urinary_bladder"
+},
+"show": [
+"urinary_bladder",
+"rectum",
+"uterus",
+"small_bowel"
+],
+"text": "For pelvic treatment the patient usually has a **comfortably full bladder** (pushing small bowel up and out of the field) and an **empty rectum**, with the same routine every day. The uterus and cervix move with bladder and rectal filling, which is why the gynae target has extra margin (an internal target volume).",
+"notes": [
+{
+"arrow": "small_bowel",
+"text": "Small bowel pushed up"
+}
+],
+"task": {
+"tap": "urinary_bladder",
+"ask": "Tap the bladder.",
+"ok": "Correct. A consistent full bladder each day keeps the anatomy reproducible.",
+"no": "The bladder sits just behind the pubic symphysis."
+}
+},
+{
+"h": "Contrast and fusion",
+"view": "ax",
+"at": {
+"key": "external_iliac_artery_right"
+},
+"show": [
+"external_iliac_artery_right",
+"external_iliac_vein_right",
+"external_iliac_artery_left",
+"external_iliac_vein_left"
+],
+"text": "**IV contrast** makes the vessels bright so the nodal regions around them are easier to draw. MRI and PET are **registered** to the planning CT to define the target. Always check the fusion around the area of interest before you trust it.",
+"notes": [
+{
+"arrow": "external_iliac_artery_right",
+"text": "External iliac artery"
+},
+{
+"arrow": "external_iliac_vein_right",
+"text": "External iliac vein"
+}
+]
+}
+]
+},
+{
+"id": "pet-normal",
+"group": "PET-CT",
+"title": "Normal uptake: what is hot and why",
+"mins": 8,
+"case": "pet",
+"intro": "A head-to-pelvis map of physiological uptake, with real SUVs from this scan.",
+"steps": [
+{
+"h": "Brain and head and neck",
+"text": "Not in this field of view, but always remember: the **brain** is very hot (it runs on glucose), so FDG is poor for brain metastases (use MRI). **Tonsils, salivary glands, vocal cords** (if talking after injection) and **brown fat** in the neck can be hot and symmetrical.",
+"view": "cor",
+"at": {
+"key": "thyroid_gland"
+},
+"pet": "pet",
+"show": [],
+"win": "soft"
+},
+{
+"h": "Thyroid",
+"text": "Normal thyroid is low (about **1.4** here). **Diffuse** uptake is usually thyroiditis. A **focal** hot nodule found by chance needs an ultrasound.",
+"view": "ax",
+"at": {
+"key": "thyroid_gland"
+},
+"pet": "fused",
+"show": [
+"thyroid_gland"
+],
+"notes": [
+{
+"arrow": "thyroid_gland",
+"text": "Thyroid \u2248 1.4"
+}
+],
+"win": "soft"
+},
+{
+"h": "Heart",
+"text": "Heart muscle can be anything from **cold to intensely hot** depending on fasting and insulin. Here it is patchy, up to about **6**. Heart uptake is **normal**; its main problem is hiding small nodes or lesions beside it.",
+"view": "cor",
+"at": {
+"key": "heart"
+},
+"pet": "fused",
+"show": [
+"heart"
+],
+"notes": [
+{
+"arrow": "heart",
+"text": "Myocardium: variable"
+}
+],
+"task": {
+"tap": "heart",
+"ask": "Tap the heart and read its SUV.",
+"ok": "Variable uptake like this is normal."
+},
+"win": "soft"
+},
+{
+"h": "Lungs and mediastinum",
+"text": "Normal lung is nearly **cold** (about 0.3), so any focus stands out. But **infection, inflammation, granulomas (TB, sarcoid) and radiation pneumonitis** are hot too. Symmetrical, mildly active hilar nodes are often inflammatory, especially in smokers.",
+"view": "ax",
+"at": {
+"key": "tumour"
+},
+"win": "lung",
+"pet": "fused",
+"show": [
+"lung_right",
+"lung_left"
+]
+},
+{
+"h": "Liver, spleen, stomach",
+"text": "Liver about **2.1** (the reference), spleen a little lower (about **1.6**). **Spleen hotter than liver** suggests stimulation (G-CSF, chemotherapy, infection) or lymphoma. The stomach wall often shows mild uptake.",
+"view": "cor",
+"at": {
+"key": "spleen"
+},
+"pet": "fused",
+"show": [
+"liver",
+"spleen",
+"stomach"
+],
+"notes": [
+{
+"arrow": "liver",
+"text": "Liver \u2248 2.1"
+},
+{
+"arrow": "spleen",
+"text": "Spleen \u2248 1.6"
+},
+{
+"arrow": "stomach",
+"text": "Stomach"
+}
+],
+"win": "soft"
+},
+{
+"h": "Bowel",
+"text": "Bowel uptake is **common and variable**: caecum and right colon, patchy small bowel, and the whole colon on **metformin**. It follows the **shape of bowel** through several slices. A round focus matching a mass on CT is different.",
+"view": "cor",
+"at": {
+"key": "colon"
+},
+"pet": "fused",
+"show": [
+"colon",
+"small_bowel"
+],
+"notes": [
+{
+"arrow": "colon",
+"text": "Colon: variable"
+}
+],
+"win": "soft"
+},
+{
+"h": "Kidneys and ureters",
+"text": "FDG is filtered but **not reabsorbed**, so **urine is hot**: the renal pelvis here reaches about **12 to 13**. Urine in a **ureter** can sit on psoas exactly where para-aortic or iliac nodes lie. **Scroll**: a ureter is a tube you can follow to the kidney or bladder; a node is round and stays put.",
+"view": "cor",
+"at": {
+"key": "collecting_right"
+},
+"pet": "fused",
+"show": [
+"collecting_right",
+"collecting_left",
+"kidney_right",
+"kidney_left"
+],
+"notes": [
+{
+"arrow": "collecting_right",
+"text": "Urine in renal pelvis"
+}
+],
+"task": {
+"tap": "collecting_left",
+"ask": "Tap the hot urine in the left kidney.",
+"ok": "Right. Normal excretion, not disease.",
+"no": "Look at the centre of the left kidney (right of the screen)."
+},
+"win": "soft"
+},
+{
+"h": "Bladder",
+"text": "The **bladder** is usually the **hottest thing** on the scan: mean SUV about **39** here. Hot urine can hide disease next to it (cervix, prostate, bladder, pelvic nodes). Voiding just before the scan, diuretics or late images help.",
+"view": "sag",
+"at": {
+"key": "urinary_bladder"
+},
+"pet": "fused",
+"show": [
+"urinary_bladder"
+],
+"notes": [
+{
+"arrow": "urinary_bladder",
+"text": "Bladder \u2248 39!"
+}
+],
+"task": {
+"tap": "urinary_bladder",
+"ask": "Tap the bladder and read its SUV.",
+"ok": "Yes: far hotter than the tumour, yet entirely normal."
+},
+"win": "soft"
+},
+{
+"h": "Bone marrow and muscles",
+"text": "Marrow is mild and even (vertebrae about **1.6 to 1.8**). **Diffuse** marrow uptake follows G-CSF, chemotherapy or anaemia; **focal** uptake suggests a metastasis or fracture. Resting muscle is low (psoas about **0.7**); muscles light up after exercise, with tension, or after insulin.",
+"view": "sag",
+"at": {
+"key": "vertebrae_T8"
+},
+"pet": "fused",
+"show": [
+"vertebrae_T8",
+"iliopsoas_left"
+],
+"notes": [
+{
+"arrow": "vertebrae_T8",
+"text": "Marrow \u2248 1.7"
+}
+],
+"win": "soft"
+}
+]
+},
+{
+"id": "pet-pitfalls",
+"group": "PET-CT",
+"title": "Abnormal or not? Pitfalls and planning",
+"mins": 8,
+"case": "pet",
+"intro": "False positives, false negatives, timing, other tracers and using PET for radiotherapy.",
+"steps": [
+{
+"h": "This patient: the abnormal findings",
+"text": "The **right lung mass** is focal, very hot (SUVmax about **14**) and matches a mass on CT: tumour. There is a **second focus near the right hilum** (SUVmax about **17**). On a staging scan, a hot node at a hilar or mediastinal station changes the **N stage** and the **target volume**.",
+"view": "ax",
+"at": {
+"key": "tumour_2"
+},
+"pet": "fused",
+"show": [
+"tumour",
+"tumour_2"
+],
+"notes": [
+{
+"arrow": "tumour",
+"text": "Primary"
+},
+{
+"arrow": "tumour_2",
+"text": "Hilar focus"
+}
+],
+"task": {
+"tap": "tumour_2",
+"ask": "Tap the second, smaller hot focus near the hilum.",
+"ok": "Yes. Check what it sits on in the CT view.",
+"no": "Scroll up a little from the main mass, towards the superior vena cava."
+},
+"win": "soft"
+},
+{
+"h": "False positives: hot but not cancer",
+"text": "**Infection and inflammation**: pneumonia, abscess, TB, sarcoid, reactive nodes. **After treatment**: radiation pneumonitis or oesophagitis, surgical wounds, drains, biopsy sites, talc pleurodesis, fractures. **Normal variants**: brown fat, muscle, bowel, urine, thymus in young adults. **Injection-site** tissuing and contamination.",
+"view": "ax",
+"at": {
+"key": "tumour"
+},
+"pet": "fused",
+"show": [],
+"win": "soft"
+},
+{
+"h": "False negatives: cancer but not hot",
+"text": "**Small** lesions (below about 8 to 10 mm), especially at the lung bases where breathing blurs them. **Low-grade or slow tumours**: lepidic adenocarcinoma, carcinoid, mucinous tumours, low-grade lymphoma. **Low-FDG cancers**: prostate, renal clear cell, well-differentiated HCC, lobular breast. **Next to hot organs**: brain, bladder, heart. **High blood glucose** reduces tumour uptake.",
+"view": "cor",
+"at": {
+"key": "urinary_bladder"
+},
+"pet": "pet",
+"show": [],
+"win": "soft"
+},
+{
+"h": "Artefacts",
+"text": "**Breathing**: PET is acquired over minutes but CT in seconds, so lesions near the **diaphragm** can be misplaced (a liver lesion can appear in the lung base). **Metal and dense contrast** can cause false hot spots through attenuation correction. Check the non-attenuation-corrected images if unsure.",
+"view": "cor",
+"at": {
+"key": "liver"
+},
+"pet": "fused",
+"show": [
+"liver",
+"lung_right"
+],
+"win": "soft"
+},
+{
+"h": "Timing",
+"text": "After **radiotherapy**, inflammation stays hot for weeks: response PET is usually done at about **12 weeks**. After **chemotherapy**, wait about **2 to 3 weeks**. For planning, the PET should be **recent** (ideally within a few weeks), because tumours grow.",
+"view": "ax",
+"at": {
+"key": "tumour"
+},
+"pet": "fused",
+"show": [
+"tumour"
+],
+"win": "soft"
+},
+{
+"h": "Other tracers",
+"text": "**PSMA** (prostate): normal salivary and lacrimal glands, kidneys, bowel, bladder, liver. **Gallium-68 DOTATATE** (neuroendocrine): spleen, adrenals, pituitary, kidneys. **Fluciclovine and choline** (prostate). **FES** (oestrogen receptor in breast cancer). Each has its own normal map: always learn it before reading.",
+"view": "cor",
+"at": {
+"key": "kidney_right"
+},
+"pet": "pet",
+"show": [],
+"win": "soft"
+},
+{
+"h": "PET in radiotherapy planning",
+"text": "Used for **staging** (finding nodes and metastases that change intent), and for **target definition** in lung, head and neck, oesophagus, anal cancer and lymphoma. PET helps separate tumour from **collapsed lung**. Ideally done **in the treatment position** and fused to the planning CT. Draw edges on the **CT**; automatic SUV thresholds (such as 40% of SUVmax) are unreliable alone.",
+"view": "ax",
+"at": {
+"key": "tumour"
+},
+"win": "lung",
+"pet": "ct",
+"show": [
+"tumour"
+],
+"notes": [
+{
+"arrow": "tumour",
+"text": "Draw edges on CT"
+}
+]
+},
+{
+"h": "Reading checklist",
+"text": "1. Patient details, tracer, **blood glucose**, time since injection, recent treatment or G-CSF. 2. Look at the **PET alone** (black on white) head to toe. 3. For every hot spot: focal? above liver? matches CT? normal explanation? 4. Check **hot-organ neighbours** (bladder, heart, brain). 5. Check the **CT on its own** for things PET misses (small nodules, sclerotic bone). 6. Compare with previous scans.",
+"view": "cor",
+"at": {
+"key": "tumour"
+},
+"pet": "pet",
+"show": [],
+"win": "soft"
+}
+]
+},
+{
+"id": "cspine-detail",
+"group": "Spine in detail",
+"title": "Cervical spine in detail",
+"mins": 12,
+"case": "cspine",
+"intro": "The parts of a cervical vertebra, the facet joints and foramina, C1 and C2, and the neck muscles, on CT.",
+"steps": [
+{
+"h": "A typical cervical vertebra",
+"text": "This is **C4** on the **bone window**. Find the parts: **body** at the front, two **pedicles** going back, two **articular pillars** (lateral masses) at the sides, two **laminae** meeting at the **spinous process**, and the **transverse processes** with a hole in each (the **transverse foramen**).",
+"view": "ax",
+"at": {
+"key": "body_C4"
+},
+"win": "bone",
+"show": [
+"body_C4",
+"pedicle_C4_right",
+"pedicle_C4_left",
+"lamina_C4",
+"spinous_C4",
+"transverse_C4_right",
+"transverse_C4_left",
+"articular_C4_right",
+"articular_C4_left",
+"canal"
+],
+"notes": [
+{
+"arrow": "body_C4",
+"text": "Body"
+},
+{
+"arrow": "pedicle_C4_right",
+"text": "Pedicle"
+},
+{
+"arrow": "lamina_C4",
+"text": "Lamina"
+},
+{
+"arrow": "spinous_C4",
+"text": "Spinous process"
+},
+{
+"arrow": "transverse_C4_left",
+"text": "Transverse process"
+}
+]
+},
+{
+"h": "Body and canal",
+"text": "Cervical bodies are **small and wider than deep**; their upper surfaces have raised lateral lips (**uncinate processes**) forming the uncovertebral joints. The **canal** behind is relatively large and triangular, holding the cord.",
+"view": "ax",
+"at": {
+"key": "body_C4"
+},
+"win": "bone",
+"show": [
+"body_C4",
+"canal",
+"spinal_cord"
+],
+"notes": [
+{
+"arrow": "canal",
+"text": "Spinal canal"
+}
+],
+"task": {
+"tap": "body_C4",
+"ask": "Tap the C4 vertebral body.",
+"ok": "Correct: the weight-bearing front part."
+}
+},
+{
+"h": "Pedicles and laminae",
+"text": "The **pedicles** are short bars running back and out from the body. The **laminae** are thin plates that meet in the midline, forming the roof of the canal. Together with the body they make a complete ring: the **vertebral foramen**.",
+"view": "ax",
+"at": {
+"key": "lamina_C4"
+},
+"win": "bone",
+"show": [
+"pedicle_C4_right",
+"pedicle_C4_left",
+"lamina_C4"
+],
+"notes": [
+{
+"arrow": "pedicle_C4_left",
+"text": "Pedicle"
+},
+{
+"arrow": "lamina_C4",
+"text": "Lamina"
+}
+],
+"task": {
+"tap": "pedicle_C4_right",
+"ask": "Tap the right pedicle (left of the screen).",
+"ok": "Yes.",
+"no": "Patient's right is on the left of the screen."
+}
+},
+{
+"h": "Transverse foramen and vertebral artery",
+"text": "Each cervical **transverse process** has a **transverse foramen** (C1 to C6). The **vertebral artery** climbs through them from C6 to C1 to reach the brain. This scan has no IV contrast, so the artery is not bright, but the bony hole is visible.",
+"view": "ax",
+"at": {
+"key": "transverse_C4_right"
+},
+"win": "bone",
+"show": [
+"transverse_C4_right",
+"transverse_C4_left",
+"tforamen_C4_right"
+],
+"notes": [
+{
+"arrow": "tforamen_C4_right",
+"text": "Transverse foramen"
+}
+]
+},
+{
+"h": "Articular pillars and facet joints",
+"text": "Switch to the **sagittal** view through the side of the spine. The **articular processes** stack into a column, the **articular pillar**, with **facet joints** between them sloping at about **45\u00b0**, like roof tiles. This shape allows bending and turning of the neck.",
+"view": "sag",
+"at": {
+"key": "facet_C4_C5_right"
+},
+"win": "bone",
+"show": [
+"articular_C4_right",
+"facet_C3_C4_right",
+"facet_C4_C5_right",
+"facet_C6_C7_right"
+],
+"notes": [
+{
+"arrow": "facet_C4_C5_right",
+"text": "C4/5 facet joint"
+},
+{
+"arrow": "articular_C4_right",
+"text": "Articular pillar"
+}
+],
+"task": {
+"tap": "facet_C4_C5_right",
+"ask": "Tap the C4/5 facet joint.",
+"ok": "Correct: the sloping joint line in the pillar."
+}
+},
+{
+"h": "Neural foramina",
+"text": "The **intervertebral (neural) foramen** is the opening between two pedicles where the spinal nerve leaves. In front: the **body and uncovertebral joint**; behind: the **facet joint**. In the neck the **C5 nerve exits at C4/5** (above its own vertebra), and **C8 exits at C7/T1**.",
+"view": "sag",
+"at": {
+"key": "foramen_C4_C5_right"
+},
+"win": "bone",
+"show": [
+"foramen_C3_C4_right",
+"foramen_C4_C5_right",
+"foramen_C6_C7_right",
+"facet_C4_C5_right"
+],
+"notes": [
+{
+"arrow": "foramen_C4_C5_right",
+"text": "C4/5 foramen: C5 root"
+}
+],
+"task": {
+"tap": "foramen_C4_C5_right",
+"ask": "Tap the right C4/5 neural foramen.",
+"ok": "Yes: the C5 nerve root leaves here."
+}
+},
+{
+"h": "Spinous processes",
+"text": "**C2** has a big bifid spinous process. **C3 to C6** are short and forked. **C7** is long and not forked: the **vertebra prominens**, the bump at the base of the neck.",
+"view": "sag",
+"at": {
+"key": "spinous_C7"
+},
+"win": "bone",
+"show": [
+"spinous_C2",
+"spinous_C4",
+"spinous_C7"
+],
+"notes": [
+{
+"arrow": "spinous_C2",
+"text": "C2"
+},
+{
+"arrow": "spinous_C7",
+"text": "C7: vertebra prominens"
+}
+],
+"task": {
+"tap": "spinous_C7",
+"ask": "Tap the spinous process of C7.",
+"ok": "Correct: the longest one at the base of the neck."
+}
+},
+{
+"h": "C1: the atlas",
+"text": "**C1 has no body and no spinous process**. It is a ring: a thin **anterior arch**, two thick **lateral masses** that carry the skull, and a **posterior arch**. Its transverse processes are wide.",
+"view": "ax",
+"at": {
+"key": "lateralmass_C1_right"
+},
+"win": "bone",
+"show": [
+"anteriorarch_C1",
+"lateralmass_C1_right",
+"lateralmass_C1_left",
+"posteriorarch_C1",
+"dens_C2"
+],
+"notes": [
+{
+"arrow": "anteriorarch_C1",
+"text": "Anterior arch"
+},
+{
+"arrow": "lateralmass_C1_left",
+"text": "Lateral mass"
+},
+{
+"arrow": "posteriorarch_C1",
+"text": "Posterior arch"
+},
+{
+"arrow": "dens_C2",
+"text": "Dens of C2"
+}
+]
+},
+{
+"h": "C2: the axis and the dens",
+"text": "The **dens** (odontoid peg) of C2 points up into the C1 ring, just behind the anterior arch. C1 turns around it: about half of neck rotation happens here. Look in the **coronal** view.",
+"view": "cor",
+"at": {
+"key": "dens_C2"
+},
+"win": "bone",
+"show": [
+"dens_C2",
+"body_C2",
+"lateralmass_C1_right",
+"lateralmass_C1_left"
+],
+"notes": [
+{
+"arrow": "dens_C2",
+"text": "Dens"
+},
+{
+"arrow": "lateralmass_C1_right",
+"text": "C1 lateral mass"
+}
+],
+"task": {
+"tap": "dens_C2",
+"ask": "Tap the dens.",
+"ok": "Yes: the peg of C2."
+}
+},
+{
+"h": "Discs",
+"text": "Cervical discs are thin. Count them from **C2/3** downwards. Each disc lies between two bodies, in front of the neural foramina.",
+"view": "sag",
+"at": {
+"key": "disc_C4_C5"
+},
+"win": "soft",
+"show": [
+"disc_C2_C3",
+"disc_C3_C4",
+"disc_C4_C5",
+"disc_C6_C7",
+"disc_C7_T1"
+],
+"notes": [
+{
+"arrow": "disc_C4_C5",
+"text": "C4/5 disc"
+}
+]
+},
+{
+"h": "Front of the neck",
+"text": "In front of the bodies: the **prevertebral muscles** (longus colli and capitis), then the **pharynx and oesophagus**, the **trachea**, the **thyroid**. Landmarks: **hyoid \u2248 C3**, **thyroid cartilage \u2248 C4 to C5**, **cricoid \u2248 C6**.",
+"view": "sag",
+"at": {
+"key": "thyroid_cartilage"
+},
+"win": "soft",
+"show": [
+"prevertebral_right",
+"esophagus",
+"trachea",
+"hyoid",
+"thyroid_cartilage",
+"cricoid_cartilage"
+],
+"notes": [
+{
+"arrow": "hyoid",
+"text": "Hyoid \u2248 C3"
+},
+{
+"arrow": "thyroid_cartilage",
+"text": "Thyroid cartilage"
+},
+{
+"arrow": "cricoid_cartilage",
+"text": "Cricoid \u2248 C6"
+}
+]
+},
+{
+"h": "Side of the neck",
+"text": "**Sternocleidomastoid** runs obliquely down the side. Deep to it is the **carotid sheath**: **common carotid** medially, **internal jugular vein** laterally (the landmark for the jugular nodes, levels II to IV). The **anterior scalene** lies behind, with the brachial plexus behind it.",
+"view": "ax",
+"at": {
+"key": "sternocleidomastoid_right"
+},
+"win": "soft",
+"show": [
+"sternocleidomastoid_right",
+"sternocleidomastoid_left",
+"common_carotid_artery_right",
+"internal_jugular_vein_right",
+"anterior_scalene_right"
+],
+"notes": [
+{
+"arrow": "sternocleidomastoid_right",
+"text": "SCM"
+},
+{
+"arrow": "internal_jugular_vein_right",
+"text": "IJV"
+},
+{
+"arrow": "common_carotid_artery_right",
+"text": "Carotid"
+},
+{
+"arrow": "anterior_scalene_right",
+"text": "Anterior scalene"
+}
+],
+"task": {
+"tap": "internal_jugular_vein_left",
+"ask": "Tap the left internal jugular vein.",
+"ok": "Correct: lateral to the carotid, deep to SCM.",
+"no": "Patient's left is on the right of the screen, deep to SCM."
+}
+},
+{
+"h": "Back of the neck",
+"text": "Behind the spine: the **deep extensors** (semispinalis, splenius, multifidus) in the gutters beside the spinous processes, **levator scapulae** laterally, and **trapezius** covering them. The anterior border of trapezius is the back edge of level V nodes.",
+"view": "ax",
+"at": {
+"key": "autochthon_right"
+},
+"win": "soft",
+"show": [
+"autochthon_right",
+"autochthon_left",
+"trapezius_right",
+"trapezius_left",
+"levator_scapulae_right",
+"levator_scapulae_left"
+],
+"notes": [
+{
+"arrow": "autochthon_right",
+"text": "Deep extensors"
+},
+{
+"arrow": "trapezius_left",
+"text": "Trapezius"
+},
+{
+"arrow": "levator_scapulae_right",
+"text": "Levator scapulae"
+}
+]
+}
+]
+},
+{
+"id": "lspine-detail",
+"group": "Spine in detail",
+"title": "Lumbosacral spine in detail",
+"mins": 11,
+"case": "lspine",
+"intro": "The parts of a lumbar vertebra, facet joints and foramina, the sacrum, and the back and psoas muscles, on CT.",
+"steps": [
+{
+"h": "A typical lumbar vertebra",
+"text": "This is **L4** on the **bone window**. Lumbar vertebrae are big: a large kidney-shaped **body**, thick **pedicles**, **laminae**, a square hatchet-shaped **spinous process**, long flat **transverse processes**, and **articular processes** forming the facet joints.",
+"view": "ax",
+"at": {
+"key": "body_L4"
+},
+"win": "bone",
+"show": [
+"body_L4",
+"pedicle_L4_right",
+"pedicle_L4_left",
+"lamina_L4",
+"spinous_L4",
+"transverse_L4_right",
+"transverse_L4_left",
+"canal"
+],
+"notes": [
+{
+"arrow": "body_L4",
+"text": "Body"
+},
+{
+"arrow": "pedicle_L4_left",
+"text": "Pedicle"
+},
+{
+"arrow": "spinous_L4",
+"text": "Spinous process"
+},
+{
+"arrow": "transverse_L4_right",
+"text": "Transverse process"
+}
+]
+},
+{
+"h": "Pedicles: the \"eyes\"",
+"text": "On the **coronal** view the pedicles look like a pair of eyes on each vertebra. They are the roof and floor of the neural foramina, and the screws in spinal fixation go through them.",
+"view": "cor",
+"at": {
+"key": "pedicle_L4_right"
+},
+"win": "bone",
+"show": [
+"pedicle_L3_right",
+"pedicle_L3_left",
+"pedicle_L4_right",
+"pedicle_L4_left",
+"pedicle_L5_right",
+"pedicle_L5_left"
+],
+"notes": [
+{
+"arrow": "pedicle_L4_right",
+"text": "L4 pedicle"
+}
+],
+"task": {
+"tap": "pedicle_L4_left",
+"ask": "Tap the left L4 pedicle.",
+"ok": "Yes.",
+"no": "Patient's left is on the right of the screen."
+}
+},
+{
+"h": "Facet joints",
+"text": "Lumbar facet joints face mostly **sideways (sagittally)**: on axial slices they look like a **( )** either side of the canal. The **superior articular process** of the lower vertebra sits in front of and lateral to the **inferior articular process** of the one above. They allow bending but little rotation.",
+"view": "ax",
+"at": {
+"key": "facet_L4_L5_right"
+},
+"win": "bone",
+"show": [
+"facet_L4_L5_right",
+"facet_L4_L5_left",
+"articular_L4_right",
+"articular_L5_right"
+],
+"notes": [
+{
+"arrow": "facet_L4_L5_right",
+"text": "L4/5 facet joint"
+}
+],
+"task": {
+"tap": "facet_L4_L5_left",
+"ask": "Tap the left L4/5 facet joint.",
+"ok": "Correct."
+}
+},
+{
+"h": "Neural foramina",
+"text": "On a **sagittal** slice through the pedicles, each foramen is a keyhole below a pedicle. In the lumbar spine the nerve root exits **below the pedicle of its own vertebra**: the **L4 root exits at L4/5**. A disc bulge usually hits the root **passing down** to the next level (an L4/5 disc affects L5).",
+"view": "sag",
+"at": {
+"key": "foramen_L4_L5_right"
+},
+"win": "bone",
+"show": [
+"foramen_L3_L4_right",
+"foramen_L4_L5_right",
+"pedicle_L4_right",
+"pedicle_L5_right",
+"disc_L4_L5"
+],
+"notes": [
+{
+"arrow": "foramen_L4_L5_right",
+"text": "L4/5 foramen: L4 root"
+}
+],
+"task": {
+"tap": "foramen_L4_L5_right",
+"ask": "Tap the right L4/5 neural foramen.",
+"ok": "Yes."
+}
+},
+{
+"h": "Laminae, spinous processes and the pars",
+"text": "The **laminae** roof the canal; the **ligamentum flavum** joins them. The **pars interarticularis** is the bony bridge between the superior and inferior articular processes; a defect here (**spondylolysis**), usually at L5, can let the vertebra slip forward (**spondylolisthesis**).",
+"view": "sag",
+"at": {
+"key": "spinous_L4"
+},
+"win": "bone",
+"show": [
+"spinous_L3",
+"spinous_L4",
+"spinous_L5",
+"lamina_L4"
+],
+"notes": [
+{
+"arrow": "spinous_L4",
+"text": "L4 spinous"
+}
+]
+},
+{
+"h": "Discs and the canal",
+"text": "Lumbar discs are thick, especially **L4/5 and L5/S1**, where most herniations occur. Below about **L1/2** the canal holds the **cauda equina**, not cord. CT cannot separate the roots from the CSF; MRI can.",
+"view": "sag",
+"at": {
+"key": "disc_L4_L5"
+},
+"win": "soft",
+"show": [
+"disc_L3_L4",
+"disc_L4_L5",
+"canal"
+],
+"notes": [
+{
+"arrow": "disc_L4_L5",
+"text": "L4/5 disc"
+},
+{
+"arrow": "canal",
+"text": "Canal"
+}
+]
+},
+{
+"h": "Sacrum",
+"text": "The **sacrum** is five fused vertebrae. Its top front edge is the **sacral promontory**. The **sacral foramina** carry the sacral nerves; the **sacroiliac joints** join it to the ilium. **L5** sits on top: count up from here.",
+"view": "cor",
+"at": {
+"key": "sacrum"
+},
+"win": "bone",
+"show": [
+"sacrum",
+"hip_right",
+"hip_left",
+"body_L5"
+],
+"notes": [
+{
+"arrow": "sacrum",
+"text": "Sacrum"
+},
+{
+"arrow": "body_L5",
+"text": "L5"
+}
+],
+"task": {
+"tap": "body_L5",
+"ask": "Tap L5, the vertebra sitting on the sacrum.",
+"ok": "Correct."
+}
+},
+{
+"h": "Psoas",
+"text": "**Psoas** arises from the sides of the lumbar bodies and transverse processes and runs down into the pelvis; the **lumbar plexus** forms within it. **Quadratus lumborum** (not outlined here) lies lateral to the transverse processes, between the 12th rib and the iliac crest. The **kidneys** lie in front of it.",
+"view": "ax",
+"at": {
+"key": "iliopsoas_right"
+},
+"win": "soft",
+"show": [
+"iliopsoas_right",
+"iliopsoas_left",
+"kidney_right",
+"kidney_left"
+],
+"notes": [
+{
+"arrow": "iliopsoas_right",
+"text": "Psoas"
+},
+{
+"arrow": "kidney_left",
+"text": "Kidney"
+}
+],
+"task": {
+"tap": "iliopsoas_left",
+"ask": "Tap the left psoas.",
+"ok": "Yes: beside the vertebral body."
+}
+},
+{
+"h": "Back muscles",
+"text": "Behind the spine are the **deep back muscles**: **multifidus** in the gutter beside the spinous process (deepest), and **erector spinae** lateral to it (iliocostalis, longissimus, spinalis). They are outlined together here. Fatty change in them is common with age and back pain.",
+"view": "ax",
+"at": {
+"key": "autochthon_right"
+},
+"win": "soft",
+"show": [
+"autochthon_right",
+"autochthon_left",
+"spinous_L3"
+],
+"notes": [
+{
+"arrow": "autochthon_right",
+"text": "Deep back muscles"
+},
+{
+"arrow": "spinous_L3",
+"text": "Spinous process"
+}
+]
+},
+{
+"h": "Vessels in front",
+"text": "The **aorta** lies to the left in front of the bodies and the **IVC** to the right; they divide at about **L4** and **L5**. The para-aortic nodes lie around them, between the psoas muscles.",
+"view": "ax",
+"at": {
+"key": "aorta"
+},
+"win": "soft",
+"show": [
+"aorta",
+"inferior_vena_cava",
+"iliopsoas_right",
+"iliopsoas_left"
+],
+"notes": [
+{
+"arrow": "aorta",
+"text": "Aorta"
+},
+{
+"arrow": "inferior_vena_cava",
+"text": "IVC"
+}
+]
+}
+]
+},
+{
+"id": "cmri-detail",
+"group": "Spine in detail",
+"title": "Cervical cord on MRI",
+"mins": 8,
+"case": "cmri",
+"intro": "The cord, CSF, rootlets and vertebral levels on a thin-slice T2 of a healthy neck.",
+"steps": [
+{
+"h": "Sagittal T2 of the neck",
+"text": "A **3D T2** of a healthy volunteer at 0.6 mm. **CSF is bright**, the **cord is grey** within it, and you can trace it from the brainstem down past T1. The vertebrae and discs are in front, the deep neck muscles behind.",
+"view": "sag",
+"at": {
+"key": "spinal_cord"
+},
+"show": [
+"spinal_cord",
+"csf"
+],
+"notes": [
+{
+"arrow": "spinal_cord",
+"text": "Cord"
+},
+{
+"arrow": "csf",
+"text": "CSF"
+}
+]
+},
+{
+"h": "Count the levels",
+"text": "Start at **C2** (the dens and big body) and count down: C3, C4, C5, C6, C7, then T1. The discs are numbered by the vertebrae either side.",
+"view": "sag",
+"at": {
+"key": "vertebrae_C4"
+},
+"show": [
+"vertebrae_C2",
+"vertebrae_C4",
+"vertebrae_C7",
+"disc_C4_C5"
+],
+"notes": [
+{
+"arrow": "vertebrae_C2",
+"text": "C2"
+},
+{
+"arrow": "vertebrae_C4",
+"text": "C4"
+},
+{
+"arrow": "vertebrae_C7",
+"text": "C7"
+},
+{
+"arrow": "disc_C4_C5",
+"text": "C4/5 disc"
+}
+],
+"task": {
+"tap": "vertebrae_C7",
+"ask": "Count down from C2 and tap C7.",
+"ok": "Correct."
+}
+},
+{
+"h": "The cord in cross-section",
+"text": "Switch to **axial**. The cord is an oval, wider side to side, sitting in the bright CSF. It is widest at **C4 to C6**, the **cervical enlargement**, where the nerves to the arms arise. At higher resolution (T2* sequences) the butterfly of **grey matter** can be seen inside the white matter; at this resolution it is not reliable.",
+"view": "ax",
+"at": {
+"key": "spinal_cord"
+},
+"show": [
+"spinal_cord",
+"csf"
+],
+"notes": [
+{
+"arrow": "spinal_cord",
+"text": "Cord"
+}
+],
+"task": {
+"tap": "spinal_cord",
+"ask": "Tap the cord on the axial slice.",
+"ok": "Yes: the grey oval in the bright CSF."
+}
+},
+{
+"h": "Nerve rootlets",
+"text": "The dark threads crossing the CSF are **nerve rootlets**. Each colour marks one **cord segment**, from **C2 to T1**. They leave the side of the cord and run down and out to the neural foramen.",
+"view": "sag",
+"at": {
+"key": "rootlets_C5_right"
+},
+"show": [
+"rootlets_C3_right",
+"rootlets_C4_right",
+"rootlets_C5_right",
+"rootlets_C6_right",
+"rootlets_C7_right",
+"rootlets_C8_right"
+],
+"notes": [
+{
+"arrow": "rootlets_C5_right",
+"text": "C5 rootlets"
+},
+{
+"arrow": "rootlets_C8_right",
+"text": "C8 rootlets"
+}
+]
+},
+{
+"h": "Cord segment is not vertebral level",
+"text": "The cord segments sit **higher** than the vertebrae of the same number. Look where the **C5 rootlets** leave the cord: about the **C3/4 disc**, yet the C5 nerve exits at the **C4/5 foramen**. So a cord lesion at the C4 vertebra can give a C5 to C6 neurological level.",
+"view": "sag",
+"at": {
+"key": "rootlets_C5_right"
+},
+"show": [
+"rootlets_C5_right",
+"vertebrae_C4",
+"disc_C3_C4",
+"disc_C4_C5"
+],
+"notes": [
+{
+"arrow": "rootlets_C5_right",
+"text": "C5 rootlets"
+},
+{
+"arrow": "disc_C3_C4",
+"text": "C3/4 disc"
+},
+{
+"arrow": "disc_C4_C5",
+"text": "C4/5 disc"
+}
+],
+"task": {
+"tap": "rootlets_C7_right",
+"ask": "Tap the C7 rootlets.",
+"ok": "Good: note how far above the C7 vertebra they leave the cord."
+}
+},
+{
+"h": "CSF and compression",
+"text": "The CSF forms a **rim all round the cord**. In compression (disc, tumour, bone) the rim is lost first, then the cord is deformed; bright signal **inside** the cord on T2 suggests oedema or myelopathy. This normal scan shows a full rim at every level.",
+"view": "ax",
+"at": {
+"key": "disc_C5_C6"
+},
+"show": [
+"csf",
+"spinal_cord",
+"disc_C5_C6"
+],
+"notes": [
+{
+"arrow": "csf",
+"text": "CSF rim"
+}
+]
+}
+]
+},
+{
+"id": "lmri-detail",
+"group": "Spine in detail",
+"title": "Lumbar spine and cauda equina on MRI",
+"mins": 8,
+"case": "lmri",
+"intro": "The conus, cauda equina, thecal sac and discs on a 3D T2 of the lumbar spine.",
+"steps": [
+{
+"h": "Sagittal 3D T2",
+"text": "A **3D T2** of the lumbar spine. Bright **CSF** fills the **thecal sac**; the **cord** comes down from above and ends at the **conus**. Count up from the **sacrum**: L5, L4, L3, L2, L1, T12.",
+"view": "sag",
+"at": {
+"key": "conus"
+},
+"show": [
+"spinal_cord",
+"conus",
+"thecal_sac",
+"vertebrae_L1",
+"vertebrae_L5"
+],
+"notes": [
+{
+"arrow": "conus",
+"text": "Conus"
+},
+{
+"arrow": "vertebrae_L1",
+"text": "L1"
+},
+{
+"arrow": "vertebrae_L5",
+"text": "L5"
+}
+]
+},
+{
+"h": "The conus medullaris",
+"text": "The cord tapers to the **conus**, usually at **L1 to L2** (here at about the top of L2). A conus below L2 to L3 in an adult suggests a **tethered cord**.",
+"view": "sag",
+"at": {
+"key": "conus"
+},
+"show": [
+"conus",
+"spinal_cord",
+"vertebrae_L1",
+"vertebrae_L2"
+],
+"notes": [
+{
+"arrow": "conus",
+"text": "Conus"
+},
+{
+"arrow": "vertebrae_L2",
+"text": "L2"
+}
+],
+"task": {
+"tap": "conus",
+"ask": "Tap the tip of the cord.",
+"ok": "Yes: the conus medullaris."
+}
+},
+{
+"h": "Cauda equina",
+"text": "Below the conus the sac holds the **cauda equina**: the lumbar and sacral roots, dark threads in bright CSF. Lying supine they settle **towards the back** of the sac. On **axial** images they look like a cluster of dots.",
+"view": "ax",
+"at": {
+"key": "cauda_equina"
+},
+"show": [
+"cauda_equina",
+"thecal_sac"
+],
+"notes": [
+{
+"arrow": "cauda_equina",
+"text": "Nerve roots"
+},
+{
+"arrow": "thecal_sac",
+"text": "CSF"
+}
+],
+"task": {
+"tap": "cauda_equina",
+"ask": "Tap the nerve roots on the axial slice.",
+"ok": "Correct: the dark dots in the bright CSF."
+}
+},
+{
+"h": "Thecal sac and where it ends",
+"text": "The **thecal sac** (dura) ends at about **S2**. Below the conus, lumbar puncture is safe at **L3/4 or L4/5**: the needle meets roots that move aside, not cord.",
+"view": "sag",
+"at": {
+"key": "thecal_sac"
+},
+"show": [
+"thecal_sac",
+"sacrum",
+"disc_L3_L4",
+"disc_L4_L5"
+],
+"notes": [
+{
+"arrow": "disc_L3_L4",
+"text": "L3/4"
+},
+{
+"arrow": "disc_L4_L5",
+"text": "L4/5"
+},
+{
+"arrow": "sacrum",
+"text": "Sacrum"
+}
+]
+},
+{
+"h": "Discs and roots",
+"text": "Healthy discs are **bright in the middle** on T2. A **posterolateral** disc bulge at L4/5 usually presses on the **traversing L5 root** in the lateral recess; a **far lateral** one hits the **exiting L4 root** in the foramen.",
+"view": "sag",
+"at": {
+"key": "disc_L4_L5"
+},
+"show": [
+"disc_L3_L4",
+"disc_L4_L5",
+"disc_L5_S1",
+"cauda_equina"
+],
+"notes": [
+{
+"arrow": "disc_L4_L5",
+"text": "L4/5 disc"
+},
+{
+"arrow": "disc_L5_S1",
+"text": "L5/S1"
+}
+],
+"task": {
+"tap": "disc_L5_S1",
+"ask": "Tap the L5/S1 disc.",
+"ok": "Correct: between L5 and the sacrum."
+}
+},
+{
+"h": "Muscles and vessels",
+"text": "**Psoas** lies beside the bodies (lumbar plexus inside it); the **deep back muscles** (multifidus, erector spinae) lie behind. The **aorta** and **IVC** lie in front of the bodies.",
+"view": "ax",
+"at": {
+"key": "iliopsoas_left"
+},
+"show": [
+"iliopsoas_right",
+"iliopsoas_left",
+"autochthon_right",
+"autochthon_left",
+"aorta",
+"inferior_vena_cava"
+],
+"notes": [
+{
+"arrow": "iliopsoas_left",
+"text": "Psoas"
+},
+{
+"arrow": "autochthon_right",
+"text": "Deep back muscles"
+},
+{
+"arrow": "aorta",
+"text": "Aorta"
+}
+]
+}
+]
+},
+{
+"id": "cmri-seq",
+"group": "Spine in detail",
+"title": "Cervical MRI: T1, T2, STIR and T2*",
+"mins": 7,
+"case": "cmri2",
+"phase": 0,
+"intro": "Flip between the sequences of a routine neck MRI on the same slice and learn what each one shows.",
+"steps": [
+{
+"h": "Sagittal T2",
+"text": "**T2: fluid is bright.** CSF is white, so the grey **cord** stands out; discs are bright when healthy. This is the sequence for the **cord and canal**.",
+"phase": 0,
+"view": "sag",
+"at": {
+"key": "spinal_cord"
+},
+"show": [
+"spinal_cord",
+"csf"
+],
+"notes": [
+{
+"arrow": "spinal_cord",
+"text": "Cord"
+},
+{
+"arrow": "csf",
+"text": "CSF: bright"
+}
+]
+},
+{
+"h": "Sagittal T1",
+"text": "**T1: fat is bright, fluid is dark.** CSF is now dark grey, subcutaneous fat and fatty **marrow** are bright. This is the sequence for **bone marrow**: metastases replace the fat and look dark.",
+"phase": 1,
+"view": "sag",
+"at": {
+"key": "vertebrae_C5"
+},
+"show": [
+"vertebrae_C5",
+"csf"
+],
+"notes": [
+{
+"arrow": "vertebrae_C5",
+"text": "Marrow: bright on T1"
+},
+{
+"arrow": "csf",
+"text": "CSF: dark"
+}
+],
+"task": {
+"tap": "vertebrae_C5",
+"ask": "Tap C5 and compare it with the disc below.",
+"ok": "Normal marrow is brighter than the disc on T1."
+}
+},
+{
+"h": "Sagittal STIR",
+"text": "**STIR: T2 with fat switched off.** Fat is dark, fluid is bright. Anything with extra water in bone (**oedema, tumour, fracture, infection**) stands out. Use T1 and STIR together for marrow.",
+"phase": 2,
+"view": "sag",
+"at": {
+"key": "vertebrae_C5"
+},
+"show": [
+"vertebrae_C5",
+"csf"
+]
+},
+{
+"h": "Axial T2",
+"text": "**Axial T2** shows the canal in cross-section: the cord, the **CSF rim** around it, and the exit foramina. Switch the view to **Axial**; the sagittal sequences look blocky in this plane, which is why we also scan axially.",
+"phase": 3,
+"view": "ax",
+"at": {
+"key": "spinal_cord"
+},
+"show": [
+"spinal_cord",
+"csf"
+],
+"notes": [
+{
+"arrow": "spinal_cord",
+"text": "Cord"
+},
+{
+"arrow": "csf",
+"text": "CSF rim"
+}
+],
+"task": {
+"tap": "spinal_cord",
+"ask": "Tap the cord on the axial T2.",
+"ok": "Yes: the grey oval in the bright CSF."
+}
+},
+{
+"h": "Axial T2* (gradient echo)",
+"text": "**T2\\* (gradient echo, FFE/MEDIC)** gives strong contrast inside the cord: the **grey matter** (butterfly shape) is brighter than the white matter around it, and the CSF is bright. It is also sensitive to blood products and calcium.",
+"phase": 4,
+"view": "ax",
+"at": {
+"key": "spinal_cord"
+},
+"show": [
+"spinal_cord"
+],
+"notes": [
+{
+"arrow": "spinal_cord",
+"text": "Grey matter: brighter centre"
+}
+]
+},
+{
+"h": "Which sequence for what?",
+"text": "**Cord and canal:** T2 (sagittal and axial). **Marrow metastases:** T1 plus STIR. **Enhancing tumour or infection:** T1 with fat suppression after gadolinium. **Inside the cord:** axial T2\\*. For suspected cord compression, a whole-spine sagittal T1 and T2 with axials at the abnormal levels is the minimum.",
+"phase": 0,
+"view": "sag",
+"at": {
+"key": "spinal_cord"
+},
+"show": []
+}
+]
+},
+{
+"id": "lmri-seq",
+"group": "Spine in detail",
+"title": "Lumbar MRI: sequences and a marrow lesion",
+"mins": 8,
+"case": "lmri",
+"phase": 0,
+"intro": "T2, T1, STIR and contrast on the same lumbar spine, including a vertebral lesion that changes on each sequence.",
+"steps": [
+{
+"h": "3D T2",
+"text": "The **3D T2** shows the conus, cauda equina and discs clearly in every plane. Bright CSF, grey roots.",
+"phase": 0,
+"view": "sag",
+"at": {
+"key": "conus"
+},
+"show": [
+"conus",
+"cauda_equina",
+"thecal_sac"
+],
+"notes": [
+{
+"arrow": "conus",
+"text": "Conus"
+}
+]
+},
+{
+"h": "T1: look at L1",
+"text": "Switch to **T1**. Normal marrow is **brighter than the discs** (fat). Now look at **L1**: it is **darker** than L2 to L5. Marrow replaced by something that is not fat is abnormal.",
+"phase": 1,
+"view": "sag",
+"at": {
+"key": "lesion_L1"
+},
+"show": [
+"lesion_L1",
+"vertebrae_L1",
+"vertebrae_L2"
+],
+"notes": [
+{
+"arrow": "lesion_L1",
+"text": "Dark L1 marrow"
+},
+{
+"arrow": "vertebrae_L2",
+"text": "Normal L2"
+}
+],
+"task": {
+"tap": "vertebrae_L1",
+"ask": "Tap the vertebra with abnormal dark marrow on T1.",
+"ok": "Yes: L1.",
+"no": "Compare each vertebral body with the disc next to it; one is darker."
+}
+},
+{
+"h": "STIR: it lights up",
+"text": "On **STIR** the same area of **L1 is bright**: extra water in the marrow (tumour or oedema). The other bodies stay dark because their fat is suppressed.",
+"phase": 2,
+"view": "sag",
+"at": {
+"key": "lesion_L1"
+},
+"show": [
+"lesion_L1"
+],
+"notes": [
+{
+"arrow": "lesion_L1",
+"text": "Bright on STIR"
+}
+]
+},
+{
+"h": "T1 with contrast",
+"text": "On **fat-suppressed T1 after gadolinium**, L1 **enhances**. Dark on T1, bright on STIR and enhancing, in a patient with **lung cancer**: the typical pattern of a **vertebral metastasis**. (Outline drawn by us from the signal; not a radiology report.)",
+"phase": 3,
+"view": "sag",
+"at": {
+"key": "lesion_L1"
+},
+"show": [
+"lesion_L1",
+"thecal_sac"
+],
+"notes": [
+{
+"arrow": "lesion_L1",
+"text": "Enhancing L1"
+}
+]
+},
+{
+"h": "Is the canal affected?",
+"text": "Always check whether a vertebral deposit reaches the **posterior wall** or **epidural space** and narrows the sac. Look at L1 on **T2** and on the **axial** images: here the bright CSF around the roots is preserved.",
+"phase": 0,
+"view": "sag",
+"at": {
+"key": "vertebrae_L1"
+},
+"show": [
+"vertebrae_L1",
+"thecal_sac",
+"conus"
+],
+"notes": [
+{
+"arrow": "thecal_sac",
+"text": "CSF preserved"
+}
+]
+},
+{
+"h": "Axial T2 and T1",
+"text": "The **axial** sequences show the canal, lateral recesses and foramina at each disc level. On axial T2 the roots are dark dots in bright CSF; on axial T1 the CSF is dark and the **epidural and foraminal fat** is bright around the roots.",
+"phase": 4,
+"view": "ax",
+"at": {
+"key": "cauda_equina"
+},
+"show": [
+"cauda_equina",
+"thecal_sac"
+],
+"notes": [
+{
+"arrow": "cauda_equina",
+"text": "Roots"
+}
+]
+}
+]
+},
+{
+"id": "trace-art",
+"group": "Gynae pelvis",
+"title": "Run through the arteries",
+"mins": 1,
+"case": "gyn",
+"intro": "Scroll down from the aorta: the labels change where it divides into the common and then external iliac arteries, with the vertebral level of each division.",
+"trace": "arteries"
+},
+{
+"id": "trace-vein",
+"group": "Gynae pelvis",
+"title": "Run through the veins",
+"mins": 1,
+"case": "gyn",
+"intro": "Scroll down the IVC as it splits into the common and external iliac veins, with the level of each division.",
+"trace": "veins"
+},
+{
+"id": "gyn-vessels",
+"group": "Gynae pelvis",
+"title": "Follow the vessels into the pelvis",
+"mins": 5,
+"case": "gyn",
+"intro": "Trace the aorta down to the groin: the framework for every pelvic node group.",
+"steps": [
+{
+"h": "Start at the aorta",
+"view": "ax",
+"win": "soft",
+"at": {
+"key": "aorta"
+},
+"show": [
+"aorta",
+"inferior_vena_cava",
+"vertebrae_L1"
+],
+"text": "The **aorta** is the round bright vessel just left of the midline in front of the spine. The **IVC** is to its right. The para-aortic nodes sit around these two.",
+"notes": [
+{
+"arrow": "aorta",
+"text": "Aorta"
+},
+{
+"arrow": "inferior_vena_cava",
+"text": "IVC"
+},
+{
+"arrow": "vertebrae_L1",
+"text": "L1 vertebra"
+}
+],
+"task": {
+"tap": "aorta",
+"ask": "Tap the aorta.",
+"ok": "Right. The aorta is left of midline, the IVC to its right.",
+"no": "Not that one. The aorta is the round bright vessel just left of the midline."
+}
+},
+{
+"h": "The aortic bifurcation",
+"view": "ax",
+"win": "soft",
+"at": {
+"key": "common_iliac_artery_left"
+},
+"show": [
+"common_iliac_artery_left",
+"common_iliac_artery_right",
+"vertebrae_L4",
+"vertebrae_L5"
+],
+"text": "Scroll down: at about **L4** the aorta divides into the two **common iliac arteries**. This is where the common iliac nodes start.",
+"notes": [
+{
+"arrow": "common_iliac_artery_right",
+"text": "Right common iliac"
+},
+{
+"arrow": "common_iliac_artery_left",
+"text": "Left common iliac"
+},
+{
+"arrow": "vertebrae_L4",
+"text": "L4: aorta divides here"
+}
+],
+"task": {
+"tap": "common_iliac_artery_right",
+"ask": "Tap the right common iliac artery (remember: patient's right is on your left).",
+"ok": "Correct.",
+"no": "Not quite. Patient's right is on the left of the screen."
+},
+"atz": 228
+},
+{
+"h": "The common iliac divides",
+"view": "ax",
+"win": "soft",
+"at": {
+"key": "internal_iliac_artery_left"
+},
+"show": [
+"internal_iliac_artery_left",
+"internal_iliac_artery_right",
+"external_iliac_artery_left",
+"external_iliac_artery_right",
+"sacroiliac_joint"
+],
+"text": "In front of the **sacroiliac joint** (about L5\u2013S1) each common iliac artery divides. The **internal iliac** goes back and down into the pelvis; the **external iliac** stays on the pelvic brim. (Internal iliac outlines are drafts.)",
+"notes": [
+{
+"arrow": "internal_iliac_artery_left",
+"text": "Left internal iliac"
+},
+{
+"arrow": "external_iliac_artery_left",
+"text": "Left external iliac"
+},
+{
+"arrow": "sacroiliac_joint",
+"text": "SI joint: common iliac divides here"
+}
+],
+"task": {
+"tap": "internal_iliac_artery_left",
+"ask": "Tap the left internal iliac artery.",
+"ok": "Yes: it runs back and down, behind the external iliac vessels.",
+"no": "Look behind and medial to the external iliac vessels on the patient's left (screen right)."
+},
+"atz": 176
+},
+{
+"h": "Along the pelvic brim",
+"view": "ax",
+"win": "soft",
+"at": {
+"key": "external_iliac_artery_left"
+},
+"show": [
+"external_iliac_artery_left",
+"external_iliac_artery_right",
+"external_iliac_vein_left",
+"external_iliac_vein_right",
+"iliopsoas_left",
+"iliopsoas_right"
+],
+"text": "The **external iliac artery** runs along the pelvic brim on the inner side of **psoas**, with its **vein** just medial. External iliac nodes lie around them.",
+"notes": [
+{
+"arrow": "external_iliac_artery_left",
+"text": "External iliac artery"
+},
+{
+"arrow": "external_iliac_vein_left",
+"text": "External iliac vein"
+},
+{
+"arrow": "iliopsoas_left",
+"text": "Psoas"
+}
+],
+"task": {
+"tap": "external_iliac_vein_left",
+"ask": "Tap the left external iliac vein.",
+"ok": "Yes: the vein sits medial to the artery.",
+"no": "Look just medial to the artery on the patient's left (screen right)."
+}
+},
+{
+"h": "See it from the front",
+"view": "cor",
+"win": "soft",
+"at": {
+"key": "external_iliac_artery_left"
+},
+"show": [
+"aorta",
+"common_iliac_artery_left",
+"common_iliac_artery_right",
+"external_iliac_artery_left",
+"external_iliac_artery_right"
+],
+"text": "In the **coronal** view you can follow the whole path from the aorta down to the groin. Scroll a few slices to bring each part into view.",
+"notes": [
+{
+"arrow": "aorta",
+"text": "Aorta"
+}
+]
+},
+{
+"h": "Where the pelvic nodes stop",
+"view": "ax",
+"win": "soft",
+"at": {
+"key": "femur_left"
+},
+"show": [
+"external_iliac_artery_left",
+"external_iliac_artery_right",
+"femur_left",
+"femur_right",
+"acetabulum_left"
+],
+"text": "The external iliac vessels leave the pelvis under the inguinal ligament, at about the level of the femoral heads, and become the **femoral vessels**. The pelvic nodal volume stops here; below are the inguinal nodes.",
+"notes": [
+{
+"arrow": "femur_left",
+"text": "Femoral head"
+},
+{
+"arrow": "acetabulum_left",
+"text": "Acetabulum"
+}
+]
+}
+]
+},
+{
+"id": "gyn-nodes",
+"group": "Gynae pelvis",
+"title": "Pelvic and para-aortic nodal regions",
+"mins": 8,
+"case": "gyn",
+"intro": "The six nodal groups of the gynae pelvis, how to find each on CT and where its borders are.",
+"steps": [
+{
+"h": "The nodes follow the vessels",
+"view": "cor",
+"at": {
+"key": "nodes_common_iliac_right"
+},
+"win": "soft",
+"show": [
+"nodes_para_aortic",
+"nodes_common_iliac_right",
+"nodes_common_iliac_left",
+"nodes_external_iliac_right",
+"nodes_external_iliac_left",
+"nodes_internal_iliac_right",
+"nodes_internal_iliac_left",
+"nodes_obturator_right",
+"nodes_obturator_left",
+"nodes_presacral"
+],
+"text": "Pelvic lymph nodes lie in the fat **along the blood vessels**. So the nodal regions are built around the vessels: **vessel + about 7 mm**, trimmed off bone, muscle and bowel. From top to bottom: **para-aortic \u2192 common iliac \u2192 external and internal iliac \u2192 obturator**, plus the **presacral** band. Turn on **Colour fill** (under More) to see them filled."
+},
+{
+"h": "Para-aortic",
+"view": "ax",
+"at": {
+"key": "nodes_para_aortic"
+},
+"show": [
+"nodes_para_aortic",
+"aorta",
+"inferior_vena_cava"
+],
+"notes": [
+{
+"arrow": "nodes_para_aortic",
+"text": "Para-aortic region"
+},
+{
+"arrow": "aorta",
+"text": "Aorta"
+}
+],
+"text": "Around the **aorta and IVC**, from the **renal vessels (about L1/2)** to the **bifurcation (about L4)**. Included in an extended field when pelvic or common iliac nodes are involved.",
+"task": {
+"tap": "nodes_para_aortic",
+"ask": "Tap the para-aortic nodal region.",
+"ok": "Yes: the fat around the aorta and IVC."
+}
+},
+{
+"h": "Common iliac",
+"view": "ax",
+"at": {
+"key": "nodes_common_iliac_left"
+},
+"show": [
+"nodes_common_iliac_right",
+"nodes_common_iliac_left",
+"common_iliac_artery_right",
+"common_iliac_artery_left"
+],
+"notes": [
+{
+"arrow": "nodes_common_iliac_left",
+"text": "Left common iliac"
+}
+],
+"text": "From the **aortic bifurcation (L4)** to the **iliac bifurcation in front of the sacroiliac joint**. Psoas is lateral, L5 behind. The **ureter crosses** the vessels at the pelvic brim: do not mistake it for a node."
+},
+{
+"h": "External iliac",
+"view": "ax",
+"at": {
+"key": "nodes_external_iliac_right"
+},
+"show": [
+"nodes_external_iliac_right",
+"nodes_external_iliac_left",
+"iliopsoas_right",
+"iliopsoas_left"
+],
+"notes": [
+{
+"arrow": "nodes_external_iliac_right",
+"text": "External iliac"
+},
+{
+"arrow": "iliopsoas_right",
+"text": "Psoas"
+}
+],
+"text": "Along the **external iliac artery and vein** on the pelvic brim, **medial to psoas**, down to the **top of the femoral heads**, where the vessels leave under the inguinal ligament.",
+"task": {
+"tap": "nodes_external_iliac_left",
+"ask": "Tap the left external iliac nodal region.",
+"ok": "Correct.",
+"no": "Patient's left is on the right of the screen, beside psoas."
+}
+},
+{
+"h": "Internal iliac",
+"view": "ax",
+"at": {
+"key": "nodes_internal_iliac_left"
+},
+"show": [
+"nodes_internal_iliac_right",
+"nodes_internal_iliac_left",
+"internal_iliac_artery_right",
+"internal_iliac_artery_left"
+],
+"notes": [
+{
+"arrow": "nodes_internal_iliac_left",
+"text": "Internal iliac"
+}
+],
+"text": "Around the **internal iliac vessels**, running **back and down** towards the greater sciatic notch. These drain the **cervix and upper vagina**, so they are always in the cervical cancer CTV."
+},
+{
+"h": "Obturator",
+"view": "ax",
+"at": {
+"key": "nodes_obturator_right"
+},
+"show": [
+"nodes_obturator_right",
+"nodes_obturator_left",
+"obturator_internus_right",
+"obturator_internus_left"
+],
+"notes": [
+{
+"arrow": "nodes_obturator_right",
+"text": "Obturator"
+},
+{
+"arrow": "obturator_internus_right",
+"text": "Obturator internus"
+}
+],
+"text": "A **strip along the pelvic sidewall**, on **obturator internus**, between the external iliac (in front) and internal iliac (behind) groups, down to the **obturator canal** at the top of the obturator foramen. Often the **first nodes involved** in cervical cancer.",
+"task": {
+"tap": "nodes_obturator_left",
+"ask": "Tap the left obturator nodal region.",
+"ok": "Yes: the strip on the inner pelvic sidewall."
+}
+},
+{
+"h": "Presacral",
+"view": "sag",
+"at": {
+"key": "nodes_presacral"
+},
+"show": [
+"nodes_presacral",
+"sacrum",
+"rectum"
+],
+"notes": [
+{
+"arrow": "nodes_presacral",
+"text": "Presacral"
+},
+{
+"arrow": "rectum",
+"text": "Rectum"
+}
+],
+"text": "A **1 cm band in front of S1 to S2** (to S3 in some guidelines), between the sacral foramina. Included when the tumour spreads back along the uterosacral ligaments, and always in rectal cancer."
+},
+{
+"h": "Scroll the whole chain",
+"view": "cor",
+"at": {
+"key": "nodes_obturator_right"
+},
+"show": [
+"nodes_para_aortic",
+"nodes_common_iliac_right",
+"nodes_common_iliac_left",
+"nodes_external_iliac_right",
+"nodes_external_iliac_left",
+"nodes_internal_iliac_right",
+"nodes_internal_iliac_left",
+"nodes_obturator_right",
+"nodes_obturator_left",
+"nodes_presacral"
+],
+"text": "Switch to **axial** and scroll from L1 down to the femoral heads. Watch each region hand over to the next. Note: these regions were drawn automatically from the vessels for teaching; **follow your department's guideline (e.g. the RTOG/NRG gynae atlas) when you contour.**"
+}
+]
+},
+{
+"id": "gyn-organs",
+"group": "Gynae pelvis",
+"title": "Pelvic organs and organs at risk",
+"mins": 4,
+"case": "gyn",
+"intro": "Uterus, bladder, rectum and bowel: the target and what sits around it.",
+"steps": [
+{
+"h": "Uterus and cervix",
+"view": "ax",
+"win": "soft",
+"at": {
+"key": "uterus"
+},
+"show": [
+"uterus",
+"urinary_bladder",
+"acetabulum_right"
+],
+"text": "The **uterus** is the enhancing soft tissue mass behind and above the **bladder**. On CT its edges are hard to see, which is why MRI is fused for planning. (The uterus outline here is a rough draft.)",
+"notes": [
+{
+"arrow": "uterus",
+"text": "Uterus"
+},
+{
+"arrow": "urinary_bladder",
+"text": "Bladder"
+},
+{
+"arrow": "acetabulum_right",
+"text": "Acetabulum level"
+}
+],
+"task": {
+"tap": "uterus",
+"ask": "Tap the uterus.",
+"ok": "Correct.",
+"no": "Look behind and above the bladder."
+}
+},
+{
+"h": "Side view",
+"view": "sag",
+"win": "soft",
+"at": {
+"key": "uterus"
+},
+"show": [
+"uterus",
+"urinary_bladder",
+"rectum",
+"sacrum",
+"sacral_promontory"
+],
+"text": "The **sagittal** view shows the order front to back: **bladder**, **uterus**, then **rectum** in front of the **sacrum**. Bladder filling tilts the uterus, so it moves day to day.",
+"notes": [
+{
+"arrow": "urinary_bladder",
+"text": "Bladder"
+},
+{
+"arrow": "uterus",
+"text": "Uterus"
+},
+{
+"arrow": "rectum",
+"text": "Rectum"
+},
+{
+"arrow": "sacral_promontory",
+"text": "Sacral promontory"
+}
+]
+},
+{
+"h": "Bowel above the uterus",
+"view": "ax",
+"win": "soft",
+"at": {
+"key": "small_bowel"
+},
+"show": [
+"small_bowel",
+"rectum"
+],
+"text": "**Small bowel** loops (feathery pattern, often oral contrast) and the **sigmoid** (faeces and gas) sit just above the uterus. Both are organs at risk.",
+"notes": [
+{
+"arrow": "small_bowel",
+"text": "Small bowel"
+},
+{
+"arrow": "rectum",
+"text": "Sigmoid/colon"
+}
+],
+"task": {
+"tap": "small_bowel",
+"ask": "Tap a loop of small bowel.",
+"ok": "Yes.",
+"no": "Small bowel has a feathery inner pattern and no faecal content."
+}
+}
+]
+},
+{
+"id": "tour-gyn",
+"group": "Gynae pelvis",
+"title": "Name these: gynae pelvis",
+"mins": 6,
+"case": "gyn",
+"intro": "Viva-style: an arrow points at a structure, you name it and its relations.",
+"tour": [
+"aorta",
+"inferior_vena_cava",
+"common_iliac_artery_right",
+"common_iliac_vein_left",
+"external_iliac_artery_left",
+"external_iliac_vein_right",
+"iliopsoas_left",
+"sacrum",
+"vertebrae_L5",
+"ilium_right",
+"uterus",
+"urinary_bladder",
+"rectum",
+"small_bowel",
+"kidney_left",
+"femur_right",
+"obturator_internus_left",
+"acetabulum_right",
+"ischial_tuberosity_left",
+"sacral_promontory",
+"internal_iliac_artery_right",
+"internal_iliac_vein_left"
+]
+}
+]

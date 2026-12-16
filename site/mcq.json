@@ -1,0 +1,861 @@
+[
+{
+"key": "aorta",
+"stem": "At which vertebral level does the abdominal aorta usually divide into the common iliac arteries?",
+"opts": [
+"T12",
+"L2",
+"L4",
+"S1",
+"S3"
+],
+"a": 2,
+"explain": "The aortic bifurcation is usually at about L4, roughly the level of the iliac crests. It is where the common iliac nodal volume starts."
+},
+{
+"key": "inferior_vena_cava",
+"stem": "The two common iliac veins usually join to form the IVC at about which level?",
+"opts": [
+"L1",
+"L3",
+"L5",
+"S2",
+"The aortic hiatus"
+],
+"a": 2,
+"explain": "The IVC forms at about L5, slightly below and to the right of the aortic bifurcation."
+},
+{
+"key": "uterus",
+"stem": "Beside the cervix, the ureter passes beneath which vessel?",
+"opts": [
+"Uterine artery",
+"External iliac artery",
+"Ovarian vein",
+"Obturator artery",
+"Inferior epigastric artery"
+],
+"a": 0,
+"explain": "\"Water under the bridge\": the ureter runs under the uterine artery about 1.5\u20132 cm lateral to the cervix. This is why parametrial disease can block the ureter."
+},
+{
+"key": "vertebrae_L1",
+"stem": "The left ovarian vein usually drains into the:",
+"opts": [
+"Left renal vein",
+"IVC directly",
+"Left internal iliac vein",
+"Splenic vein",
+"Left common iliac vein"
+],
+"a": 0,
+"explain": "The left ovarian vein drains into the left renal vein; the right drains directly into the IVC. Ovarian and fundal lymph follow these vessels to the para-aortic nodes."
+},
+{
+"key": "femur_left",
+"stem": "Lymph from the lower third of the vagina drains mainly to which nodes?",
+"opts": [
+"Inguinal",
+"Para-aortic",
+"Presacral",
+"Common iliac",
+"Mesorectal"
+],
+"a": 0,
+"explain": "The lower third of the vagina drains to the inguinal nodes, so lower vaginal involvement means the groins are considered for treatment."
+},
+{
+"key": "aorta",
+"stem": "Lymph from the uterine fundus can drain directly to the para-aortic nodes along which vessels?",
+"opts": [
+"Ovarian (gonadal) vessels",
+"Internal pudendal vessels",
+"Obturator vessels",
+"Superior rectal vessels",
+"Inferior epigastric vessels"
+],
+"a": 0,
+"explain": "Fundal lymph runs with the ovarian vessels up to the para-aortic nodes, bypassing the pelvic nodes."
+},
+{
+"key": "iliopsoas_left",
+"stem": "Along the pelvic brim, which muscle lies lateral to the external iliac vessels?",
+"opts": [
+"Iliopsoas",
+"Obturator internus",
+"Piriformis",
+"Gluteus minimus",
+"Levator ani"
+],
+"a": 0,
+"explain": "Iliopsoas runs lateral to the external iliac vessels along the pelvic brim; the external iliac nodal volume is limited laterally by it."
+},
+{
+"key": "sacrum",
+"stem": "In the NRG gynae atlas, where does the presacral nodal volume end inferiorly?",
+"opts": [
+"First slice where piriformis appears",
+"Bottom of S3",
+"Tip of the coccyx",
+"Sacral promontory",
+"Ischial spines"
+],
+"a": 0,
+"explain": "The NRG postoperative gynae atlas ends the presacral strip on the first CT slice where piriformis appears. (The prostate atlas uses the bottom of S3.)"
+},
+{
+"key": "external_iliac_vein_left",
+"stem": "On a contrast CT, where does the external iliac vein lie relative to the external iliac artery?",
+"opts": [
+"Medial",
+"Lateral",
+"Directly anterior",
+"Inside the obturator foramen",
+"Lateral to psoas"
+],
+"a": 0,
+"explain": "The external iliac vein lies medial (and slightly behind) the artery along the pelvic brim."
+},
+{
+"key": "rectum",
+"stem": "Which structure lies immediately behind the cervix and upper vagina?",
+"opts": [
+"Rectum",
+"Bladder",
+"Sigmoid colon",
+"Ureter",
+"Pubic symphysis"
+],
+"a": 0,
+"explain": "The rectum lies behind the cervix and upper vagina, separated by the pouch of Douglas higher up. It is a key organ at risk."
+},
+{
+"key": "urinary_bladder",
+"stem": "Why is a bladder-filling protocol used in pelvic radiotherapy for cervix cancer?",
+"opts": [
+"Filling changes the position of the uterus and moves bowel",
+"It improves CT contrast in the iliac vessels",
+"It reduces the dose to the femoral heads",
+"It makes the ovaries easier to see",
+"It shortens the planning CT"
+],
+"a": 0,
+"explain": "The uterus moves with bladder filling, and a comfortably full bladder pushes small bowel up and out of the field. Consistent filling keeps the target where it was planned."
+},
+{
+"key": "spinal_cord",
+"stem": "In adults, the spinal cord usually ends at about which level?",
+"opts": [
+"L1\u2013L2",
+"T10",
+"L4",
+"S2",
+"L5\u2013S1"
+],
+"a": 0,
+"explain": "The conus usually ends at about L1\u2013L2; below this the canal holds the cauda equina."
+},
+{
+"key": "duodenum",
+"stem": "Which part of the duodenum crosses in front of the aorta and IVC?",
+"opts": [
+"Third part",
+"First part",
+"Second part",
+"Fourth part",
+"Duodenal bulb"
+],
+"a": 0,
+"explain": "The third (horizontal) part crosses in front of the aorta and IVC, behind the superior mesenteric vessels. It is an organ at risk in para-aortic fields."
+},
+{
+"key": "common_iliac_artery_left",
+"stem": "The common iliac artery divides into internal and external branches at about the level of the:",
+"opts": [
+"Sacroiliac joint",
+"Iliac crest",
+"Femoral head",
+"Ischial spine",
+"Pubic symphysis"
+],
+"a": 0,
+"explain": "The common iliac arteries divide in front of the sacroiliac joints, at about L5\u2013S1."
+},
+{
+"key": "external_iliac_artery_left",
+"stem": "On a single CT slice, a small round soft tissue density lies beside the external iliac vessels. What is the best way to tell a node from a vessel?",
+"opts": [
+"Scroll: a vessel continues as a tube, a node ends",
+"Measure its Hounsfield units only",
+"Change to the lung window",
+"Look at the coronal view of the spine",
+"Compare it with the other side only"
+],
+"a": 0,
+"explain": "Scrolling is the key skill: vessels and bowel continue from slice to slice, nodes are separate ovals."
+},
+{
+"key": "kidney_right",
+"stem": "In cervix cancer, hydronephrosis caused by the tumour puts the patient in which FIGO stage at least?",
+"opts": [
+"IIIB",
+"IB3",
+"IIA",
+"IIB",
+"IVA"
+],
+"a": 0,
+"explain": "Hydronephrosis or a non-functioning kidney from tumour is stage IIIB (FIGO 2018), because it implies side wall or ureteric involvement."
+},
+{
+"key": "internal_iliac_artery_left",
+"stem": "Where does the common iliac artery usually divide into the internal and external iliac arteries?",
+"opts": [
+"In front of the sacroiliac joint",
+"At the aortic hiatus",
+"At the inguinal ligament",
+"At the level of the femoral heads",
+"Behind the bladder"
+],
+"a": 0,
+"explain": "The common iliac artery divides in front of the sacroiliac joint, at about L5\u2013S1. The internal iliac goes back and down into the pelvis; the external iliac runs along the pelvic brim to the groin."
+},
+{
+"key": "internal_iliac_artery_right",
+"stem": "Which nodal group is the main first drainage station for the cervix, lying along the pelvic side wall vessels?",
+"opts": [
+"Internal iliac and obturator nodes",
+"Para-aortic nodes",
+"Inguinal nodes",
+"Mesenteric nodes",
+"Supraclavicular nodes"
+],
+"a": 0,
+"explain": "Cervical lymph drains laterally through the parametria to the internal iliac and obturator (and external iliac) nodes before the common iliac and para-aortic nodes."
+},
+{
+"key": "urinary_bladder",
+"stem": "Which structure is normally the most FDG-avid on a whole-body PET-CT?",
+"opts": [
+"Liver",
+"Urinary bladder",
+"Spleen",
+"Bone marrow",
+"Lung"
+],
+"a": 1,
+"explain": "FDG is excreted in urine and not reabsorbed, so the bladder is usually the hottest thing on the scan. Here its mean SUV is about 39.",
+"case": "pet"
+},
+{
+"key": "liver",
+"stem": "Which organ is used as the main reference level when deciding whether uptake is abnormal?",
+"opts": [
+"Brain",
+"Bladder",
+"Liver",
+"Heart",
+"Kidney"
+],
+"a": 2,
+"explain": "Liver has fairly steady, mild uptake (about 2 to 3). Uptake clearly above liver is suspicious; in lymphoma the Deauville score is based on blood pool and liver.",
+"case": "pet"
+},
+{
+"key": "heart",
+"stem": "The heart muscle is intensely FDG-avid on a staging scan. What is the most likely explanation?",
+"opts": [
+"Cardiac metastasis",
+"Myocardial uptake after a meal or with insulin, a normal variant",
+"Pericarditis",
+"Lymphoma",
+"Radiation injury"
+],
+"a": 1,
+"explain": "Myocardium uses glucose in the fed state, so uptake ranges from none to intense in normal people. It is not a reason to call disease.",
+"case": "pet"
+},
+{
+"key": "collecting_right",
+"stem": "A small hot spot lies on psoas at L4 on one slice. What should you do before calling it a para-aortic node?",
+"opts": [
+"Measure the SUVmax",
+"Scroll up and down to see if it is a tube of urine in the ureter",
+"Repeat the scan",
+"Ignore it",
+"Call it a node"
+],
+"a": 1,
+"explain": "Urine in the ureter is very hot. Follow it over several slices: if it forms a tube joining the kidney or bladder, it is ureteric activity, not a node.",
+"case": "pet"
+},
+{
+"key": "spleen",
+"stem": "The spleen is hotter than the liver on a PET done 1 week after G-CSF. What is the likely cause?",
+"opts": [
+"Splenic lymphoma",
+"Splenic infarct",
+"Marrow and spleen stimulation by G-CSF",
+"Normal finding in every patient",
+"Metastasis"
+],
+"a": 2,
+"explain": "G-CSF and recent chemotherapy activate marrow and spleen. Normally the spleen is a little cooler than the liver.",
+"case": "pet"
+},
+{
+"key": "tumour",
+"stem": "Which feature makes the right lung mass likely to be tumour rather than physiological uptake?",
+"opts": [
+"It is in the chest",
+"Focal uptake well above liver that matches a mass on CT",
+"The kidneys are also hot",
+"It is red on the fused image",
+"It is next to the heart"
+],
+"a": 1,
+"explain": "Abnormal uptake is focal, higher than liver and blood pool, and corresponds to an abnormal structure on the CT.",
+"case": "pet"
+},
+{
+"key": "tumour",
+"stem": "Which of these is a common cause of a false-positive FDG-avid lung nodule?",
+"opts": [
+"Lepidic adenocarcinoma",
+"Carcinoid",
+"Infection or inflammation, such as pneumonia, TB or sarcoid",
+"A 5 mm nodule",
+"Hyperglycaemia"
+],
+"a": 2,
+"explain": "Inflammatory cells use glucose, so infection, granulomas and recent radiotherapy can all be hot. The others are causes of false negatives.",
+"case": "pet"
+},
+{
+"key": "tumour",
+"stem": "Which lung lesion may be falsely negative on FDG PET?",
+"opts": [
+"Squamous cell carcinoma 3 cm",
+"Small cell carcinoma",
+"A 6 mm nodule or a lepidic adenocarcinoma",
+"Large cell carcinoma",
+"Pneumonia"
+],
+"a": 2,
+"explain": "Small lesions (below about 8 to 10 mm) are underestimated because of the scanner resolution, and indolent tumours such as lepidic adenocarcinoma and carcinoid have low glucose use.",
+"case": "pet"
+},
+{
+"key": "tumour",
+"stem": "How soon after radiotherapy is FDG PET usually done to assess response?",
+"opts": [
+"1 week",
+"2 weeks",
+"About 12 weeks",
+"During treatment only",
+"It is never used"
+],
+"a": 2,
+"explain": "Radiation causes inflammation that is FDG-avid for weeks. Response PET is usually done about 3 months after radiotherapy to reduce false positives.",
+"case": "pet"
+},
+{
+"key": "tumour",
+"stem": "When drawing a GTV for lung cancer with PET-CT, which is the best approach?",
+"opts": [
+"Use an automatic 40% SUVmax threshold alone",
+"Draw on the PET image only",
+"Use the PET to guide, then draw on the CT in lung and mediastinal windows",
+"Ignore the PET",
+"Draw around all red areas"
+],
+"a": 2,
+"explain": "PET is blurred (resolution about 4 to 6 mm) and thresholds vary. Use PET to find disease and separate tumour from collapse, then define edges on the CT.",
+"case": "pet"
+},
+{
+"key": "thyroid_gland",
+"stem": "A focal hot nodule is seen in the thyroid on a staging PET. What next?",
+"opts": [
+"Ignore it",
+"Thyroid ultrasound and assessment",
+"Radiotherapy to the thyroid",
+"Start thyroxine",
+"Repeat PET in 1 week"
+],
+"a": 1,
+"explain": "Focal thyroid uptake found by chance carries a real risk of cancer and needs an ultrasound. Diffuse uptake usually means thyroiditis.",
+"case": "pet"
+},
+{
+"key": "vertebrae_T8",
+"stem": "Which bone metastases may be falsely negative on FDG PET?",
+"opts": [
+"Lytic metastases from lung cancer",
+"Densely sclerotic metastases, for example from prostate cancer",
+"Myeloma deposits",
+"Metastases with soft tissue extension",
+"Fracture"
+],
+"a": 1,
+"explain": "Dense sclerotic metastases have few active cells, so they can be FDG-cold. Check the bone window on the CT, or use a better tracer (PSMA for prostate).",
+"case": "pet"
+},
+{
+"key": "liver",
+"stem": "Which tracer would you choose to stage a neuroendocrine tumour?",
+"opts": [
+"FDG",
+"PSMA",
+"Gallium-68 DOTATATE",
+"Fluciclovine",
+"FLT"
+],
+"a": 2,
+"explain": "Well-differentiated NETs express somatostatin receptors and show best on DOTATATE PET. Normal DOTATATE uptake: spleen, adrenals, pituitary, kidneys and liver.",
+"case": "pet"
+},
+{
+"key": "thecal_sac",
+"stem": "On which MRI sequence is CSF bright?",
+"opts": [
+"T1",
+"T2",
+"T1 with fat suppression",
+"Proton density only",
+"None"
+],
+"a": 1,
+"explain": "Fluid is bright on T2 (and STIR). On T1 CSF is dark and fat is bright.",
+"case": "wspine"
+},
+{
+"key": "conus",
+"stem": "At what level does the spinal cord usually end in adults?",
+"opts": [
+"T10",
+"L1 to L2",
+"L4",
+"S2",
+"C7"
+],
+"a": 1,
+"explain": "The conus medullaris usually lies at L1 to L2. Below it the canal contains the cauda equina.",
+"case": "wspine"
+},
+{
+"key": "vertebrae_L3",
+"stem": "Normal adult vertebral marrow on T1 should be:",
+"opts": [
+"Darker than the discs",
+"Brighter than the discs and muscle",
+"The same as CSF",
+"Black",
+"Brighter than fat"
+],
+"a": 1,
+"explain": "Fatty marrow is bright on T1. Marrow darker than the discs or muscle on T1 suggests infiltration, such as metastases or myeloma.",
+"case": "wspine"
+},
+{
+"key": "vertebrae_T12",
+"stem": "Which sequence best shows bone marrow oedema from a metastasis or fracture?",
+"opts": [
+"T1",
+"STIR",
+"T2 without fat suppression",
+"Gradient echo",
+"DWI only"
+],
+"a": 1,
+"explain": "STIR suppresses fat, so oedema and tumour in marrow stand out as bright.",
+"case": "wspine"
+},
+{
+"key": "spinal_cord",
+"stem": "Suspected metastatic spinal cord compression: what imaging is needed?",
+"opts": [
+"Plain X-ray of the painful level",
+"MRI of the whole spine",
+"CT head",
+"Bone scan",
+"Lumbar spine MRI only"
+],
+"a": 1,
+"explain": "Whole-spine MRI, ideally within 24 hours, because a third of patients have disease at more than one level.",
+"case": "wspine"
+},
+{
+"key": "vertebrae_C2",
+"stem": "When numbering vertebrae on a whole-spine MRI, which is the most reliable starting point?",
+"opts": [
+"The lowest rib",
+"C2, counting down",
+"The aortic bifurcation",
+"The conus",
+"The kidneys"
+],
+"a": 1,
+"explain": "C2 (with the dens) is unmistakable at the top. Count down from it, and check against the sacrum counting up.",
+"case": "wspine"
+},
+{
+"key": "nodes_obturator_right",
+"stem": "Which nodal group lies along obturator internus between the external and internal iliac vessels?",
+"opts": [
+"Presacral",
+"Obturator",
+"Common iliac",
+"Para-aortic",
+"Inguinal"
+],
+"a": 1,
+"explain": "The obturator nodes sit on the inner pelvic sidewall and are often the first involved in cervical cancer."
+},
+{
+"key": "nodes_external_iliac_right",
+"stem": "Where does the external iliac nodal region usually end inferiorly?",
+"opts": [
+"At the aortic bifurcation",
+"At the top of the femoral heads, where the vessels leave the pelvis",
+"At the sacral promontory",
+"At S3",
+"At the pubic symphysis"
+],
+"a": 1,
+"explain": "Below the inguinal ligament the vessels become femoral; the top of the femoral heads is a practical lower border."
+},
+{
+"key": "nodes_common_iliac_right",
+"stem": "What structure crosses the iliac vessels at the pelvic brim and can be mistaken for a node?",
+"opts": [
+"Ovarian vein",
+"Ureter",
+"Obturator nerve",
+"Round ligament",
+"Sympathetic trunk"
+],
+"a": 1,
+"explain": "The ureter crosses the iliac vessels near the bifurcation; follow it on several slices."
+},
+{
+"key": "nodes_presacral",
+"stem": "The presacral nodal region usually covers:",
+"opts": [
+"A 1 cm band in front of S1 to S2/S3",
+"The whole mesorectum",
+"The fat lateral to psoas",
+"The ischiorectal fossa",
+"The inguinal canal"
+],
+"a": 0,
+"explain": "A thin strip in front of the upper sacrum, between the sacral foramina."
+},
+{
+"key": "nodes_para_aortic",
+"stem": "The para-aortic nodal region usually extends from:",
+"opts": [
+"T10 to T12",
+"The renal vessels (about L1/2) to the aortic bifurcation (about L4)",
+"L4 to S1",
+"The diaphragm to the femoral heads",
+"S1 to S3"
+],
+"a": 1,
+"explain": "Above the renal vessels is the cisterna chyli region; most extended fields stop at the renal vessels."
+},
+{
+"key": "tforamen_C4_right",
+"stem": "Which artery runs through the transverse foramina of C1 to C6?",
+"opts": [
+"Common carotid",
+"Vertebral artery",
+"Internal carotid",
+"Ascending pharyngeal",
+"Thyrocervical trunk"
+],
+"a": 1,
+"explain": "The vertebral artery usually enters at C6 and climbs through the transverse foramina to C1, then enters the skull.",
+"case": "cspine"
+},
+{
+"key": "foramen_C4_C5_right",
+"stem": "Which nerve root exits through the C4/5 neural foramen?",
+"opts": [
+"C3",
+"C4",
+"C5",
+"C6",
+"C7"
+],
+"a": 2,
+"explain": "Cervical roots exit above their own vertebra, so C5 leaves at C4/5. C8 exits at C7/T1.",
+"case": "cspine"
+},
+{
+"key": "spinous_C7",
+"stem": "Which vertebra is the vertebra prominens?",
+"opts": [
+"C2",
+"C5",
+"C6",
+"C7",
+"T2"
+],
+"a": 3,
+"explain": "C7 has a long, non-bifid spinous process: the prominent bump at the base of the neck.",
+"case": "cspine"
+},
+{
+"key": "dens_C2",
+"stem": "The dens articulates with which structure?",
+"opts": [
+"Occipital condyles",
+"The anterior arch of C1",
+"The body of C3",
+"The lateral masses of C2",
+"The clivus"
+],
+"a": 1,
+"explain": "The dens sits behind the anterior arch of C1, held by the transverse ligament; C1 rotates around it.",
+"case": "cspine"
+},
+{
+"key": "anteriorarch_C1",
+"stem": "Which feature is unique to C1 (atlas)?",
+"opts": [
+"Bifid spinous process",
+"No vertebral body",
+"Transverse foramen",
+"Uncinate processes",
+"Large body"
+],
+"a": 1,
+"explain": "C1 is a ring with anterior and posterior arches and two lateral masses, but no body and no spinous process.",
+"case": "cspine"
+},
+{
+"key": "cricoid_cartilage",
+"stem": "At about which vertebral level is the cricoid cartilage?",
+"opts": [
+"C3",
+"C4",
+"C6",
+"T1",
+"C2"
+],
+"a": 2,
+"explain": "Cricoid \u2248 C6, thyroid cartilage \u2248 C4 to C5, hyoid \u2248 C3.",
+"case": "cspine"
+},
+{
+"key": "internal_jugular_vein_right",
+"stem": "In the carotid sheath, the internal jugular vein lies:",
+"opts": [
+"Medial to the common carotid",
+"Lateral to the common carotid",
+"Behind the vertebral body",
+"In the transverse foramen",
+"Inside the thyroid"
+],
+"a": 1,
+"explain": "The IJV is lateral, the carotid medial, the vagus behind between them. The IJV is the key landmark for nodal levels II to IV.",
+"case": "cspine"
+},
+{
+"key": "foramen_L4_L5_right",
+"stem": "Which nerve root exits through the L4/5 neural foramen?",
+"opts": [
+"L3",
+"L4",
+"L5",
+"S1",
+"L2"
+],
+"a": 1,
+"explain": "Lumbar roots exit below the pedicle of their own vertebra, so L4 exits at L4/5. A posterolateral L4/5 disc usually affects the traversing L5 root.",
+"case": "lspine"
+},
+{
+"key": "facet_L4_L5_right",
+"stem": "Lumbar facet joints are orientated mainly:",
+"opts": [
+"Horizontally",
+"In the sagittal plane, facing sideways",
+"At 45 degrees like roof tiles",
+"Coronally like the thoracic spine",
+"They have no facet joints"
+],
+"a": 1,
+"explain": "Lumbar facets face sideways (sagittal plane), allowing flexion and extension but limiting rotation. Cervical facets slope at about 45 degrees.",
+"case": "lspine"
+},
+{
+"key": "pedicle_L4_right",
+"stem": "Spondylolysis is a defect in which part of the vertebra?",
+"opts": [
+"Pedicle",
+"Pars interarticularis",
+"Lamina",
+"Transverse process",
+"Body"
+],
+"a": 1,
+"explain": "A pars defect, usually at L5, may allow the vertebra to slip forwards (spondylolisthesis).",
+"case": "lspine"
+},
+{
+"key": "canal",
+"stem": "In adults, the lumbar canal below about L1/2 contains:",
+"opts": [
+"The spinal cord",
+"The cauda equina",
+"The conus at L4",
+"Only fat",
+"The sympathetic chain"
+],
+"a": 1,
+"explain": "The cord ends at about L1/2; below this the thecal sac contains the nerve roots of the cauda equina.",
+"case": "lspine"
+},
+{
+"key": "iliopsoas_right",
+"stem": "The lumbar plexus forms within which muscle?",
+"opts": [
+"Quadratus lumborum",
+"Psoas major",
+"Erector spinae",
+"Multifidus",
+"Iliacus"
+],
+"a": 1,
+"explain": "The lumbar plexus forms within psoas; femoral and obturator nerves emerge from its lateral and medial borders.",
+"case": "lspine"
+},
+{
+"key": "spinal_cord",
+"stem": "Where is the cervical enlargement of the spinal cord?",
+"opts": [
+"C1 to C2",
+"C4 to C6 (into T1)",
+"T6 to T8",
+"L1 to L2",
+"At the foramen magnum"
+],
+"a": 1,
+"explain": "The cervical enlargement supplies the brachial plexus (C5 to T1), so the cord is widest at about C4 to C6.",
+"case": "cmri"
+},
+{
+"key": "rootlets_C5_right",
+"stem": "Compared with the vertebra of the same number, cervical cord segments lie:",
+"opts": [
+"Lower",
+"At the same level",
+"About one level higher",
+"Five levels higher",
+"In the cauda equina"
+],
+"a": 2,
+"explain": "The cord is shorter than the spine, so segments lie above their numbered vertebrae; the rootlets run down to their foramina.",
+"case": "cmri"
+},
+{
+"key": "csf",
+"stem": "On axial T2, what is the first sign of cord compression?",
+"opts": [
+"Bright signal in the cord",
+"Loss of the CSF rim around the cord",
+"Dark CSF",
+"Enlarged cord",
+"Disc dehydration"
+],
+"a": 1,
+"explain": "Effacement of the CSF comes first, then deformity and compression of the cord (Bilsky grades 1b to 3).",
+"case": "cmri"
+},
+{
+"key": "conus",
+"stem": "In adults the conus medullaris usually lies at:",
+"opts": [
+"T10",
+"L1 to L2",
+"L4",
+"S2",
+"C7"
+],
+"a": 1,
+"explain": "A conus below about L2/3 suggests a tethered cord.",
+"case": "lmri"
+},
+{
+"key": "thecal_sac",
+"stem": "The thecal sac usually ends at about:",
+"opts": [
+"L1",
+"L3",
+"S2",
+"The coccyx",
+"L5"
+],
+"a": 2,
+"explain": "The dural sac ends at about S2; below the conus it contains the cauda equina.",
+"case": "lmri"
+},
+{
+"key": "disc_L4_L5",
+"stem": "A posterolateral L4/5 disc protrusion most often compresses which root?",
+"opts": [
+"L3",
+"L4",
+"L5",
+"S1",
+"S2"
+],
+"a": 2,
+"explain": "It narrows the lateral recess and hits the traversing L5 root; a far lateral protrusion hits the exiting L4 root.",
+"case": "lmri"
+},
+{
+"key": "lesion_L1",
+"case": "lmri",
+"stem": "A vertebral body is dark on T1, bright on STIR and enhances with gadolinium. Most likely:",
+"opts": [
+"Normal red marrow",
+"Metastasis",
+"Haemangioma",
+"Fatty degeneration",
+"Bone island"
+],
+"a": 1,
+"explain": "Marrow replaced by tumour loses its fat (dark T1), contains more water (bright STIR) and enhances. Haemangiomas are usually bright on T1 and T2."
+},
+{
+"key": "vertebrae_C5",
+"case": "cmri2",
+"stem": "On which sequence is fatty bone marrow bright and CSF dark?",
+"opts": [
+"T2",
+"STIR",
+"T1",
+"T2*",
+"DWI"
+],
+"a": 2,
+"explain": "T1: fat bright, fluid dark. T2 and STIR: fluid bright."
+},
+{
+"key": "spinal_cord",
+"case": "cmri2",
+"stem": "Which sequence best shows the grey matter butterfly inside the cervical cord?",
+"opts": [
+"Sagittal T1",
+"Axial T2* gradient echo",
+"Sagittal STIR",
+"CT",
+"Sagittal T2"
+],
+"a": 1,
+"explain": "Axial gradient-echo T2* gives the best grey-white contrast within the cord."
+}
+]

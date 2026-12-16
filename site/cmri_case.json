@@ -1,0 +1,1 @@
+{"ct": ["cmri_t2_part00.txt"], "seg": ["cmri_seg.b64.txt"], "phases": null, "labels": "cmri_labels.json", "dims": [72, 384, 384], "fig": [12, 34], "mr": true}

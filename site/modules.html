@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modules</title><meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css"></head><body>
+<script src="site.js"></script><script>guard()</script>
+<main class="wrap">
+  <div class="hero"><p class="eyebrow">Modules</p><h1>Choose a module</h1><p class="lead">Start with Foundations if you are new to reading scans. Each tumour-site module covers the vessels, nodes, bones, organs and organs at risk you need for contouring.</p></div>
+  <section><h2>Available now</h2><div class="cards" id="live"></div></section>
+  <section><h2>Coming soon</h2><div class="cards" id="soon"></div></section>
+</main>
+<script>
+mountTop('Modules'); document.body.insertAdjacentHTML('beforeend', footer());
+data().then(({ mods }) => {
+  const card = (m) => { const [a, b] = progress(m); return m.soon ? '<div class="card soon"><span class="dot" style="background:' + m.colour + '">' + esc(m.title[0]) + '</span><h3>' + esc(m.title) + '</h3><p>' + esc(m.blurb) + '</p></div>' :
+    '<a class="card" href="module.html?m=' + m.id + '"><span class="dot" style="background:' + m.colour + '">' + esc(m.title[0]) + '</span><span class="pill" style="align-self:flex-start">' + esc(m.tag) + '</span><h3>' + esc(m.title) + '</h3><p>' + esc(m.blurb) + '</p><div class="meta"><span>' + a + '/' + b + ' lessons</span><span class="bar"><i style="width:' + (b ? 100 * a / b : 0) + '%"></i></span></div></a>'; };
+  document.getElementById('live').innerHTML = mods.filter((m) => !m.soon).map(card).join('');
+  document.getElementById('soon').innerHTML = mods.filter((m) => m.soon).map(card).join('');
+});
+</script></body></html>

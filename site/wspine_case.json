@@ -1,0 +1,1 @@
+{"labels": "wsp_labels.json", "dims": [36, 291, 760], "fig": [16, 90], "mr": true, "ct": ["wsp_t2_part00.txt"], "seg": ["wsp_seg_part00.txt"], "phases": [{"ct": ["wsp_t2_part00.txt"], "seg": ["wsp_seg_part00.txt"]}, {"ct": ["wsp_t1_part00.txt"], "seg": ["wsp_seg_part00.txt"]}, {"ct": ["wsp_stir_part00.txt"], "seg": ["wsp_seg_part00.txt"]}]}

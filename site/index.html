@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in</title><meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+body{min-height:100vh;display:grid;place-items:center;padding:24px}
+.login{width:min(380px,100%);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:30px 26px;text-align:center}
+.login svg{width:46px;height:46px;margin-bottom:14px}
+.login h1{font-size:24px;margin:0 0 6px}
+.login p{color:var(--mut);margin:0 0 20px;font-size:14px}
+.login input{width:100%;font:inherit;font-size:17px;letter-spacing:.12em;text-align:center;text-transform:uppercase;color:var(--ink);background:#0f1115;border:1px solid var(--line);border-radius:11px;padding:12px}
+.login input:focus{outline:2px solid var(--amber);border-color:transparent}
+.login .btn{width:100%;justify-content:center;margin-top:12px}
+.err{color:#f87171;font-size:14px;min-height:20px;margin-top:10px}
+</style></head><body>
+<form class="login" id="f" autocomplete="off">
+  <div id="mk"></div>
+  <h1>Sign in</h1>
+  <p>Private preview. Enter your access code.</p>
+  <label for="code" class="sr" hidden>Access code</label>
+  <input id="code" name="code" inputmode="text" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX" aria-label="Access code" required>
+  <button class="btn" type="submit">Enter</button>
+  <div class="err" id="err" role="alert"></div>
+</form>
+<script src="site.js"></script>
+<script>
+document.getElementById('mk').innerHTML = MARK;
+if (authed()) fetch('modules.json', { cache: 'no-store' }).then((r) => { if (r.ok) location.replace('home.html'); else { try { localStorage.removeItem('rtv-auth'); } catch (e) {} } }).catch(() => {});
+async function sha(s) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join(''); }
+document.getElementById('f').addEventListener('submit', async (e) => {
+  e.preventDefault(); const err = document.getElementById('err'); err.textContent = '';
+  const code = document.getElementById('code').value.trim().toUpperCase();
+  let server = null;
+  try { const r = await fetch('/__login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code }) }); if (r.status === 200 || r.status === 401) server = r.status === 200; } catch (x) {}
+  const ok = server === null ? (await sha(code)) === SITE.hash : server;
+  if (!ok) { err.textContent = 'That code is not right. Please try again.'; return; }
+  try { localStorage.setItem('rtv-auth', SITE.hash); } catch (x) {}
+  location.replace('home.html');
+});
+</script></body></html>

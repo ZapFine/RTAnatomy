@@ -1,0 +1,1049 @@
+{
+"vertebrae": {
+"what": "A lumbar or lower thoracic vertebra.",
+"identify": "Bright bone (best in the bone window) with a round body in front and the arch and spinous process behind. Count up from the sacrum to name it.",
+"confuse": "A sacralised L5 or lumbarised S1 changes the count: check the last rib-bearing vertebra (T12) as well.",
+"relations": "Aorta and IVC in front, psoas either side, spinal canal behind.",
+"rt": "For palliative spine radiotherapy the field usually covers the involved vertebra plus one above and one below, and is wide enough to include the pedicles and any paraspinal disease. Count levels carefully and check against the MRI.",
+"pet": "Normal marrow is mild and even (about 1.6 to 1.8 here). Diffuse increase follows G-CSF, chemotherapy or anaemia; focal uptake in a vertebra suggests a metastasis (or a fracture). Sclerotic metastases can be FDG-cold, so look at the bone window too.",
+"mri": "Normal adult marrow contains fat, so it is brighter than the discs and muscle on T1. Metastases replace the fat: dark on T1 and usually bright on STIR."
+},
+"vertebrae_T12": {
+"what": "The twelfth thoracic vertebra.",
+"identify": "The lowest vertebra carrying a rib; the diaphragmatic crura wrap round the aorta in front of it.",
+"confuse": "L1 has no rib: count from the sacrum up if unsure.",
+"relations": "Crura and aorta in front, upper poles of the kidneys either side.",
+"rt": "About the upper limit of extended para-aortic fields in some cervix cases."
+},
+"vertebrae_L1": {
+"what": "The first lumbar vertebra.",
+"identify": "First vertebra without a rib; the renal hila and pancreas sit at about this level.",
+"confuse": "A short twelfth rib can make T12 look like L1.",
+"relations": "Renal hila and left renal vein at about L1–L2.",
+"rt": "The left renal vein (about L1–L2) is the usual top of para-aortic nodal volumes."
+},
+"vertebrae_L4": {
+"what": "The fourth lumbar vertebra.",
+"identify": "The iliac crests usually reach this level; the aorta divides in front of it.",
+"confuse": "Miscounting is the commonest error: count up from the sacrum.",
+"relations": "Aortic bifurcation in front; iliac crests at the side.",
+"rt": "Common iliac nodes start at the aortic bifurcation, about L4."
+},
+"vertebrae_L5": {
+"what": "The fifth lumbar vertebra.",
+"identify": "The last mobile lumbar vertebra, sitting on the sacral promontory; large transverse processes.",
+"confuse": "Can be partly fused to the sacrum (sacralised).",
+"relations": "The IVC forms in front of it; common iliac vessels run in front.",
+"rt": "Common iliac vessels and nodes lie in front of L5."
+},
+"sacrum": {
+"what": "The fused sacral vertebrae, forming the back of the pelvis.",
+"identify": "Triangular bone below L5 with paired foramina; the promontory is its top front edge and the sacroiliac joints are at its sides.",
+"confuse": "Sacral foramina are normal holes, not lesions.",
+"relations": "Presacral space and rectum in front; piriformis arises from its front surface.",
+"rt": "Sacral metastases can affect the sacral nerve roots (bladder, bowel, sexual function). After pelvic radiotherapy, insufficiency fractures can mimic metastases: look for fracture lines in the bone window.",
+"pet": "Low uptake normally. Insufficiency fractures after pelvic radiotherapy can be hot and mimic metastases: look for a fracture line in the bone window.",
+"mri": "Fatty marrow bright on T1. Insufficiency fractures after pelvic radiotherapy show as bright bands on STIR."
+},
+"hip": {
+"what": "The hip bone: ilium, ischium and pubis.",
+"identify": "The iliac wing above, the acetabulum in the middle and the pubis and ischium below; very bright in the bone window.",
+"confuse": "Low down, the acetabulum and femoral head overlap: follow the joint line.",
+"relations": "Obturator internus lines its inner surface; iliopsoas runs over its front; gluteal muscles behind.",
+"rt": "Acetabular and pelvic metastases are weight-bearing: lytic lesions here need an orthopaedic opinion. Fields must spare bowel and bladder where possible.",
+"pet": "Bone is low; joint uptake (arthritis, bursitis) is common and benign-looking: symmetrical and centred on the joint."
+},
+"femur": {
+"what": "The femur (upper part).",
+"identify": "Long bone below the hip joint; the head, neck and trochanters are outlined separately.",
+"confuse": "",
+"relations": "",
+"rt": "Femoral metastases carry a risk of pathological fracture. Assess with the Mirels score (site, pain, lytic or blastic, proportion of cortex involved); a high score needs an orthopaedic opinion before radiotherapy. After fixation, treat the whole length of the metalwork."
+},
+"aorta": {
+"what": "The abdominal aorta.",
+"identify": "Round vessel just left of the midline in front of the vertebrae; bright with contrast; often has a calcified wall in older patients.",
+"confuse": "The IVC lies to its right and is usually larger and more oval.",
+"relations": "IVC on the right, left psoas to the side, left renal vein crossing in front of it.",
+"rt": "The para-aortic nodes surround it. It divides at about L4 into the common iliac arteries.",
+"pet": "The blood in the aorta (mediastinal blood pool, about 1.7 here) is the second reference level. In lymphoma, the Deauville score compares a lesion with blood pool and liver."
+},
+"inferior_vena_cava": {
+"what": "The inferior vena cava.",
+"identify": "Large oval vessel to the right of the aorta, in front of the right side of the spine.",
+"confuse": "Can be flattened and look like a node: scroll to see it continue as a tube.",
+"relations": "Aorta on the left, right psoas to the side, right kidney beside it higher up.",
+"rt": "Paracaval and aortocaval nodes lie beside it. It forms at about L5 from the two common iliac veins."
+},
+"common_iliac_artery": {
+"what": "The common iliac artery (draft split from the external iliac at mid-S1).",
+"identify": "A round contrast-bright vessel that runs down and out from the aortic bifurcation towards the sacroiliac joint.",
+"confuse": "Follow it down: where it divides into external and internal branches it becomes harder to trace. Nodes do not continue from slice to slice.",
+"relations": "Common iliac vein behind and medial; the ureter crosses in front near the bifurcation.",
+"rt": "Common iliac nodes surround it: the station above the pelvic side wall nodes."
+},
+"external_iliac_artery": {
+"what": "The external iliac artery.",
+"identify": "Continues from the common iliac artery after the internal iliac branch leaves, running along the pelvic brim on the inner side of psoas down to the groin.",
+"confuse": "The external iliac vein lies just medial to it and is larger and less bright in the arterial phase.",
+"relations": "Vein medial; psoas lateral; obturator nodes lie below and medial.",
+"rt": "External iliac nodes lie around it. It becomes the femoral artery at the inguinal ligament, where the pelvic nodal volume stops."
+},
+"common_iliac_vein": {
+"what": "The common iliac vein.",
+"identify": "Oval vessel behind and medial to the common iliac artery; the two veins join to form the IVC at about L5.",
+"confuse": "The left vein crosses behind the right common iliac artery.",
+"relations": "Common iliac arteries in front, vertebral bodies behind.",
+"rt": "Part of the vessel framework used to place the common iliac nodes."
+},
+"external_iliac_vein": {
+"what": "The external iliac vein.",
+"identify": "Oval vessel medial to the external iliac artery along the pelvic brim.",
+"confuse": "On a single slice it can look like a node: scroll to see it continue.",
+"relations": "Artery lateral; obturator nodes below and medial.",
+"rt": "Part of the framework for the external iliac nodes."
+},
+"portal_vein": {
+"what": "The portal and splenic veins.",
+"identify": "The splenic vein runs along the back of the pancreas and joins the superior mesenteric vein behind the pancreatic neck to form the portal vein.",
+"confuse": "The left renal vein is lower and passes between the aorta and SMA.",
+"relations": "Pancreas in front of the splenic vein.",
+"rt": "Background anatomy for upper abdominal fields."
+},
+"uterus": {
+"what": "The uterus and cervix (rough draft outline, to be checked).",
+"identify": "Soft tissue mass behind and above the bladder that enhances with contrast; the cervix is the narrower lower part sitting on the vagina, behind the bladder base.",
+"confuse": "On CT its edges blur into the parametria and bowel: this is why MRI is fused for planning.",
+"relations": "Bladder in front, rectum and pouch of Douglas behind, parametria and uterine vessels either side.",
+"rt": "The primary target in cervix and endometrial cancer. It moves with bladder and rectal filling, so a margin or internal target volume is needed."
+},
+"urinary_bladder": {
+"what": "The bladder.",
+"identify": "Fluid-filled sac behind the pubic symphysis, near water density (about 0–20 HU) unless contrast has reached it.",
+"confuse": "Contour the outer wall, not only the urine.",
+"relations": "Uterus behind and above, pubic symphysis in front, ureters entering at the base.",
+"rt": "Organ at risk. Its filling changes the position of the uterus from day to day, so planning uses a bladder-filling protocol.",
+"pet": "Normal, and usually the hottest thing on the scan (mean SUV about 39 here). Hot urine can hide or mimic disease next to the bladder: cervix, prostate, bladder wall and pelvic nodes. Voiding just before scanning, diuretics or delayed images help."
+},
+"rectum": {
+"what": "The colon, sigmoid and rectum (outlined together).",
+"identify": "Bowel with gas and faeces; the rectum lies in front of the sacrum and coccyx, the sigmoid loops above it in the pelvis.",
+"confuse": "Sigmoid is easily mistaken for small bowel: small bowel has a feathery wall pattern and no faecal content.",
+"relations": "Rectum behind the cervix and vagina; sigmoid often lies on the uterus.",
+"rt": "Rectum and sigmoid are key organs at risk in gynae radiotherapy and brachytherapy."
+},
+"small_bowel": {
+"what": "The small bowel.",
+"identify": "Many loops in the abdomen and upper pelvis, often filled with oral contrast, with a feathery inner pattern.",
+"confuse": "Loops can look like nodes: scroll to see the tube continue.",
+"relations": "Can fill the pouch of Douglas next to the uterus.",
+"rt": "Organ at risk, often contoured as a bowel bag; it limits the dose to the pelvic nodes.",
+"pet": "Mild, patchy uptake along bowel loops is normal. Follow loops through several slices: uptake that tracks along a loop is usually physiological."
+},
+"duodenum": {
+"what": "The duodenum.",
+"identify": "C-shaped loop around the head of the pancreas; its third part crosses between the aorta and the superior mesenteric artery.",
+"confuse": "Easily confused with a node or the pancreas.",
+"relations": "Crosses in front of the aorta and IVC at about L3.",
+"rt": "Organ at risk in para-aortic fields."
+},
+"kidney": {
+"what": "The kidney.",
+"identify": "Bean-shaped organ either side of the upper lumbar spine; the cortex enhances brightly and the hilum faces medially.",
+"confuse": "",
+"relations": "Psoas behind and medial; renal vessels at the hilum; the ureter leaves the renal pelvis.",
+"rt": "Organ at risk in para-aortic fields. Hydronephrosis signals ureteric blockage from parametrial or side wall disease.",
+"pet": "Normal. The cortex has mild uptake (about 2 here); the hot part is urine collecting in the calyces and renal pelvis."
+},
+"liver": {
+"what": "The liver.",
+"identify": "Large organ in the right upper abdomen.",
+"confuse": "",
+"relations": "Right kidney behind its lower part; IVC runs in a groove on its back.",
+"rt": "Organ at risk if fields reach the upper abdomen.",
+"pet": "Normal liver is mildly and evenly active (mean SUV about 2.1 here) and is used as the reference organ: uptake above liver is suspicious. Liver metastases can be hard to see against this background, so check the CT too."
+},
+"spleen": {
+"what": "The spleen.",
+"identify": "Left upper abdomen, behind the stomach, against the diaphragm.",
+"confuse": "",
+"relations": "Stomach in front, left kidney below and medial.",
+"rt": "Background anatomy.",
+"pet": "Normal spleen is a little less active than liver (1.6 versus 2.1 here). Spleen hotter than liver suggests marrow or spleen activation: after G-CSF or chemotherapy, infection, or lymphoma."
+},
+"stomach": {
+"what": "The stomach.",
+"identify": "Air- or fluid-filled organ in the left upper abdomen.",
+"confuse": "",
+"relations": "Spleen behind and to the left; pancreas behind.",
+"rt": "Background anatomy for upper abdominal fields.",
+"pet": "Variable. The stomach wall often shows mild to moderate uptake, especially if collapsed. Focal intense uptake that persists or matches wall thickening needs explaining."
+},
+"pancreas": {
+"what": "The pancreas.",
+"identify": "Lies across the spine at about L1–L2; the head sits in the duodenal loop and the tail reaches the spleen.",
+"confuse": "",
+"relations": "Splenic vein runs behind it.",
+"rt": "Background anatomy."
+},
+"spinal_cord": {
+"what": "On CT, the cord and the CSF around it have similar density, so the outline here is the cord and thecal sac together.",
+"identify": "The grey band inside the bright CSF on T2. In the neck it is widest at C4 to C6 (the cervical enlargement, supplying the arms); in the lower thoracic spine the lumbar enlargement tapers into the conus.",
+"confuse": "",
+"relations": "Vertebral bodies in front.",
+"rt": "Key organ at risk: dose limits apply in every spine, lung, oesophagus and head and neck plan. Metastatic cord compression is a radiotherapy emergency.",
+"mri": "On T2 MRI the cord is grey within bright CSF; on high-resolution axial images the butterfly-shaped central grey matter can be seen inside the white matter."
+},
+"iliopsoas": {
+"what": "The iliopsoas muscle.",
+"identify": "Psoas runs beside the lumbar spine and joins iliacus inside the iliac wing; muscle density.",
+"confuse": "Retroperitoneal nodes and the ureter lie on its front: they are smaller and do not run the full length.",
+"relations": "Iliac vessels medial; femoral nerve between psoas and iliacus.",
+"rt": "Lateral relation of the iliac and para-aortic nodes; the inner edge of the left psoas bounds the left para-aortic volume.",
+"pet": "Resting muscle is low (about 0.7 here). Muscle lights up after exercise, with tension, or if insulin was given or the patient was not fasted."
+},
+"gluteus_maximus": {
+"what": "The gluteus maximus.",
+"identify": "Large muscle behind the pelvis and hip.",
+"confuse": "",
+"relations": "Sciatic nerve runs deep to it.",
+"rt": "Background anatomy; it borders the ischiorectal fossa."
+},
+"gluteus_medius": {
+"what": "The gluteus medius.",
+"identify": "Fan-shaped muscle on the outer surface of the ilium, under gluteus maximus.",
+"confuse": "",
+"relations": "Above gluteus minimus.",
+"rt": "Background anatomy."
+},
+"gluteus_minimus": {
+"what": "The gluteus minimus.",
+"identify": "Deepest gluteal muscle, lying against the ilium.",
+"confuse": "",
+"relations": "Under gluteus medius.",
+"rt": "Background anatomy."
+},
+"autochthon": {
+"what": "The deep (intrinsic) back muscles: erector spinae and transversospinalis (including multifidus and semispinalis).",
+"identify": "Muscle columns lying in the gutters on each side of the spinous processes, behind the laminae and transverse processes.",
+"confuse": "",
+"relations": "Behind the vertebrae.",
+"rt": "Included in spine SBRT dose falls-off; denervation atrophy can follow surgery or radiotherapy."
+},
+"ilium": {
+"what": "The ilium: the upper, wing-shaped part of the hip bone.",
+"identify": "The broad flat bone above the acetabulum; its upper edge is the iliac crest. Iliacus lines its inner surface.",
+"confuse": "Low down it fuses with the ischium and pubis at the acetabulum (outline split here is approximate).",
+"relations": "Iliacus inside, gluteal muscles outside; sacroiliac joint behind.",
+"rt": "Forms the side wall of the upper pelvis; bone marrow here is an organ at risk with chemoradiation."
+},
+"ischium": {
+"what": "The ischium: the lower, back part of the hip bone.",
+"identify": "Thick bone behind the obturator foramen, ending below in the ischial tuberosity; obturator internus lies on its inner surface.",
+"confuse": "Where it joins the pubis and ilium the split shown is approximate.",
+"relations": "Obturator internus medially, hamstrings attach to the tuberosity.",
+"rt": "Part of the pelvic side wall; the ischial tuberosities mark the lower pelvis for anal and vulval fields."
+},
+"pubis": {
+"what": "The pubis (pubic bone): the front part of the hip bone.",
+"identify": "Anterior bone with a superior and an inferior ramus framing the front of the obturator foramen; the two pubic bones meet at the symphysis.",
+"confuse": "The superior ramus can look like the acetabular roof on low slices.",
+"relations": "Bladder behind; external iliac vessels pass over the superior ramus to the groin.",
+"rt": "Anterior pelvic landmark; the bladder sits just behind it."
+},
+"acetabulum": {
+"what": "The acetabulum: the hip socket.",
+"identify": "Cup-shaped part of the hip bone around the femoral head, where ilium, ischium and pubis meet.",
+"confuse": "",
+"relations": "Femoral head inside it; obturator internus on its inner (pelvic) surface.",
+"rt": "The acetabular level is roughly where the pelvic side wall nodes (obturator and external iliac) are lowest."
+},
+"iliac_crest": {
+"what": "The iliac crest.",
+"identify": "The curved upper edge of the ilium; its top is usually at about the L4 level.",
+"confuse": "",
+"relations": "Abdominal wall muscles attach to it.",
+"rt": "Surface and bony landmark for L4, the level of the aortic bifurcation."
+},
+"ischial_spine": {
+"what": "The ischial spine.",
+"identify": "Pointed projection on the back of the ischium, pointing medially into the pelvis, between the greater and lesser sciatic notches.",
+"confuse": "Easily missed on axial CT: scroll around the level of the acetabulum.",
+"relations": "Sacrospinous ligament attaches to it; pudendal nerve and vessels pass round it.",
+"rt": "Divides the greater (above) and lesser (below) sciatic foramina; a useful mid-pelvis level."
+},
+"ischial_tuberosity": {
+"what": "The ischial tuberosity.",
+"identify": "The large rounded lowest part of the ischium: the bone you sit on.",
+"confuse": "",
+"relations": "Hamstrings attach here; ischiorectal fossa lies medial to it.",
+"rt": "Lateral boundary of the ischiorectal fossa; marks the lower pelvis."
+},
+"femoral_head": {
+"what": "The femoral head.",
+"identify": "The round ball sitting in the acetabulum.",
+"confuse": "",
+"relations": "Acetabulum around it; femoral vessels in front.",
+"rt": "Organ at risk in pelvic radiotherapy (dose limits for the femoral heads)."
+},
+"greater_trochanter": {
+"what": "The greater trochanter.",
+"identify": "Large bony prominence on the lateral upper femur, below and lateral to the neck.",
+"confuse": "",
+"relations": "Gluteus medius and minimus and piriformis attach to it.",
+"rt": "Lateral landmark; piriformis runs from the sacrum to here."
+},
+"lesser_trochanter": {
+"what": "The lesser trochanter.",
+"identify": "Smaller bump on the back and inner side of the upper femur, below the neck.",
+"confuse": "Can look like a small bone fragment on a single slice: scroll.",
+"relations": "Iliopsoas tendon attaches to it.",
+"rt": "Used as the lower limit of the femoral head and neck organ at risk in many atlases."
+},
+"sacral_promontory": {
+"what": "The sacral promontory.",
+"identify": "The projecting top front edge of the S1 vertebral body.",
+"confuse": "Can be confused with the L5/S1 disc if vertebrae are miscounted.",
+"relations": "Common iliac vessels divide in front of the sacroiliac joints just below; presacral space below it.",
+"rt": "Marks the pelvic brim; the common iliac bifurcation and the top of the presacral nodes are close to this level."
+},
+"sacral_foramina": {
+"what": "The sacral foramina.",
+"identify": "Paired holes in the sacrum through which the sacral nerves leave.",
+"confuse": "Normal holes, not bone lesions.",
+"relations": "Piriformis arises between the anterior foramina.",
+"rt": "The S1 to S3 foramina help you count sacral levels (presacral nodes run down to S3)."
+},
+"sacroiliac_joint": {
+"what": "The sacroiliac joints.",
+"identify": "The narrow joint lines between the sacrum and the ilium on each side.",
+"confuse": "",
+"relations": "Common iliac vessels divide in front of them.",
+"rt": "The common iliac arteries divide into internal and external branches at about this level."
+},
+"pubic_symphysis": {
+"what": "The pubic symphysis.",
+"identify": "The midline joint between the two pubic bones at the front of the pelvis.",
+"confuse": "",
+"relations": "Bladder and retropubic space behind it.",
+"rt": "Anterior-inferior pelvic landmark, often near the lower border of pelvic fields."
+},
+"obturator_foramen": {
+"what": "The obturator foramen (draft).",
+"identify": "The large opening in the hip bone between the pubis and ischium, closed by the obturator membrane; on axial CT it lies between the pubic ramus in front and the ischium behind.",
+"confuse": "Best understood by scrolling or in the coronal view: on one slice it looks like soft tissue between two bones.",
+"relations": "Obturator internus covers its inner side and obturator externus its outer side; obturator vessels and nerve leave through the obturator canal at its top.",
+"rt": "The obturator nodes end where the obturator vessels exit through the obturator canal."
+},
+"obturator_internus": {
+"what": "The obturator internus muscle (draft outline).",
+"identify": "A muscle sheet lining the inner surface of the pelvic side wall over the obturator foramen and ischium; it leaves the pelvis through the lesser sciatic foramen.",
+"confuse": "The obturator nodes and vessels sit just on its inner side: they are separate, smaller and rounder.",
+"relations": "Obturator nodes and vessels medial; bladder and pelvic organs further medial; hip bone lateral.",
+"rt": "Lateral boundary of the obturator nodal volume (a 15–18 mm strip on its inner side in the NRG gynae atlas)."
+},
+"internal_iliac_artery": {
+"what": "The internal iliac artery (draft outline traced from the scan).",
+"identify": "Branches from the common iliac artery in front of the sacroiliac joint and runs back and down into the pelvis, posterior and medial to the external iliac vein, towards the greater sciatic notch.",
+"confuse": "The internal iliac vein lies just behind it and is larger; pelvic venous plexus and nodes sit around both: scroll to follow the tube.",
+"relations": "External iliac vein in front and lateral; sacroiliac joint and piriformis behind; ureter crosses in front near its origin.",
+"rt": "The internal iliac nodes lie around it (7 mm around the vessels). It is the main drainage route for the cervix."
+},
+"internal_iliac_vein": {
+"what": "The internal iliac vein (draft outline traced from the scan).",
+"identify": "Runs up from the pelvis behind the internal iliac artery to join the external iliac vein, forming the common iliac vein in front of the sacroiliac joint.",
+"confuse": "Larger and more posterior than the artery; on a single slice it can look like a node.",
+"relations": "Internal iliac artery in front; sacrum and piriformis behind.",
+"rt": "Part of the vessel framework for the internal iliac nodes."
+},
+"kidney_right": {
+"what": "Retroperitoneal organ, lying slightly lower than the left because of the liver.",
+"identify": "Cortex and medulla look different in arterial (corticomedullary) phase, then even out.",
+"relations": "Liver, duodenum (2nd part) and hepatic flexure in front; diaphragm, psoas and quadratus lumborum behind.",
+"rt": "Organ at risk. Typical guide: mean dose to both kidneys under about 15 to 18 Gy (QUANTEC); check local protocol."
+},
+"kidney_left": {
+"what": "Retroperitoneal organ, slightly higher than the right.",
+"identify": "Follow the left renal vein across the front of the aorta on axial slices.",
+"relations": "Stomach, spleen, pancreas tail, jejunum and splenic flexure in front; diaphragm, psoas and quadratus lumborum behind.",
+"rt": "Organ at risk. Typical guide: mean dose to both kidneys under about 15 to 18 Gy (QUANTEC); check local protocol."
+},
+"adrenal_gland_right": {
+"what": "Small endocrine gland capping the upper pole of the right kidney.",
+"identify": "Thin inverted Y or V shape; easy to miss.",
+"relations": "Lies behind the IVC and next to the right crus of the diaphragm."
+},
+"adrenal_gland_left": {
+"what": "Small endocrine gland, crescent-shaped, on the front and inner side of the left kidney's upper pole.",
+"identify": "Lambda or Y shape next to the left crus.",
+"relations": "Behind the pancreas and splenic vessels."
+},
+"colon": {
+"what": "Large bowel from caecum to rectum, framing the abdomen.",
+"identify": "Contains gas and faeces; haustral folds help tell it from small bowel.",
+"relations": "Ascending and descending colon are retroperitoneal; transverse and sigmoid colon have a mesentery.",
+"rt": "Organ at risk in abdominal and pelvic treatment.",
+"pet": "Variable bowel uptake is common, especially in the caecum and right colon, and with metformin (which can make the whole colon very hot). It follows the shape of bowel on CT; a focal nodule-shaped spot that matches a mass is more worrying."
+},
+"portal_vein_and_splenic_vein": {
+"what": "The portal vein carries blood from the gut and spleen to the liver; the splenic vein is one of its two main tributaries.",
+"identify": "Best seen on portal venous phase; follow the splenic vein along the back of the pancreas.",
+"relations": "Portal vein forms behind the pancreatic neck (SMV plus splenic vein) and runs up in the free edge of the lesser omentum, behind the bile duct and hepatic artery."
+},
+"iliac_artery_left": {
+"what": "Left common iliac artery, from the aortic bifurcation at L4 to its division into internal and external iliac arteries.",
+"relations": "The ureter crosses in front of the iliac vessels at the bifurcation of the common iliac artery.",
+"rt": "Iliac vessels are landmarks for pelvic nodal treatment volumes."
+},
+"iliac_artery_right": {
+"what": "Right common iliac artery, from the aortic bifurcation at L4 to its division.",
+"relations": "Crosses in front of the start of the IVC; the ureter crosses in front of it at its bifurcation.",
+"rt": "Iliac vessels are landmarks for pelvic nodal treatment volumes."
+},
+"iliopsoas_left": {
+"what": "Psoas major and iliacus, the main hip flexors.",
+"relations": "Psoas runs alongside the lumbar spine; the lumbar plexus forms within it; the femoral nerve emerges at its lateral border."
+},
+"iliopsoas_right": {
+"what": "Psoas major and iliacus, the main hip flexors.",
+"relations": "Psoas runs alongside the lumbar spine; the femoral nerve emerges at its lateral border; the genitofemoral nerve on its front surface."
+},
+"esophagus": {
+"what": "Muscular tube about 25 cm long from C6 to the stomach, passing through the diaphragm at T10.",
+"relations": "Lies behind the trachea and left atrium; the abdominal part is short and joins the stomach at the cardia.",
+"rt": "Organ at risk in thoracic treatment; mean dose often kept under about 34 Gy to limit oesophagitis; check local protocol.",
+"pet": "Mild uptake along the oesophagus is common (reflux, swallowing). Intense focal uptake suggests tumour; diffuse uptake after radiotherapy suggests oesophagitis."
+},
+"trachea": {
+"what": "The trachea.",
+"identify": "Air-filled tube in front of the oesophagus in the midline of the upper chest.",
+"confuse": "",
+"relations": "Oesophagus behind; divides at the carina (about T4–T5).",
+"rt": "Landmark for mediastinal nodal stations.",
+"pet": "Air is cold. Used as a landmark for mediastinal nodal stations."
+},
+"heart": {
+"what": "The heart.",
+"identify": "Large soft tissue organ in the middle of the chest; on FDG PET the heart muscle often takes up glucose and can be very bright.",
+"confuse": "Bright myocardium on PET is usually normal (physiological), not disease.",
+"relations": "Lungs either side, oesophagus and aorta behind.",
+"rt": "Organ at risk in thoracic and breast radiotherapy.",
+"pet": "Variable and usually normal. Heart muscle uses glucose after a meal and fatty acids when fasting, so uptake ranges from none to intense (patchy, up to about 6 here). Diffuse or patchy heart uptake is not a reason to call disease; it can hide small nodes or lesions right next to the heart."
+},
+"superior_vena_cava": {
+"what": "Large vein formed by the two brachiocephalic veins behind the right 1st costal cartilage; drains into the right atrium.",
+"identify": "Oval structure to the right of the ascending aorta; may show dense mixing artefact from arm injection.",
+"relations": "Right of the ascending aorta; the azygos vein arches over the right main bronchus to join it from behind."
+},
+"brachiocephalic_trunk": {
+"what": "First branch of the aortic arch; divides behind the right sternoclavicular joint into the right common carotid and right subclavian arteries.",
+"identify": "First vessel from the arch, in front of and to the right of the trachea.",
+"relations": "The left brachiocephalic vein crosses in front of it; the trachea is behind and to the left."
+},
+"common_carotid_artery_right": {
+"what": "Arises from the brachiocephalic trunk and runs up the neck in the carotid sheath, dividing at the upper border of the thyroid cartilage (C4).",
+"identify": "Round bright vessel beside the trachea and thyroid, medial to the internal jugular vein.",
+"relations": "In the carotid sheath with the internal jugular vein (lateral) and vagus nerve (behind, between them)."
+},
+"common_carotid_artery_left": {
+"what": "Arises directly from the aortic arch and runs up the neck in the carotid sheath, dividing at C4.",
+"identify": "Bright vessel beside the trachea, medial to the internal jugular vein.",
+"relations": "In the carotid sheath with the internal jugular vein (lateral) and vagus nerve (behind)."
+},
+"subclavian_artery_right": {
+"what": "Arises from the brachiocephalic trunk; arches over the 1st rib behind scalenus anterior and becomes the axillary artery at its outer border.",
+"identify": "Curves laterally over the lung apex towards the arm.",
+"relations": "Scalenus anterior divides it into three parts; the subclavian vein runs in front of the muscle."
+},
+"subclavian_artery_left": {
+"what": "Arises directly from the aortic arch; arches over the 1st rib behind scalenus anterior and becomes the axillary artery.",
+"identify": "Last branch of the arch, high on the left, curving over the lung apex.",
+"relations": "Scalenus anterior divides it into three parts; the subclavian vein runs in front of the muscle."
+},
+"brachiocephalic_vein_left": {
+"what": "Formed behind the left sternoclavicular joint by the internal jugular and subclavian veins; crosses to the right to form the SVC.",
+"identify": "Long vein running across the top of the arch, behind the manubrium.",
+"relations": "Crosses in front of the arch branches, just behind the manubrium."
+},
+"brachiocephalic_vein_right": {
+"what": "Short vein formed behind the right sternoclavicular joint; runs straight down to join the left one, forming the SVC.",
+"identify": "Short vertical vein just to the right of the arch branches.",
+"relations": "Right of the brachiocephalic trunk."
+},
+"pulmonary_vein": {
+"what": "Usually four veins (two from each lung) carrying oxygenated blood to the left atrium.",
+"identify": "Vessels running horizontally from each hilum into the left atrium.",
+"relations": "Lowest structures at the lung hilum; enter the back of the left atrium."
+},
+"thyroid_gland": {
+"what": "Two lobes joined by an isthmus over the 2nd to 4th tracheal rings, enclosed in pretracheal fascia.",
+"identify": "Bright on plain CT because of its iodine content.",
+"relations": "Carotid sheath at the side; recurrent laryngeal nerves in the groove between trachea and oesophagus behind it; parathyroids on the back.",
+"rt": "Organ at risk in head and neck and breast nodal treatment; hypothyroidism is a common late effect.",
+"pet": "Normal thyroid is low (about 1.4 here). Diffuse uptake is usually thyroiditis; a focal hot thyroid nodule found by chance needs an ultrasound, as a proportion are cancers."
+},
+"gallbladder": {
+"what": "Pear-shaped sac under the liver at the junction of segments IVb and V; stores and concentrates bile.",
+"identify": "Fluid density (near 0 HU) under the liver; gallstones may be bright or invisible on CT.",
+"relations": "Fundus at the tip of the right 9th costal cartilage; neck leads to the cystic duct; duodenum and transverse colon lie below.",
+"pet": "Normally cold. Uptake in the gallbladder wall suggests inflammation (cholecystitis) or rarely tumour."
+},
+"prostate": {
+"what": "Gland around the first part of the urethra, below the bladder neck.",
+"identify": "Soft tissue below the bladder; the zones are not well seen on CT (MRI is better).",
+"relations": "Rectum behind (palpable on digital rectal exam); pubic symphysis in front; seminal vesicles above and behind.",
+"rt": "Treatment target in prostate cancer; rectum, bladder and femoral heads are the main organs at risk."
+},
+"lung_upper_lobe_right": {
+"what": "Upper lobe of the right lung, separated from the middle lobe by the horizontal fissure (at the 4th costal cartilage).",
+"identify": "Best seen with the lung window.",
+"relations": "Apex reaches above the clavicle; SVC and azygos vein on its medial side.",
+"rt": "Organ at risk: lung dose limits such as V20 are used to reduce pneumonitis; check local protocol."
+},
+"lung_middle_lobe_right": {
+"what": "Middle lobe of the right lung, between the horizontal and oblique fissures.",
+"identify": "Best seen with the lung window, in front of the oblique fissure.",
+"relations": "Lies against the right heart border.",
+"rt": "Part of the lung organ at risk in thoracic treatment."
+},
+"lung_lower_lobe_right": {
+"what": "Lower lobe of the right lung, behind and below the oblique fissure.",
+"identify": "Best seen with the lung window.",
+"relations": "Rests on the right hemidiaphragm, over the liver.",
+"rt": "Moves most with breathing, so motion management matters here."
+},
+"lung_upper_lobe_left": {
+"what": "Upper lobe of the left lung, including the lingula; separated from the lower lobe by the oblique fissure.",
+"identify": "Best seen with the lung window.",
+"relations": "Aortic arch and left heart border on its medial side.",
+"rt": "Organ at risk: lung dose limits such as V20 are used to reduce pneumonitis; check local protocol."
+},
+"lung_lower_lobe_left": {
+"what": "Lower lobe of the left lung, behind and below the oblique fissure.",
+"identify": "Best seen with the lung window.",
+"relations": "Rests on the left hemidiaphragm, over the spleen and stomach; descending aorta on its medial side.",
+"rt": "Moves most with breathing, so motion management matters here."
+},
+"sternum": {
+"what": "The sternum (manubrium, body, xiphoid).",
+"identify": "Flat bone in the front midline of the chest. The manubriosternal angle is at about T4/5.",
+"relations": "The manubrium and body meet at the sternal angle, level with the 2nd costal cartilage and T4/5.",
+"rt": "Sternal metastases are common in breast cancer; heart and lungs lie directly behind, so field depth and beam angle matter."
+},
+"atrial_appendage_left": {
+"what": "Small ear-shaped pouch of the left atrium, lying against the pulmonary trunk.",
+"identify": "Contrast-filled pouch off the upper left side of the heart.",
+"relations": "Top of the left heart border, next to the left upper lobe."
+},
+"thalamus": {
+"what": "Paired egg-shaped mass of grey matter either side of the third ventricle; the relay station for almost all sensory pathways to the cortex.",
+"identify": "Grey matter density; a common site of hypertensive haemorrhage.",
+"relations": "Medial: third ventricle. Lateral: posterior limb of the internal capsule. Above: body of the lateral ventricle."
+},
+"caudate": {
+"what": "C-shaped nucleus of the basal ganglia that follows the lateral ventricle (head, body, tail).",
+"relations": "The head bulges into the frontal horn of the lateral ventricle; the anterior limb of the internal capsule separates it from the putamen."
+},
+"putamen": {
+"what": "Outer part of the lentiform nucleus (with the globus pallidus); part of the basal ganglia controlling movement.",
+"relations": "Medial: globus pallidus and internal capsule. Lateral: external capsule, claustrum, insula."
+},
+"pallidum": {
+"what": "Globus pallidus: inner part of the lentiform nucleus, the main output of the basal ganglia.",
+"relations": "Between the putamen (lateral) and the internal capsule (medial)."
+},
+"hippocampus": {
+"what": "Curved grey matter in the medial temporal lobe, part of the limbic system; essential for forming new memories.",
+"relations": "In the floor of the temporal horn of the lateral ventricle; the parahippocampal gyrus lies below and medial."
+},
+"amygdala": {
+"what": "Almond-shaped nucleus in the anterior medial temporal lobe; processes fear and emotion.",
+"relations": "In front of the hippocampus and the tip of the temporal horn."
+},
+"brainstem": {
+"what": "Midbrain, pons and medulla, connecting the cerebrum to the spinal cord; holds the nuclei of cranial nerves III to XII and vital centres.",
+"relations": "In front of the fourth ventricle and cerebellum; rests on the clivus."
+},
+"fourth_ventricle": {
+"what": "Diamond-shaped CSF space between the brainstem (front) and the cerebellum (behind).",
+"relations": "Receives CSF from the cerebral aqueduct; drains through the median foramen (Magendie) and two lateral foramina (Luschka)."
+},
+"third_ventricle": {
+"what": "Narrow midline CSF space between the two thalami.",
+"relations": "Connected to the lateral ventricles by the interventricular foramina (of Monro) and to the fourth ventricle by the cerebral aqueduct."
+},
+"lateral_ventricle": {
+"what": "The largest CSF spaces, one in each hemisphere, with frontal, temporal and occipital horns and a body.",
+"relations": "The caudate forms its lateral wall; the corpus callosum its roof."
+},
+"cc_central": {
+"what": "Body of the corpus callosum: the largest commissure, joining the two cerebral hemispheres.",
+"relations": "Roof of the lateral ventricles; the cingulate gyrus lies above it."
+},
+"ctx_precentral": {
+"what": "Precentral gyrus: primary motor cortex, in front of the central sulcus.",
+"relations": "Body map upside down: leg on the medial surface (paracentral lobule), arm and face on the lateral surface."
+},
+"ctx_postcentral": {
+"what": "Postcentral gyrus: primary somatosensory cortex, behind the central sulcus.",
+"relations": "Mirrors the motor strip, with the same upside-down body map."
+},
+"ctx_parsopercularis": {
+"what": "Part of the inferior frontal gyrus; with the pars triangularis it forms Broca's area in the dominant (usually left) hemisphere."
+},
+"ctx_superiortemporal": {
+"what": "Top gyrus of the temporal lobe; its back part in the dominant hemisphere is Wernicke's area."
+},
+"ctx_pericalcarine": {
+"what": "Primary visual cortex, around the calcarine sulcus on the medial occipital lobe."
+},
+"ctx_paracentral": {
+"what": "Paracentral lobule on the medial surface: motor and sensory areas for the opposite leg and foot, and cortical control of micturition."
+},
+"cerebellum_cortex": {
+"what": "Cerebellar hemisphere: coordinates movement on the same side of the body.",
+"relations": "In the posterior fossa behind the fourth ventricle and brainstem, below the tentorium."
+},
+"spinal_canal": {
+"what": "The vertebral canal holding the thecal sac: spinal cord down to the conus medullaris (about L1/L2), then the cauda equina in CSF.",
+"identify": "On T2 MRI the CSF is bright and the roots are dark threads.",
+"relations": "In front: vertebral bodies, discs and the posterior longitudinal ligament. Behind: laminae and ligamentum flavum."
+},
+"disc_L4_5": {
+"what": "Intervertebral disc: outer annulus fibrosus and inner gel-like nucleus pulposus.",
+"identify": "Healthy disc: bright nucleus on T2. Degenerate disc: dark and flattened.",
+"relations": "Posterolateral prolapse at L4/5 compresses the traversing L5 root."
+},
+"disc_L5_S1": {
+"what": "Lowest lumbar disc, between L5 and the sacrum.",
+"relations": "Posterolateral prolapse compresses the traversing S1 root."
+},
+"disc_L3_4": {
+"what": "Intervertebral disc between L3 and L4."
+},
+"iliac_vena": {
+"what": "Common iliac vein: formed by the internal and external iliac veins in front of the sacroiliac joint; the two join at L5 to form the IVC.",
+"identify": "Fills in the portal venous phase; lies behind and medial to its artery in the upper pelvis.",
+"relations": "The left common iliac vein crosses behind the right common iliac artery."
+},
+"costal_cartilages": {
+"what": "Hyaline cartilage joining the front of the ribs to the sternum (ribs 1 to 7) or to the cartilage above (8 to 10)."
+},
+"rib": {
+"what": "A rib.",
+"relations": "The intercostal vein, artery and nerve (VAN) run in the costal groove under each rib.",
+"identify": "Curved bone around the chest. Rib 1 sits under the clavicle; ribs 11 and 12 are short, floating ribs. Each rib joins the vertebra of the same number (rib 12 at T12).",
+"rt": "Painful rib metastases are treated with a small field (often 8 Gy single fraction), angled to reduce lung dose. Ribs are a reliable way to number thoracic vertebrae on CT."
+},
+"rib_1": {
+"what": "First rib: short, broad and flat, the most curved rib.",
+"relations": "Subclavian vein crosses in front of scalenus anterior, the subclavian artery and lower brachial plexus trunk behind it, both over the first rib."
+},
+"clavicula": {
+"what": "The clavicle.",
+"relations": "Subclavian vessels and the brachial plexus pass beneath its middle third.",
+"identify": "S-shaped bone across the top of the chest, from sternum to shoulder.",
+"rt": "Landmark for the supraclavicular fossa in breast and lung radiotherapy."
+},
+"scapula": {
+"what": "The scapula (shoulder blade).",
+"relations": "The rotator cuff muscles arise from it: supraspinatus, infraspinatus, teres minor and subscapularis (SITS).",
+"identify": "Flat triangular bone over the back of the upper ribs, with the glenoid facing the humeral head.",
+"rt": "Scapular metastases can be treated with simple opposed fields; keep lung dose low."
+},
+"humerus": {
+"what": "The humerus.",
+"relations": "Axillary nerve winds round the surgical neck; radial nerve in the spiral groove of the shaft; ulnar nerve behind the medial epicondyle.",
+"identify": "Long bone of the upper arm.",
+"rt": "After fixation of a pathological fracture, radiotherapy usually covers the whole length of the nail or prosthesis (often 20 Gy in 5 fractions or 8 Gy single)."
+},
+"ctx_insula": {
+"what": "Insula: cortex hidden deep in the lateral (Sylvian) fissure, covered by the opercula of the frontal, parietal and temporal lobes.",
+"relations": "Branches of the middle cerebral artery run over it in the Sylvian fissure."
+},
+"ctx_superiorfrontal": {
+"what": "Superior frontal gyrus, the top gyrus of the frontal lobe, running front to back alongside the midline."
+},
+"ctx_precuneus": {
+"what": "Precuneus: medial parietal cortex in front of the occipital lobe, involved in spatial awareness and memory."
+},
+"tumour": {
+"what": "An FDG-avid lung cancer in the right lower chest, next to the hilum and spine (outline from the dataset).",
+"identify": "Intensely bright (high SUV) on the PET, matching a soft tissue mass in the right lung on the CT. Use the lung window to see the mass against aerated lung.",
+"confuse": "Physiological uptake (heart, kidneys, bladder, bowel) and inflammation can also be bright: always match the hot spot to an abnormal structure on the CT.",
+"relations": "Right main and lower lobe bronchi, right pulmonary artery, subcarinal region.",
+"rt": "PET-CT is used to stage lung cancer and to help define the gross tumour volume and involved nodes for radiotherapy planning.",
+"pet": "Focal, intense uptake (SUVmax about 14 here, mean about 4) on a soft tissue mass in the right lung. Abnormal because it is focal, much hotter than liver (about 2) and blood pool (about 1.7), and matches a lesion on the CT."
+},
+"lung": {
+"what": "The lung.",
+"identify": "Black on the soft tissue window, with fine vessels best seen on the lung window.",
+"confuse": "",
+"relations": "Heart and mediastinum medially.",
+"rt": "Organ at risk in thoracic radiotherapy (dose limits such as V20 and mean lung dose).",
+"pet": "Normal lung is almost cold (SUV about 0.3). Any focal uptake is worth looking at, but infection, inflammation and radiation pneumonitis are hot too."
+},
+"tumour_2": {
+"what": "A second focus of FDG uptake near the right hilum, from the dataset lesion outline.",
+"identify": "Hot on PET, beside the right main bronchus and superior vena cava. Check the CT for a soft tissue nodule or node there.",
+"confuse": "Physiological uptake in the heart or blood vessels, and inflammatory hilar nodes (common in smokers, sarcoidosis, infection), which are often symmetrical on both sides.",
+"relations": "Right main bronchus, superior vena cava, right pulmonary artery.",
+"rt": "PET-positive nodes are usually included in the target volume for lung cancer radiotherapy; equivocal nodes may need EBUS sampling first.",
+"pet": "A second, smaller focus near the right hilum and superior vena cava (SUVmax about 17). On a real staging scan, a hot focus at a nodal station like this would be reported as suspicious for nodal spread and could change the stage and the radiotherapy volume. Always check what it sits on in the CT window."
+},
+"collecting": {
+"what": "Urine containing excreted FDG in the renal pelvis.",
+"identify": "Very bright on PET, in the centre of the kidney, matching fluid density on CT.",
+"confuse": "A para-aortic node: urine in the ureter follows a tube that you can trace to the kidney or bladder.",
+"relations": "Renal hilum; continues as the ureter on psoas.",
+"rt": "Do not mistake ureteric activity for a node when drawing a para-aortic or pelvic nodal volume.",
+"pet": "Normal. FDG is filtered by the kidneys but not reabsorbed, so urine in the renal pelvis and ureters is very hot (up to SUV 12 to 13 here). A blob of urine in a ureter can mimic a para-aortic or pelvic node: scroll up and down and follow it as a tube into the kidney or bladder."
+},
+"thecal_sac": {
+"what": "The CSF-filled dural sac around the cord and nerve roots.",
+"mri": "Bright on T2 and STIR, dark on T1. Narrowing or loss of the bright CSF around the cord is how you see compression.",
+"relations": "Vertebral bodies and discs in front; laminae and ligamentum flavum behind. Ends at about S2.",
+"rt": "The canal is the organ at risk region for spinal SBRT; for palliative spine fields, the field length is set by the vertebral levels involved."
+},
+"conus": {
+"what": "The tapered lower end of the spinal cord.",
+"identify": "Where the cord narrows to a point, usually at L1 to L2 in adults (here at about the top of L2).",
+"mri": "On sagittal T2 the grey cord tapers inside the bright CSF; below it you see thin nerve roots.",
+"relations": "Cauda equina below; T12 and L1 vertebral bodies in front.",
+"rt": "Compression at or above the conus causes cord signs; below it, cauda equina syndrome (saddle numbness, bladder and bowel dysfunction)."
+},
+"cauda_equina": {
+"what": "The bundle of lumbar and sacral nerve roots below the conus.",
+"identify": "Thin dark threads in the bright CSF below L1 to L2. Lying supine, they often settle towards the back of the sac.",
+"mri": "Dark strands within bright CSF on T2.",
+"rt": "Cauda equina compression is treated like cord compression: urgent MRI, steroids, surgical opinion and radiotherapy."
+},
+"disc": {
+"what": "An intervertebral disc: a fibrous ring (annulus) around a gel centre (nucleus pulposus).",
+"identify": "Between two vertebral bodies. Healthy discs have a bright centre on T2; degenerate discs lose water and go dark.",
+"mri": "T2 bright nucleus when healthy; flat and dark when degenerate. Tumour usually spares the disc, while infection (discitis) crosses it.",
+"rt": "Discs are named by the vertebrae above and below (for example L4/5). Use them to count levels and to set the top and bottom of a palliative spine field."
+},
+"vertebrae_C2": {
+"what": "The axis, second cervical vertebra, with the dens (odontoid peg) projecting up.",
+"identify": "The tall vertebra with the peg pointing up into the ring of C1. Start counting here.",
+"rt": "The most reliable landmark for counting levels on a whole-spine MRI."
+},
+"vertebrae_C1": {
+"what": "The atlas, a ring of bone with no body, holding the skull.",
+"identify": "Small ring at the top of the cervical spine, around the dens of C2."
+},
+"les_T11": {
+"what": "A sclerotic (blastic, dense) bone metastasis in the T11 vertebral body. Outline drawn by us from the CT density, not by a radiologist.",
+"identify": "Bright, dense patch inside the vertebral body on the bone window, much denser than normal trabecular bone (often 600 to 1000+ HU). Cortex and shape preserved.",
+"confuse": "A bone island (small, round, very dense, with brush-like edges, usually stable) and degenerative sclerosis next to end-plates or facet joints.",
+"relations": "Lies in the body; check the posterior wall, pedicles and canal.",
+"rt": "Sclerotic metastases (typically prostate, often breast) rarely cause collapse. A painful deposit is usually treated with 8 Gy in a single fraction. They can be FDG-cold, so they may be missed on FDG PET."
+},
+"les_L3": {
+"what": "A mixed lytic and sclerotic metastasis replacing much of the L3 vertebral body. Outline drawn by us from the CT density, not by a radiologist.",
+"identify": "Mottled body: dark holes where trabeculae are destroyed (lytic) mixed with dense patches (sclerotic). Compare with the normal, even L2 and L4.",
+"confuse": "Haemangioma (coarse vertical striations, \"polka dot\" on axial) and Schmorl nodes or degenerative change at the end-plates.",
+"relations": "Psoas on each side, aorta and IVC in front, cauda equina behind. Kidneys sit above and lateral at L1 to L2.",
+"rt": "A typical palliative field covers L2 to L4 (one vertebra above and below), wide enough to include the body, pedicles and any paravertebral soft tissue. Check for posterior wall and pedicle involvement (risk to the canal and stability, SINS)."
+},
+"nodes_para_aortic": {
+"what": "The para-aortic (and paracaval) lymph node region around the aorta and IVC.",
+"identify": "Fat around the aorta and IVC, in front of and beside the lumbar vertebrae, between the psoas muscles.",
+"confuse": "Duodenum and small bowel loops (follow them; give oral contrast), the left renal vein crossing in front of the aorta, and the crura of the diaphragm higher up.",
+"relations": "Upper limit usually the renal vessels (about L1 to L2), lower limit the aortic bifurcation (about L4). Psoas laterally, vertebral bodies behind.",
+"rt": "Included in an extended field when the pelvic or common iliac nodes are involved in cervical or endometrial cancer. Kidneys, bowel and duodenum are the main organs at risk."
+},
+"nodes_common_iliac": {
+"what": "The common iliac lymph node region.",
+"identify": "Fat around the common iliac artery and vein, from the aortic bifurcation (about L4) to the iliac bifurcation in front of the sacroiliac joint.",
+"confuse": "Small bowel loops and the ureter, which crosses the iliac vessels at the pelvic brim.",
+"relations": "Psoas laterally, L5 and the sacral promontory behind. The left common iliac vein lies behind the right common iliac artery.",
+"rt": "Upper part of the pelvic nodal CTV in cervical cancer: usually the vessels plus a 7 mm margin, trimmed off bone, muscle and bowel. Many guidelines start the pelvic CTV at the aortic bifurcation or L4/5."
+},
+"nodes_external_iliac": {
+"what": "The external iliac lymph node region.",
+"identify": "Along the external iliac artery and vein on the pelvic brim, beside psoas, down to the groin.",
+"confuse": "Bowel loops and the round ligament; the deep circumflex iliac vein marks the lower end.",
+"relations": "Psoas laterally, bladder and uterus medially. Ends where the vessels leave the pelvis under the inguinal ligament (about the top of the femoral heads).",
+"rt": "Vessels plus 7 mm, with extra margin anterolaterally along psoas where nodes lie. Lower border at the top of the femoral heads (where the vessels become femoral). Contour the artery and vein together."
+},
+"nodes_internal_iliac": {
+"what": "The internal iliac lymph node region.",
+"identify": "Around the internal iliac artery and vein and their branches, running back and down towards the greater sciatic notch.",
+"confuse": "Ureter (lies just in front of the internal iliac vessels), piriformis behind, and bowel.",
+"relations": "Pelvic sidewall laterally, sacrum and piriformis behind; medially the uterus, cervix and rectum.",
+"rt": "Vessels plus 7 mm to the pelvic sidewall. These nodes drain the cervix and upper vagina, so they are always included in the cervical cancer CTV."
+},
+"nodes_obturator": {
+"what": "The obturator lymph node region.",
+"identify": "A strip of fat along the inner pelvic sidewall, on the obturator internus, between the external iliac vessels (in front) and the internal iliac vessels (behind), down to the obturator canal.",
+"confuse": "The obturator nerve and vessels running through it, and bladder or bowel medially.",
+"relations": "Obturator internus laterally, bladder medially; ends at the obturator canal at the top of the obturator foramen.",
+"rt": "Often the first nodes involved by cervical cancer. Contoured as a strip about 18 mm wide along the pelvic sidewall, joining the external and internal iliac volumes, down to the top of the obturator foramen."
+},
+"nodes_presacral": {
+"what": "The presacral lymph node region.",
+"identify": "A thin band of fat directly in front of the upper sacrum (S1 to S3), between the sacral foramina.",
+"confuse": "Rectum and mesorectum in front, the median sacral vessels, and the sacral nerve roots at the foramina.",
+"relations": "Sacrum behind, rectum and sigmoid in front, internal iliac regions on each side.",
+"rt": "Usually a 1 cm strip in front of S1 to S2 (to S3 in some guidelines), included when the cervical tumour extends into the uterosacral ligaments or posteriorly, and always in rectal cancer."
+},
+"body": {
+"what": "The vertebral body: the weight-bearing cylinder at the front of the vertebra.",
+"identify": "Largest, most anterior part, made of spongy (trabecular) bone inside a thin cortex, with a disc above and below. Cervical bodies are small and wider than deep; lumbar bodies are large and kidney-shaped.",
+"confuse": "The disc (soft tissue density between bodies) and, in the neck, the uncinate processes on the upper lateral edges of C3 to C7.",
+"relations": "Prevertebral muscles and the oesophagus (neck) or aorta, IVC and psoas (lumbar) in front; the spinal canal behind.",
+"rt": "Most bone metastases start in the body. For palliative spine fields the vertebral body is what you count and cover; for SBRT it is the core of the target."
+},
+"pedicle": {
+"what": "The pedicle: the short pillar joining the body to the posterior arch, one on each side.",
+"identify": "On axial slices, the bony bars running back from the posterolateral body on either side of the canal. On coronal images they look like a pair of \"eyes\" on each vertebra.",
+"confuse": "Transverse process (runs laterally, not backwards) and the articular processes (behind the pedicle).",
+"relations": "Forms the side wall of the canal. The nerve root exits just below the pedicle of the same-numbered vertebra in the lumbar spine.",
+"rt": "Pedicle destruction (\"winking owl\" on X-ray) is an early sign of metastasis and counts as posterolateral involvement in the SINS score."
+},
+"lamina": {
+"what": "The lamina: the flat plate of bone forming the roof of the canal, one on each side.",
+"identify": "Behind the canal, running from the articular processes to the midline where the two laminae meet at the base of the spinous process.",
+"confuse": "Spinous process (midline, projecting back) and articular processes (lateral).",
+"relations": "Ligamentum flavum attaches to its inner surface; posterior epidural space lies in front.",
+"rt": "Laminectomy (removing the lamina) decompresses the cord in MSCC surgery."
+},
+"spinous": {
+"what": "The spinous process: the midline projection pointing backwards (and downwards in the thoracic spine).",
+"identify": "Midline bone behind the laminae, felt under the skin. C2 and C7 have the largest cervical spinous processes; C3 to C6 are short and bifid (forked).",
+"confuse": "The laminae on either side, and the overlapping spinous process of the vertebra above in the thoracic spine.",
+"relations": "Interspinous and supraspinous ligaments join them; the deep back muscles sit either side.",
+"rt": "C7 (vertebra prominens) is the classic surface landmark for clinical mark-up; lumbar spinous processes help set up palliative fields."
+},
+"spinous_C7": {
+"what": "The spinous process of C7, the vertebra prominens.",
+"identify": "The long, non-bifid spinous process at the base of the neck; the most prominent one you can feel (with T1 just below it).",
+"rt": "Surface landmark for counting levels clinically and for neck field set-up."
+},
+"spinous_C2": {
+"what": "The spinous process of C2, the largest in the upper neck.",
+"identify": "Large, bifid spinous process just below the occiput; the first big one you meet scrolling down.",
+"rt": "Useful landmark for counting cervical levels."
+},
+"transverse": {
+"what": "The transverse process: the lateral projection on each side.",
+"identify": "Projects sideways from the pedicle-lamina junction. In the neck each one has a hole (transverse foramen) and ends in anterior and posterior tubercles; in the lumbar spine they are long, flat and horizontal. Thoracic transverse processes meet the ribs.",
+"confuse": "Ribs (thoracic) and the articular processes.",
+"relations": "Neck: the scalene muscles attach and the nerve roots run in the gutter on top. Lumbar: psoas in front, quadratus lumborum laterally, erector spinae behind.",
+"rt": "The field width for palliative spine radiotherapy is usually set to include the transverse processes or the pedicles with a margin."
+},
+"articular": {
+"what": "The articular processes: the superior and inferior processes on each side that form the facet (zygapophyseal) joints.",
+"identify": "Behind the pedicles, lateral to the lamina. In the neck they fuse into a solid column on each side, the articular pillar (lateral mass), seen as a stack of rhomboid blocks on sagittal views.",
+"confuse": "Pedicle (in front) and lamina (medial and behind).",
+"relations": "The superior articular process of the vertebra below meets the inferior articular process of the vertebra above at the facet joint. The pars interarticularis is the bridge between them in the lumbar spine.",
+"rt": "Involvement of the facets or pedicles (posterolateral elements) adds to the SINS instability score."
+},
+"dens": {
+"what": "The dens (odontoid peg) of C2.",
+"identify": "A peg of bone projecting up from C2 into the ring of C1, sitting just behind the anterior arch of C1. Best seen on coronal and sagittal views.",
+"confuse": "The anterior arch of C1 (in front of it) and the lateral masses of C1 (either side).",
+"relations": "Held against the anterior arch of C1 by the transverse ligament; the cord and brainstem lie directly behind.",
+"rt": "C1 and C2 lie in head and neck and brain fields; the spinal cord and brainstem behind the dens are key organs at risk."
+},
+"anteriorarch": {
+"what": "The anterior arch of C1 (atlas).",
+"identify": "A thin curved bar of bone at the front of the C1 ring, directly in front of the dens.",
+"relations": "Longus colli attaches to its tubercle; the dens articulates with its back surface."
+},
+"posteriorarch": {
+"what": "The posterior arch of C1 (atlas).",
+"identify": "The curved bar at the back of the C1 ring; C1 has no spinous process, only a small posterior tubercle.",
+"relations": "The vertebral artery runs in a groove on its upper surface before entering the skull."
+},
+"lateralmass": {
+"what": "The lateral masses of C1 (atlas).",
+"identify": "The two thick blocks either side of the C1 ring. They carry the skull (above) and sit on C2 (below).",
+"relations": "Above: the occipital condyles (atlanto-occipital joints, nodding). Below: the atlanto-axial joints (rotation). The transverse ligament runs between them behind the dens."
+},
+"tforamen": {
+"what": "The transverse foramen: a hole in the transverse process of C1 to C6.",
+"identify": "A small round hole in each cervical transverse process, lateral to the body. Usually absent or small at C7.",
+"confuse": "Marrow inside the bone; on contrast CT the vertebral artery fills it.",
+"relations": "The vertebral artery runs up through the foramina of C6 to C1, with the vertebral veins, then enters the skull through the foramen magnum.",
+"rt": "The vertebral artery sits close to the cervical spine in head and neck and spine SBRT plans."
+},
+"facet": {
+"what": "The facet (zygapophyseal) joints: synovial joints between the articular processes of adjacent vertebrae.",
+"identify": "A thin dark joint line between the articular processes, behind the neural foramen. In the neck the joints slope at about 45 degrees (like roof tiles, best seen on sagittal); in the lumbar spine they face more sagittally (seen as a \"( )\" on axial slices).",
+"confuse": "The neural foramen (in front of the facet joint) and the gap between laminae.",
+"relations": "The facet joint forms the back wall of the neural foramen. Arthritis here narrows the foramen and the lateral recess.",
+"rt": "Facet involvement by tumour adds to spinal instability (SINS). Facet arthropathy is a common cause of back pain that should not be mistaken for metastasis."
+},
+"foramen": {
+"what": "The intervertebral (neural) foramen: the opening on each side between adjacent pedicles where the spinal nerve leaves the canal.",
+"identify": "The gap below one pedicle and above the next, filled with fat and the nerve root, best seen on sagittal images lateral to the canal (\"keyhole\" or inverted teardrop shape).",
+"confuse": "The facet joint (behind it) and the transverse foramen (neck, further lateral and anterior).",
+"relations": "Front: vertebral body and disc. Back: facet joint. Roof and floor: pedicles. Neck: the C5 root exits above C5 (between C4 and C5), C8 between C7 and T1. Lumbar: the L4 root exits below the L4 pedicle (L4/5 foramen).",
+"rt": "Tumour extending into the foramen causes radicular pain and is included in the target; it also matters for SBRT contours."
+},
+"canal": {
+"what": "The spinal (vertebral) canal: the tunnel formed by the body, pedicles and laminae.",
+"identify": "The ring-shaped space behind the vertebral body, containing the thecal sac, epidural fat and veins.",
+"relations": "Contains the cord (to about L1/2) or the cauda equina below.",
+"rt": "The canal (or cord) is the critical organ at risk in every spine treatment; in SBRT it is contoured on MRI fused to the planning CT."
+},
+"prevertebral": {
+"what": "The prevertebral muscles (longus colli and longus capitis).",
+"identify": "Flat muscles lying directly on the front of the cervical vertebral bodies, behind the pharynx and oesophagus.",
+"relations": "Pharynx and oesophagus in front; vertebral bodies behind.",
+"rt": "Prevertebral soft tissue thickening can signal spread of disease or infection; the prevertebral space is a route of tumour spread in head and neck cancer."
+},
+"sternocleidomastoid": {
+"what": "Sternocleidomastoid.",
+"identify": "The large strap muscle running obliquely from the mastoid to the sternum and clavicle, on the side of the neck.",
+"relations": "Carotid sheath (carotid artery and internal jugular vein) lies deep to it.",
+"rt": "Key landmark for the cervical nodal levels: level II to IV nodes lie deep to it along the jugular vein."
+},
+"anterior_scalene": {
+"what": "Anterior scalene.",
+"identify": "Runs from the cervical transverse processes down to the first rib, in front of the brachial plexus.",
+"relations": "The brachial plexus and subclavian artery pass between the anterior and middle scalenes; the phrenic nerve lies on its front surface.",
+"rt": "Landmark for the brachial plexus organ at risk in head and neck, lung apex and breast (supraclavicular) radiotherapy."
+},
+"middle_scalene": {
+"what": "Middle scalene.",
+"identify": "Behind the anterior scalene, from the cervical transverse processes to the first rib.",
+"relations": "Brachial plexus lies between it and the anterior scalene."
+},
+"posterior_scalene": {
+"what": "Posterior scalene.",
+"identify": "Behind the middle scalene, attaching to the second rib."
+},
+"levator_scapulae": {
+"what": "Levator scapulae.",
+"identify": "Runs from the upper cervical transverse processes to the upper corner of the scapula, at the back of the neck.",
+"rt": "Forms part of the floor of the posterior triangle (level V nodes)."
+},
+"trapezius": {
+"what": "Trapezius.",
+"identify": "The large flat muscle covering the back of the neck and shoulders.",
+"rt": "Its anterior border is the back edge of level V (posterior triangle) nodes."
+},
+"erector_spinae": {
+"what": "Erector spinae (iliocostalis, longissimus and spinalis).",
+"identify": "The large muscle column lateral to multifidus, behind the transverse processes.",
+"relations": "Multifidus medially, quadratus lumborum in front and lateral."
+},
+"transversospinalis": {
+"what": "Transversospinalis, mainly multifidus in the lumbar spine.",
+"identify": "The deepest back muscle, filling the gutter between the spinous process and the facet joints.",
+"relations": "Lies directly on the laminae; erector spinae lateral to it."
+},
+"psoas_major": {
+"what": "Psoas major.",
+"identify": "Arises from the sides of the lumbar bodies and transverse processes and runs down along the pelvic brim to the femur.",
+"relations": "Lumbar plexus forms within it; the ureter and iliac vessels run on its front surface.",
+"rt": "Lateral landmark for para-aortic and pelvic nodal volumes."
+},
+"quadratus_lumborum": {
+"what": "Quadratus lumborum.",
+"identify": "Flat muscle between the 12th rib and the iliac crest, lateral to the transverse processes.",
+"relations": "Kidney lies in front of its upper part."
+},
+"hyoid": {
+"what": "The hyoid bone.",
+"identify": "U-shaped bone at about C3, above the thyroid cartilage.",
+"rt": "Surface and imaging landmark between nodal levels II and III."
+},
+"thyroid_cartilage": {
+"what": "The thyroid cartilage.",
+"identify": "Shield-shaped cartilage at about C4 to C5 forming the front of the larynx.",
+"rt": "Landmark for the larynx organ at risk."
+},
+"cricoid_cartilage": {
+"what": "The cricoid cartilage.",
+"identify": "Complete ring of cartilage at about C6, below the thyroid cartilage.",
+"rt": "Lower border of level III nodes; level IV below it."
+},
+"internal_jugular_vein": {
+"what": "The internal jugular vein.",
+"identify": "Large vein lateral to the carotid artery in the carotid sheath, deep to sternocleidomastoid.",
+"rt": "The main landmark for the jugular nodal chain (levels II, III, IV) in head and neck contouring."
+},
+"internal_carotid_artery": {
+"what": "The internal carotid artery.",
+"identify": "Continues up from the common carotid bifurcation (about C3 to C4) to the skull base, medial to the internal jugular vein."
+},
+"common_carotid_artery": {
+"what": "The common carotid artery.",
+"identify": "Runs up the neck medial to the internal jugular vein, dividing at about C3 to C4.",
+"rt": "Carotid dose matters for long-term stroke risk after neck radiotherapy."
+},
+"skull": {
+"what": "The skull; here the occipital bone at the skull base.",
+"identify": "Bone above C1 around the foramen magnum.",
+"relations": "The occipital condyles sit on the lateral masses of C1."
+},
+"rootlets": {
+"what": "Nerve rootlets: fine filaments leaving the cord, which join to form the dorsal (sensory) and ventral (motor) roots of each spinal nerve.",
+"identify": "Thin dark lines crossing the bright CSF from the side of the cord towards the foramina, best seen on thin T2 images.",
+"mri": "Dark threads in bright CSF on T2. Each colour here is one spinal cord segment.",
+"relations": "Cord segments sit higher than the vertebrae of the same number: in the neck about one level higher, so the C5 rootlets leave the cord at about the C3/4 to C4 level, then run down and out to exit at the C4/5 foramen.",
+"rt": "Explains why the neurological level of a cord lesion can differ from the vertebral level on the scan. The brachial plexus (C5 to T1) begins here: an organ at risk in neck, apex of lung and supraclavicular treatments."
+},
+"csf": {
+"what": "Cerebrospinal fluid in the subarachnoid space around the cord.",
+"identify": "Bright on T2, dark on T1. Surrounds the cord on all sides; it is wider in front and behind than at the sides.",
+"mri": "A full rim of bright CSF around the cord at every level means no compression.",
+"relations": "Bounded by the dura (thecal sac); the rootlets cross it.",
+"rt": "Loss of the CSF rim around the cord on T2 is how cord compression is graded (Bilsky)."
+},
+"larynx_air": {
+"what": "The air column inside the larynx, from the laryngeal inlet down to the cricoid.",
+"identify": "Black (air) channel in the midline of the neck, framed by the thyroid cartilage in front and the arytenoids behind; it continues below as the trachea.",
+"confuse": "The pharynx sits behind and above it and also contains air; the larynx is the part enclosed by cartilage.",
+"relations": "Thyroid cartilage anterolaterally, hypopharynx and piriform fossae behind and to the sides, C4 to C6 behind.",
+"rt": "The larynx is an organ at risk in head and neck and some spinal radiotherapy; dose relates to voice change and laryngeal oedema."
+},
+"pharyngeal_constrictors": {
+"what": "The superior, middle and inferior constrictor muscles that form the back wall of the pharynx.",
+"identify": "A thin muscular sheet just in front of the prevertebral muscles, curving around the pharyngeal airway.",
+"confuse": "Easily merged with the prevertebral muscles behind; a thin fat plane (retropharyngeal space) separates them.",
+"relations": "Prevertebral muscles and cervical vertebral bodies behind, pharyngeal airway in front.",
+"rt": "Constrictor dose predicts swallowing problems after neck irradiation, so they are contoured as organs at risk."
+},
+"platysma": {
+"what": "The thin superficial sheet of muscle under the skin of the front and side of the neck.",
+"identify": "A very thin line of muscle just deep to the skin and subcutaneous fat, over the sternocleidomastoid.",
+"confuse": "Can be mistaken for skin thickening; it sits just beneath the subcutaneous fat.",
+"relations": "Skin and fat superficial to it, sternocleidomastoid and external jugular vein deep to it.",
+"rt": "Marks the superficial boundary of the neck; neck node levels lie deep to it."
+},
+"sternothyroid": {
+"what": "A thin strap muscle running from the back of the manubrium up to the thyroid cartilage.",
+"identify": "Flat strap muscle lying directly on the front of the thyroid gland, deep to sternohyoid.",
+"confuse": "The strap muscles are hard to separate from each other on CT; look at where each one attaches.",
+"relations": "Thyroid gland and trachea deep to it, sternohyoid and skin in front.",
+"rt": "The strap muscles form the anterior border of the central (level VI) neck compartment."
+},
+"thyrohyoid": {
+"what": "A short strap muscle from the thyroid cartilage up to the hyoid bone.",
+"identify": "Small flat muscle on the side of the thyroid cartilage, continuing the line of sternothyroid upwards.",
+"confuse": "Lies close to sternohyoid; thyrohyoid stops at the thyroid cartilage below.",
+"relations": "Thyroid cartilage and thyrohyoid membrane deep to it, hyoid above.",
+"rt": "A useful landmark around the larynx when finding the level of the hyoid and thyroid cartilage."
+},
+"styloid": {
+"what": "A thin spike of bone projecting down and forward from the temporal bone.",
+"identify": "A slender bony pin just in front of and inside the mastoid, pointing towards the hyoid.",
+"confuse": "May look like a calcified vessel; it is attached to the skull base.",
+"relations": "Internal carotid artery and internal jugular vein lie just medial to it.",
+"rt": "Marks the boundary between pre-styloid and post-styloid parapharyngeal space, used in head and neck target definition."
+},
+"lesion": {
+"what": "An area of abnormal marrow signal in the L1 vertebral body (a teaching example of a marrow lesion).",
+"identify": "Dark on T1 where normal marrow is bright (fatty), bright on STIR; it may enhance after contrast.",
+"confuse": "Degenerative (Modic) change sits next to the endplates and disc; a haemangioma is bright on both T1 and T2.",
+"relations": "Within the L1 body, just below the conus medullaris and near the T12/L1 level.",
+"rt": "Marrow replacement on T1 is how bone metastases are found on MRI; the whole involved vertebra is usually included in a palliative field.",
+"mri": "T1 is the key sequence: the lesion replaces bright fatty marrow, so it shows as dark."
+}
+}

@@ -1,0 +1,65 @@
+[
+{
+"id": "gyn",
+"title": "Female pelvis",
+"sub": "Gynae \u00b7 portal venous CT",
+"credit": "Scan: CPTAC-LUAD collection, woman in her 30s having a staging CT, with normal-appearing pelvic anatomy; contrast CT chest, abdomen and pelvis, portal venous phase, 1 mm slices (The Cancer Imaging Archive / NCI Imaging Data Commons, CC BY 4.0).",
+"outlines": "Outlines were made automatically with TotalSegmentator and have not yet been checked by a consultant. The uterus and cervix outline is a rough draft, and the split between the common and external iliac vessels is estimated. The nodal regions are drawn by geometry as a teaching guide: about 7 mm of fat around the vessels, a strip along the pelvic side wall for the obturator nodes and about 1 cm in front of the sacrum for the presacral nodes."
+},
+{
+"id": "pet",
+"title": "PET-CT",
+"sub": "FDG \u00b7 lung cancer",
+"credit": "Scans: FDG-PET-CT-Lesions (autoPET) collection, woman in her 60s with a right hilar lung cancer; whole-body FDG PET with contrast CT (The Cancer Imaging Archive / NCI Imaging Data Commons, CC BY 4.0).",
+"outlines": "The tumour outline comes from the dataset; organ outlines were made automatically with TotalSegmentator and have not been checked."
+},
+{
+"id": "liver",
+"title": "Liver in three phases",
+"sub": "Plain, arterial, portal venous",
+"credit": "Scans: HCC-TACE-Seg collection, adult with liver cancer, the same visit scanned before contrast, in the arterial phase and in the portal venous phase (The Cancer Imaging Archive / NCI Imaging Data Commons, CC BY 4.0). Slices are 2.5 mm thick, so side views are softer.",
+"outlines": ""
+},
+{
+"id": "cspine",
+"title": "Cervical spine",
+"sub": "CT \u00b7 bones, joints, muscles",
+"credit": "Scan: Spinal-Multiple-Myeloma-SEG collection, whole-body low-dose CT of a man in his 50s (patient Myel_006), cropped to the neck at about 1 mm (The Cancer Imaging Archive / NCI Imaging Data Commons, CC BY 4.0). No IV contrast, so vessels are not bright.",
+"outlines": "Vertebrae, muscles and vessels were outlined automatically (TotalSegmentator); the vertebral parts, facet joints and foramina were then split out by geometry. All are teaching approximations and have not been checked by a radiologist."
+},
+{
+"id": "lspine",
+"title": "Lumbosacral spine",
+"sub": "CT \u00b7 bones, joints, muscles",
+"credit": "Scan: Spinal-Multiple-Myeloma-SEG collection, whole-body low-dose CT of a man in his 50s (patient Myel_006), cropped to the lower back at about 1 mm (The Cancer Imaging Archive / NCI Imaging Data Commons, CC BY 4.0).",
+"outlines": "Vertebrae, muscles and organs were outlined automatically (TotalSegmentator); the vertebral parts, facet joints and foramina were then split out by geometry. All are teaching approximations and have not been checked by a radiologist."
+},
+{
+"id": "cmri",
+"title": "Cervical spine MRI",
+"sub": "T2 0.6 mm \u00b7 cord and rootlets",
+"credit": "Scan: Spinal Cord Head Positions dataset (OpenNeuro ds004507, B\u00e9dard and Cohen-Adad), healthy volunteer, 3D T2 at 0.6 mm isotropic, neutral neck position (CC0).",
+"outlines": "The spinal cord outline and the nerve rootlet labels were drawn manually by the dataset authors. Vertebrae and discs were outlined automatically (TotalSegmentator MRI) and the CSF by signal; these have not been checked by a radiologist."
+},
+{
+"id": "lmri",
+"title": "Lumbar spine MRI",
+"sub": "T2, T1, STIR, contrast, axials",
+"credit": "Scan: Cancer Moonshot Biobank lung cancer collection (CMB-LCA, patient MSB-01772), 3D T2 (VISTA) at 0.67 \u00d7 0.67 \u00d7 1 mm plus sagittal T1, STIR and fat-suppressed T1 after contrast and axial T2 and T1 from the same visit, all aligned onto one grid (The Cancer Imaging Archive / NCI Imaging Data Commons, CC BY 4.0).",
+"outlines": "Vertebrae, discs, thecal sac and muscles were outlined automatically (TotalSegmentator MRI). The cord, conus and cauda equina were split from the CSF by signal, with the conus placed at the top of L2 from the images. Not checked by a radiologist."
+},
+{
+"id": "cmri2",
+"title": "Cervical spine MRI: sequences",
+"sub": "T2, T1, STIR, axial T2, axial T2*",
+"credit": "Scan: Cancer Moonshot Biobank breast cancer collection (CMB-BRCA, patient MSB-02808), routine cervical spine MRI: sagittal T2, T1 and STIR (3 mm) and axial T2 and gradient-echo T2* (3 mm) from the same visit, aligned onto one grid (The Cancer Imaging Archive / NCI Imaging Data Commons, CC BY 4.0). Sagittal sequences are sharp in the sagittal view, axial sequences in the axial view.",
+"outlines": "Vertebrae, discs and canal outlined automatically (TotalSegmentator MRI); cord and CSF split by signal. Not checked by a radiologist."
+},
+{
+"id": "wspine",
+"title": "Whole spine",
+"sub": "MRI \u00b7 T2, T1 and STIR",
+"credit": "Scan: Cancer Moonshot Biobank breast cancer collection (CMB-BRCA, patient MSB-02808), sagittal T1, T2 and STIR of the cervical, thoracic and lumbar spine, joined into one whole-spine view (The Cancer Imaging Archive / NCI Imaging Data Commons, CC BY 4.0). Sagittal slices are about 3 to 4 mm apart, so only the sagittal view is shown.",
+"outlines": "Vertebrae, discs and the spinal canal were outlined automatically (TotalSegmentator MRI); the cord and conus were split from the canal by signal and by level. They have not been checked by a radiologist."
+}
+]

@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About</title><meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css"></head><body>
+<script src="site.js"></script><script>guard()</script>
+<main class="wrap prose">
+  <div class="hero"><p class="eyebrow">About</p><h1>What this is</h1><p class="lead">A free, interactive resource for learning radiological anatomy on the kind of images used in radiotherapy planning: CT first, with MRI and PET where they help.</p></div>
+  <h2>Who it is for</h2><p>Clinical oncology trainees preparing for contouring and the FRCR, and anyone who wants to get better at recognising anatomy on scans: junior doctors, therapeutic radiographers, dosimetrists and physicists.</p>
+  <h2>How to use it</h2><ul>
+    <li><b>Learn:</b> short guided lessons with arrows and labels drawn on the scan, and small tasks to try.</li>
+    <li><b>Explore:</b> scroll through each scan in any plane, switch windows and sequences, and tap any structure to see how to recognise it, what it is next to and why it matters for radiotherapy.</li>
+    <li><b>Quiz:</b> name it, find it, MCQs and a timed spotter exam.</li>
+    <li><b>Contour practice:</b> draw on the scan; your drawings are kept in this browser only.</li></ul>
+  <h2>Important</h2><p>This is a teaching tool, not a clinical one. Most outlines were made automatically and then adjusted for teaching; they are approximations and have not all been checked by a radiologist. When you contour for a patient, follow your department's protocols and the published consensus atlases.</p>
+  <h2>Scans and credits</h2><p>All scans are open-licence research data with no patient-identifiable information.</p><div id="credits"></div>
+  <h2>Progress and privacy</h2><p>Your progress and contours are stored only in your own browser. Nothing you do here is sent anywhere.</p>
+</main>
+<script>
+mountTop('About'); document.body.insertAdjacentHTML('beforeend', footer());
+fetch('cases.json').then((r) => r.json()).then((cs) => { document.getElementById('credits').innerHTML = cs.map((c) => '<div class="box" style="margin:10px 0"><b>' + esc(c.title) + '</b><p style="margin:6px 0 0;font-size:14px">' + esc(c.credit) + '</p>' + (c.outlines ? '<p style="margin:6px 0 0;font-size:14px;color:var(--mut)">' + esc(c.outlines) + '</p>' : '') + '</div>').join('') + '<p style="font-size:14px">Segmentation software: TotalSegmentator (Wasserthal et al., Apache 2.0). Data via the NCI Imaging Data Commons, The Cancer Imaging Archive and OpenNeuro.</p>'; });
+</script></body></html>

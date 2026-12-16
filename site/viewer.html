@@ -1,0 +1,1450 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Scans</title><meta name="robots" content="noindex,nofollow">
+<meta name="claude:search" content="An interactive CT anatomy viewer for clinical oncology and radiotherapy trainees. Scroll through a contrast-enhanced female chest, abdomen and pelvis CT in axial, coronal and sagittal views, tap a bone, vessel, muscle or organ to see how to recognise it on CT and why it matters in radiotherapy, follow guided gynae lessons and test yourself. Similar to a radiology anatomy atlas.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a teaching tool used at a desk or on a phone
+   IDEA a radiology reading-room workstation: black image, quiet side panel, one warm amber highlight
+   PICTURE the live CT slice, large, the chosen structure lit, with a small body figure showing the slice level
+   COLOUR near-black ground, soft white ink, amber highlight, quiet category tints
+   TYPE Inter Tight throughout
+   LAYOUT laptop: viewer left, panel right (locator, info, list); phone: title, viewer, controls, panel */
+:root{color-scheme:dark;--bg:#0c0d10;--panel:#15171c;--line:#262a32;--ink:#eef0f3;--mut:#9aa1ad;--amber:#ffb703;--ok:#34d399;--bad:#f87171}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{background:var(--bg);color:var(--ink)}
+body{font:15px/1.5 'Inter Tight',system-ui,sans-serif;margin:0}
+.wrap{padding-block:18px 28px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px));max-width:1440px;margin:0 auto}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin-bottom:12px}
+h1{margin:0;font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.05}
+h1 span{color:var(--mut);font-weight:600}
+.sub{color:var(--mut);font-size:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}
+.view{background:#000;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+@media(min-width:961px){.view{position:sticky;top:62px}}
+.view{scroll-margin-top:58px}
+.view{display:flex;flex-direction:column}.bar{order:-1}.stage{order:0}.nav{order:1}.quizbox{order:2}
+.nav{border-bottom:1px solid var(--line)}.bar{border-top:0}
+.legend{position:absolute;left:12px;bottom:30px;display:flex;flex-wrap:wrap;gap:4px 10px;max-width:calc(100% - 24px);background:rgba(12,13,16,.84);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:12.5px;color:var(--mut);pointer-events:none}
+.legend span{display:flex;align-items:center;gap:5px}.legend i{width:14px;height:3px;border-radius:2px}
+.nav{display:flex;align-items:center;gap:8px;padding:10px 12px;border-top:1px solid var(--line);background:var(--panel);color:var(--mut);font-size:13px;font-variant-numeric:tabular-nums}
+.nav .btn{min-width:38px;justify-content:center;font-size:16px;padding:6px 8px}
+.nav output{min-width:84px;text-align:right;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.chips button{all:unset;cursor:pointer;display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:13px;color:var(--mut);box-sizing:border-box;min-height:30px}
+.chips button i{width:8px;height:8px;border-radius:50%}
+.chips button[aria-pressed=true]{background:#2a2f39;color:var(--ink);border-color:#3a404c}
+.chips button:focus-visible,.step button:focus-visible{outline:2px solid var(--amber)}
+.step{display:flex;gap:6px;margin-top:10px}
+.step button{all:unset;cursor:pointer;flex:1;text-align:center;border:1px solid var(--line);border-radius:9px;padding:7px 8px;font-size:13.5px;font-weight:600;box-sizing:border-box}
+.step button:hover{background:#1d2027}
+.keys{color:var(--mut);font-size:12.5px;margin:6px 2px 0}.keys kbd{font:inherit;border:1px solid var(--line);border-radius:5px;padding:0 5px;color:var(--ink)}
+.stage{position:relative;height:clamp(380px,70vh,800px)}
+#cv{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:15px;background:#000}
+.tag{position:absolute;left:12px;top:12px;max-width:calc(100% - 190px);background:rgba(12,13,16,.84);border:1px solid var(--line);border-radius:12px;padding:8px 12px;pointer-events:none}
+.tag b{display:block;font-size:18px;color:var(--sc,var(--amber));font-weight:800;line-height:1.2}
+.tag small{color:var(--mut);font-size:13px}
+.tag.tr small{color:#fff;font-weight:800;font-size:15px;margin-top:2px;display:block}
+.hu{position:absolute;right:12px;top:12px;z-index:2;min-width:9.5em;text-align:right;white-space:nowrap;background:rgba(12,13,16,.84);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums;pointer-events:none}
+.hu b{color:var(--ink)}
+.quizbox{background:var(--panel);border-top:1px solid var(--line);padding:12px}
+.quizbox p{margin:0 0 8px;font-weight:700}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.opts.one{grid-template-columns:minmax(0,1fr)}.opts.one button{text-align:left}#qexp{margin:8px 0 0;font-size:14px;line-height:1.5;background:#1d1a10;border-radius:8px;padding:8px 10px}.res{display:flex;gap:8px;align-items:baseline;font-size:14px;padding:4px 2px;border-bottom:1px solid var(--line)}.res b{color:var(--ok)}.res i{color:var(--bad);font-style:normal}
+.opts button{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:14px;box-sizing:border-box;text-align:center}
+.opts button.right{border-color:var(--ok);color:var(--ok)}
+.opts button.wrong{border-color:var(--bad);color:var(--bad)}
+.qrow{display:flex;justify-content:space-between;align-items:center;margin-top:8px;color:var(--mut);font-size:13px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-top:1px solid var(--line);background:var(--panel)}
+.seg{display:flex;flex-wrap:wrap;background:#0f1115;border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button,.btn{all:unset;cursor:pointer;padding:6px 11px;border-radius:8px;font-weight:600;font-size:13.5px;color:var(--mut);box-sizing:border-box;min-height:34px;display:flex;align-items:center;white-space:nowrap}
+.seg button[aria-pressed=true]{background:#2a2f39;color:var(--ink)}
+.btn{border:1px solid var(--line);color:var(--ink)}
+.btn.on{background:#2a2410;border-color:#5a4610;color:var(--amber)}
+.btn:focus-visible,.seg button:focus-visible,.opts button:focus-visible{outline:2px solid var(--amber)}
+.slice{flex:1 1 160px;display:flex;align-items:center;gap:10px;color:var(--mut);font-size:13px}
+input[type=range]{flex:1;accent-color:var(--amber);min-height:34px}
+aside{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px}
+.loc{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;align-items:center}
+.loc svg{width:92px;height:150px;display:block}
+.lvl{display:block;font-size:18px;font-weight:800;color:var(--amber)}
+.loc small{display:block;color:var(--mut);font-size:12.5px;margin-top:6px}
+.info h2{margin:0 0 2px;font-size:20px;font-weight:800;letter-spacing:-.01em;color:var(--sc,var(--amber))}
+.info .k{color:var(--mut);font-size:13px;margin-bottom:6px}
+.info dl{margin:0;display:grid;gap:7px}
+.info dt{font-size:12.5px;font-weight:700;color:var(--mut)}
+.info dd{margin:0;font-size:14px;line-height:1.45}
+.info .tip{background:#1d1a10;border-radius:8px;padding:6px 8px}
+.links{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.links span{font-size:12.5px;border:1px dashed var(--line);border-radius:8px;padding:5px 8px;color:var(--mut)}
+#q{width:100%;background:#0f1115;border:1px solid var(--line);border-radius:10px;color:var(--ink);font:inherit;font-size:16px;padding:9px 12px}
+.list{overflow:auto;max-height:min(52vh,520px);display:flex;flex-direction:column;gap:2px;margin-top:8px}
+.list h3{margin:10px 4px 4px;font-size:12.5px;color:var(--mut);font-weight:700}
+.list button{all:unset;cursor:pointer;display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:8px;font-size:14px;box-sizing:border-box}
+.list button i{width:10px;height:10px;border-radius:3px;flex:none}
+.list button em{margin-left:auto;font-style:normal;font-size:11.5px;color:var(--mut)}
+.list button:hover{background:#1d2027}
+.list button[aria-current=true]{background:#2a2410;color:var(--amber);font-weight:600}
+.cases{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.cases button{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:12px;padding:7px 12px;box-sizing:border-box;background:var(--panel)}
+.cases button b{display:block;font-size:14px;font-weight:700}.cases button small{display:block;font-size:12px;color:var(--mut)}
+.cases button[aria-pressed=true]{border-color:#5a4610;background:#2a2410}.cases button[aria-pressed=true] b{color:var(--amber)}
+.cases button:focus-visible{outline:2px solid var(--amber)}.cases button:disabled{cursor:wait;opacity:.6}
+.note{color:var(--mut);font-size:13px;margin:14px 2px 0;max-width:980px}
+.modes{flex-basis:100%;display:flex;gap:6px;margin-top:8px}
+.modes button{all:unset;cursor:pointer;flex:0 1 150px;text-align:center;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:700;font-size:15px;box-sizing:border-box;background:var(--panel);color:var(--mut)}
+.modes button small{display:block;font-weight:500;font-size:12px}
+.modes button[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#1a1300}
+.modes button:focus-visible{outline:2px solid var(--ink)}
+.lesson h2{margin:6px 0 6px;font-size:19px;font-weight:800;letter-spacing:-.01em}
+.ltext{font-size:14.5px;line-height:1.55}.ltext b{color:var(--amber);font-weight:700}
+.lhead{display:flex;justify-content:space-between;align-items:center;color:var(--mut);font-size:13px}
+.linkbtn{all:unset;cursor:pointer;color:var(--mut);font-size:13px;padding:4px 0}.linkbtn:hover{color:var(--ink)}.linkbtn:focus-visible{outline:2px solid var(--amber)}
+.prog{height:4px;background:#262a32;border-radius:3px;margin-top:6px;overflow:hidden}.prog i{display:block;height:100%;background:var(--amber);width:0;transition:width .25s}
+.task{margin-top:10px;border:1px solid #5a4610;background:#1d1a10;border-radius:10px;padding:8px 10px;font-size:14px;display:grid;gap:3px}
+.task b{font-size:12px;color:var(--amber);text-transform:uppercase;letter-spacing:.04em}
+.task .ok{color:var(--ok);font-weight:600}.task .no{color:var(--bad);font-weight:600}
+.lgroup{margin:4px 2px 6px;font-size:12.5px;color:var(--mut);font-weight:700}
+.lcard{all:unset;cursor:pointer;display:block;border:1px solid var(--line);border-radius:12px;padding:9px 11px;margin-bottom:6px;box-sizing:border-box;width:100%}
+.lcard:hover{background:#1d2027}.lcard:focus-visible{outline:2px solid var(--amber)}
+.lcard b{display:block;font-size:15px}.lcard span{display:block;color:var(--mut);font-size:13px}.lcard em{font-style:normal;color:var(--amber);font-size:12px}
+.lcard.done b::after{content:' ✓';color:var(--ok)}
+.qtype{display:flex;gap:6px;margin-bottom:8px}
+@media(max-width:960px){.grid{grid-template-columns:minmax(0,1fr)}.stage{height:min(62vh,105vw,560px)}.list{max-height:46vh}}
+
+.stop{position:sticky;top:0;z-index:20;background:rgba(12,13,16,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.stopin{max-width:1440px;margin:0 auto;display:flex;align-items:center;gap:14px;height:52px;padding:0 max(4vw,16px)}
+.sbrand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);font-weight:800}.sbrand svg{width:24px;height:24px}
+@media(max-width:480px){.stop nav a{padding:6px 6px;font-size:13px}.stop nav a[href="about.html"]{display:none}}
+.stop nav{margin-left:auto;display:flex;gap:2px}.stop nav a{color:var(--mut);text-decoration:none;font-weight:600;font-size:13.5px;padding:6px 9px;border-radius:8px}.stop nav a:hover{color:var(--ink);background:#1b1e25}
+@media(max-width:600px){.sbrand span{display:none}}
+/* compact viewer header */
+header.vh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:10px}
+header.vh h1{font-size:clamp(19px,2.2vw,26px);flex:1 1 260px}
+header.vh h1 span{font-size:.62em}
+.scansel{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);font-weight:600}
+.scansel select{font:inherit;font-size:14px;font-weight:700;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:7px 30px 7px 10px;max-width:72vw;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#9aa1ad 50%),linear-gradient(135deg,#9aa1ad 50%,transparent 50%);background-position:calc(100% - 15px) 52%,calc(100% - 10px) 52%;background-size:5px 5px;background-repeat:no-repeat}
+.modes{flex-basis:auto;margin-top:0}
+.modes button{flex:0 0 auto;padding:7px 14px;font-size:14px}
+.helpbtn{all:unset;cursor:pointer;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--mut);font-weight:800}
+.helpbox{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:-2px 0 10px;font-size:13.5px;color:#cfd3da}
+.helpbox p{margin:4px 0}
+.bar{gap:6px;padding:8px 10px;border-top:0;border-bottom:1px solid var(--line);overflow-x:auto;flex-wrap:nowrap}
+.bar .seg,.bar>.btn{flex:none;flex-wrap:nowrap}
+.bar .seg button{padding:5px 9px;font-size:13px;min-height:30px}
+.bar .btn{padding:5px 10px;font-size:13px;min-height:30px}
+.more{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line);background:#111318;order:-1}
+.lvlbar{all:unset;box-sizing:border-box;position:absolute;left:12px;right:12px;margin:0 auto;width:fit-content;bottom:30px;z-index:2;max-width:calc(100% - 24px);background:rgba(12,13,16,.92);border:1.5px solid #67e8f9;border-radius:10px;padding:7px 14px;font-weight:700;font-size:14px;color:#fff;text-align:center;cursor:pointer}
+.lvlbar small{display:block;font-weight:500;font-size:12px;color:var(--mut)}
+.ctools{order:-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 12px;background:var(--panel);border-bottom:1px solid var(--line);font-size:13px;color:var(--mut)}
+.ctools .btn{min-height:32px;padding:5px 10px;font-size:13px;border:1px solid var(--line)}
+.ctools #cHint{flex:1 0 100%;order:9;min-height:1.4em}
+.csize{display:flex;align-items:center;gap:6px}.csize input{width:110px;accent-color:var(--amber)}.csize output{min-width:3.2em;font-variant-numeric:tabular-nums}
+.cgh{font-size:13px;color:var(--mut);margin:12px 0 6px;font-weight:700}
+.cgl{display:flex;flex-wrap:wrap;gap:6px}.cgl .btn{border:1px solid var(--line);min-height:32px;padding:5px 10px;font-size:13px;gap:6px}.cgl i{width:9px;height:9px;border-radius:50%;display:inline-block}.cgl b{color:var(--amber);margin-left:4px}
+.cslices{display:flex;flex-wrap:wrap;gap:6px}.cslices .btn{border:1px solid var(--line);min-height:32px;padding:5px 10px;font-size:13px}.cslices .btn.on{border-color:var(--amber);color:var(--amber)}.cslices b{color:#4ade80;margin-left:4px}
+.ctip p{margin:0 0 6px;font-size:14px}
+.cscore{display:flex;align-items:baseline;gap:10px;margin-top:12px}.cscore b{font-size:30px;color:var(--amber)}.cscore span{color:var(--mut);font-size:13px}
+.cnotes{margin:4px 0 8px;padding-left:18px;font-size:13.5px}
+.clegend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12.5px;color:var(--mut);margin:6px 0 0}.clegend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.pickbar{order:1;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px;background:var(--panel);border-bottom:1px solid var(--line);font-size:13px;color:var(--mut)}
+.pickbar span{flex:1 1 220px}
+.pickbar .btn{min-height:30px;padding:4px 10px;font-size:13px;border:1px solid var(--line)}
+.pickbar .btn.on{background:var(--amber);color:#1a1300;border-color:var(--amber)}
+.done-card{text-align:center;padding:10px 4px}
+.done-card .big{font-size:34px;line-height:1;color:var(--ok)}
+.done-card h2{margin:8px 0 4px}
+.done-card .acts{display:grid;gap:8px;margin-top:14px}
+.done-card .acts button,.done-card .acts a{all:unset;cursor:pointer;text-align:center;border:1px solid var(--line);border-radius:10px;padding:10px;font-weight:700;box-sizing:border-box}
+.done-card .acts .pri{background:var(--amber);color:#1a1300;border-color:var(--amber)}
+.typed{display:flex;gap:6px}.typed input{flex:1;font:inherit;font-size:15px;color:var(--ink);background:#0f1115;border:1px solid var(--line);border-radius:9px;padding:9px 10px}
+.list em{cursor:help}
+@media(max-width:960px){
+  .keys{display:none}
+  body.sheet #lesson,body.sheet #traceCard{position:fixed;left:0;right:0;bottom:0;z-index:40;max-height:44vh;overflow:auto;border-radius:16px 16px 0 0;margin:0;box-shadow:0 -10px 30px rgba(0,0,0,.65);border-bottom:0}
+  body.sheet .stage{height:calc(56vh - 120px);min-height:250px}
+  body.sheet .wrap{padding-bottom:47vh}
+  body.sheet .loc{display:none}
+  body.sheet .trhint,body.sheet #trace p.sub{display:none}
+  body.sheet #lesson .step,body.sheet #traceCard .step{margin-top:6px}
+}
+@media(max-width:700px){
+  .tag{padding:5px 9px;border-radius:9px}.tag b{font-size:14px}.tag small,.tag.tr small{font-size:12.5px}
+  .hu{padding:4px 8px;min-width:7.5em;font-size:12px}
+  .lvlbar{bottom:22px;padding:4px 10px;font-size:12.5px}.lvlbar small{font-size:11px}
+  body.sheet .tag{display:none!important}
+  body.sheet #traceCard{max-height:38vh}
+  body.sheet #traceCard h2{font-size:17px;margin:4px 0}
+  body.sheet #trTxt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
+  body.sheet #trTxt.open{display:block}
+  body.sheet #trDiv .btn{min-height:30px;padding:5px 9px;font-size:13px}
+  .stop nav a{white-space:nowrap}
+  body:has(#smod:not([hidden])) .stop nav a[href="modules.html"]{display:none}
+  header.vh h1{flex-basis:100%}
+}
+</style>
+<script src="site.js"></script><script>guard()</script>
+<div class="stop"><div class="stopin"><a class="sbrand" href="home.html" id="sbrand"></a><nav><a href="home.html">Home</a><a href="modules.html">Modules</a><a id="smod" hidden></a><a href="about.html">About</a><a href="#" onclick="signOut();return false">Sign out</a></nav></div></div>
+<div class="wrap">
+  <header class="vh">
+    <h1 id="ctitle">Scans <span></span></h1>
+    <label class="scansel"><span>Scan</span><select id="caseSel" aria-label="Choose a scan"></select></label>
+    <div class="modes" role="group" aria-label="Mode" id="modes">
+      <button type="button" data-m="learn" aria-pressed="false">Learn</button>
+      <button type="button" data-m="explore" aria-pressed="true">Explore</button>
+      <button type="button" data-m="quiz" aria-pressed="false">Quiz</button>
+      <button type="button" data-m="contour" aria-pressed="false">Contour</button>
+    </div>
+    <button type="button" class="helpbtn" id="helpBtn" aria-expanded="false" aria-label="How to use the viewer">?</button>
+    <div class="cases" id="cases" hidden></div>
+  </header>
+  <div class="helpbox" id="helpBox" hidden>
+    <p><b>Move through the slices:</b> scroll, drag up and down on the scan, or use the slider under it.</p>
+    <p><b>Identify a structure:</b> tap it on the scan, tap its name, or pick it from the list. It is named on the scan and its card explains how to recognise it and why it matters for radiotherapy. Tap it again to clear it.</p>
+    <p><b>Compare several structures:</b> hold <kbd>Ctrl</kbd> (<kbd>Cmd</kbd> on a Mac) as you click, or turn on <b>Pick several</b> under the scan, then tap each one.</p>
+    <p><b>Learn</b> is guided lessons with tasks, <b>Explore</b> is free browsing, <b>Quiz</b> tests you (name it, find it, MCQs, spotter exam), and <b>Contour</b> lets you practise contouring organs at risk, nodal regions and other structures with planning-style tools, then scores you against the outline.</p>
+    <p class="keys">Keys: <kbd>↑</kbd> <kbd>↓</kbd> slices · <kbd>←</kbd> <kbd>→</kbd> previous or next structure · <kbd>A</kbd> <kbd>C</kbd> <kbd>S</kbd> views · <kbd>O</kbd> all outlines</p>
+  </div>
+  <div class="grid">
+    <div class="view">
+      <div class="stage">
+        <canvas id="cv"></canvas>
+        <div class="load" id="load">Loading the scan…</div>
+        <span class="hu" id="hu" hidden><b id="huv">–</b> HU</span>
+        <button type="button" class="lvlbar" id="trLvl" hidden></button>
+        <div class="tag" id="tag" hidden><b id="tname"></b><small id="tcat"></small></div>
+        <div class="legend" id="legend" hidden></div>
+      </div>
+      <div class="quizbox" id="quiz" hidden>
+        <div class="seg qtype" role="group" aria-label="Question type" id="qtype"><button type="button" data-qt="name" aria-pressed="true">Name it</button><button type="button" data-qt="find" aria-pressed="false">Find it</button><button type="button" data-qt="mcq" aria-pressed="false">MCQs</button><button type="button" data-qt="spot" aria-pressed="false">Spotter exam</button><button type="button" data-qt="spott" aria-pressed="false">Spotter: type it</button></div>
+        <p id="qq">What is the outlined structure?</p>
+        <div class="opts" id="qopts"></div>
+        <p id="qexp" hidden></p>
+        <div class="qrow"><span id="qscore">Score 0 of 0</span><button type="button" class="btn" id="qnext">Next</button></div>
+      </div>
+      <div class="bar">
+        <div class="seg" role="group" aria-label="View">
+          <button type="button" data-v="ax" aria-pressed="true">Axial</button>
+          <button type="button" data-v="cor" aria-pressed="false">Coronal</button>
+          <button type="button" data-v="sag" aria-pressed="false">Sagittal</button>
+          
+        </div>
+        <div class="seg" role="group" aria-label="Window">
+          <button type="button" data-w="soft" aria-pressed="true">Soft tissue</button>
+          <button type="button" data-w="bone" aria-pressed="false">Bone</button>
+          <button type="button" data-w="lung" aria-pressed="false">Lung</button>
+        </div>
+        <div class="seg" role="group" aria-label="Outlines">
+          <button type="button" data-o="sel" aria-pressed="true">Selected</button>
+          <button type="button" data-o="all" aria-pressed="false">All</button>
+          <button type="button" data-o="none" aria-pressed="false">None</button>
+        </div>
+        <div class="seg" role="group" aria-label="Contrast phase" id="phases" hidden></div>
+        <div class="seg" role="group" aria-label="PET display" id="petmode" hidden><button type="button" data-pm="ct" aria-pressed="false">CT</button><button type="button" data-pm="fused" aria-pressed="true">Fused</button><button type="button" data-pm="pet" aria-pressed="false">PET</button></div>
+        <button type="button" class="btn" id="moreBtn" aria-expanded="false">More ▾</button>
+      </div>
+      <div class="ctools" id="ctools" hidden>
+        <div class="seg" role="group" aria-label="Contouring tool" id="ctool"><button type="button" data-ct="draw" aria-pressed="true">Draw</button><button type="button" data-ct="points" aria-pressed="false">Points</button><button type="button" data-ct="nudge" aria-pressed="false">Nudge</button><button type="button" data-ct="erase" aria-pressed="false">Erase</button><button type="button" data-ct="cut" aria-pressed="false">Cut</button></div>
+        <label class="csize" id="cSizeBox" hidden>Circle <input type="range" id="cSize" min="2" max="20" step="1" value="6" aria-label="Circle size"><output id="cSizeV">6 mm</output></label>
+        <button type="button" class="btn" id="cFin" hidden>Finish shape</button>
+        <button type="button" class="btn" id="cUndo">Undo</button>
+        <button type="button" class="btn" id="cCopyDn" title="Copy this contour to the previous slice (‹)">Copy to ‹ slice</button>
+        <button type="button" class="btn" id="cCopyUp" title="Copy this contour to the next slice (›)">Copy to › slice</button>
+        <button type="button" class="btn" id="cInterp" title="Fill the slices between your contours">Interpolate</button>
+        <button type="button" class="btn" id="cClear">Clear slice</button>
+        <span id="cHint"></span>
+      </div>
+      <div class="more" id="moreBox" hidden>
+        <button type="button" class="btn on" id="lblBtn" aria-pressed="true" title="Show names beside the outlined structures">Names</button>
+        <button type="button" class="btn on" id="fillBtn" aria-pressed="true" title="Tint each structure with its colour">Colour fill</button>
+        <button type="button" class="btn" id="lmBtn" aria-pressed="false" title="Highlight structures used as borders in contouring guidelines">Contouring borders</button>
+        <button type="button" class="btn" id="penBtn" aria-pressed="false" title="Draw your own outline on the scan">Draw on scan</button>
+        <input id="inkName" placeholder="Name what you draw (optional)" aria-label="Name what you draw" hidden style="font:inherit;font-size:13px;color:var(--ink);background:#0f1115;border:1px solid var(--line);border-radius:8px;padding:5px 8px;min-width:180px">
+        <div class="seg" role="group" aria-label="How to draw" id="penHow" hidden><button type="button" data-ph2="click" aria-pressed="true">Click points</button><button type="button" data-ph2="free" aria-pressed="false">Freehand</button></div>
+        <button type="button" class="btn" id="penUndo" hidden>Undo</button>
+        <button type="button" class="btn" id="penFin" hidden>Finish shape</button>
+        <span id="penTip" hidden style="font-size:13px;color:var(--mut);flex:1 0 100%;order:9;min-height:1.4em"></span>
+        <button type="button" class="btn" id="penClr" hidden>Clear this slice</button>
+        <button type="button" class="btn" id="penExp" hidden title="Download everything you have drawn, to send in so it can be added as a labelled structure">Download my drawings</button>
+      </div>
+      <div class="nav">
+        <button type="button" class="btn" id="zdn" aria-label="Previous slice">‹</button>
+        <input type="range" id="z" min="0" max="1" step="0.002" value="0.5" aria-label="Slice">
+        <button type="button" class="btn" id="zup" aria-label="Next slice">›</button>
+        <output id="zn">–</output>
+      </div>
+      <div class="pickbar" id="pickBar"><span id="pickTxt">Tap a structure to name it. Tap it again to clear it.</span><button type="button" class="btn" id="multiBtn" aria-pressed="false" title="Pick more than one structure (or hold Ctrl, or Cmd on a Mac, as you click)">Pick several</button><button type="button" class="btn" id="pickClr" hidden>Clear</button></div>
+    </div>
+    <aside>
+      <div class="card lesson" id="traceCard" hidden>
+        <div class="lhead"><span id="trT"></span><button type="button" class="linkbtn" id="trX">Close ✕</button></div>
+        <div class="prog"><i id="trP"></i></div>
+        <h2 id="trH"></h2>
+        <div id="trSub" style="font-weight:800;color:#fff;margin:-4px 0 6px"></div>
+        <div class="ltext" id="trTxt"></div>
+        <div id="trDiv" style="display:grid;gap:6px;margin-top:10px"></div>
+        <div class="step"><button type="button" id="trR">↑ Back to start</button><button type="button" id="trV">Whole path</button><button type="button" id="trDone" style="background:var(--amber);color:#1a1300;border-color:var(--amber)">Finish ✓</button></div>
+        <p class="sub trhint" style="margin:8px 0 0;font-size:13px">Scroll down through the slices yourself; the vessel names change after each division. Tap a level above to go there and show it at the bottom of the scan; tap it again to hide it.</p>
+      </div>
+      <div class="card lesson" id="ctrCard" hidden>
+        <div id="ctrPick"></div>
+        <div id="ctrRun" hidden>
+          <div class="lhead"><button type="button" class="linkbtn" id="cBack">‹ All structures</button><span id="cCount"></span></div>
+          <h2 id="cH"></h2>
+          <div class="ltext ctip" id="cTip"></div>
+          <p class="sub" style="margin:10px 0 6px;font-size:13px">Contour it on each key slice (tap one to go there). Copy and interpolate to fill the slices between if you like.</p>
+          <div id="cSlices" class="cslices"></div>
+          <div class="step"><button type="button" id="cCheck" style="background:var(--amber);color:#1a1300;border-color:var(--amber)">Check my contours</button><button type="button" id="cRef">Show answer</button><button type="button" id="cReset">Start again</button></div>
+          <div id="cRes" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="card lesson" id="lesson" hidden>
+        <div id="lessonList"></div>
+        <div id="lessonRun" hidden>
+          <div class="lhead"><button type="button" class="linkbtn" id="lBack">‹ All lessons</button><span id="lCount"></span></div>
+          <div class="prog"><i id="lProg"></i></div>
+          <h2 id="lH"></h2>
+          <div class="ltext" id="lText"></div>
+          <div class="task" id="lTask" hidden><b id="lTaskH">Try it</b><span id="lAsk"></span><span id="lFb" aria-live="polite"></span><button type="button" class="btn" id="lReveal" hidden style="justify-self:start;margin-top:4px">Reveal the answer</button></div>
+          <div class="step"><button type="button" id="lPrev">‹ Back</button><button type="button" id="lNext">Next ›</button></div>
+        </div>
+      </div>
+      <div class="card loc">
+        <svg viewBox="0 0 92 150" aria-label="Where this slice is in the body" role="img">
+          <g fill="#2a2f39">
+            <circle cx="46" cy="14" r="10"/>
+            <rect x="40" y="23" width="12" height="6" rx="2"/>
+            <path d="M24 30 Q46 25 68 30 L71 80 Q46 86 21 80 Z"/>
+            <path d="M23 80 Q46 86 69 80 L66 92 L49 94 L46 90 L43 94 L26 92 Z"/>
+            <path d="M24 31 L14 70 L18 72 L28 40 Z"/>
+            <path d="M68 31 L78 70 L74 72 L64 40 Z"/>
+            <path d="M27 92 L43 94 L41 146 L33 146 Z"/>
+            <path d="M65 92 L49 94 L51 146 L59 146 Z"/>
+          </g>
+          <rect id="figBox" x="20" y="44" width="52" height="46" fill="#ffb703" opacity=".12" rx="3"/>
+          <line id="bodyLine" x1="12" x2="80" y1="60" y2="60" stroke="#ffb703" stroke-width="2"/>
+        </svg>
+        <div>
+          <b class="lvl" id="lvl">Level of L1</b>
+          <small id="locTxt">Axial slice: looking up from the feet. The amber line shows where you are in the body.</small>
+        </div>
+      </div>
+      <div class="card info" id="info">
+        <h2 id="iname">Pick a structure</h2>
+        <div class="k" id="icat">Tap the scan or choose from the list below.</div>
+        <dl id="idl"></dl>
+        <div class="step"><button type="button" id="prevS">‹ Previous structure</button><button type="button" id="nextS">Next structure ›</button></div>
+        <div class="links" id="ilinks" hidden><button type="button" class="btn" id="followBtn" hidden>▶ Run through this vessel</button></div>
+      </div>
+      <div class="card" id="findCard">
+        <div class="chips" id="tiers" role="group" aria-label="Layers"></div>
+        <div class="chips" id="chips" role="group" aria-label="Which structures to show"></div>
+        <input id="q" type="search" placeholder="Find a structure, e.g. pancreas" aria-label="Find a structure">
+        <div class="list" id="list"></div>
+      </div>
+    </aside>
+  </div>
+  <p class="note"><span id="credit"></span> <span id="outl"></span>  Educational prototype, not for clinical use. The patient's right is on the left of the screen, as in radiology.</p>
+</div>
+
+<script>
+{
+  // colour code: arteries red, veins blue, nerves yellow, gut green, solid organs their own colours
+  const GROUPS = { Organs: '#f0abfc', Arteries: '#ef4444', Veins: '#3b82f6', 'Nervous system': '#facc15', Cortex: '#a78bfa', 'Deep grey matter': '#fb923c', 'Ventricles and CSF': '#38bdf8', 'Cerebellum and brainstem': '#4ade80', Discs: '#22d3ee', 'Lymph nodes': '#a3e635', 'Joints and foramina': '#22d3ee', Muscles: '#d6a77a', Bones: '#e5e7eb' };
+  const ORGAN = [[/^liver/, '#d97706'], [/^spleen/, '#c084fc'], [/^kidney/, '#f472b6'], [/^adrenal/, '#2dd4bf'], [/^pancreas/, '#fdba74'],
+    [/^(esophagus|stomach|duodenum|small_bowel|colon|rectum)/, '#4ade80'], [/^lung/, '#67e8f9'], [/^heart/, '#fb7185'], [/^(urinary_bladder|prostate)/, '#fde68a']];
+  const SWATCH = (g) => g === 'Organs' ? 'linear-gradient(90deg,#d97706,#f472b6,#4ade80,#c084fc)' : GROUPS[g];
+  const groupOf = (o) => o.cat !== 'Vessels' ? o.cat : (/vein|vena|portal/.test(o.key) ? 'Veins' : 'Arteries');
+  const colourOf = (o) => { if (!o) return '#fff'; if (o.c) return o.c; const g = groupOf(o); if (g === 'Organs') { const m = ORGAN.find((x) => x[0].test(o.key)); return m ? m[1] : GROUPS.Organs; } return GROUPS[g]; };
+  const AMBER = [255, 183, 3];
+  const WIN = { soft: [-160, 240], bone: [-450, 1050], lung: [-1350, 150] };
+  const ORDER = ['Organs', 'Arteries', 'Veins', 'Nervous system', 'Cortex', 'Deep grey matter', 'Ventricles and CSF', 'Cerebellum and brainstem', 'Discs', 'Joints and foramina', 'Lymph nodes', 'Muscles', 'Bones'];
+  let grp = 'all';
+  const OTHER = 255;
+  let L = [], byId = {}, NOTES = {}, sel = null, picks = new Set(), multiOn = false, mode = 'sel', view = 'ax', quiz = null, score = [0, 0], names = true;
+  let CT, SG, nx, ny, nz, sp = [1, 1, 1], win = WIN.soft, pos = [0, 0, 0], LUT = null, CASE = null;
+  // the scans: each has its own data files (NAME_case.json lists them)
+  let CASES = [
+    { id: 'gyn', title: 'Female pelvis', sub: 'Gynae · portal venous CT', start: 'uterus',
+      credit: 'Scan: CPTAC-LUAD collection, woman in her 30s having a staging CT, with normal-appearing pelvic anatomy; contrast CT chest, abdomen and pelvis, portal venous phase, 1 mm slices (The Cancer Imaging Archive / NCI Imaging Data Commons, CC BY 4.0).',
+      outlines: 'Outlines were made automatically with TotalSegmentator and have not yet been checked by a consultant. The uterus and cervix outline is a rough draft, and the split between the common and external iliac vessels is estimated. The nodal regions are drawn by geometry as a teaching guide: about 7 mm of fat around the vessels, a strip along the pelvic side wall for the obturator nodes and about 1 cm in front of the sacrum for the presacral nodes.' },
+    { id: 'pet', title: 'PET-CT', sub: 'FDG · lung cancer', start: 'tumour',
+      credit: 'Scans: FDG-PET-CT-Lesions (autoPET) collection, woman in her 60s with a right hilar lung cancer; whole-body FDG PET with contrast CT (The Cancer Imaging Archive / NCI Imaging Data Commons, CC BY 4.0).',
+      outlines: 'The tumour outline comes from the dataset; organ outlines were made automatically with TotalSegmentator and have not been checked.' },
+    { id: 'liver', title: 'Liver in three phases', sub: 'Plain, arterial, portal venous', start: 'liver', phaseNames: ['Plain', 'Arterial', 'Portal venous'], phase: 1,
+      credit: 'Scans: HCC-TACE-Seg collection, adult with liver cancer, the same visit scanned before contrast, in the arterial phase and in the portal venous phase (The Cancer Imaging Archive / NCI Imaging Data Commons, CC BY 4.0). Slices are 2.5 mm thick, so side views are softer.' },
+    { id: 'cspine', title: 'Cervical spine', sub: 'CT · bones, joints, muscles', start: 'body_C4', view: 'ax', win: 'bone',
+      credit: 'Scan: Spinal-Multiple-Myeloma-SEG collection, whole-body low-dose CT of a man in his 50s (patient Myel_006), cropped to the neck at about 1 mm (The Cancer Imaging Archive / NCI Imaging Data Commons, CC BY 4.0). No IV contrast, so vessels are not bright.',
+      outlines: 'Vertebrae, muscles and vessels were outlined automatically (TotalSegmentator); the vertebral parts, facet joints and foramina were then split out by geometry. All are teaching approximations and have not been checked by a radiologist.' },
+    { id: 'lspine', title: 'Lumbosacral spine', sub: 'CT · bones, joints, muscles', start: 'body_L4', view: 'ax', win: 'bone',
+      credit: 'Scan: Spinal-Multiple-Myeloma-SEG collection, whole-body low-dose CT of a man in his 50s (patient Myel_006), cropped to the lower back at about 1 mm (The Cancer Imaging Archive / NCI Imaging Data Commons, CC BY 4.0).',
+      outlines: 'Vertebrae, muscles and organs were outlined automatically (TotalSegmentator); the vertebral parts, facet joints and foramina were then split out by geometry. All are teaching approximations and have not been checked by a radiologist.' },
+    { id: 'cmri', title: 'Cervical spine MRI', sub: 'T2 0.6 mm · cord and rootlets', start: 'spinal_cord', view: 'sag',
+      credit: 'Scan: Spinal Cord Head Positions dataset (OpenNeuro ds004507, Bédard and Cohen-Adad), healthy volunteer, 3D T2 at 0.6 mm isotropic, neutral neck position (CC0).',
+      outlines: 'The spinal cord outline and the nerve rootlet labels were drawn manually by the dataset authors. Vertebrae and discs were outlined automatically (TotalSegmentator MRI) and the CSF by signal; these have not been checked by a radiologist.' },
+    { id: 'lmri', title: 'Lumbar spine MRI', sub: 'T2, T1, STIR, contrast, axials', start: 'conus', view: 'sag', phaseNames: ['T2 (3D)', 'T1', 'STIR', 'T1 + contrast', 'Axial T2', 'Axial T1'], phase: 0,
+      credit: 'Scan: Cancer Moonshot Biobank lung cancer collection (CMB-LCA, patient MSB-01772), 3D T2 (VISTA) at 0.67 × 0.67 × 1 mm plus sagittal T1, STIR and fat-suppressed T1 after contrast and axial T2 and T1 from the same visit, all aligned onto one grid (The Cancer Imaging Archive / NCI Imaging Data Commons, CC BY 4.0).',
+      outlines: 'Vertebrae, discs, thecal sac and muscles were outlined automatically (TotalSegmentator MRI). The cord, conus and cauda equina were split from the CSF by signal, with the conus placed at the top of L2 from the images. Not checked by a radiologist.' },
+    { id: 'cmri2', title: 'Cervical spine MRI: sequences', sub: 'T2, T1, STIR, axial T2, axial T2*', start: 'spinal_cord', view: 'sag', phaseNames: ['Sag T2', 'Sag T1', 'Sag STIR', 'Axial T2', 'Axial T2*'], phase: 0,
+      credit: 'Scan: Cancer Moonshot Biobank breast cancer collection (CMB-BRCA, patient MSB-02808), routine cervical spine MRI: sagittal T2, T1 and STIR (3 mm) and axial T2 and gradient-echo T2* (3 mm) from the same visit, aligned onto one grid (The Cancer Imaging Archive / NCI Imaging Data Commons, CC BY 4.0). Sagittal sequences are sharp in the sagittal view, axial sequences in the axial view.',
+      outlines: 'Vertebrae, discs and canal outlined automatically (TotalSegmentator MRI); cord and CSF split by signal. Not checked by a radiologist.' },
+    { id: 'wspine', title: 'Whole spine', sub: 'MRI · T2, T1 and STIR', start: 'conus', view: 'sag', sagOnly: true, phaseNames: ['T2', 'T1', 'STIR'], phase: 0,
+      credit: 'Scan: Cancer Moonshot Biobank breast cancer collection (CMB-BRCA, patient MSB-02808), sagittal T1, T2 and STIR of the cervical, thoracic and lumbar spine, joined into one whole-spine view (The Cancer Imaging Archive / NCI Imaging Data Commons, CC BY 4.0). Sagittal slices are about 3 to 4 mm apart, so only the sagittal view is shown.',
+      outlines: 'Vertebrae, discs and the spinal canal were outlined automatically (TotalSegmentator MRI); the cord and conus were split from the canal by signal and by level. They have not been checked by a radiologist.' },
+  ];
+  // MRI has no Hounsfield units: intensities are stored 0-255 and the window buttons become contrast presets
+  const WINS = { ct: WIN, mr: { soft: [0, 255], bone: [25, 190], lung: [0, 150] } };
+  const WLAB = { ct: ['Soft tissue', 'Bone', 'Lung'], mr: ['Standard', 'High contrast', 'Bright'] };
+  let PETV = null, petMode = 'fused';
+  const HOT = Array.from({ length: 256 }, (_, i) => { const t = i / 255; return [Math.min(1, 3 * t) * 255, Math.max(0, Math.min(1, 3 * t - 1)) * 255, Math.max(0, Math.min(1, 3 * t - 2)) * 255]; });
+  let fillOn = true, lmOn = false, tierOn = new Set(['core', 'sup']), LM = {}, MCQ = [], RGB = {}, spotTimer = null;
+  const TIERS = { core: 'Essentials', sup: 'More', exp: 'Extra detail' };
+  const lmOf = (o) => o && (LM[o.key] || LM[o.key.replace(/_(left|right)$/, '')]);
+  const hexRGB = (h) => { if (!/^#[0-9a-f]{6}$/i.test(h)) return [255, 255, 255]; const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
+  let wkey = 'soft', appMode = 'explore', LESSONS = [], LS = null, teach = null, pen = false, INK = {}, stroke = null, penHow = 'click', poly = null, penHover = null;
+  // left/right share a note; ribs and vertebrae fall back to a general note
+  const noteOf = (o) => NOTES[o.key] || NOTES[o.key.replace(/_(left|right)$/, '')] || NOTES[o.key.replace(/_(left|right)(?=_)/, '')] || NOTES[o.key.split('_')[0]];
+  const isMR = () => !!(CASE && CASE.mr);
+  const keyId = (k) => { const o = L.find((x) => x.key === k); return o ? o.id : null; };
+  const hu = (v) => LUT ? LUT[CT[v]] : CT[v];
+  const $ = (s) => document.querySelector(s);
+  const cv = $('#cv'), ctx = cv.getContext('2d');
+  const off = document.createElement('canvas'), octx = off.getContext('2d');
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  // ---------- loading: base64 text -> gzip -> NIfTI ----------
+  async function get(urls, label) {
+    // a scan may be split into several base64 text parts; join them in order
+    let got = 0; const parts = [];
+    for (const u of [].concat(urls)) {
+      const r = await fetch(u); if (!r.ok) throw new Error('missing ' + u); const rd = r.body.getReader();
+      for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; $('#load').textContent = 'Loading ' + label + '… ' + (got / 1e6).toFixed(1) + ' MB'; }
+    }
+    const bin = atob(new TextDecoder().decode(await new Blob(parts).arrayBuffer()).replace(/\s+/g, '')); const u8 = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    const ds = new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'));
+    return parseNifti(await new Response(ds).arrayBuffer());
+  }
+  function parseNifti(buf) {
+    const dv = new DataView(buf), le = dv.getInt32(0, true) === 348;
+    const dim = [1, 2, 3].map((i) => dv.getInt16(40 + i * 2, le)), type = dv.getInt16(70, le), pix = [1, 2, 3].map((i) => dv.getFloat32(76 + i * 4, le));
+    const off0 = Math.round(dv.getFloat32(108, le)), n = dim[0] * dim[1] * dim[2];
+    const data = type === 4 ? new Int16Array(buf.slice(off0, off0 + n * 2)) : new Uint8Array(buf.slice(off0, off0 + n));
+    return { dim, pix, data };
+  }
+
+  // ---------- slice geometry (RAS volume; radiological display) ----------
+  // RAS volume: x increases to the patient's right, so screen-left shows high x (radiological view)
+  function plane() {
+    if (view === 'ax') return { w: nx, h: ny, idx: (c, r) => (nx - 1 - c) + (ny - 1 - r) * nx + pos[2] * nx * ny, sx: sp[0], sy: sp[1] };
+    if (view === 'cor') return { w: nx, h: nz, idx: (c, r) => (nx - 1 - c) + pos[1] * nx + (nz - 1 - r) * nx * ny, sx: sp[0], sy: sp[2] };
+    return { w: ny, h: nz, idx: (c, r) => pos[0] + (ny - 1 - c) * nx + (nz - 1 - r) * nx * ny, sx: sp[1], sy: sp[2] };
+  }
+  const axisMax = () => (view === 'ax' ? nz : view === 'cor' ? ny : nx) - 1;
+  const axisKey = () => (view === 'ax' ? 2 : view === 'cor' ? 1 : 0);
+
+  let geo = null, tagBoxes = [];
+  function draw() {
+    if (!CT) return;
+    const P = plane(), W = P.w, H = P.h; off.width = W; off.height = H;
+    const img = octx.createImageData(W, H), d = img.data, lab = new Uint8Array(W * H);
+    const lo = win[0], span = win[1] - win[0];
+    const G = LUT && LUT.map((h) => Math.max(0, Math.min(255, (h - lo) / span * 255)));
+    const isSel = (l) => l === sel || picks.has(l);
+    const want = appMode === 'contour' ? () => false : teach ? (l) => l && (teach.show.has(l) || isSel(l))
+      : quiz && (quiz.type === 'find' || quiz.type === 'mcq') ? (l) => quiz.done && l === sel
+      : (l) => l && l !== OTHER && (isSel(l) || (mode !== 'none' && !quiz && byId[l] && ((mode === 'all' && tierOn.has(byId[l].tier || 'core') && (grp === 'all' || groupOf(byId[l]) === grp)) || (lmOn && lmOf(byId[l])))));
+    const fillMemo = new Map();
+    for (let r = 0; r < H; r++) for (let c = 0; c < W; c++) {
+      const v = P.idx(c, r), k = c + r * W; let g;
+      if (G) g = G[CT[v]]; else { g = (CT[v] - lo) / span * 255; g = g < 0 ? 0 : g > 255 ? 255 : g; }
+      const l = SG[v]; lab[k] = l;
+      let pr = -1, pg = 0, pb = 0;
+      if (PETV && petMode !== 'ct') { const p = PETV[v]; if (petMode === 'pet') { g = 255 - Math.min(255, p * 2.1); } else if (p > 30) { const a = Math.min(0.85, (p - 30) / 70), c = HOT[Math.min(255, p * 1.3 | 0)]; pr = g + (c[0] - g) * a; pg = g + (c[1] - g) * a; pb = g + (c[2] - g) * a; } }
+      let w = false; if (fillOn && l && !(PETV && petMode !== 'ct')) { w = fillMemo.get(l); if (w === undefined) { w = !!want(l); fillMemo.set(l, w); } }
+      if (w) { const cc = quiz ? AMBER : (RGB[l] || AMBER), a = isSel(l) ? 0.4 : 0.24; d[k * 4] = g + (cc[0] - g) * a; d[k * 4 + 1] = g + (cc[1] - g) * a; d[k * 4 + 2] = g + (cc[2] - g) * a; }
+      else if (pr >= 0) { d[k * 4] = pr; d[k * 4 + 1] = pg; d[k * 4 + 2] = pb; }
+      else { d[k * 4] = d[k * 4 + 1] = d[k * 4 + 2] = g; }
+      d[k * 4 + 3] = 255;
+    }
+    octx.putImageData(img, 0, 0);
+    // fit to canvas
+    const dpr = window.devicePixelRatio || 1, CW = cv.clientWidth, CH = cv.clientHeight;
+    cv.width = Math.round(CW * dpr); cv.height = Math.round(CH * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = '#000'; ctx.fillRect(0, 0, CW, CH);
+    const ph = H * P.sy / P.sx, s = Math.min(CW / W, CH / ph) * 0.96, dw = W * s, dh = ph * s, ox = (CW - dw) / 2, oy = (CH - dh) / 2;
+    geo = { P, W, H, s, sy: s * P.sy / P.sx, ox, oy, lab, want }; tagBoxes = [];
+    ctx.imageSmoothingEnabled = true; ctx.drawImage(off, ox, oy, dw, dh);
+    // outlines: marching squares on a lightly blurred mask, so edges are smooth instead of stair-stepped
+    const present = new Set(); for (let k = 0; k < W * H; k++) if (want(lab[k])) present.add(lab[k]);
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    for (const l of present) {
+      const m = new Float32Array(W * H);
+      for (let r = 0; r < H; r++) for (let c = 0; c < W; c++) {
+        let n = 0, t = 0;
+        for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) { const rr = r + dr, cc = c + dc; if (rr < 0 || cc < 0 || rr >= H || cc >= W) continue; n++; if (lab[cc + rr * W] === l) t++; }
+        m[c + r * W] = t / n;
+      }
+      const X = (c) => ox + (c + 0.5) * s, Y = (r) => oy + (r + 0.5) * geo.sy;
+      const lerp = (a, b) => (0.5 - a) / (b - a);
+      ctx.beginPath();
+      for (let r = 0; r < H - 1; r++) for (let c = 0; c < W - 1; c++) {
+        const a = m[c + r * W], b = m[c + 1 + r * W], d2 = m[c + 1 + (r + 1) * W], e = m[c + (r + 1) * W];
+        const code = (a > 0.5 ? 8 : 0) | (b > 0.5 ? 4 : 0) | (d2 > 0.5 ? 2 : 0) | (e > 0.5 ? 1 : 0);
+        if (code === 0 || code === 15) continue;
+        const T = [X(c + lerp(a, b)), Y(r)], R = [X(c + 1), Y(r + lerp(b, d2))], B = [X(c + lerp(e, d2)), Y(r + 1)], Lp = [X(c), Y(r + lerp(a, e))];
+        const seg = (p, q) => { ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); };
+        switch (code) {
+          case 1: case 14: seg(Lp, B); break; case 2: case 13: seg(B, R); break; case 3: case 12: seg(Lp, R); break;
+          case 4: case 11: seg(T, R); break; case 6: case 9: seg(T, B); break; case 7: case 8: seg(Lp, T); break;
+          case 5: seg(Lp, T); seg(B, R); break; case 10: seg(T, R); seg(Lp, B); break;
+        }
+      }
+      const on = isSel(l), col = quiz ? '#ffb703' : (lmOn && !on && lmOf(byId[l]) ? '#67e8f9' : colourOf(byId[l]));
+      if (on) { ctx.strokeStyle = 'rgba(0,0,0,.7)'; ctx.lineWidth = 5; ctx.stroke(); }
+      ctx.strokeStyle = col; ctx.lineWidth = on ? 2.8 : 1.4; ctx.globalAlpha = on || mode !== 'all' ? 1 : 0.85;
+      ctx.stroke(); ctx.globalAlpha = 1;
+    }
+    ctx.shadowBlur = 0; ctx.globalAlpha = 1;
+    // names beside the scan, joined to each structure by a leader line (never on top of each other)
+    // picked structures are always named; the rest only when Names is on
+    if (appMode === 'contour' && CTR && view === 'ax') ctrDraw();
+    if (!quiz && !teach && appMode !== 'contour') {
+      const acc = {};
+      for (let k = 0; k < W * H; k++) { const l = lab[k]; if (!want(l)) continue; const a = acc[l] || (acc[l] = [0, 0, 0]); a[0] += k % W; a[1] += (k / W) | 0; a[2]++; }
+      const items = Object.keys(acc).map(Number).filter((l) => byId[l] && (isSel(l) || (names && acc[l][2] >= 25)))
+        .sort((a, b) => isSel(b) - isSel(a) || acc[b][2] - acc[a][2])
+        .map((l) => ({ id: l, text: byId[l].name.replace(/ \(.*\)/, ''), col: colourOf(byId[l]), strong: isSel(l), pick: isSel(l) }));
+      callouts(items, lab, W, H);
+    }
+    // orientation letters
+    ctx.fillStyle = '#6b7280'; ctx.font = '600 12px "Inter Tight", system-ui, sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    const O = { ax: ['R', 'L', 'Anterior', 'Posterior'], cor: ['R', 'L', 'Superior', 'Inferior'], sag: ['A', 'P', 'Superior', 'Inferior'] }[view];
+    ctx.fillText(O[0], 6, CH - 22); ctx.textAlign = 'right'; ctx.fillText(O[1], CW - 6, CH - 22);
+    ctx.textAlign = 'center'; ctx.fillText(O[2], CW / 2, 6); ctx.textBaseline = 'bottom'; ctx.fillText(O[3], CW / 2, CH - 6);
+    if (teach) { drawTeach(lab, W, H); taskCheck({ lab }); }
+    drawInk();
+    locate(); lvlBar();
+    const k = axisKey(); $('#zn').textContent = (pos[k] + 1) + ' / ' + (axisMax() + 1);
+    const lg = $('#legend'), shown = mode === 'all' && !quiz && appMode !== 'contour' && !(names && !teach);
+    lg.hidden = !shown;
+    if (shown) { const gs = new Set(); for (let i = 0; i < W * H; i += 7) { const o = byId[lab[i]]; if (o && want(o.id)) gs.add(groupOf(o)); }
+      lg.innerHTML = ORDER.filter((g) => gs.has(g)).map((g) => '<span><i style="background:' + SWATCH(g) + '"></i>' + esc(g) + '</span>').join(''); lg.hidden = !gs.size; }
+  }
+
+  // ---------- teaching layer: arrows, plane lines and labels written on the scan ----------
+  const toScr = (c, r) => [geo.ox + (c + 0.5) * geo.s, geo.oy + (r + 0.5) * geo.sy];
+  // Lay labels out in a column on each side, sorted by height, joined to an anchor point inside the structure.
+  function callouts(items, lab, W, H) {
+    if (!items.length) return;
+    const CW = cv.clientWidth, CH = cv.clientHeight, small = CW < 520, h = small ? 19 : 21, gap = 4;
+    ctx.font = (small ? '600 11.5px' : '600 12.5px') + ' "Inter Tight", system-ui, sans-serif'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+    const ids = new Map(items.map((it) => [it.id, it])), acc = new Map();
+    for (let k = 0; k < W * H; k++) { const l = lab[k]; if (!ids.has(l)) continue; const a = acc.get(l) || [0, 0, 0]; a[0] += k % W; a[1] += (k / W) | 0; a[2]++; acc.set(l, a); }
+    let pts = [];
+    for (const it of items) {
+      const a = acc.get(it.id); if (!a || a[2] < 4) continue;
+      const cx = it.near ? it.near[0] * W : a[0] / a[2], cy = it.near ? it.near[1] * H : a[1] / a[2]; let best = 1e12, tc = cx, tr = cy;
+      for (let k = 0; k < W * H; k++) if (lab[k] === it.id) { const c = k % W, r = (k / W) | 0, d = (c - cx) ** 2 + (r - cy) ** 2; if (d < best) { best = d; tc = c; tr = r; } }
+      const [ax, ay] = toScr(tc, tr), w = Math.min(ctx.measureText(it.text).width * (it.pick ? 1.08 : 1) + 14, small ? 150 : 230);
+      pts.push(Object.assign({}, it, { ax, ay, w }));
+    }
+    if (small) pts.forEach((p) => { p.text = p.text.replace(/^Right /, 'R ').replace(/^Left /, 'L '); p.w = Math.min(ctx.measureText(p.text).width * (p.pick ? 1.08 : 1) + 14, 150); });
+    const imgL = geo.ox, imgR = geo.ox + geo.W * geo.s, mid = (imgL + imgR) / 2, top = 22, bot = CH - 24, cap = Math.max(1, Math.min(small ? 7 : 99, Math.floor((bot - top) / (h + gap))));
+    // each structure keeps its side as you scroll: the side comes from where the whole structure sits in the body, not from this slice
+    const sideX = (p) => { const o = byId[p.id]; if (o && o.f) return view === 'sag' ? 1 - o.f[1] : 1 - o.f[0]; return (p.ax - imgL) / Math.max(1, imgR - imgL); };
+    pts.forEach((p) => (p.sx = sideX(p)));
+    const nearL = pts.filter((p) => p.pick); pts = pts.filter((p) => !p.pick);
+    let left = pts.filter((p) => p.sx < 0.5), right = pts.filter((p) => p.sx >= 0.5);
+    while (left.length > cap && right.length < cap) { left.sort((a, b) => b.sx - a.sx || a.id - b.id); right.push(left.shift()); }
+    while (right.length > cap && left.length < cap) { right.sort((a, b) => a.sx - b.sx || a.id - b.id); left.push(right.shift()); }
+    const place = (col, side) => {
+      col = col.slice(0, cap).sort((a, b) => a.ay - b.ay);
+      col.forEach((p) => (p.y = Math.max(top, Math.min(bot - h, p.ay - h / 2))));
+      for (let i = 1; i < col.length; i++) col[i].y = Math.max(col[i].y, col[i - 1].y + h + gap);
+      if (col.length && col[col.length - 1].y > bot - h) { col[col.length - 1].y = bot - h; for (let i = col.length - 2; i >= 0; i--) col[i].y = Math.min(col[i].y, col[i + 1].y - h - gap); }
+      const room = side < 0 ? imgL : CW - imgR;
+      for (const p of col) {
+        const outside = room >= p.w + 22;
+        p.x = side < 0 ? (outside ? imgL - 14 - p.w : 6) : (outside ? imgR + 14 : CW - 6 - p.w);
+        const ex = side < 0 ? p.x + p.w : p.x, ey = p.y + h / 2, elbow = ex + (side < 0 ? 10 : -10);
+        const lc = p.strong ? (p.colOn || p.col) : p.col;
+        ctx.strokeStyle = 'rgba(0,0,0,.7)'; ctx.lineWidth = 3.5; ctx.beginPath(); ctx.moveTo(p.ax, p.ay); ctx.lineTo(elbow, ey); ctx.lineTo(ex, ey); ctx.stroke();
+        ctx.strokeStyle = lc; ctx.lineWidth = p.strong ? 1.8 : 1.2; ctx.beginPath(); ctx.moveTo(p.ax, p.ay); ctx.lineTo(elbow, ey); ctx.lineTo(ex, ey); ctx.stroke();
+        ctx.fillStyle = lc; ctx.beginPath(); ctx.arc(p.ax, p.ay, p.strong ? 3.4 : 2.6, 0, 7); ctx.fill();
+        ctx.fillStyle = p.pick ? lc : 'rgba(10,11,14,.9)'; ctx.strokeStyle = p.pick ? '#fff' : lc; ctx.lineWidth = p.pick ? 1.4 : p.strong ? 1.6 : 1;
+        ctx.beginPath(); ctx.roundRect(p.x, p.y, p.w, h, 6); ctx.fill(); ctx.stroke(); tagBoxes.push({ x: p.x, y: p.y, w: p.w, h, id: p.id });
+        ctx.save(); ctx.beginPath(); ctx.rect(p.x + 4, p.y, p.w - 8, h); ctx.clip();
+        if (p.pick) { ctx.font = ctx.font.replace(/^600/, '800'); ctx.fillStyle = '#0b0c10'; } else ctx.fillStyle = p.strong ? '#fff' : '#e5e7eb';
+        ctx.fillText(p.text, p.x + 7, p.y + h / 2 + 0.5); ctx.restore(); ctx.font = ctx.font.replace(/^800/, '600');
+      }
+    };
+    place(left, -1); place(right, 1);
+    // labels for the structures you tapped sit just above them (or below, if there is no room), on top of everything else
+    const used = [];
+    for (const p of nearL) {
+      const ph = h + 4; let x = Math.max(4, Math.min(CW - p.w - 4, p.ax - p.w / 2)), y = p.ay - ph - 16;
+      if (y < top) y = p.ay + 16;
+      for (let k = 0; k < 8 && used.some((u) => x < u[0] + u[2] && x + p.w > u[0] && y < u[1] + u[3] + 3 && y + ph > u[1] - 3); k++) y += (y < p.ay ? -1 : 1) * (ph + 4);
+      y = Math.max(4, Math.min(CH - ph - 4, y)); used.push([x, y, p.w, ph]);
+      const lc = p.col, ey = y < p.ay ? y + ph : y, ex = Math.max(x + 8, Math.min(x + p.w - 8, p.ax));
+      ctx.strokeStyle = 'rgba(0,0,0,.75)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(p.ax, p.ay); ctx.lineTo(ex, ey); ctx.stroke();
+      ctx.strokeStyle = lc; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(p.ax, p.ay); ctx.lineTo(ex, ey); ctx.stroke();
+      ctx.fillStyle = lc; ctx.beginPath(); ctx.arc(p.ax, p.ay, 3.6, 0, 7); ctx.fill();
+      ctx.fillStyle = lc; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.roundRect(x, y, p.w, ph, 7); ctx.fill(); ctx.stroke();
+      tagBoxes.push({ x, y, w: p.w, h: ph, id: p.id });
+      const f0 = ctx.font; ctx.font = f0.replace(/^600/, '800'); ctx.fillStyle = '#0b0c10'; ctx.save(); ctx.beginPath(); ctx.rect(x + 3, y, p.w - 6, ph); ctx.clip(); ctx.fillText(p.text, x + 7, y + ph / 2 + 0.5); ctx.restore(); ctx.font = f0;
+    }
+  }
+  function drawTeach(lab, W, H) {
+    const placed = [], CW = cv.clientWidth, CH = cv.clientHeight;
+    ctx.font = '700 13px "Inter Tight", system-ui, sans-serif'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+    const box = (x, y, t, col) => {
+      const w = ctx.measureText(t).width + 14, h = 22;
+      let bx = Math.max(6, Math.min(CW - w - 6, x - w / 2)), by = Math.max(26, Math.min(CH - h - 34, y - h / 2));
+      for (let k = 0; k < 12 && placed.some((p) => bx < p[0] + p[2] && bx + w > p[0] && by < p[1] + p[3] && by + h > p[1]); k++) by += (by > CH / 2 ? -1 : 1) * (h + 3);
+      placed.push([bx, by, w, h]);
+      ctx.fillStyle = 'rgba(10,11,14,.92)'; ctx.strokeStyle = col; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.roundRect(bx, by, w, h, 6); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.fillText(t, bx + 7, by + h / 2 + 0.5); return [bx + w / 2, by + h / 2, w, h];
+    };
+    const arrows = teach.notes.filter((n) => n.arrow && keyId(n.arrow)).map((n) => ({ id: keyId(n.arrow), text: n.text, near: n.near, col: n.col || '#ffb703', strong: true }));
+    [sel, ...picks].forEach((id) => { const o = byId[id]; if (o && !arrows.some((a) => a.id === id)) arrows.push({ id, text: o.name.replace(/ \(.*\)/, ''), col: colourOf(o), strong: true, pick: true }); });
+    callouts(arrows, lab, W, H);
+    for (const n of teach.notes) {
+      if (n.arrow) {
+        continue;
+      } else if (n.plane) {
+        // where another plane cuts this one
+        let c = null, r = null;
+        if (view === 'ax') { if (n.plane === 'sag') c = nx - 1 - pos[0]; if (n.plane === 'cor') r = ny - 1 - pos[1]; }
+        if (view === 'cor') { if (n.plane === 'sag') c = nx - 1 - pos[0]; if (n.plane === 'ax') r = nz - 1 - pos[2]; }
+        if (view === 'sag') { if (n.plane === 'cor') c = ny - 1 - pos[1]; if (n.plane === 'ax') r = nz - 1 - pos[2]; }
+        if (c == null && r == null) continue;
+        const [x0, y0] = toScr(c ?? -0.5, r ?? -0.5), [x1, y1] = toScr(c ?? W - 0.5, r ?? H - 0.5);
+        ctx.setLineDash([8, 6]); ctx.strokeStyle = '#67e8f9'; ctx.lineWidth = 2; ctx.beginPath();
+        if (c != null) { ctx.moveTo(x0, toScr(0, -0.5)[1]); ctx.lineTo(x0, toScr(0, H - 0.5)[1]); } else { ctx.moveTo(toScr(-0.5, 0)[0], y0); ctx.lineTo(toScr(W - 0.5, 0)[0], y0); }
+        ctx.stroke(); ctx.setLineDash([]);
+        if (c != null) box(x0, toScr(0, 4)[1] + 14, n.text, '#67e8f9'); else box(toScr(W * 0.78, 0)[0], y0 - 16, n.text, '#67e8f9');
+      } else if (n.label) {
+        const [x, y] = toScr(n.at[0] * W, n.at[1] * H); box(x, y, n.label, '#9aa1ad');
+      }
+    }
+  }
+  // ---------- pen: draw on the scan (kept per slice) ----------
+  const inkKey = () => CASE.id + '|' + view + '|' + pos[axisKey()];
+  function drawInk() {
+    const S = INK[inkKey()]; if (!S || !geo) return;
+    ctx.strokeStyle = '#f472b6'; ctx.lineWidth = 3; ctx.lineJoin = ctx.lineCap = 'round';
+    for (const s of S) { ctx.beginPath(); s.forEach(([c, r], i) => { const [x, y] = toScr(c, r); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke(); }
+    // a shape still being placed point by point: dots at each point, a dashed line to the pointer, the first point ringed to show where to close it
+    if (poly && poly.key === inkKey() && poly.s.length) {
+      const P = poly.s.map(([c, r]) => toScr(c, r));
+      if (penHover) { const [hx, hy] = toScr(penHover[0], penHover[1]); ctx.setLineDash([6, 5]); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(P[P.length - 1][0], P[P.length - 1][1]); ctx.lineTo(hx, hy); ctx.stroke(); ctx.setLineDash([]); }
+      ctx.fillStyle = '#f472b6'; P.forEach(([x, y]) => { ctx.beginPath(); ctx.arc(x, y, 3.5, 0, 7); ctx.fill(); });
+      if (P.length >= 3) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(P[0][0], P[0][1], 9, 0, 7); ctx.stroke(); }
+    }
+  }
+  function penUI() {
+    ['#penHow', '#penClr', '#penExp', '#inkName', '#penTip'].forEach((q) => ($(q).hidden = !pen));
+    $('#penUndo').hidden = !pen; $('#penFin').hidden = !pen || penHow !== 'click'; $('#penFin').disabled = !poly || poly.s.length < 3; $('#penFin').style.opacity = $('#penFin').disabled ? .45 : 1;
+    document.querySelectorAll('[data-ph2]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.ph2 === penHow)));
+    $('#penTip').textContent = penHow === 'click' ? (poly && poly.s.length ? 'Click the next point. Click the first point (or Finish shape) to close it.' : 'Click around the edge of the structure, one point at a time.') : 'Hold and drag to draw.';
+  }
+  function finishPoly() { if (poly && poly.s.length >= 3) { poly.s.push(poly.s[0].slice()); saveInk(); } else if (poly) { const S = INK[poly.key]; if (S) { const i = S.indexOf(poly.s); if (i >= 0) S.splice(i, 1); } } poly = null; penHover = null; penUI(); draw(); }
+  const imgPt = (e) => { const rc = cv.getBoundingClientRect(); return [(e.clientX - rc.left - geo.ox) / geo.s - 0.5, (e.clientY - rc.top - geo.oy) / geo.sy - 0.5]; };
+
+  // ---------- interaction ----------
+  function voxAt(ev) {
+    if (!geo) return null; const rc = cv.getBoundingClientRect();
+    const c = Math.floor((ev.clientX - rc.left - geo.ox) / geo.s), r = Math.floor((ev.clientY - rc.top - geo.oy) / geo.sy);
+    if (c < 0 || r < 0 || c >= geo.W || r >= geo.H) return null;
+    const v = geo.P.idx(c, r); return { v, label: SG[v], hu: hu(v), c, r, touch: ev.pointerType === 'touch' };
+  }
+  function setSlice(i) { const k = axisKey(); pos[k] = Math.max(0, Math.min(axisMax(), Math.round(i))); $('#z').value = pos[k] / axisMax(); if (TR) trUpdate(); draw(); if (CTR) ctrChips(); }
+  cv.addEventListener('wheel', (e) => { e.preventDefault(); pauseTrace(); setSlice(pos[axisKey()] + (e.deltaY > 0 ? -1 : 1)); }, { passive: false });
+  let drag = null;
+  cv.addEventListener('pointerdown', (e) => {
+    cv.setPointerCapture(e.pointerId);
+    if (appMode === 'contour' && CTR && geo && view === 'ax') { ctrDown(e); return; }
+    if (pen && geo && penHow === 'click') {
+      const pt = imgPt(e);
+      if (poly && poly.key !== inkKey()) finishPoly();
+      if (!poly) { const s0 = [pt]; const nm = ($('#inkName').value || '').trim(); if (nm) s0.name = nm; (INK[inkKey()] = INK[inkKey()] || []).push(s0); poly = { key: inkKey(), s: s0 }; }
+      else { const [fx, fy] = toScr(poly.s[0][0], poly.s[0][1]), [px, py] = toScr(pt[0], pt[1]); if (poly.s.length >= 3 && Math.hypot(fx - px, fy - py) < (e.pointerType === 'touch' ? 18 : 11)) { finishPoly(); return; } poly.s.push(pt); }
+      penUI(); draw(); return; }
+    if (pen && geo) { stroke = [imgPt(e)]; const nm = ($('#inkName').value || '').trim(); if (nm) stroke.name = nm; (INK[inkKey()] = INK[inkKey()] || []).push(stroke); return; }
+    drag = { y: e.clientY, start: pos[axisKey()], moved: false }; pauseTrace();
+  });
+  cv.addEventListener('pointermove', (e) => {
+    if (appMode === 'contour' && CTR && geo && view === 'ax') { const h0 = voxAt(e); if (h0 && !isMR()) $('#hu').hidden = false, $('#huv').textContent = h0.hu; ctrMove(e); return; }
+    if (!pen && !drag) cv.style.cursor = tagAt(e) ? 'pointer' : '';
+    const h = voxAt(e); if (h && !isMR()) $('#hu').hidden = false, $('#huv').textContent = h.hu + (PETV ? ' · SUV ' + (PETV[h.v] / 20).toFixed(1) : '');
+    if (stroke) { stroke.push(imgPt(e)); draw(); return; }
+    if (pen && poly && geo && e.pointerType !== 'touch') { penHover = imgPt(e); draw(); return; }
+    if (!drag) return; const dy = e.clientY - drag.y; if (Math.abs(dy) > 6) drag.moved = true;
+    if (drag.moved) setSlice(drag.start - dy / 4);
+  });
+  cv.addEventListener('pointerup', (e) => {
+    if (appMode === 'contour' && CTR) { ctrUp(e); return; }
+    if (stroke) { stroke = null; saveInk(); draw(); return; }
+    if (pen) return;
+    const wasDrag = drag && drag.moved; drag = null; if (wasDrag) return;
+    const multi = multiOn || e.ctrlKey || e.metaKey || e.shiftKey;
+    if (!quiz && !(teach && teach.task && !teach.done)) { const t = tagAt(e); if (t) { tapPick(t, multi); return; } }
+    const h = voxAt(e); if (!h) return; if (!isMR()) $('#hu').hidden = false, $('#huv').textContent = h.hu + (PETV ? ' · SUV ' + (PETV[h.v] / 20).toFixed(1) : '');
+    if (quiz) { if (quiz.type === 'find') findAnswer(h); return; }
+    if (teach && teach.task && !teach.done && (teach.task.tap || teach.task.hu)) { taskCheck({ hit: h }); return; }
+    const id = pickAt(h); if (id) tapPick(id, multi); else if (!multi) { sel = null; picks.clear(); showInfo(null); draw(); }
+  });
+  // tap once to name a structure, tap it again to clear it; with Ctrl (Cmd on a Mac) or 'Pick several' on, taps add or remove structures
+  function tapPick(id, multi) {
+    if (multi) {
+      if (id === sel) { const rest = [...picks]; sel = rest.length ? rest.pop() : null; if (sel) picks.delete(sel); }
+      else if (picks.has(id)) picks.delete(id);
+      else { if (sel) picks.add(sel); sel = id; }
+      showInfo(byId[sel] || null); draw(); return;
+    }
+    if (id === sel && !picks.size) { sel = null; showInfo(null); draw(); return; }
+    select(id, false);
+  }
+  // a tap on a name box beside the scan opens that structure
+  function tagAt(ev) { const rc = cv.getBoundingClientRect(), x = ev.clientX - rc.left, y = ev.clientY - rc.top, pad = ev.pointerType === 'touch' ? 6 : 2;
+    for (let i = tagBoxes.length - 1; i >= 0; i--) { const b = tagBoxes[i]; if (x >= b.x - pad && x <= b.x + b.w + pad && y >= b.y - pad && y <= b.y + b.h + pad && byId[b.id]) return b.id; } return null; }
+  // the structure under the tap; if the tap lands on an edge, a gap or a thin structure, the nearest named one within a finger's width (outlined ones first)
+  function pickAt(h) {
+    const { lab, W, H, want } = geo, shown = (l) => !!(want && want(l)), here = byId[h.label] ? h.label : 0;
+    if (here && shown(here)) return here;
+    const R = Math.max(2, Math.ceil((h.touch ? 20 : 9) / geo.s)); let bestS = 0, dS = 1e9, bestA = 0, dA = 1e9;
+    for (let dr = -R; dr <= R; dr++) for (let dc = -R; dc <= R; dc++) {
+      const d = dr * dr + dc * dc; if (d > R * R) continue; const c = h.c + dc, r = h.r + dr; if (c < 0 || r < 0 || c >= W || r >= H) continue;
+      const l = lab[c + r * W]; if (!l || !byId[l]) continue;
+      if (shown(l)) { if (d < dS) { dS = d; bestS = l; } } else if (d < dA) { dA = d; bestA = l; }
+    }
+    return bestS || here || bestA || null;
+  }
+  window.addEventListener('resize', () => draw());
+  cv.addEventListener('pointerleave', () => { if (CTR && CTR.hover) { CTR.hover = null; draw(); } });
+
+  function pickBar() {
+    const n = (sel ? 1 : 0) + picks.size; $('#pickBar').hidden = !!quiz || appMode === 'contour';
+    $('#pickTxt').textContent = n > 1 ? n + ' structures picked. Tap one again to remove it.' : multiOn ? 'Tap each structure you want to compare.' : n ? 'Tap it again to clear it. Hold Ctrl (Cmd on a Mac) to add more.' : 'Tap a structure to name it. Tap it again to clear it.';
+    $('#pickClr').hidden = !n;
+  }
+  function showInfo(o) {
+    pickBar(); if (!TR) $('#tag').classList.remove('tr');
+    $('#tag').hidden = true;
+    if (o && !quiz) { $('#tname').textContent = o.name; $('#tcat').textContent = groupOf(o); $('#tag').style.setProperty('--sc', colourOf(o)); $('#info').style.setProperty('--sc', colourOf(o)); }
+    document.querySelectorAll('.list button').forEach((b) => b.setAttribute('aria-current', String(!!o && +b.dataset.id === o.id)));
+    $('#info .step').hidden = !!quiz;
+    if (!o || quiz) { $('#info').style.removeProperty('--sc'); $('#iname').textContent = quiz ? 'Quiz mode' : 'Pick a structure'; $('#icat').textContent = quiz ? ({ name: 'Name the structure outlined in amber.', find: 'Tap the structure named in the question.', mcq: 'Answer the question; the related structure is shown afterwards.', spot: 'Name the structure at the arrow. Results come at the end.', spott: 'Type the name of the structure at the arrow, as in the FRCR spotters. Small typos are accepted. Results come at the end.' }[quiz.type] || '') : 'Tap the scan or choose from the list below.'; $('#idl').innerHTML = ''; $('#ilinks').hidden = true; return; }
+    $('#iname').textContent = o.name; $('#icat').textContent = groupOf(o);
+    const n = noteOf(o);
+    const lmt = lmOf(o);
+    const rows = n ? [['What it is', n.what], ['How you know it is this', n.identify, 'tip'], ['On PET: normal or not?', PETV ? n.pet : null, 'tip'], ['On MRI', isMR() ? n.mri : null, 'tip'], ['Do not confuse with', n.confuse], ['Key relations', n.relations], ['Why it matters in radiotherapy', n.rt], ['Used as a boundary', lmt, 'tip']].filter((r) => r[1]) : [['Notes', 'Teaching notes for this structure are coming soon.']];
+    $('#ilinks').hidden = false; $('#followBtn').hidden = !traceFor(o.key);
+    $('#idl').innerHTML = rows.map((r) => '<dt>' + esc(r[0]) + '</dt><dd' + (r[2] ? ' class="' + r[2] + '"' : '') + '>' + esc(r[1]) + '</dd>').join('');
+    
+  }
+  function jumpTo(o) {
+    const vx = Math.round(o.f[0] * nx - 0.5), vy = Math.round(o.f[1] * ny - 0.5), vz = Math.round(o.f[2] * nz - 0.5);
+    pos = [vx, vy, vz];
+    // in coronal/sagittal, move to a plane through the structure
+    $('#z').value = pos[axisKey()] / axisMax();
+  }
+  function select(id, jump) { const o = byId[id] || null; picks.clear(); sel = o ? o.id : null; if (o && jump) jumpTo(o); showInfo(o); draw(); }
+  function locate() {
+    const fz = pos[2] / (nz - 1); $('#lvl').textContent = levelName();
+    const F = CASE.fig || [44, 90], y = F[1] - fz * (F[1] - F[0]); const l = $('#bodyLine'); l.setAttribute('y1', y); l.setAttribute('y2', y);
+    l.style.display = view === 'ax' ? '' : 'none'; $('#lvl').hidden = view !== 'ax' || !L.some((o) => / vertebra$/.test(o.name));
+  }
+  function levelName() {
+    const counts = {}, base = pos[2] * nx * ny;
+    for (let k = 0; k < nx * ny; k += 3) { const o = byId[SG[base + k]]; if (o && / vertebra$/.test(o.name)) counts[o.name] = (counts[o.name] || 0) + 1; }
+    const best = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+    return best ? 'Level of ' + best[0].replace(' vertebra', '') : 'Between vertebral levels';
+  }
+  function drawTiers() {
+    $('#tiers').innerHTML = '<span class="sub" style="align-self:center;font-size:13px">Show</span>' + Object.keys(TIERS).map((t) => '<button type="button" data-t="' + t + '" aria-pressed="' + tierOn.has(t) + '">' + TIERS[t] + '</button>').join('');
+  }
+  function drawChips() {
+    $('#chips').innerHTML = [['all', 'All types', '#9aa1ad']].concat(ORDER.filter((g) => L.some((o) => groupOf(o) === g)).map((g) => [g, g, SWATCH(g)]))
+      .map(([g, t, c]) => '<button type="button" data-g="' + esc(g) + '" aria-pressed="' + (grp === g) + '"><i style="background:' + c + '"></i>' + esc(t) + '</button>').join('');
+  }
+  const visible = () => [...document.querySelectorAll('#list [data-id]')].map((b) => +b.dataset.id);
+  function step(d) { const v = visible(); if (!v.length || quiz) return; const i = v.indexOf(sel); select(v[(i + d + v.length) % v.length] ?? v[0], true);
+    const b = document.querySelector('#list [aria-current=true]'); if (b) b.scrollIntoView({ block: 'nearest' }); }
+  function drawList(q) {
+    q = (q || '').trim().toLowerCase();
+    const groups = ORDER.filter((c) => grp === 'all' || c === grp).map((c) => [c, L.filter((o) => groupOf(o) === c && (q || tierOn.has(o.tier || 'core')) && (!q || o.name.toLowerCase().includes(q)))]).filter((g) => g[1].length);
+    $('#list').innerHTML = groups.map(([c, xs]) => '<h3>' + esc(c) + '</h3>' + xs.map((o) => '<button type="button" data-id="' + o.id + '" aria-current="' + (sel === o.id) + '"><i style="background:' + colourOf(o) + '"></i>' + esc(o.name) + (lmOf(o) ? '<em title="Used as a border in contouring guidelines">border</em>' : '') + '</button>').join('')).join('') || '<p class="sub" style="margin:8px">No match.</p>';
+  }
+
+  // ---------- quiz ----------
+  const POOL = () => L.filter((o) => (o.cat !== 'Bones' || /L4|L5|Sacrum|hip/.test(o.name)) && !/gluteus|erector/i.test(o.name));
+  function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  function options(ans, pool) {
+    const wrong = shuffle(pool.filter((o) => o.id !== ans.id && o.cat === ans.cat)).slice(0, 3);
+    while (wrong.length < 3) { const w = pool[Math.floor(Math.random() * pool.length)]; if (w.id !== ans.id && !wrong.includes(w)) wrong.push(w); }
+    return shuffle([ans, ...wrong]).map((o) => '<button type="button" data-a="' + o.id + '">' + esc(o.name.replace(/ \(.*\)/, '')) + '</button>').join('');
+  }
+  const mmss = (ms) => { const t = Math.max(0, Math.round(ms / 1000)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
+  function finishSpot() {
+    const sp = quiz.spot; clearInterval(spotTimer); spotTimer = null; teach = null; sp.over = true; sel = null; picks.clear();
+    const ok = sp.ans.filter((a) => a && a.ok).length;
+    $('#qq').textContent = 'Spotter exam finished: ' + ok + ' of ' + sp.list.length + '. Tap a row to see that structure.';
+    $('#qopts').innerHTML = sp.list.map((o, i) => { const a = sp.ans[i], right = a && a.ok, said = a ? (a.text != null ? a.text : (a.pick ? byId[a.pick].name.replace(/ \(.*\)/, '') : '')) : '';
+      return '<button type="button" class="res" data-rev="' + o.id + '">' + (right ? '<b>✓</b>' : '<i>✗</i>') + '<span>' + esc(o.name.replace(/ \(.*\)/, '')) + (right || !a ? '' : ' · you said ' + esc(said || 'nothing')) + (a ? '' : ' · not answered') + '</span></button>'; }).join('');
+    $('#qscore').textContent = 'Score ' + ok + ' of ' + sp.list.length; $('#qnext').textContent = 'New exam'; draw();
+  }
+  function nextQ() {
+    const type = (quiz && quiz.type) || 'name';
+    const spotT = type === 'spot' || type === 'spott';
+    $('#qexp').hidden = true; $('#qopts').classList.toggle('one', type === 'mcq' || spotT); $('#qnext').textContent = spotT ? 'Skip' : 'Next';
+    if (type === 'mcq') {
+      if (!quiz.mq || quiz.mqc !== CASE.id || quiz.mi >= quiz.mq.length - 1) { quiz.mq = shuffle(MCQ.filter((q) => (q.case ? q.case === CASE.id : !q.case && CASE.id === 'gyn' && L.some((x) => x.key === q.key)))); quiz.mqc = CASE.id; quiz.mi = -1; }
+      if (!quiz.mq.length) { $('#qq').textContent = 'No MCQs for this scan yet. Try the Female pelvis or PET-CT scans.'; $('#qopts').innerHTML = ''; return; }
+      quiz.mi++; const q = quiz.mq[quiz.mi]; if (!q) return; teach = null; quiz.done = false; quiz.q = q;
+      const o = L.find((x) => x.key === q.key); sel = o ? o.id : null; if (o) jumpTo(o); showInfo(null);
+      $('#qq').textContent = q.stem;
+      $('#qopts').innerHTML = shuffle(q.opts.map((t, i) => i)).map((i) => '<button type="button" data-mi="' + i + '">' + esc(q.opts[i]) + '</button>').join('');
+      $('#qscore').textContent = 'Score ' + score[0] + ' of ' + score[1]; draw(); return;
+    }
+    if (spotT) {
+      if (!quiz.spot || quiz.spot.over) {
+        quiz.spot = { list: shuffle(POOL().filter((o) => o.tier !== 'exp')).slice(0, 20), i: 0, ans: [], end: Date.now() + 10 * 60000 };
+        clearInterval(spotTimer); spotTimer = setInterval(() => { if (!quiz || !quiz.spot || quiz.spot.over) return; const left = quiz.spot.end - Date.now();
+          $('#qscore').textContent = 'Time left ' + mmss(left) + ' · spotter ' + Math.min(quiz.spot.i + 1, quiz.spot.list.length) + ' of ' + quiz.spot.list.length; if (left <= 0) finishSpot(); }, 1000);
+      }
+      const sp = quiz.spot; if (sp.i >= sp.list.length) { finishSpot(); return; }
+      const ans = sp.list[sp.i]; quiz.ans = ans; quiz.done = false; sel = null; picks.clear(); jumpTo(ans); showInfo(null);
+      teach = { show: new Set(), notes: [{ arrow: ans.key, text: String(sp.i + 1) }], task: null, done: true };
+      $('#qq').textContent = 'Spotter ' + (sp.i + 1) + ' of ' + sp.list.length + ': name the structure at the arrow.';
+      $('#qopts').innerHTML = type === 'spott' ? '<form class="typed" id="spForm" autocomplete="off"><input id="spIn" placeholder="Type the structure name" aria-label="Your answer" autocapitalize="off" spellcheck="false"><button type="submit" class="btn">Submit</button></form>' : options(ans, POOL());
+      if (type === 'spott') setTimeout(() => { const i = $('#spIn'); if (i && window.innerWidth > 960) i.focus(); });
+      $('#qscore').textContent = 'Time left ' + mmss(sp.end - Date.now()) + ' · spotter ' + (sp.i + 1) + ' of ' + sp.list.length; draw(); return;
+    }
+    teach = null;
+    const pool = POOL(), ans = pool[Math.floor(Math.random() * pool.length)];
+    const wrong = shuffle(pool.filter((o) => o.id !== ans.id && o.cat === ans.cat)).slice(0, 3);
+    while (wrong.length < 3) { const w = pool[Math.floor(Math.random() * pool.length)]; if (w.id !== ans.id && !wrong.includes(w)) wrong.push(w); }
+    quiz = { ans, done: false, type }; select(ans.id, true);
+    if (type === 'find') {
+      $('#qq').textContent = 'Tap the ' + lower(ans.name) + '.'; $('#qopts').innerHTML = '';
+    } else {
+      $('#qq').textContent = 'What is the outlined structure?';
+      $('#qopts').innerHTML = shuffle([ans, ...wrong]).map((o) => '<button type="button" data-a="' + o.id + '">' + esc(o.name.replace(/ \(.*\)/, '')) + '</button>').join('');
+    }
+    $('#qscore').textContent = 'Score ' + score[0] + ' of ' + score[1];
+  }
+  const lower = (n) => /^[A-Z][a-z]/.test(n) ? n[0].toLowerCase() + n.slice(1) : n;
+  // "Find it": the structure is hidden until you tap; then it is outlined
+  function findAnswer(h) {
+    if (quiz.done) return; quiz.done = true; score[1]++; const ok = h.label === quiz.ans.id; if (ok) score[0]++;
+    $('#qq').textContent = ok ? 'Correct: that is the ' + lower(quiz.ans.name) + '.' : 'Not quite' + (byId[h.label] ? ': that is the ' + lower(byId[h.label].name) : '') + '. The ' + lower(quiz.ans.name) + ' is outlined.';
+    $('#qscore').textContent = 'Score ' + score[0] + ' of ' + score[1]; draw();
+  }
+  function toggleQuiz(on) {
+    clearInterval(spotTimer); spotTimer = null; teach = null;
+    quiz = on ? { type: document.querySelector('[data-qt][aria-pressed=true]').dataset.qt } : null; $('#quiz').hidden = !on;
+    if (on) { score = [0, 0]; nextQ(); } else { showInfo(byId[sel] || null); draw(); }
+  }
+  $('#qtype').addEventListener('click', (e) => { const b = e.target.closest('[data-qt]'); if (!b || !quiz) return;
+    document.querySelectorAll('[data-qt]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); clearInterval(spotTimer); spotTimer = null; teach = null; score = [0, 0]; quiz = { type: b.dataset.qt }; nextQ(); });
+
+  // ---------- controls ----------
+  const LOC = { ax: 'Axial slice: looking up from the feet. The amber line shows where you are.', cor: 'Coronal view: looking at the body from the front.', sag: 'Sagittal view: looking at the body from the side.' };
+  function setView(v, keepPos) {
+    if (CASE && CASE.sagOnly) v = 'sag';
+    document.querySelectorAll('[data-v]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.v === v)));
+    view = v; const o = byId[sel]; if (o && !keepPos) jumpTo(o); else $('#z').value = pos[axisKey()] / axisMax();
+    $('#locTxt').textContent = LOC[view];
+  }
+  function setWin(k) {
+    wkey = k; win = WINS[isMR() ? 'mr' : 'ct'][k];
+    document.querySelectorAll('[data-w]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.w === k)));
+  }
+  function labelWins() { const t = WLAB[isMR() ? 'mr' : 'ct']; document.querySelectorAll('[data-w]').forEach((b, i) => (b.textContent = t[i])); }
+  document.querySelectorAll('[data-v]').forEach((b) => b.addEventListener('click', () => { setView(b.dataset.v, !!teach); draw(); }));
+  document.querySelectorAll('[data-w]').forEach((b) => b.addEventListener('click', () => { setWin(b.dataset.w); draw(); }));
+  $('#penBtn').addEventListener('click', () => { pen = !pen; if (!pen) finishPoly(); $('#penBtn').classList.toggle('on', pen); $('#penBtn').setAttribute('aria-pressed', String(pen)); penUI(); cv.style.cursor = pen ? 'crosshair' : ''; });
+  $('#penHow').addEventListener('click', (e) => { const b = e.target.closest('[data-ph2]'); if (!b) return; finishPoly(); penHow = b.dataset.ph2; penUI(); });
+  $('#penFin').addEventListener('click', () => finishPoly());
+  $('#penUndo').addEventListener('click', () => { if (poly && poly.s.length > 1) poly.s.pop(); else if (poly) finishPoly(); else { const S = INK[inkKey()]; if (S && S.length) { S.pop(); saveInk(); } } penUI(); draw(); });
+  const saveInk = () => { try { localStorage.setItem('rtv-ink', JSON.stringify(INK)); } catch (e) {} };
+  try { INK = JSON.parse(localStorage.getItem('rtv-ink') || '{}'); } catch (e) { INK = {}; }
+  $('#penClr').addEventListener('click', () => { delete INK[inkKey()]; saveInk(); draw(); });
+  document.querySelectorAll('[data-o]').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-o]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); mode = b.dataset.o; draw();
+  }));
+  $('#multiBtn').addEventListener('click', () => { multiOn = !multiOn; $('#multiBtn').classList.toggle('on', multiOn); $('#multiBtn').setAttribute('aria-pressed', String(multiOn)); pickBar(); });
+  $('#pickClr').addEventListener('click', () => { sel = null; picks.clear(); showInfo(null); draw(); });
+  $('#lblBtn').addEventListener('click', () => { names = !names; $('#lblBtn').classList.toggle('on', names); $('#lblBtn').setAttribute('aria-pressed', String(names)); draw(); });
+  $('#z').addEventListener('input', (e) => setSlice(+e.target.value * axisMax()));
+  $('#list').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (!b || quiz) return; if (multiOn || e.ctrlKey || e.metaKey || e.shiftKey) tapPick(+b.dataset.id, true); else select(+b.dataset.id, true); });
+  $('#q').addEventListener('input', (e) => drawList(e.target.value));
+  $('#tiers').addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); if (!b) return; const t = b.dataset.t; tierOn.has(t) ? tierOn.delete(t) : tierOn.add(t); drawTiers(); drawList($('#q').value); draw(); });
+  $('#fillBtn').addEventListener('click', () => { fillOn = !fillOn; $('#fillBtn').classList.toggle('on', fillOn); $('#fillBtn').setAttribute('aria-pressed', String(fillOn)); draw(); });
+  $('#lmBtn').addEventListener('click', () => { lmOn = !lmOn; $('#lmBtn').classList.toggle('on', lmOn); $('#lmBtn').setAttribute('aria-pressed', String(lmOn)); draw(); });
+  $('#chips').addEventListener('click', (e) => { const b = e.target.closest('[data-g]'); if (!b) return; grp = b.dataset.g; drawChips(); drawList($('#q').value);
+    if (grp !== 'all' && mode === 'sel') document.querySelector('[data-o=all]').click(); else draw(); });
+  $('#zdn').addEventListener('click', () => setSlice(pos[axisKey()] - 1));
+  $('#zup').addEventListener('click', () => setSlice(pos[axisKey()] + 1));
+  $('#prevS').addEventListener('click', () => step(-1));
+  $('#nextS').addEventListener('click', () => step(1));
+  document.addEventListener('keydown', (e) => {
+    if (e.target.closest('input,select,textarea') || e.metaKey || e.ctrlKey || e.altKey || !CT) return;
+    const k = e.key.toLowerCase(), act = {
+      arrowup: () => setSlice(pos[axisKey()] + 1), arrowdown: () => setSlice(pos[axisKey()] - 1),
+      arrowleft: () => step(-1), arrowright: () => step(1),
+      a: () => document.querySelector('[data-v=ax]').click(), c: () => document.querySelector('[data-v=cor]').click(), s: () => document.querySelector('[data-v=sag]').click(),
+      o: () => document.querySelector(mode === 'all' ? '[data-o=sel]' : '[data-o=all]').click() }[k];
+    if (act && !(e.target.type === 'range' && k.startsWith('arrow'))) { e.preventDefault(); act(); }
+  });
+  $('#qnext').addEventListener('click', () => {
+    if (quiz && (quiz.type === 'spot' || quiz.type === 'spott') && quiz.spot && !quiz.spot.over) { quiz.spot.ans[quiz.spot.i] = null; quiz.spot.i++; }
+    nextQ(); });
+  // typed spotter: forgiving match (word order, small typos, abbreviations like IVC)
+  const norm = (t) => t.toLowerCase().replace(/\(.*?\)/g, ' ').replace(/[^a-z0-9 ]/g, ' ').replace(/\b(the|of|and|a|an|draft|outline|region|nodal|muscle|bone|vertebra|vertebrae)\b/g, ' ').split(/\s+/).filter(Boolean);
+  const lev = (a, b) => { const d = Array.from({ length: a.length + 1 }, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[a.length][b.length]; };
+  const ABBR = { ivc: 'inferior vena cava', svc: 'superior vena cava', cia: 'common iliac artery', eia: 'external iliac artery', iia: 'internal iliac artery', scm: 'sternocleidomastoid', ijv: 'internal jugular vein', csf: 'csf' };
+  function typedOK(txt, o) {
+    let t = txt.trim().toLowerCase(); Object.keys(ABBR).forEach((k) => (t = t.replace(new RegExp('\\b' + k + '\\b'), ABBR[k])));
+    const want = norm(o.name), got = norm(t); if (!got.length) return false;
+    return want.every((w) => got.some((g) => g === w || (w.length > 4 && lev(g, w) <= (w.length > 8 ? 2 : 1)) || (w.length > 5 && g.length >= 4 && w.startsWith(g))));
+  }
+  $('#qopts').addEventListener('submit', (e) => {
+    e.preventDefault(); if (!quiz || !quiz.spot || quiz.spot.over) return; const v = ($('#spIn') || {}).value || '';
+    quiz.spot.ans[quiz.spot.i] = { o: quiz.ans, text: v, ok: typedOK(v, quiz.ans) }; quiz.spot.i++; nextQ();
+  });
+  $('#qopts').addEventListener('click', (e) => {
+    const rv = e.target.closest('[data-rev]'); if (rv) { const o = byId[+rv.dataset.rev]; sel = o.id; jumpTo(o); $('#tname').textContent = o.name; $('#tcat').textContent = groupOf(o); $('#tag').style.setProperty('--sc', colourOf(o)); $('#tag').hidden = false; draw(); return; }
+    if (quiz && (quiz.type === 'spot' || quiz.type === 'spott')) { const b = e.target.closest('[data-a]'); if (!b || !quiz.spot || quiz.spot.over) return;
+      quiz.spot.ans[quiz.spot.i] = { o: quiz.ans, pick: +b.dataset.a, ok: +b.dataset.a === quiz.ans.id }; quiz.spot.i++; nextQ(); return; }
+    if (quiz && quiz.type === 'mcq') { const b = e.target.closest('[data-mi]'); if (!b || quiz.done) return;
+      quiz.done = true; score[1]++; const ok = +b.dataset.mi === quiz.q.a; if (ok) score[0]++;
+      document.querySelectorAll('#qopts [data-mi]').forEach((x) => { if (+x.dataset.mi === quiz.q.a) x.classList.add('right'); else if (x === b) x.classList.add('wrong'); });
+      $('#qexp').innerHTML = '<b style="color:' + (ok ? 'var(--ok)' : 'var(--bad)') + '">' + (ok ? 'Correct. ' : 'Not quite. ') + '</b>' + esc(quiz.q.explain) + (sel ? ' <span style="color:var(--mut)">The related structure is now outlined on the scan.</span>' : '');
+      $('#qexp').hidden = false; $('#qscore').textContent = 'Score ' + score[0] + ' of ' + score[1]; draw(); return; }
+    const b = e.target.closest('[data-a]'); if (!b || !quiz || quiz.done) return;
+    quiz.done = true; score[1]++; const ok = +b.dataset.a === quiz.ans.id; if (ok) score[0]++;
+    document.querySelectorAll('#qopts button').forEach((x) => { if (+x.dataset.a === quiz.ans.id) x.classList.add('right'); else if (x === b) x.classList.add('wrong'); });
+    const an = quiz.ans.name.replace(/ \(.*\)/, '');
+    $('#qq').textContent = ok ? 'Correct: ' + an + '.' : 'Not quite. It is the ' + lower(an) + '.';
+    $('#qscore').textContent = 'Score ' + score[0] + ' of ' + score[1];
+  });
+
+  function drawCases() {
+    $('#caseSel').innerHTML = CASES.map((c) => '<option value="' + c.id + '"' + (CASE && CASE.id === c.id ? ' selected' : '') + '>' + esc(c.title) + ' · ' + esc(c.sub) + '</option>').join('');
+    $('#cases').innerHTML = CASES.map((c) => '<button type="button" data-case="' + c.id + '" aria-pressed="' + (CASE && CASE.id === c.id) + '"><b>' + esc(c.title) + '</b><small>' + esc(c.sub) + '</small></button>').join('');
+  }
+  let loading = 0;
+  async function openCase(id) {
+    const me = ++loading, meta = CASES.find((c) => c.id === id) || CASES[0];
+    if (quiz) toggleQuiz(false);
+    document.querySelectorAll('[data-case]').forEach((b) => { b.setAttribute('aria-pressed', String(b.dataset.case === meta.id)); b.disabled = true; }); $('#caseSel').value = meta.id;
+    $('#load').hidden = false; $('#load').textContent = 'Loading the scan…'; $('#hu').hidden = true; $('#tag').hidden = true;
+    try {
+      const info = await fetch(meta.id + '_case.json').then((r) => r.json());
+      const labs = await fetch(info.labels).then((r) => r.json());
+      const ph = info.phases ? info.phases[meta.phase || 0] : info;
+      const ct = await get(ph.ct, 'the scan'), sg = await get(ph.seg, 'the outlines');
+      const pt = info.pet ? await get(info.pet, 'the PET') : null;
+      if (me !== loading) return;
+      CASE = Object.assign({}, meta, info, { cur: meta.phase || 0, cache: {} }); CASE.cache[CASE.cur] = [ct, sg]; LUT = info.lut ? Int16Array.from(info.lut) : null;
+      $('#phases').hidden = !info.phases;
+      $('#phases').innerHTML = info.phases ? meta.phaseNames.map((n, i) => '<button type="button" data-ph="' + i + '" aria-pressed="' + (i === CASE.cur) + '">' + esc(n) + '</button>').join('') : '';
+      CT = ct.data; SG = sg.data; PETV = pt ? pt.data : null; [nx, ny, nz] = ct.dim; sp = ct.pix;
+      $('#petmode').hidden = !PETV; petMode = 'fused'; document.querySelectorAll('[data-pm]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.pm === 'fused')));
+      L = labs; byId = {}; RGB = {}; L.forEach((o) => { byId[o.id] = o; RGB[o.id] = hexRGB(colourOf(o)); }); sel = null; picks.clear(); grp = 'all';
+      { const hasLM = L.some(lmOf); $('#lmBtn').hidden = !hasLM; if (!hasLM && lmOn) { lmOn = false; $('#lmBtn').classList.remove('on'); $('#lmBtn').setAttribute('aria-pressed', 'false'); } }
+      $('#hu').hidden = true; $('#huv').textContent = '–';
+      labelWins(); setWin(CASE.mr ? 'soft' : (wkey || 'soft'));
+      $('#ctitle').firstChild.textContent = meta.title + ' '; $('#ctitle span').textContent = '· ' + meta.sub;
+      document.querySelector('.hu').style.visibility = CASE.mr ? 'hidden' : '';
+      $('#credit').textContent = 'Prototype. ' + meta.credit;
+      $('#outl').textContent = meta.outlines || 'Outlines made automatically with TotalSegmentator and not yet reviewed, so some edges may be off.';
+      const F = CASE.fig || [44, 90]; $('#figBox').setAttribute('y', F[0]); $('#figBox').setAttribute('height', F[1] - F[0]);
+      drawTiers(); drawChips(); $('#q').value = ''; drawList('');
+      $('#load').hidden = true;
+      document.querySelectorAll('[data-v=ax],[data-v=cor]').forEach((b) => (b.hidden = !!meta.sagOnly));
+      if (meta.view) setView(meta.view, true);
+      if (meta.win && !CASE.mr) setWin(meta.win);
+      select((L.find((o) => o.key === meta.start) || L[0]).id, true);
+      if (appMode === 'quiz') toggleQuiz(true);
+      if (appMode === 'learn' && !LS) drawLessonList();
+      if (appMode === 'contour') { if (!meta.sagOnly) setView('ax', true); ctrList(); }
+      try { localStorage.setItem('rtv-case', meta.id); } catch (e) {}
+    } catch (err) { if (me === loading) { $('#load').textContent = 'This scan is not available at the moment. Please choose another scan.'; console.error(err); } }
+    finally { if (me === loading) document.querySelectorAll('[data-case]').forEach((b) => (b.disabled = false)); }
+  }
+  // contrast phases of one scan share the same grid, so the slice stays put when you switch
+  async function setPhase(i) {
+    if (!CASE || !CASE.phases || i === CASE.cur) return;
+    document.querySelectorAll('[data-ph]').forEach((x) => x.setAttribute('aria-pressed', String(+x.dataset.ph === i)));
+    const c = CASE; let pair = c.cache[i];
+    // sequences that share one outline file reuse the outlines already loaded
+    if (!pair && JSON.stringify(c.phases[i].seg) === JSON.stringify(c.phases[c.cur].seg)) { $('#load').hidden = false; $('#load').style.background = 'rgba(0,0,0,.55)'; pair = [await get(c.phases[i].ct, CASE.phaseNames[i]), c.cache[c.cur][1]]; c.cache[i] = pair; $('#load').hidden = true; $('#load').style.background = ''; }
+    if (!pair) { $('#load').hidden = false; $('#load').style.background = 'rgba(0,0,0,.55)'; pair = [await get(c.phases[i].ct, CASE.phaseNames[i].toLowerCase() + (c.mr ? '' : ' phase')), await get(c.phases[i].seg, 'the outlines')]; c.cache[i] = pair; $('#load').hidden = true; $('#load').style.background = ''; }
+    if (c !== CASE) return; c.cur = i; CT = pair[0].data; SG = pair[1].data;
+  }
+  $('#petmode').addEventListener('click', (e) => { const b = e.target.closest('[data-pm]'); if (!b) return; petMode = b.dataset.pm; document.querySelectorAll('[data-pm]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); draw(); });
+  $('#phases').addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-ph]'); if (!b) return; await setPhase(+b.dataset.ph); draw();
+  });
+
+  // ---------- modes ----------
+  function setMode(m) {
+    stopTrace();
+    appMode = m; document.querySelectorAll('[data-m]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.m === m)));
+    if (m !== 'quiz' && quiz) toggleQuiz(false);
+    if (m !== 'quiz') { clearInterval(spotTimer); spotTimer = null; }
+    if (m !== 'learn') { LS = null; teach = null; }
+    $('#lesson').hidden = m !== 'learn'; $('#findCard').hidden = m !== 'explore'; $('#info').hidden = m === 'learn' || m === 'contour';
+    $('#ctrCard').hidden = m !== 'contour'; if (m !== 'contour') { CTR = null; $('#ctools').hidden = true; }
+    document.querySelectorAll('[data-v=cor],[data-v=sag]').forEach((b) => (b.hidden = m === 'contour' || (b.dataset.v === 'cor' && !!(CASE && CASE.sagOnly))));
+    if (m === 'contour') { sel = null; picks.clear(); if (CASE && !CASE.sagOnly && view !== 'ax') setView('ax', true); ctrList(); }
+    pickBar();
+    if (m === 'learn') { drawLessonList(); sel = null; picks.clear(); showInfo(null); }
+    if (m === 'quiz' && !quiz) toggleQuiz(true);
+    if (m === 'explore') { showInfo(byId[sel] || null); }
+    draw();
+    syncSheet();
+    try { localStorage.setItem('rtv-mode', m); } catch (e) {}
+  }
+  $('#modes').addEventListener('click', (e) => { const b = e.target.closest('[data-m]'); if (b && CT) setMode(b.dataset.m); });
+
+  // ---------- contouring practice: draw a structure on key axial slices with planning-system style tools, then compare with the site's outline ----------
+  let CTR = null, ctool = 'draw', cSize = 6, cShowRef = false, cAct = null, cResetArm = false;
+  const C_HINT = { draw: 'Draw round the structure in one stroke; it fills in when you let go. Draw again to add more.', points: 'Click points round the edge, then click the first point (or Finish) to close the shape.', nudge: 'Push the edge with the circle: start inside your contour to push it out, outside to push it in.', erase: 'Rub out with the circle.', cut: 'Draw a loop round the part you want to cut away.' };
+  const cStoreKey = () => 'rtv-ctr|' + CASE.id + '|' + CTR.ex.key;
+  const rle = (m) => { const out = []; let v = 0, n = 0; for (let i = 0; i < m.length; i++) { if (m[i] === v) n++; else { out.push(n); v = m[i]; n = 1; } } out.push(n); return out; };
+  const unrle = (a, len) => { const m = new Uint8Array(len); let i = 0, v = 0; for (const n of a) { if (v) m.fill(1, i, i + n); i += n; v ^= 1; } return m; };
+  function ctrSave() { if (!CTR) return; try { const o = { m: {}, i: [...CTR.interp] }; for (const z in CTR.m) if (CTR.m[z].some((x) => x)) o.m[z] = rle(CTR.m[z]); localStorage.setItem(cStoreKey(), JSON.stringify(o)); } catch (e) {} }
+  function ctrLoad() { try { const o = JSON.parse(localStorage.getItem(cStoreKey()) || 'null'); if (!o) return; for (const z in o.m) CTR.m[z] = unrle(o.m[z], nx * ny); (o.i || []).forEach((z) => CTR.interp.add(+z)); } catch (e) {} }
+  const bestKey = () => 'rtv-ctr-best|' + CASE.id;
+  const bests = () => { try { return JSON.parse(localStorage.getItem(bestKey()) || '{}'); } catch (e) { return {}; } };
+  function refMask(z, id) { const W = nx, H = ny, m = new Uint8Array(W * H), base = z * nx * ny; for (let r = 0; r < H; r++) { const row = (ny - 1 - r) * nx + base; for (let c = 0; c < W; c++) if (SG[(nx - 1 - c) + row] === id) m[c + r * W] = 1; } return m; }
+  function keySlices(id) {
+    const n = nx * ny, zs = [];
+    for (let z = 0; z < nz; z++) { let k = 0; const b = z * n; for (let i = 0; i < n; i++) if (SG[b + i] === id) k++; if (k >= 30) zs.push(z); }
+    if (!zs.length) return [];
+    const lo = zs[0], hi = zs[zs.length - 1], N = Math.min(5, zs.length), out = [];
+    for (let i = 0; i < N; i++) { const t = N === 1 ? 0.5 : 0.1 + 0.8 * i / (N - 1), want = lo + (hi - lo) * t; const best = zs.reduce((a, b) => (Math.abs(b - want) < Math.abs(a - want) ? b : a)); if (!out.includes(best)) out.push(best); }
+    return out.sort((a, b) => b - a);
+  }
+  function ctrGroups() {
+    const g = [['Organs at risk', []], ['Lymph node regions', []], ['Vessels', []], ['Bones and muscles', []], ['Other structures', []]];
+    for (const o of L) { if (o.id === OTHER) continue; const k = o.key, G = groupOf(o);
+      const i = G === 'Lymph nodes' ? 1 : (G === 'Organs' || /femoral_head|spinal_cord|cauda|conus|brainstem|thecal/.test(k)) ? 0 : (G === 'Arteries' || G === 'Veins') ? 2 : (G === 'Bones' || G === 'Muscles') ? 3 : 4;
+      g[i][1].push(o); }
+    return g.filter((x) => x[1].length);
+  }
+  function ctrList() {
+    CTR = null; cAct = null; cShowRef = false; $('#ctrRun').hidden = true; $('#ctrPick').hidden = false; $('#ctools').hidden = true;
+    if (!CASE) return;
+    if (CASE.sagOnly) { $('#ctrPick').innerHTML = '<h2 style="margin:2px 0 6px">Contouring practice</h2><p class="sub">This scan only has sagittal slices. Choose a CT or axial MRI scan to practise contouring.</p>'; return; }
+    const B = bests();
+    $('#ctrPick').innerHTML = '<h2 style="margin:2px 0 4px">Contouring practice</h2><p class="sub" style="margin:0 0 8px">Pick a structure, contour it on five key axial slices with planning-style tools (draw, points, nudge, erase, cut, copy and interpolate), then check it against the outline.</p>' +
+      '<p class="sub" style="margin:0 0 10px;font-size:12.5px">The answers are this site\'s teaching outlines (made automatically, not consultant contours), so treat the score as a guide.</p>' +
+      ctrGroups().map(([t, a]) => '<h3 class="cgh">' + esc(t) + '</h3><div class="cgl">' + a.map((o) => '<button type="button" class="btn" data-cex="' + o.id + '"><i style="background:' + colourOf(o) + '"></i>' + esc(o.name.replace(/ \(.*\)/, '')) + (B[o.key] != null ? '<b>' + B[o.key] + '%</b>' : '') + '</button>').join('') + '</div>').join('');
+  }
+  function ctrStart(id) {
+    const o = byId[id]; if (!o) return;
+    $('#ctrPick').hidden = true; $('#ctrRun').hidden = false; $('#cH').textContent = o.name; $('#cRes').innerHTML = '<span class="sub">Finding the slices…</span>';
+    setTimeout(() => {
+      CTR = { ex: o, keys: keySlices(id), m: {}, interp: new Set(), undo: [], checked: false, poly: null, hover: null, score: null };
+      ctrLoad(); cShowRef = false; $('#cRef').textContent = 'Show answer';
+      if (view !== 'ax') setView('ax', true);
+      $('#ctools').hidden = false; ctrTool(ctool);
+      const n = noteOf(o);
+      $('#cTip').innerHTML = n ? [['How to find it', n.identify], ['Watch out for', n.confuse], ['For radiotherapy', n.rt]].filter((r) => r[1]).map((r) => '<p><b>' + esc(r[0]) + ':</b> ' + esc(r[1]) + '</p>').join('') : '<p>Outline the whole structure on each slice.</p>';
+      $('#cRes').innerHTML = '';
+      if (CTR.keys.length) setSlice(CTR.keys[0]); else draw();
+      ctrChips();
+    }, 20);
+  }
+  function hasAny(z) { const m = CTR.m[z]; return !!(m && m.some((x) => x)); }
+  function ctrChips() {
+    if (!CTR) return; const z = pos[2], done = CTR.keys.filter(hasAny).length;
+    $('#cCount').textContent = done + ' of ' + CTR.keys.length + ' slices done';
+    $('#cSlices').innerHTML = CTR.keys.map((k, i) => { const sc = CTR.score && CTR.score.per[k];
+      return '<button type="button" class="btn' + (k === z ? ' on' : '') + '" data-cz="' + k + '">' + (i + 1) + ' · slice ' + (k + 1) + (hasAny(k) ? ' ✓' : '') + (sc != null ? ' <b>' + sc + '%</b>' : '') + '</button>'; }).join('');
+  }
+  function ctrTool(t) { ctool = t; document.querySelectorAll('[data-ct]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.ct === t))); $('#cSizeBox').hidden = !(t === 'nudge' || t === 'erase'); $('#cFin').hidden = t !== 'points'; $('#cHint').textContent = C_HINT[t]; if (CTR) { CTR.poly = null; draw(); } }
+  const cMask = (z) => CTR.m[z] || (CTR.m[z] = new Uint8Array(nx * ny));
+  function pushUndo(z) { CTR.undo.push([z, CTR.m[z] ? CTR.m[z].slice() : null, CTR.interp.has(z)]); if (CTR.undo.length > 60) CTR.undo.shift(); }
+  function edited(z) { CTR.interp.delete(z); CTR.checked = false; ctrSave(); ctrChips(); }
+  let fillCv = null;
+  function fillPoly(pts, val, z) {
+    const W = nx, H = ny; if (!fillCv) fillCv = document.createElement('canvas'); fillCv.width = W; fillCv.height = H;
+    const x = fillCv.getContext('2d'); x.clearRect(0, 0, W, H); x.fillStyle = '#fff'; x.beginPath(); pts.forEach(([c, r], i) => (i ? x.lineTo(c + 0.5, r + 0.5) : x.moveTo(c + 0.5, r + 0.5))); x.closePath(); x.fill();
+    const d = x.getImageData(0, 0, W, H).data, m = cMask(z); for (let i = 0; i < W * H; i++) if (d[i * 4 + 3] > 127) m[i] = val;
+  }
+  function stamp(p, val, z) { const m = cMask(z), R = cSize / sp[0], Ry = cSize / sp[1];
+    for (let r = Math.max(0, Math.floor(p[1] - Ry)); r <= Math.min(ny - 1, Math.ceil(p[1] + Ry)); r++) for (let c = Math.max(0, Math.floor(p[0] - R)); c <= Math.min(nx - 1, Math.ceil(p[0] + R)); c++) { const dx = (c - p[0]) / R, dy = (r - p[1]) / Ry; if (dx * dx + dy * dy <= 1) m[c + r * nx] = val; } }
+  function stampLine(a, b, val, z) { const d = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.ceil(d / Math.max(0.5, cSize / sp[0] / 3))); for (let i = 1; i <= n; i++) stamp([a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n], val, z); }
+  const inMask = (z, p) => { const m = CTR.m[z], c = Math.round(p[0]), r = Math.round(p[1]); return !!(m && c >= 0 && r >= 0 && c < nx && r < ny && m[c + r * nx]); };
+  function closePoly() { const P = CTR.poly; if (P && P.pts.length >= 3) { pushUndo(P.z); fillPoly(P.pts, 1, P.z); edited(P.z); } CTR.poly = null; draw(); }
+  function ctrDown(e) {
+    const z = pos[2], p = imgPt(e);
+    if (ctool === 'points') {
+      if (CTR.poly && CTR.poly.z !== z) CTR.poly = null;
+      if (!CTR.poly) CTR.poly = { z, pts: [p] };
+      else { const [fx, fy] = toScr(CTR.poly.pts[0][0], CTR.poly.pts[0][1]), [px, py] = toScr(p[0], p[1]); if (CTR.poly.pts.length >= 3 && Math.hypot(fx - px, fy - py) < (e.pointerType === 'touch' ? 18 : 11)) { closePoly(); return; } CTR.poly.pts.push(p); }
+      draw(); return;
+    }
+    if (ctool === 'nudge' || ctool === 'erase') { pushUndo(z); const val = ctool === 'erase' ? 0 : (inMask(z, p) || !hasAny(z) ? 1 : 0); cAct = { brush: true, val, last: p, z }; stamp(p, val, z); draw(); return; }
+    cAct = { brush: false, pts: [p], z };
+  }
+  function ctrMove(e) {
+    const p = imgPt(e); CTR.hover = e.pointerType === 'touch' ? null : p;
+    if (cAct && cAct.brush) { stampLine(cAct.last, p, cAct.val, cAct.z); cAct.last = p; }
+    else if (cAct) { const q = cAct.pts[cAct.pts.length - 1]; if (Math.hypot(q[0] - p[0], q[1] - p[1]) > 0.6) cAct.pts.push(p); }
+    draw();
+  }
+  function ctrUp() {
+    const a = cAct; cAct = null; if (!a) return;
+    if (a.brush) { edited(a.z); draw(); return; }
+    if (a.pts.length >= 3) { pushUndo(a.z); fillPoly(a.pts, ctool === 'cut' ? 0 : 1, a.z); edited(a.z); }
+    draw();
+  }
+  // outline of a 0/1 mask, smoothed like the structure outlines
+  function strokeMask(mk, col, lw, dash) {
+    const W = nx, H = ny, f = new Float32Array(W * H);
+    for (let r = 0; r < H; r++) for (let c = 0; c < W; c++) { let n = 0, t = 0; for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) { const rr = r + dr, cc = c + dc; if (rr < 0 || cc < 0 || rr >= H || cc >= W) continue; n++; t += mk[cc + rr * W]; } f[c + r * W] = t / n; }
+    const X = (c) => geo.ox + (c + 0.5) * geo.s, Y = (r) => geo.oy + (r + 0.5) * geo.sy, lerp = (a, b) => (0.5 - a) / (b - a);
+    ctx.beginPath();
+    for (let r = 0; r < H - 1; r++) for (let c = 0; c < W - 1; c++) {
+      const a = f[c + r * W], b = f[c + 1 + r * W], d2 = f[c + 1 + (r + 1) * W], e = f[c + (r + 1) * W];
+      const code = (a > 0.5 ? 8 : 0) | (b > 0.5 ? 4 : 0) | (d2 > 0.5 ? 2 : 0) | (e > 0.5 ? 1 : 0); if (code === 0 || code === 15) continue;
+      const T = [X(c + lerp(a, b)), Y(r)], R = [X(c + 1), Y(r + lerp(b, d2))], B = [X(c + lerp(e, d2)), Y(r + 1)], Lp = [X(c), Y(r + lerp(a, e))];
+      const sg = (p, q) => { ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); };
+      switch (code) { case 1: case 14: sg(Lp, B); break; case 2: case 13: sg(B, R); break; case 3: case 12: sg(Lp, R); break; case 4: case 11: sg(T, R); break; case 6: case 9: sg(T, B); break; case 7: case 8: sg(Lp, T); break; case 5: sg(Lp, T); sg(B, R); break; case 10: sg(T, R); sg(Lp, B); break; }
+    }
+    ctx.setLineDash(dash || []); ctx.strokeStyle = 'rgba(0,0,0,.7)'; ctx.lineWidth = lw + 2.5; ctx.stroke(); ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.stroke(); ctx.setLineDash([]);
+  }
+  let ovCv = null;
+  function ctrDraw() {
+    const z = pos[2], W = nx, H = ny, u = hasAny(z) ? CTR.m[z] : null, showR = cShowRef || CTR.checked, ref = showR ? refMask(z, CTR.ex.id) : null;
+    if (u || (ref && CTR.checked)) {
+      const img = new ImageData(W, H), d = img.data;
+      for (let i = 0; i < W * H; i++) { const a = u ? u[i] : 0, b = ref ? ref[i] : 0; let col = null;
+        if (a) col = CTR.checked && !b ? [251, 146, 60, 140] : [244, 114, 182, 75]; else if (b && CTR.checked) col = [59, 130, 246, 130];
+        if (col) { d[i * 4] = col[0]; d[i * 4 + 1] = col[1]; d[i * 4 + 2] = col[2]; d[i * 4 + 3] = col[3]; } }
+      if (!ovCv) ovCv = document.createElement('canvas'); ovCv.width = W; ovCv.height = H; ovCv.getContext('2d').putImageData(img, 0, 0);
+      ctx.imageSmoothingEnabled = true; ctx.drawImage(ovCv, geo.ox, geo.oy, W * geo.s, H * geo.sy);
+    }
+    if (ref) strokeMask(ref, '#4ade80', 2, [7, 4]);
+    if (u) strokeMask(u, '#f472b6', 2.4, CTR.interp.has(z) ? [4, 3] : null);
+    const P = CTR.poly; if (P && P.z === z && P.pts.length) {
+      const S = P.pts.map(([c, r]) => toScr(c, r)); ctx.strokeStyle = '#f472b6'; ctx.lineWidth = 2; ctx.beginPath(); S.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+      if (CTR.hover) { const [hx, hy] = toScr(CTR.hover[0], CTR.hover[1]); ctx.lineTo(hx, hy); } ctx.stroke();
+      ctx.fillStyle = '#f472b6'; S.forEach(([x, y]) => { ctx.beginPath(); ctx.arc(x, y, 3.5, 0, 7); ctx.fill(); });
+      if (S.length >= 3) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(S[0][0], S[0][1], 9, 0, 7); ctx.stroke(); }
+    }
+    if (cAct && !cAct.brush && cAct.pts.length > 1) { ctx.strokeStyle = ctool === 'cut' ? '#fb923c' : '#f472b6'; ctx.lineWidth = 2; ctx.setLineDash(ctool === 'cut' ? [6, 4] : []); ctx.beginPath(); cAct.pts.forEach(([c, r], i) => { const [x, y] = toScr(c, r); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke(); ctx.setLineDash([]); }
+    if ((ctool === 'nudge' || ctool === 'erase') && CTR.hover) { const [hx, hy] = toScr(CTR.hover[0], CTR.hover[1]); ctx.strokeStyle = ctool === 'erase' ? '#fb923c' : '#fff'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.ellipse(hx, hy, cSize / sp[0] * geo.s, cSize / sp[1] * geo.sy, 0, 0, 7); ctx.stroke(); }
+    // key-slice marker
+    if (CTR.keys.includes(z)) { ctx.font = '700 12px "Inter Tight", system-ui, sans-serif'; ctx.fillStyle = '#ffb703'; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillText('Key slice ' + (CTR.keys.indexOf(z) + 1) + ' of ' + CTR.keys.length, 10, 10); }
+  }
+  // squared Euclidean distance transform (Felzenszwalb) to the nearest pixel equal to target
+  function edt1(f, n, d, v, zz) { let k = 0; v[0] = 0; zz[0] = -1e20; zz[1] = 1e20;
+    for (let q = 1; q < n; q++) { let s = ((f[q] + q * q) - (f[v[k]] + v[k] * v[k])) / (2 * q - 2 * v[k]); while (s <= zz[k]) { k--; s = ((f[q] + q * q) - (f[v[k]] + v[k] * v[k])) / (2 * q - 2 * v[k]); } k++; v[k] = q; zz[k] = s; zz[k + 1] = 1e20; }
+    k = 0; for (let q = 0; q < n; q++) { while (zz[k + 1] < q) k++; d[q] = (q - v[k]) * (q - v[k]) + f[v[k]]; } }
+  function edt(mask, target) { const W = nx, H = ny, g = new Float64Array(W * H); for (let i = 0; i < W * H; i++) g[i] = mask[i] === target ? 0 : 1e12;
+    const n = Math.max(W, H), f = new Float64Array(n), d = new Float64Array(n), v = new Int32Array(n), zz = new Float64Array(n + 1);
+    for (let c = 0; c < W; c++) { for (let r = 0; r < H; r++) f[r] = g[c + r * W]; edt1(f, H, d, v, zz); for (let r = 0; r < H; r++) g[c + r * W] = d[r]; }
+    for (let r = 0; r < H; r++) { for (let c = 0; c < W; c++) f[c] = g[c + r * W]; edt1(f, W, d, v, zz); for (let c = 0; c < W; c++) g[c + r * W] = d[c]; }
+    return g; }
+  function sdf(m) { const a = edt(m, 1), b = edt(m, 0), s = new Float32Array(m.length); for (let i = 0; i < m.length; i++) s[i] = m[i] ? -Math.sqrt(b[i]) : Math.sqrt(a[i]); return s; }
+  function ctrInterp() {
+    const zs = Object.keys(CTR.m).map(Number).filter((z) => hasAny(z) && !CTR.interp.has(z)).sort((a, b) => a - b); let filled = 0;
+    if (zs.length < 2) { $('#cHint').textContent = 'Contour at least two slices with a gap between them, then press Interpolate to fill the slices in between.'; return; }
+    const cache = {}; const S = (z) => cache[z] || (cache[z] = sdf(CTR.m[z]));
+    for (let i = 0; i < zs.length - 1; i++) { const a = zs[i], b = zs[i + 1]; if (b - a < 2) continue; const sa = S(a), sb = S(b);
+      for (let z = a + 1; z < b; z++) { if (hasAny(z) && !CTR.interp.has(z)) continue; const t = (z - a) / (b - a), m = new Uint8Array(nx * ny); for (let k = 0; k < m.length; k++) if (sa[k] * (1 - t) + sb[k] * t < 0) m[k] = 1; pushUndo(z); CTR.m[z] = m; CTR.interp.add(z); filled++; } }
+    CTR.checked = false; ctrSave(); ctrChips(); draw(); $('#cHint').textContent = filled ? 'Filled ' + filled + ' slices between your contours (shown dashed). Scroll through to check them and edit any that are off.' : 'There were no gaps to fill.';
+  }
+  function ctrCheck() {
+    if (!CTR) return; const per = {}; let I = 0, S = 0, notes = [];
+    for (const z of CTR.keys) { const u = CTR.m[z], ref = refMask(z, CTR.ex.id); let a = 0, b = 0, i2 = 0; for (let k = 0; k < ref.length; k++) { const x = u ? u[k] : 0, y = ref[k]; a += x; b += y; if (x && y) i2++; }
+      I += i2; S += a + b; per[z] = a + b ? Math.round(200 * i2 / (a + b)) : 100;
+      if (!a) notes.push('Key slice ' + (CTR.keys.indexOf(z) + 1) + ': not contoured yet.'); else if (a > b * 1.3) notes.push('Key slice ' + (CTR.keys.indexOf(z) + 1) + ': yours is ' + Math.round(100 * (a / b - 1)) + '% too big.'); else if (a < b * 0.75) notes.push('Key slice ' + (CTR.keys.indexOf(z) + 1) + ': yours is ' + Math.round(100 * (1 - a / b)) + '% too small.'); }
+    const tot = S ? Math.round(200 * I / S) : 0; CTR.score = { tot, per }; CTR.checked = true;
+    const verdict = tot >= 85 ? 'Excellent match.' : tot >= 70 ? 'Good: close to the outline.' : tot >= 50 ? 'Getting there: look at the orange (extra) and blue (missed) areas.' : 'Quite different from the outline: show the answer, then try again.';
+    $('#cRes').innerHTML = '<div class="cscore"><b>' + tot + '%</b><span>overlap (Dice) over the ' + CTR.keys.length + ' key slices</span></div><p style="margin:6px 0">' + esc(verdict) + '</p>' + (notes.length ? '<ul class="cnotes">' + notes.map((n) => '<li>' + esc(n) + '</li>').join('') + '</ul>' : '') +
+      '<p class="clegend"><span><i style="background:#f472b6"></i>Yours and the outline agree</span><span><i style="background:#fb923c"></i>Extra (only yours)</span><span><i style="background:#3b82f6"></i>Missed</span><span><i style="background:#4ade80"></i>Outline (dashed)</span></p>';
+    try { const B = bests(); if (B[CTR.ex.key] == null || tot > B[CTR.ex.key]) { B[CTR.ex.key] = tot; localStorage.setItem(bestKey(), JSON.stringify(B)); } } catch (e) {}
+    ctrChips(); draw();
+  }
+  $('#ctrPick').addEventListener('click', (e) => { const b = e.target.closest('[data-cex]'); if (b) ctrStart(+b.dataset.cex); });
+  $('#cBack').addEventListener('click', () => { ctrList(); draw(); });
+  $('#cSlices').addEventListener('click', (e) => { const b = e.target.closest('[data-cz]'); if (b) { if (view !== 'ax') setView('ax', true); setSlice(+b.dataset.cz); ctrChips(); } });
+  $('#ctool').addEventListener('click', (e) => { const b = e.target.closest('[data-ct]'); if (b) ctrTool(b.dataset.ct); });
+  $('#cSize').addEventListener('input', () => { cSize = +$('#cSize').value; $('#cSizeV').textContent = cSize + ' mm'; draw(); });
+  $('#cFin').addEventListener('click', () => { if (CTR) closePoly(); });
+  $('#cUndo').addEventListener('click', () => { if (!CTR) return; if (CTR.poly && CTR.poly.pts.length) { CTR.poly.pts.pop(); if (!CTR.poly.pts.length) CTR.poly = null; draw(); return; }
+    const u = CTR.undo.pop(); if (!u) return; const [z, prev, wasI] = u; if (prev) CTR.m[z] = prev; else delete CTR.m[z]; if (wasI) CTR.interp.add(z); else CTR.interp.delete(z); CTR.checked = false; ctrSave(); ctrChips(); draw(); });
+  const copyTo = (dz) => { if (!CTR) return; const z = pos[2], t = z + dz; if (t < 0 || t >= nz || !hasAny(z)) { $('#cHint').textContent = 'Contour this slice first, then copy it.'; return; } pushUndo(t); CTR.m[t] = CTR.m[z].slice(); edited(t); setSlice(t); ctrChips(); $('#cHint').textContent = 'Copied. Now nudge the edges to fit this slice.'; };
+  $('#cCopyDn').addEventListener('click', () => copyTo(-1));
+  $('#cCopyUp').addEventListener('click', () => copyTo(1));
+  $('#cInterp').addEventListener('click', () => { if (CTR) ctrInterp(); });
+  $('#cClear').addEventListener('click', () => { if (!CTR) return; const z = pos[2]; if (!hasAny(z)) return; pushUndo(z); delete CTR.m[z]; edited(z); draw(); });
+  $('#cCheck').addEventListener('click', ctrCheck);
+  $('#cRef').addEventListener('click', () => { cShowRef = !cShowRef; $('#cRef').textContent = cShowRef ? 'Hide answer' : 'Show answer'; draw(); });
+  $('#cReset').addEventListener('click', () => { if (!CTR) return; if (!cResetArm) { cResetArm = true; $('#cReset').textContent = 'Tap again to clear all'; setTimeout(() => { cResetArm = false; $('#cReset').textContent = 'Start again'; }, 3000); return; }
+    cResetArm = false; $('#cReset').textContent = 'Start again'; CTR.m = {}; CTR.interp.clear(); CTR.undo = []; CTR.checked = false; CTR.score = null; $('#cRes').innerHTML = ''; ctrSave(); ctrChips(); draw(); });
+
+  // ---------- run-through: follow a vessel down the scan, the label changing as it divides ----------
+  const TRACES = {
+    arteries: { title: 'Run through the arteries', chain: [
+      { keys: ['aorta'], name: 'Abdominal aorta', txt: 'Just left of the midline in front of the spine. The para-aortic nodes surround it.' },
+      { keys: ['common_iliac_artery_right', 'common_iliac_artery_left'], name: 'Right and left common iliac arteries', txt: 'At about L4 the aorta divides into the right and left common iliac arteries. They run down and out towards the sacroiliac joints, with the common iliac nodes around them.' },
+      { keys: ['internal_iliac_artery_right', 'internal_iliac_artery_left', 'external_iliac_artery_right', 'external_iliac_artery_left'], name: 'Internal and external iliac arteries', txt: 'In front of the sacroiliac joint each common iliac artery divides. The internal iliac goes back and down into the pelvis towards the greater sciatic notch (internal iliac nodes around it). The external iliac runs along the pelvic brim beside psoas to the groin, where it becomes the femoral artery.' } ] },
+    veins: { title: 'Run through the veins', chain: [
+      { keys: ['inferior_vena_cava'], name: 'Inferior vena cava', txt: 'To the right of the aorta. Paracaval and aortocaval nodes lie beside it.' },
+      { keys: ['common_iliac_vein_right', 'common_iliac_vein_left'], name: 'Right and left common iliac veins', txt: 'At about L5 the IVC is formed by the two common iliac veins, which lie behind and medial to the arteries. The left vein crosses behind the right common iliac artery.' },
+      { keys: ['internal_iliac_vein_right', 'internal_iliac_vein_left', 'external_iliac_vein_right', 'external_iliac_vein_left'], name: 'Internal and external iliac veins', txt: 'In front of the sacroiliac joint each common iliac vein is formed by the internal iliac vein (from the pelvis, behind the artery) and the external iliac vein (along the pelvic brim, medial to the artery).' } ] },
+  };
+  const traceFor = (key) => Object.keys(TRACES).find((t) => TRACES[t].chain.some((c) => c.keys.includes(key)));
+  let TR = null, trTimer = null;
+  function syncSheet() { document.body.classList.toggle('sheet', appMode === 'learn' && (!!LS || !!TR)); }
+  function stopTrace() { $('#trLvl').hidden = true; $('#tag').classList.remove('tr'); if (TR) { TR = null; teach = null; $('#traceCard').hidden = true; $('#tag').hidden = true; if (appMode === 'learn') $('#lesson').hidden = false; } }
+  function pauseTrace() {}
+  function levelAt(z) {
+    const counts = {}, base = z * nx * ny;
+    for (let k = 0; k < nx * ny; k += 3) { const o = byId[SG[base + k]]; if (o && / vertebra$/.test(o.name)) counts[o.name] = (counts[o.name] || 0) + 1; }
+    const best = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+    if (best) return best[0].replace(' vertebra', '');
+    for (let k = 0; k < nx * ny; k += 3) { const o = byId[SG[base + k]]; if (o && /sacr/i.test(o.key)) return 'the sacrum'; }
+    return 'below the sacrum';
+  }
+  function trStage(z) {
+    const base = z * nx * ny; for (let s = TR.st.length - 1; s >= 0; s--) { let n = 0; for (let k = 0; k < nx * ny; k += 3) if (TR.st[s].includes(SG[base + k])) { if (++n > 4) return s; } } return -1;
+  }
+  function startTrace(id) {
+    const T = TRACES[id]; if (!T || !CT) return; stopTrace();
+    const st = T.chain.map((c) => c.keys.map(keyId).filter(Boolean)); if (!st[0].length) return;
+    const ext = {}; st.flat().forEach((i) => (ext[i] = [1e9, -1]));
+    for (let z = 0; z < nz; z++) for (let k = 0; k < nx * ny; k += 2) { const e = ext[SG[z * nx * ny + k]]; if (e) { if (z < e[0]) e[0] = z; if (z > e[1]) e[1] = z; } }
+    const top = Math.max(...st[0].map((i) => ext[i][1])), bot = Math.min(...st[st.length - 1].map((i) => ext[i][0]));
+    TR = { T, st, top, bot, stage: -2, divs: [] };
+    // where each division happens, scanning down from the top
+    for (let s = 1; s < st.length; s++) { let zd = null; for (let z = top; z >= bot; z--) { if (trStage(z) >= s) { zd = z; break; } } if (zd != null) TR.divs.push({ s, z: zd, lvl: levelAt(zd) }); }
+    TR.pin = null; drawDivs();
+    $('#lesson').hidden = true; $('#traceCard').hidden = false; $('#trT').textContent = T.title;
+    sel = null; picks.clear(); showInfo(null); setView('ax', true); setWin('soft');
+    teach = { show: new Set(st.flat()), notes: [], task: null, done: true };
+    setSlice(top); syncSheet(); if (window.innerWidth <= 960) document.querySelector('.view').scrollIntoView({ block: 'start' });
+  }
+  // the levels where the vessels divide are listed in the card; tapping one marks that level on the scan until it is tapped again
+  const divWhat = (d) => { const a = TR.T.chain[d.s - 1].keys[0], b = TR.T.chain[d.s].keys[0]; return a === 'aorta' ? 'Aorta divides into the common iliacs' : a === 'inferior_vena_cava' ? 'IVC is formed by the common iliac veins' : /vein/.test(b) ? 'Internal and external iliac veins join' : 'Common iliacs divide into internal and external'; };
+  function drawDivs() {
+    if (!TR) return;
+    $('#trDiv').innerHTML = '<p class="sub" style="margin:0;font-size:13px">Where they divide (tap to go to that level):</p>' + TR.divs.map((d, i) => { const on = TR.pin === i;
+      return '<button type="button" class="btn' + (on ? ' on' : '') + '" data-di="' + i + '" aria-pressed="' + on + '" style="justify-content:space-between;white-space:normal;text-align:left;gap:8px;border:1px solid ' + (on ? 'var(--amber)' : 'var(--line)') + '"><span>' + esc(divWhat(d)) + '</span><b style="color:var(--amber);white-space:nowrap">' + esc(d.lvl) + (on ? ' ✓' : '') + '</b></button>'; }).join('');
+  }
+  const lvlKey = (l) => /^[TL]\d+$/.test(l) ? 'vertebrae_' + l : (/sacrum|S1/.test(l) ? 'sacrum' : null);
+  // a marked level is shown as one line at the bottom of the scan, not pointed at on the image
+  function lvlBar() {
+    const b = $('#trLvl'), pin = TR && view === 'ax' && TR.pin != null && TR.divs[TR.pin];
+    if (!pin) { b.hidden = true; return; }
+    const here = Math.abs(pos[2] - pin.z) <= 3;
+    if (cv.clientWidth < 520) { const a = TR.T.chain[pin.s - 1].keys[0], w = a === 'aorta' ? 'aorta divides' : a === 'inferior_vena_cava' ? 'IVC forms' : /vein/.test(TR.T.chain[pin.s].keys[0]) ? 'iliac veins join' : 'common iliacs divide';
+      b.innerHTML = here ? esc(pin.lvl) + ': ' + w + ' here' : w[0].toUpperCase() + w.slice(1) + ' at ' + esc(pin.lvl) + ' · tap to go'; b.hidden = false; return; }
+    b.innerHTML = here ? 'Level ' + esc(pin.lvl) + ': ' + esc(divWhat(pin).toLowerCase()) + ' here' : esc(divWhat(pin)) + ' at ' + esc(pin.lvl) + '<small>Tap to go to that level</small>';
+    b.hidden = false;
+  }
+  $('#trLvl').addEventListener('click', () => { const pin = TR && TR.pin != null && TR.divs[TR.pin]; if (pin) { if (view !== 'ax') setView('ax', true); setSlice(pin.z); } });
+  function trUpdate() {
+    lvlBar();
+    if (!TR || view !== 'ax') return;
+    const z = pos[2], s = trStage(z), c = TR.T.chain[Math.max(0, s)];
+    $('#trP').style.width = Math.max(0, Math.min(100, Math.round((TR.top - z) / Math.max(1, TR.top - TR.bot) * 100))) + '%';
+    if (s < 0) { teach.notes = []; $('#trH').textContent = z > TR.top ? 'Scroll down to start' : 'Past the groin'; $('#trTxt').textContent = z > TR.top ? '' : 'The vessels have left the pelvis under the inguinal ligament.'; $('#tag').hidden = true; TR.stage = s; return; }
+    const d = TR.divs.find((x) => x.s === s);
+    if (TR.les && s === TR.st.length - 1 && !doneL[TR.les.id]) markDone(TR.les.id);
+    if (s !== TR.stage) {
+      TR.stage = s;
+      $('#trH').textContent = c.name; $('#trTxt').textContent = c.txt + (d ? ' (Divides at level ' + d.lvl + '.)' : '');
+      $('#tname').textContent = c.name; $('#tcat').textContent = s ? 'After the division at ' + (d ? d.lvl : '') : 'Start here and scroll down'; $('#tag').classList.add('tr'); $('#trSub').textContent = $('#tcat').textContent; $('#tag').style.setProperty('--sc', colourOf(byId[TR.st[s][0]])); $('#tag').hidden = false;
+    }
+    const notes = c.keys.map((k) => ({ arrow: k, text: byId[keyId(k)] ? byId[keyId(k)].name.replace(/ \(.*\)/, '').replace(/ (artery|vein)$/, '') : k }));
+    // a level the user has marked stays on the scan (only where that bone is in the slice) until they tap it again
+    teach.show = new Set(TR.st.flat());
+    teach.notes = notes;
+  }
+  $('#trDiv').addEventListener('click', (e) => { const b = e.target.closest('[data-di]'); if (!b || !TR) return; const i = +b.dataset.di;
+    if (TR.pin === i) { TR.pin = null; drawDivs(); trUpdate(); draw(); return; }
+    TR.pin = i; drawDivs(); if (view !== 'ax') setView('ax', true); setSlice(TR.divs[i].z); });
+  $('#trR').addEventListener('click', () => { if (!TR) return; setView('ax', true); TR.stage = -2; setSlice(TR.top); });
+  $('#trV').addEventListener('click', () => { if (!TR) return; const o = byId[TR.st[0][0]]; pos[1] = Math.round(o.f[1] * ny - 0.5); setView('cor', true);
+    teach.notes = TR.st.flat().filter((i, j, a) => j % 2 === 0 || a.length < 2).map((i) => ({ arrow: byId[i].key, text: byId[i].name.replace(/ \(.*\)/, '') })); $('#tag').hidden = true; TR.stage = -2; draw(); });
+  $('#trX').addEventListener('click', () => { stopTrace(); draw(); });
+  $('#trTxt').addEventListener('click', () => $('#trTxt').classList.toggle('open'));
+  $('#trDone').addEventListener('click', () => { const les = TR && TR.les; if (les) markDone(les.id); stopTrace(); if (les) showDone(les); else drawLessonList(); draw(); });
+  $('#followBtn').addEventListener('click', () => { const o = byId[sel]; const t = o && traceFor(o.key); if (t) startTrace(t); });
+
+  // ---------- lessons ----------
+  const md = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  let doneL = {}; try { doneL = JSON.parse(localStorage.getItem('rtv-done') || '{}'); } catch (e) {}
+  function drawLessonList() {
+    $('#lessonRun').hidden = true; $('#lessonList').hidden = false; teach = null; setTimeout(syncSheet);
+    const have = new Set(CASES.map((c) => c.id)), groups = [...new Set(LESSONS.map((l) => l.group))];
+    $('#lessonList').innerHTML = '<h2 style="margin:2px 0 4px">Lessons</h2><p class="sub" style="margin:0 0 10px">Short guided tours on the real scan. Arrows and labels are drawn on the images, and each lesson has small tasks to try.</p>' +
+      groups.map((g) => '<div class="lgroup">' + esc(g) + '</div>' + LESSONS.filter((l) => l.group === g && have.has(l.case)).map((l) =>
+        '<button type="button" class="lcard' + (doneL[l.id] ? ' done' : '') + '" data-les="' + esc(l.id) + '"><b>' + esc(l.title) + '</b><span>' + esc(l.intro) + '</span><em>' + (l.trace ? 'Scroll-through' : (l.steps || l.tour).length + (l.tour ? ' structures' : ' steps')) + ' · about ' + l.mins + ' min · ' + esc(CASES.find((c) => c.id === l.case).title) + '</em></button>').join('')).join('');
+  }
+  $('#lessonList').addEventListener('click', (e) => { const b = e.target.closest('[data-les]'); if (b) startLesson(b.dataset.les); });
+  // a tour is a list of structures: each becomes a step with a '?' pointer, then Reveal shows the name and notes
+  function tourSteps(les) {
+    return les.tour.map((t) => (typeof t === 'string' ? { key: t } : t)).map((t) => ({ tour: t.key, h: 'Name this structure', view: t.view || les.view || 'ax', win: t.win || les.win || 'soft', phase: t.phase, at: { key: t.key, ykey: t.ykey, xkey: t.xkey } }));
+  }
+  async function startLesson(id) {
+    try { localStorage.setItem('rtv-last', id); } catch (e) {}
+    const les = LESSONS.find((l) => l.id === id); if (!les) return;
+    if (les.trace) { if (!CASE || CASE.id !== les.case) await openCase(les.case); startTrace(les.trace); if (TR) TR.les = les; return; }
+    // tours: open the scan first, then keep only the structures it has outlined
+    if (les.tour) { if (!CASE || CASE.id !== les.case) await openCase(les.case); les.steps = tourSteps(les).filter((st) => keyId(st.tour)); if (!les.steps.length) return; } LS = { les, i: 0 }; $('#lessonList').hidden = true; $('#lessonRun').hidden = false; await applyStep(); }
+  async function applyStep() {
+    const les = LS.les, st = les.steps[LS.i], me = LS;
+    if (!CASE || CASE.id !== les.case) { await openCase(les.case); if (LS !== me) return; }
+    const ph = st.phase ?? (LS.i === 0 ? les.phase : undefined); if (ph != null) await setPhase(ph);
+    if (st.view) setView(st.view, true);
+    if (st.win) setWin(st.win);
+    if (st.pet && PETV) { petMode = st.pet; document.querySelectorAll('[data-pm]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.pm === st.pet))); }
+    if (st.at) { const o = L.find((x) => x.key === st.at.key); if (o) jumpTo(o); refine(st.at); }
+    if (st.atz != null && view === 'ax') { pos[2] = Math.max(0, Math.min(nz - 1, st.atz)); $('#z').value = pos[2] / axisMax(); }
+    sel = null; picks.clear(); showInfo(null);
+    teach = { show: new Set((st.show || []).map(keyId).filter(Boolean)), notes: st.notes || [], task: st.task || null, done: false };
+    if (st.task && st.task.tap) {
+      const tk = st.task.tap, mk = tk.replace(/_(left|right)$/, (m, sd) => sd === 'left' ? '_right' : '_left');
+      teach.hidden = teach.notes.filter((n) => n.arrow === tk || n.arrow === mk); teach.notes = teach.notes.filter((n) => !teach.hidden.includes(n));
+      teach.show.delete(keyId(tk));
+    }
+    if (st.tour) { const id = keyId(st.tour); teach.tour = st.tour; teach.show = new Set(id ? [id] : []); teach.notes = [{ arrow: st.tour, text: '?' }]; }
+    $('#lCount').textContent = 'Step ' + (LS.i + 1) + ' of ' + les.steps.length + ' · ' + les.title;
+    $('#lProg').style.width = ((LS.i + 1) / les.steps.length * 100) + '%';
+    $('#lH').textContent = st.h; $('#lText').innerHTML = md(st.text);
+    $('#lTask').hidden = !st.task && !st.tour; $('#lReveal').hidden = !st.tour; $('#lTaskH').textContent = st.tour ? 'Viva' : 'Try it';
+    if (st.task) { $('#lAsk').textContent = st.task.ask; $('#lFb').textContent = ''; $('#lFb').className = ''; }
+    if (st.tour) {
+      const o = L.find((x) => x.key === st.tour);
+      $('#lText').innerHTML = o ? 'The arrow points at one structure, outlined on the scan. Scroll a few slices either way to see its shape. Name it, then reveal the answer.' : 'This structure is not outlined on this scan. Press Next.';
+      $('#lAsk').textContent = 'What is it? What are its key relations?'; $('#lFb').textContent = ''; $('#lFb').className = '';
+    }
+    syncSheet(); if (window.innerWidth <= 960) document.querySelector('.view').scrollIntoView({ block: 'start' });
+    $('#lPrev').disabled = LS.i === 0; $('#lPrev').style.visibility = LS.i === 0 ? 'hidden' : '';
+    $('#lNext').textContent = LS.i === les.steps.length - 1 ? 'Finish ✓' : 'Next ›';
+    document.querySelectorAll('[data-ph]').forEach((x) => x.setAttribute('aria-pressed', String(+x.dataset.ph === CASE.cur)));
+    draw();
+  }
+  function refine(at) {
+    const z = pos[2] * nx * ny;
+    for (const [k, ax] of [['ykey', 1], ['xkey', 0]]) {
+      const id = at[k] && keyId(at[k]); if (!id) continue;
+      let t = 0, n = 0; for (let v = 0; v < nx * ny; v++) if (SG[z + v] === id) { t += ax ? (v / nx) | 0 : v % nx; n++; }
+      if (n) pos[ax] = Math.round(t / n);
+    }
+    $('#z').value = pos[axisKey()] / axisMax();
+  }
+  // a tap counts if it is on the target, within a finger's width of it, or inside a hole the target surrounds (a vessel in its nodal region, a lesion in its vertebra)
+  function tapOK(hit, id) {
+    if (!id || !geo) return false; if (hit.label === id) return true;
+    const { lab, W, H } = geo, R = Math.max(2, Math.ceil((hit.touch ? 22 : 12) / geo.s));
+    for (let dr = -R; dr <= R; dr++) for (let dc = -R; dc <= R; dc++) { if (dr * dr + dc * dc > R * R) continue; const c = hit.c + dc, r = hit.r + dr; if (c >= 0 && r >= 0 && c < W && r < H && lab[c + r * W] === id) return true; }
+    let n = 0; const far = Math.ceil(60 / geo.s);
+    for (const [dc, dr] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { for (let k = 1; k <= far; k++) { const c = hit.c + dc * k, r = hit.r + dr * k; if (c < 0 || r < 0 || c >= W || r >= H) break; if (lab[c + r * W] === id) { n++; break; } } }
+    return n >= 3;
+  }
+  function feedback(ok, t) { $('#lFb').textContent = t; $('#lFb').className = ok ? 'ok' : 'no'; }
+  // a task is passed by tapping the right structure, tapping a density range, reaching a structure, or choosing a window
+  function taskCheck({ hit, lab }) {
+    const t = teach && teach.task; if (!t || teach.done) return;
+    if (hit) {
+      let ok = false;
+      if (t.tap) ok = tapOK(hit, keyId(t.tap));
+      if (t.hu) ok = hit.hu >= t.hu[0] && hit.hu <= t.hu[1];
+      if (ok) { teach.done = true; if (t.tap) { teach.show.add(keyId(t.tap)); if (teach.hidden) { teach.notes = teach.notes.concat(teach.hidden); teach.hidden = null; } } feedback(true, t.ok); draw(); }
+      else if (t.tap) {
+        const got = byId[hit.label], mirror = t.tap.replace(/_(left|right)$/, (m, sd) => sd === 'left' ? '_right' : '_left');
+        if (got && got.key === mirror && mirror !== t.tap) feedback(false, 'That is the other side. The patient\'s right is on the left of the screen.');
+        else feedback(false, (got ? 'That is the ' + lower(got.name.replace(/ \(.*\)/, '')) + '. ' : '') + (t.no && !/patient'?s (left|right)|left of the screen|right of the screen/i.test(t.no) ? t.no : 'Try again.'));
+      }
+      else feedback(false, (t.no || 'Not quite, try again.') + (t.hu && !isMR() ? ' (That spot measured ' + hit.hu + ' HU.)' : ''));
+      return;
+    }
+    if (t.scrollto || t.window) {
+      const winOk = !t.window || wkey === t.window, id = t.scrollto && keyId(t.scrollto);
+      const here = !t.scrollto || (lab && id && lab.includes(id));
+      if (winOk && here) { teach.done = true; feedback(true, t.ok); }
+    }
+  }
+  $('#lNext').addEventListener('click', () => {
+    if (!LS) return;
+    if (LS.i < LS.les.steps.length - 1) { LS.i++; applyStep(); return; }
+    const fin = LS.les; markDone(fin.id); LS = null; teach = null; showDone(fin); draw();
+  });
+  function markDone(id) { doneL[id] = 1; try { localStorage.setItem('rtv-done', JSON.stringify(doneL)); } catch (e) {} }
+  function showDone(les) {
+    const have = new Set(CASES.map((c) => c.id)), order = LESSONS.filter((l) => have.has(l.case)), i = order.findIndex((l) => l.id === les.id);
+    const next = order.slice(i + 1).find((l) => !doneL[l.id]) || order.find((l) => !doneL[l.id]);
+    const mod = new URLSearchParams(location.search).get('m');
+    $('#traceCard').hidden = true; $('#lesson').hidden = false; $('#lessonRun').hidden = true; $('#lessonList').hidden = false;
+    $('#lessonList').innerHTML = '<div class="done-card"><div class="big">✓</div><h2>Lesson complete</h2><p class="sub" style="margin:0">' + esc(les.title) + '</p><div class="acts">' +
+      (next ? '<button type="button" class="pri" data-les="' + esc(next.id) + '">Next: ' + esc(next.title) + '</button>' : '<p class="sub">You have finished every lesson here.</p>') +
+      '<button type="button" id="dQuiz">Quiz yourself on this scan</button>' + (mod ? '<a href="module.html?m=' + esc(mod) + '">Back to the module</a>' : '<button type="button" id="dList">All lessons</button>') + '</div></div>';
+    const q = $('#dQuiz'); if (q) q.onclick = () => setMode('quiz'); const dl = $('#dList'); if (dl) dl.onclick = () => drawLessonList();
+    syncSheet(); if (window.innerWidth <= 960) $('#lesson').scrollIntoView({ behavior: 'smooth', block: 'start' }); else window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  $('#lReveal').addEventListener('click', () => {
+    if (!teach || !teach.tour) return; const o = L.find((x) => x.key === teach.tour); if (!o) return;
+    teach.notes = [{ arrow: teach.tour, text: o.name.replace(/ \(.*\)/, '') }]; $('#lReveal').hidden = true;
+    const n = noteOf(o);
+    $('#lFb').className = 'ok'; $('#lFb').textContent = o.name;
+    $('#lText').innerHTML = n ? [['What it is', n.what], ['How you know it is this', n.identify], ['On PET: normal or not?', PETV ? n.pet : null], ['On MRI', isMR() ? n.mri : null], ['Do not confuse with', n.confuse], ['Key relations', n.relations], ['Why it matters in radiotherapy', n.rt]].filter((r) => r[1]).map((r) => '<p style="margin:0 0 6px"><b>' + esc(r[0]) + ':</b> ' + esc(r[1]) + '</p>').join('') : '<p>' + esc(o.name) + '.</p>';
+    draw();
+  });
+  $('#lPrev').addEventListener('click', () => { if (LS && LS.i > 0) { LS.i--; applyStep(); } });
+  $('#lBack').addEventListener('click', () => { LS = null; drawLessonList(); draw(); });
+  $('#caseSel').addEventListener('change', (e) => { if (LS) { LS = null; teach = null; } if (TR) stopTrace(); openCase(e.target.value).then(() => { if (appMode === 'learn') drawLessonList(); }); });
+  $('#helpBtn').addEventListener('click', () => { const b = $('#helpBox'); b.hidden = !b.hidden; $('#helpBtn').setAttribute('aria-expanded', String(!b.hidden)); });
+  $('#moreBtn').addEventListener('click', () => { const b = $('#moreBox'); b.hidden = !b.hidden; $('#moreBtn').setAttribute('aria-expanded', String(!b.hidden)); $('#moreBtn').textContent = b.hidden ? 'More ▾' : 'Less ▴'; });
+  $('#penExp').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify({ made: new Date().toISOString(), note: 'Drawings from the anatomy viewer. Coordinates are image pixels in each slice.', drawings: INK }, null, 1)], { type: 'application/json' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'my-drawings.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  });
+  $('#cases').addEventListener('click', (e) => { const b = e.target.closest('[data-case]'); if (b && !b.disabled && (!CASE || b.dataset.case !== CASE.id)) { if (LS) { LS = null; teach = null; } openCase(b.dataset.case); } });
+  async function start() {
+    const QP = new URLSearchParams(location.search);
+    try { document.getElementById('sbrand').innerHTML = MARK + '<span>' + SITE.name + '</span>'; } catch (e) {}
+    let MOD = null;
+    if (QP.get('m')) {
+      const mods = await fetch('modules.json').then((r) => r.json()).catch(() => []);
+      MOD = mods.find((x) => x.id === QP.get('m') && !x.soon) || null;
+      if (MOD) { CASES = MOD.cases.map((id) => CASES.find((c) => c.id === id)).filter(Boolean); const a = $('#smod'); a.hidden = false; a.href = 'module.html?m=' + MOD.id; a.textContent = '← ' + MOD.title; }
+    }
+    NOTES = await fetch('notes.json').then((r) => r.json()).catch(() => ({}));
+    LM = await fetch('landmarks.json').then((r) => r.json()).catch(() => ({}));
+    MCQ = await fetch('mcq.json').then((r) => r.json()).catch(() => []);
+    LESSONS = await fetch('lessons.json').then((r) => r.json()).catch(() => []);
+    if (MOD) { const byL = Object.fromEntries(LESSONS.map((l) => [l.id, l])); LESSONS = MOD.lessons.map((id) => byL[id]).filter(Boolean).map((l) => Object.assign({}, l, { group: MOD.title })); }
+    const lesson = QP.get('lesson') && LESSONS.find((l) => l.id === QP.get('lesson'));
+    drawCases(); let first = CASES[0].id, m = 'learn'; try { first = localStorage.getItem('rtv-case') || first; m = localStorage.getItem('rtv-mode') || m; } catch (e) {}
+    if (QP.get('case')) first = QP.get('case'); if (lesson) first = lesson.case; if (QP.get('mode')) m = QP.get('mode');
+    await openCase(CASES.some((c) => c.id === first) ? first : CASES[0].id);
+    setMode(lesson ? 'learn' : m);
+    if (lesson) await startLesson(lesson.id);
+    if (QP.get('qt')) { const b = document.querySelector('[data-qt="' + QP.get('qt') + '"]'); if (b) b.click(); }
+    if (QP.get('pen')) { $('#moreBtn').click(); const b = document.getElementById('penBtn'); if (b) b.click(); }
+    if (QP.get('find')) { const id = keyId(QP.get('find')); if (id) { setMode('explore'); select(id, true); } }
+  }
+  start();
+}
+</script>
+
+</body></html>

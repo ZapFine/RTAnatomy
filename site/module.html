@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Module</title><meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css"></head><body>
+<script src="site.js"></script><script>guard()</script>
+<main class="wrap" id="main"></main>
+<script>
+mountTop('Modules'); document.body.insertAdjacentHTML('beforeend', footer());
+(async () => {
+  const id = new URLSearchParams(location.search).get('m');
+  const [{ mods, byId }, cases] = await Promise.all([data(), fetch('cases.json').then((r) => r.json())]);
+  const m = mods.find((x) => x.id === id && !x.soon) || mods[0];
+  document.title = m.title;
+  const d = done(), [a, b] = progress(m), cs = Object.fromEntries(cases.map((c) => [c.id, c]));
+  const first = m.lessons.find((l) => !d[l]) || m.lessons[0];
+  document.getElementById('main').innerHTML =
+    '<div class="hero"><p class="eyebrow" style="color:' + m.colour + '">' + esc(m.tag) + '</p><h1>' + esc(m.title) + '</h1><p class="lead">' + esc(m.blurb) + '</p>' +
+    '<div class="btns"><a class="btn" href="viewer.html?m=' + m.id + '&lesson=' + first + '">' + (a ? (a === b ? 'Revisit the first lesson' : 'Continue') : 'Start the module') + '</a>' +
+    '<a class="btn ghost" href="viewer.html?m=' + m.id + '&mode=quiz">Quiz this module</a><a class="btn ghost" href="viewer.html?m=' + m.id + '&mode=explore">Explore the scans</a></div>' +
+    '<div class="meta" style="display:flex;gap:10px;align-items:center;margin-top:18px;color:var(--mut);font-size:14px;max-width:420px"><span>' + a + ' of ' + b + ' lessons done</span><span class="bar"><i style="width:' + (100 * a / b) + '%"></i></span></div></div>' +
+    '<div class="two"><section><h2>Lessons</h2><div class="list">' +
+    m.lessons.map((lid, i) => { const l = byId[lid]; if (!l) return ''; const n = l.trace ? 'Scroll-through' : (l.steps || l.tour).length + (l.tour ? ' structures' : ' steps');
+      return '<a class="item' + (d[lid] ? ' done' : '') + '" href="viewer.html?m=' + m.id + '&lesson=' + lid + '"><span class="n">' + (d[lid] ? '✓' : i + 1) + '</span><span><b>' + esc(l.title) + '</b><small>' + esc(l.intro) + ' · ' + n + ' · about ' + l.mins + ' min</small></span><span class="go">→</span></a>'; }).join('') +
+    '</div></section><aside><section><h2>You will be able to</h2><div class="box"><ul>' + m.outcomes.map((o) => '<li>' + esc(o) + '</li>').join('') + '</ul></div></section>' +
+    '<section><h2>Scans in this module</h2><div class="box">' + m.cases.map((c) => cs[c] ? '<a class="scan" href="viewer.html?m=' + m.id + '&case=' + c + '&mode=explore"><span><b>' + esc(cs[c].title) + '</b><br><small>' + esc(cs[c].sub) + '</small></span><span class="go">→</span></a>' : '').join('') + '</div></section></aside></div>';
+})();
+</script></body></html>
