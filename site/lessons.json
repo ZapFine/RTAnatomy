@@ -1388,7 +1388,7 @@
 "text": "Each cervical **transverse process** has a **transverse foramen** (C1 to C6). The **vertebral artery** climbs through them from C6 to C1 to reach the brain. This scan has no IV contrast, so the artery is not bright, but the bony hole is visible.",
 "view": "ax",
 "at": {
-"key": "transverse_C4_right"
+"key": "tforamen_C4_right"
 },
 "win": "bone",
 "show": [

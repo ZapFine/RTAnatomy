@@ -31,8 +31,8 @@
 "id": "cspine",
 "title": "Cervical spine",
 "sub": "CT \u00b7 bones, joints, muscles",
-"credit": "Scan: Spinal-Multiple-Myeloma-SEG collection, whole-body low-dose CT of a man in his 50s (patient Myel_006), cropped to the neck at about 1 mm (The Cancer Imaging Archive / NCI Imaging Data Commons, CC BY 4.0). No IV contrast, so vessels are not bright.",
-"outlines": "Vertebrae, muscles and vessels were outlined automatically (TotalSegmentator); the vertebral parts, facet joints and foramina were then split out by geometry. All are teaching approximations and have not been checked by a radiologist."
+"credit": "Scan: Spinal-Multiple-Myeloma-SEG collection, whole-body low-dose CT of a man in his 50s (patient Myel_007), sharp bone reconstruction, 0.9 mm slices at 0.6 mm spacing and 0.92 mm pixels, cropped to the neck and kept at full resolution (The Cancer Imaging Archive / NCI Imaging Data Commons, CC BY 4.0). No IV contrast, so vessels are not bright. He has myeloma: small dark patches inside the vertebral bodies may be disease, not normal anatomy.",
+"outlines": "Vertebrae, muscles and vessels were outlined automatically (TotalSegmentator); the vertebral parts, facet joints, discs, neural foramina and transverse foramina were then split out by geometry. All are teaching approximations and have not been checked by a radiologist."
 },
 {
 "id": "lspine",
