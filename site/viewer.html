@@ -52,7 +52,7 @@ h1 span{color:var(--mut);font-weight:600}
 .hu b{color:var(--ink)}
 .quizbox{background:var(--panel);border-top:1px solid var(--line);padding:12px}
 .quizbox p{margin:0 0 8px;font-weight:700}
-.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.opts.one{grid-template-columns:minmax(0,1fr)}.opts.one button{text-align:left}#qexp{margin:8px 0 0;font-size:14px;line-height:1.5;background:#1d1a10;border-radius:8px;padding:8px 10px}.res{display:flex;gap:8px;align-items:baseline;font-size:14px;padding:4px 2px;border-bottom:1px solid var(--line)}.res b{color:var(--ok)}.res i{color:var(--bad);font-style:normal}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.opts.one{grid-template-columns:minmax(0,1fr)}.opts.one button{text-align:left}#qexp{margin:8px 0 0;font-weight:400;font-size:14px;line-height:1.5;background:#1d1a10;border-radius:8px;padding:8px 10px}.res{display:flex;gap:8px;align-items:baseline;font-size:14px;padding:4px 2px;border-bottom:1px solid var(--line)}.res b{color:var(--ok)}.res i{color:var(--bad);font-style:normal}
 .opts button{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:14px;box-sizing:border-box;text-align:center}
 .opts button.right{border-color:var(--ok);color:var(--ok)}
 .opts button.wrong{border-color:var(--bad);color:var(--bad)}
@@ -843,12 +843,15 @@ header.vh h1 span{font-size:.62em}
     }
     $('#qscore').textContent = 'Score ' + score[0] + ' of ' + score[1];
   }
+  // one-line reason shown with every quiz answer: how you recognise the structure
+  const whyOf = (o) => { const n = noteOf(o) || {}; return n.identify ? '<b>How you know: </b>' + esc(n.identify) : ''; };
+  function showWhy(o) { const t = whyOf(o); $('#qexp').innerHTML = t; $('#qexp').hidden = !t; }
   const lower = (n) => /^[A-Z][a-z]/.test(n) ? n[0].toLowerCase() + n.slice(1) : n;
   // "Find it": the structure is hidden until you tap; then it is outlined
   function findAnswer(h) {
     if (quiz.done) return; quiz.done = true; score[1]++; const ok = h.label === quiz.ans.id; if (ok) score[0]++;
     $('#qq').textContent = ok ? 'Correct: that is the ' + lower(quiz.ans.name) + '.' : 'Not quite' + (byId[h.label] ? ': that is the ' + lower(byId[h.label].name) : '') + '. The ' + lower(quiz.ans.name) + ' is outlined.';
-    $('#qscore').textContent = 'Score ' + score[0] + ' of ' + score[1]; draw();
+    showWhy(quiz.ans); $('#qscore').textContent = 'Score ' + score[0] + ' of ' + score[1]; draw();
   }
   function toggleQuiz(on) {
     clearInterval(spotTimer); spotTimer = null; teach = null;
@@ -924,7 +927,7 @@ header.vh h1 span{font-size:.62em}
     quiz.spot.ans[quiz.spot.i] = { o: quiz.ans, text: v, ok: typedOK(v, quiz.ans) }; quiz.spot.i++; nextQ();
   });
   $('#qopts').addEventListener('click', (e) => {
-    const rv = e.target.closest('[data-rev]'); if (rv) { const o = byId[+rv.dataset.rev]; sel = o.id; jumpTo(o); $('#tname').textContent = o.name; $('#tcat').textContent = groupOf(o); $('#tag').style.setProperty('--sc', colourOf(o)); $('#tag').hidden = false; draw(); return; }
+    const rv = e.target.closest('[data-rev]'); if (rv) { const o = byId[+rv.dataset.rev]; sel = o.id; jumpTo(o); $('#tname').textContent = o.name; $('#tcat').textContent = groupOf(o); $('#tag').style.setProperty('--sc', colourOf(o)); $('#tag').hidden = false; $('#qq').textContent = o.name.replace(/ \(.*\)/, ''); showWhy(o); $('#qexp').scrollIntoView({ block: 'nearest' }); draw(); return; }
     if (quiz && (quiz.type === 'spot' || quiz.type === 'spott')) { const b = e.target.closest('[data-a]'); if (!b || !quiz.spot || quiz.spot.over) return;
       quiz.spot.ans[quiz.spot.i] = { o: quiz.ans, pick: +b.dataset.a, ok: +b.dataset.a === quiz.ans.id }; quiz.spot.i++; nextQ(); return; }
     if (quiz && quiz.type === 'mcq') { const b = e.target.closest('[data-mi]'); if (!b || quiz.done) return;
@@ -936,7 +939,7 @@ header.vh h1 span{font-size:.62em}
     quiz.done = true; score[1]++; const ok = +b.dataset.a === quiz.ans.id; if (ok) score[0]++;
     document.querySelectorAll('#qopts button').forEach((x) => { if (+x.dataset.a === quiz.ans.id) x.classList.add('right'); else if (x === b) x.classList.add('wrong'); });
     const an = quiz.ans.name.replace(/ \(.*\)/, '');
-    $('#qq').textContent = ok ? 'Correct: ' + an + '.' : 'Not quite. It is the ' + lower(an) + '.';
+    $('#qq').textContent = ok ? 'Correct: ' + an + '.' : 'Not quite. It is the ' + lower(an) + '.'; showWhy(quiz.ans);
     $('#qscore').textContent = 'Score ' + score[0] + ' of ' + score[1];
   });
 
