@@ -12,3 +12,8 @@ Agents add items here; Omar ticks them off.
   - Is the pelvis fair to call "normal-appearing"? Things I noticed but cannot judge: bright dots at the tips of the seminal vesicles (calcified vas deferens or vessels), fat in both inguinal canals, and cysts in the left kidney at the top of the scan.
   - The scan includes the external genitalia (no face, no identifiers). Say if you would rather it were cropped higher.
   - The nine new notes (seminal vesicles, bladder, rectum, anal canal, sigmoid, small bowel, femoral artery and vein) need a clinical read, especially the radiotherapy lines.
+- [ ] `cspine` (new scan, 2026-12-16, Myel_007): all outlines are automatic or drawn by geometry and unchecked. Please look at: the split of each vertebra into body, pedicle, lamina, articular pillar and transverse process; C2 (dens, body, upper articular masses); facet joints and neural foramina (small, approximate); discs.
+- [ ] `cspine`: transverse foramina are outlined at C1 and C3 to C5 only (C2 and C6 not found reliably). T3 and below are in the scan but not outlined.
+- [ ] `cspine`: the patient has myeloma. Small dark patches in the vertebral bodies may be deposits. Is this acceptable for teaching normal anatomy, or should the lesson text mention it?
+- [ ] `cspine`: the face is not removed. The scan shows the jaw, teeth and lower face up to the skull base (as the previous scan did). The collection is released openly (CC BY 4.0) in this form.
+- [ ] `cspine`: the "Occipital bone (skull base)" outline also covers the mastoid part of the temporal bones.

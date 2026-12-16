@@ -15,7 +15,10 @@ One scan per run, fully prepared (image, outlines, labels, credit, case entry, a
 - [ ] Upper abdomen CT for oesophagus, stomach, pancreas (portal venous)
 
 ## Better spine scans, then second scans for the tests (agent: Scan scout, spine and test scans)
-- [ ] Cervical spine CT: sharper, thin-slice (1 mm or less), slim adult, so vertebral parts, facets and foramina are clear. Replace `cspine` only once the new one is clearly better; keep its lessons working.
+- [x] 2026-12-16 Cervical spine CT: replaced `cspine` with Spinal-Multiple-Myeloma-SEG patient Myel_007 (sharp kernel, 0.9 mm slices at 0.6 mm spacing, kept at full resolution). Lessons, notes and questions use the same label keys.
+  - Found: in IDC almost every other neck CT has the head blanked or cut off above C2/C3 (de-facing), is 1.5 mm or thicker, or has a tiny field of view. If a diagnostic-dose thin neck CT with C1 and the skull base appears later, swap again.
+  - Found: FDG-PET-CT-Lesions (CC BY 4.0) has diagnostic contrast CT at 1 mm slices (series "GK p.v.1 WF s", e.g. PETCT_a7b323b3fd, man aged 20; PETCT_8b74860ce6, woman aged 21). Head is removed above about C4, but lumbar and thoracic spine are complete: good first candidates for the next two CT items and for `_t` test scans.
+  - Blocked hosts: storage.googleapis.com (extra IDC index tables with slice thickness), openneuro.org, zenodo.org (needed for the MRI items if IDC has nothing good enough).
 - [ ] Lumbosacral spine CT: same standard. Replace `lspine` likewise.
 - [ ] Cervical spine MRI: high-resolution sagittal and axial T2 (and T1) with clear cord, roots and discs.
 - [ ] Lumbar spine MRI: high-resolution sagittal and axial T1/T2 with clear conus and cauda equina.
