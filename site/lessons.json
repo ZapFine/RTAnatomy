@@ -2582,22 +2582,13 @@
 ]
 },
 {
-"id": "trace-art",
+"id": "trace-vessels",
 "group": "Gynae pelvis",
-"title": "Run through the arteries",
-"mins": 1,
+"title": "Run through the arteries and veins",
+"mins": 2,
 "case": "gyn",
-"intro": "Scroll down from the aorta: the labels change where it divides into the common and then external iliac arteries, with the vertebral level of each division.",
-"trace": "arteries"
-},
-{
-"id": "trace-vein",
-"group": "Gynae pelvis",
-"title": "Run through the veins",
-"mins": 1,
-"case": "gyn",
-"intro": "Scroll down the IVC as it splits into the common and external iliac veins, with the level of each division.",
-"trace": "veins"
+"intro": "Scroll down from the aorta and IVC with both outlined: arteries red, veins blue. The labels change where each divides into the common, then internal and external iliac vessels, with the vertebral level of each division.",
+"trace": "vessels"
 },
 {
 "id": "gyn-vessels",

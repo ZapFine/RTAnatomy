@@ -287,7 +287,7 @@ header.vh h1 span{font-size:.62em}
         <div class="ltext" id="trTxt"></div>
         <div id="trDiv" style="display:grid;gap:6px;margin-top:10px"></div>
         <div class="step"><button type="button" id="trR">↑ Back to start</button><button type="button" id="trV">Whole path</button><button type="button" id="trDone" style="background:var(--amber);color:#1a1300;border-color:var(--amber)">Finish ✓</button></div>
-        <p class="sub trhint" style="margin:8px 0 0;font-size:13px">Scroll down through the slices yourself; the vessel names change after each division. Tap a level above to go there and show it at the bottom of the scan; tap it again to hide it.</p>
+        <p class="sub trhint" style="margin:8px 0 0;font-size:13px">Scroll down through the slices yourself: arteries are red, veins are blue, and the names change after each division. Tap a level above to go there and show it at the bottom of the scan; tap it again to hide it.</p>
       </div>
       <div class="card lesson" id="ctrCard" hidden>
         <div id="ctrPick"></div>
@@ -1203,17 +1203,20 @@ header.vh h1 span{font-size:.62em}
     cResetArm = false; $('#cReset').textContent = 'Start again'; CTR.m = {}; CTR.interp.clear(); CTR.undo = []; CTR.checked = false; CTR.score = null; $('#cRes').innerHTML = ''; ctrSave(); ctrChips(); draw(); });
 
   // ---------- run-through: follow a vessel down the scan, the label changing as it divides ----------
-  const TRACES = {
-    arteries: { title: 'Run through the arteries', chain: [
-      { keys: ['aorta'], name: 'Abdominal aorta', txt: 'Just left of the midline in front of the spine. The para-aortic nodes surround it.' },
-      { keys: ['common_iliac_artery_right', 'common_iliac_artery_left'], name: 'Right and left common iliac arteries', txt: 'At about L4 the aorta divides into the right and left common iliac arteries. They run down and out towards the sacroiliac joints, with the common iliac nodes around them.' },
-      { keys: ['internal_iliac_artery_right', 'internal_iliac_artery_left', 'external_iliac_artery_right', 'external_iliac_artery_left'], name: 'Internal and external iliac arteries', txt: 'In front of the sacroiliac joint each common iliac artery divides. The internal iliac goes back and down into the pelvis towards the greater sciatic notch (internal iliac nodes around it). The external iliac runs along the pelvic brim beside psoas to the groin, where it becomes the femoral artery.' } ] },
-    veins: { title: 'Run through the veins', chain: [
-      { keys: ['inferior_vena_cava'], name: 'Inferior vena cava', txt: 'To the right of the aorta. Paracaval and aortocaval nodes lie beside it.' },
-      { keys: ['common_iliac_vein_right', 'common_iliac_vein_left'], name: 'Right and left common iliac veins', txt: 'At about L5 the IVC is formed by the two common iliac veins, which lie behind and medial to the arteries. The left vein crosses behind the right common iliac artery.' },
-      { keys: ['internal_iliac_vein_right', 'internal_iliac_vein_left', 'external_iliac_vein_right', 'external_iliac_vein_left'], name: 'Internal and external iliac veins', txt: 'In front of the sacroiliac joint each common iliac vein is formed by the internal iliac vein (from the pelvis, behind the artery) and the external iliac vein (along the pelvic brim, medial to the artery).' } ] },
+  // one run-through follows the arteries and the veins together: each is a track with its own divisions
+  const A_COL = '#f87171', V_COL = '#60a5fa';
+  const TRACKS = {
+    arteries: { label: 'Arteries', col: A_COL, chain: [
+      { keys: ['aorta'], name: 'Abdominal aorta', txt: 'Just left of the midline in front of the spine. The para-aortic nodes surround it.', short: 'Aorta' },
+      { keys: ['common_iliac_artery_right', 'common_iliac_artery_left'], name: 'Right and left common iliac arteries', txt: 'At about L4 the aorta divides into the right and left common iliac arteries. They run down and out towards the sacroiliac joints, with the common iliac nodes around them.', short: 'Common iliac a.' },
+      { keys: ['internal_iliac_artery_right', 'internal_iliac_artery_left', 'external_iliac_artery_right', 'external_iliac_artery_left'], name: 'Internal and external iliac arteries', txt: 'In front of the sacroiliac joint each common iliac artery divides. The internal iliac goes back and down into the pelvis towards the greater sciatic notch (internal iliac nodes around it). The external iliac runs along the pelvic brim beside psoas to the groin, where it becomes the femoral artery.', short: 'Int. + ext. iliac a.' } ] },
+    veins: { label: 'Veins', col: V_COL, chain: [
+      { keys: ['inferior_vena_cava'], name: 'Inferior vena cava', txt: 'To the right of the aorta. Paracaval and aortocaval nodes lie beside it.', short: 'IVC' },
+      { keys: ['common_iliac_vein_right', 'common_iliac_vein_left'], name: 'Right and left common iliac veins', txt: 'At about L5 the IVC is formed by the two common iliac veins, which lie behind and medial to the arteries. The left vein crosses behind the right common iliac artery.', short: 'Common iliac v.' },
+      { keys: ['internal_iliac_vein_right', 'internal_iliac_vein_left', 'external_iliac_vein_right', 'external_iliac_vein_left'], name: 'Internal and external iliac veins', txt: 'In front of the sacroiliac joint each common iliac vein is formed by the internal iliac vein (from the pelvis, behind the artery) and the external iliac vein (along the pelvic brim, medial to the artery).', short: 'Int. + ext. iliac v.' } ] },
   };
-  const traceFor = (key) => Object.keys(TRACES).find((t) => TRACES[t].chain.some((c) => c.keys.includes(key)));
+  const TRACES = { vessels: { title: 'Run through the arteries and veins', tracks: ['arteries', 'veins'] } };
+  const traceFor = (key) => Object.values(TRACKS).some((t) => t.chain.some((c) => c.keys.includes(key))) ? 'vessels' : undefined;
   let TR = null, trTimer = null;
   function syncSheet() { document.body.classList.toggle('sheet', appMode === 'learn' && (!!LS || !!TR)); }
   function stopTrace() { $('#trLvl').hidden = true; $('#tag').classList.remove('tr'); if (TR) { TR = null; teach = null; $('#traceCard').hidden = true; $('#tag').hidden = true; if (appMode === 'learn') $('#lesson').hidden = false; } }
@@ -1226,26 +1229,30 @@ header.vh h1 span{font-size:.62em}
     for (let k = 0; k < nx * ny; k += 3) { const o = byId[SG[base + k]]; if (o && /sacr/i.test(o.key)) return 'the sacrum'; }
     return 'below the sacrum';
   }
-  function trStage(z) {
-    const base = z * nx * ny; for (let s = TR.st.length - 1; s >= 0; s--) { let n = 0; for (let k = 0; k < nx * ny; k += 3) if (TR.st[s].includes(SG[base + k])) { if (++n > 4) return s; } } return -1;
+  function trStage(st, z) {
+    const base = z * nx * ny; for (let s = st.length - 1; s >= 0; s--) { let n = 0; for (let k = 0; k < nx * ny; k += 3) if (st[s].includes(SG[base + k])) { if (++n > 4) return s; } } return -1;
   }
   function startTrace(id) {
-    const T = TRACES[id]; if (!T || !CT) return; stopTrace();
-    const st = T.chain.map((c) => c.keys.map(keyId).filter(Boolean)); if (!st[0].length) return;
-    const ext = {}; st.flat().forEach((i) => (ext[i] = [1e9, -1]));
+    const T = TRACES[id] || TRACES.vessels; if (!CT) return; stopTrace();
+    const tk = T.tracks.map((n) => ({ t: TRACKS[n], st: TRACKS[n].chain.map((c) => c.keys.map(keyId).filter(Boolean)) })).filter((k) => k.st[0].length);
+    if (!tk.length) return;
+    const all = tk.flatMap((k) => k.st.flat()), ext = {}; all.forEach((i) => (ext[i] = [1e9, -1]));
     for (let z = 0; z < nz; z++) for (let k = 0; k < nx * ny; k += 2) { const e = ext[SG[z * nx * ny + k]]; if (e) { if (z < e[0]) e[0] = z; if (z > e[1]) e[1] = z; } }
-    const top = Math.max(...st[0].map((i) => ext[i][1])), bot = Math.min(...st[st.length - 1].map((i) => ext[i][0]));
-    TR = { T, st, top, bot, stage: -2, divs: [] };
+    const top = Math.max(...tk.map((k) => Math.max(...k.st[0].map((i) => ext[i][1])))), bot = Math.min(...all.map((i) => ext[i][0]));
+    TR = { T, tk, all, top, bot, stage: '', divs: [] };
     // where each division happens, scanning down from the top
-    for (let s = 1; s < st.length; s++) { let zd = null; for (let z = top; z >= bot; z--) { if (trStage(z) >= s) { zd = z; break; } } if (zd != null) TR.divs.push({ s, z: zd, lvl: levelAt(zd) }); }
+    tk.forEach((k, ti) => { for (let s = 1; s < k.st.length; s++) { let zd = null; for (let z = top; z >= bot; z--) { if (trStage(k.st, z) >= s) { zd = z; break; } } if (zd != null) TR.divs.push({ ti, s, z: zd, lvl: levelAt(zd) }); } });
+    TR.divs.sort((a, b) => b.z - a.z);
     TR.pin = null; drawDivs();
     $('#lesson').hidden = true; $('#traceCard').hidden = false; $('#trT').textContent = T.title;
     sel = null; picks.clear(); showInfo(null); setView('ax', true); setWin('soft');
-    teach = { show: new Set(st.flat()), notes: [], task: null, done: true };
+    teach = { show: new Set(all), notes: [], task: null, done: true };
     setSlice(top); syncSheet(); if (window.innerWidth <= 960) document.querySelector('.view').scrollIntoView({ block: 'start' });
   }
   // the levels where the vessels divide are listed in the card; tapping one marks that level on the scan until it is tapped again
-  const divWhat = (d) => { const a = TR.T.chain[d.s - 1].keys[0], b = TR.T.chain[d.s].keys[0]; return a === 'aorta' ? 'Aorta divides into the common iliacs' : a === 'inferior_vena_cava' ? 'IVC is formed by the common iliac veins' : /vein/.test(b) ? 'Internal and external iliac veins join' : 'Common iliacs divide into internal and external'; };
+  const divPair = (d) => { const ch = TR.tk[d.ti].t.chain; return [ch[d.s - 1].keys[0], ch[d.s].keys[0]]; };
+  const divWhat = (d) => { const [a, b] = divPair(d); return a === 'aorta' ? 'Aorta divides into the common iliacs' : a === 'inferior_vena_cava' ? 'IVC is formed by the common iliac veins' : /vein/.test(b) ? 'Internal and external iliac veins join' : 'Common iliac arteries divide into internal and external'; };
+  const divShort = (d) => { const [a, b] = divPair(d); return a === 'aorta' ? 'aorta divides' : a === 'inferior_vena_cava' ? 'IVC forms' : /vein/.test(b) ? 'iliac veins join' : 'common iliac arteries divide'; };
   function drawDivs() {
     if (!TR) return;
     $('#trDiv').innerHTML = '<p class="sub" style="margin:0;font-size:13px">Where they divide (tap to go to that level):</p>' + TR.divs.map((d, i) => { const on = TR.pin === i;
@@ -1257,36 +1264,37 @@ header.vh h1 span{font-size:.62em}
     const b = $('#trLvl'), pin = TR && view === 'ax' && TR.pin != null && TR.divs[TR.pin];
     if (!pin) { b.hidden = true; return; }
     const here = Math.abs(pos[2] - pin.z) <= 3;
-    if (cv.clientWidth < 520) { const a = TR.T.chain[pin.s - 1].keys[0], w = a === 'aorta' ? 'aorta divides' : a === 'inferior_vena_cava' ? 'IVC forms' : /vein/.test(TR.T.chain[pin.s].keys[0]) ? 'iliac veins join' : 'common iliacs divide';
+    if (cv.clientWidth < 520) { const w = divShort(pin);
       b.innerHTML = here ? esc(pin.lvl) + ': ' + w + ' here' : w[0].toUpperCase() + w.slice(1) + ' at ' + esc(pin.lvl) + ' · tap to go'; b.hidden = false; return; }
     b.innerHTML = here ? 'Level ' + esc(pin.lvl) + ': ' + esc(divWhat(pin).toLowerCase()) + ' here' : esc(divWhat(pin)) + ' at ' + esc(pin.lvl) + '<small>Tap to go to that level</small>';
     b.hidden = false;
   }
   $('#trLvl').addEventListener('click', () => { const pin = TR && TR.pin != null && TR.divs[TR.pin]; if (pin) { if (view !== 'ax') setView('ax', true); setSlice(pin.z); } });
+  const trShort = (o) => o.name.replace(/ \(.*\)/, '').replace('Abdominal aorta', 'Aorta').replace('Inferior vena cava', 'IVC').replace(/^Right /, 'R ').replace(/^Left /, 'L ').replace('internal', 'int.').replace('external', 'ext.').replace(/ artery$/, ' a.').replace(/ vein$/, ' v.');
   function trUpdate() {
     lvlBar();
     if (!TR || view !== 'ax') return;
-    const z = pos[2], s = trStage(z), c = TR.T.chain[Math.max(0, s)];
+    const z = pos[2], ss = TR.tk.map((k) => trStage(k.st, z));
     $('#trP').style.width = Math.max(0, Math.min(100, Math.round((TR.top - z) / Math.max(1, TR.top - TR.bot) * 100))) + '%';
-    if (s < 0) { teach.notes = []; $('#trH').textContent = z > TR.top ? 'Scroll down to start' : 'Past the groin'; $('#trTxt').textContent = z > TR.top ? '' : 'The vessels have left the pelvis under the inguinal ligament.'; $('#tag').hidden = true; TR.stage = s; return; }
-    const d = TR.divs.find((x) => x.s === s);
-    if (TR.les && s === TR.st.length - 1 && !doneL[TR.les.id]) markDone(TR.les.id);
-    if (s !== TR.stage) {
-      TR.stage = s;
-      $('#trH').textContent = c.name; $('#trTxt').textContent = c.txt + (d ? ' (Divides at level ' + d.lvl + '.)' : '');
-      $('#tname').textContent = c.name; $('#tcat').textContent = s ? 'After the division at ' + (d ? d.lvl : '') : 'Start here and scroll down'; $('#tag').classList.add('tr'); $('#trSub').textContent = $('#tcat').textContent; $('#tag').style.setProperty('--sc', colourOf(byId[TR.st[s][0]])); $('#tag').hidden = false;
+    if (ss.every((s) => s < 0)) { teach.notes = []; $('#trH').textContent = z > TR.top ? 'Scroll down to start' : 'Past the groin'; $('#trSub').textContent = ''; $('#trTxt').textContent = z > TR.top ? '' : 'The vessels have left the pelvis under the inguinal ligament.'; $('#tag').hidden = true; TR.stage = 'x'; return; }
+    const parts = TR.tk.map((k, i) => ss[i] < 0 ? null : { k, c: k.t.chain[ss[i]], d: TR.divs.find((x) => x.ti === i && x.s === ss[i]) }).filter(Boolean);
+    if (TR.les && ss.every((s, i) => s === TR.tk[i].st.length - 1) && !doneL[TR.les.id]) markDone(TR.les.id);
+    if (ss.join() !== TR.stage) {
+      TR.stage = ss.join();
+      const head = parts.map((p) => p.c.short).join(' · '), sub = parts.filter((p) => p.d).map((p) => { const w = divShort(p.d); return w[0].toUpperCase() + w.slice(1) + ' at ' + p.d.lvl; }).join(' · ') || 'Arteries red, veins blue: scroll down';
+      $('#trH').textContent = head; $('#trSub').textContent = sub;
+      $('#trTxt').innerHTML = parts.map((p) => '<b style="color:' + p.k.t.col + '">' + esc(p.k.t.label) + ': ' + esc(p.c.name) + '.</b> ' + esc(p.c.txt)).join('<br>');
+      $('#tname').textContent = head; $('#tcat').textContent = sub; $('#tag').classList.add('tr'); $('#tag').style.setProperty('--sc', A_COL); $('#tag').hidden = false;
     }
-    const notes = c.keys.map((k) => ({ arrow: k, text: byId[keyId(k)] ? byId[keyId(k)].name.replace(/ \(.*\)/, '').replace(/ (artery|vein)$/, '') : k }));
-    // a level the user has marked stays on the scan (only where that bone is in the slice) until they tap it again
-    teach.show = new Set(TR.st.flat());
-    teach.notes = notes;
+    teach.show = new Set(TR.all);
+    teach.notes = parts.flatMap((p) => p.c.keys.filter(keyId).map((k) => ({ arrow: k, col: p.k.t.col, text: trShort(byId[keyId(k)]) })));
   }
   $('#trDiv').addEventListener('click', (e) => { const b = e.target.closest('[data-di]'); if (!b || !TR) return; const i = +b.dataset.di;
     if (TR.pin === i) { TR.pin = null; drawDivs(); trUpdate(); draw(); return; }
     TR.pin = i; drawDivs(); if (view !== 'ax') setView('ax', true); setSlice(TR.divs[i].z); });
-  $('#trR').addEventListener('click', () => { if (!TR) return; setView('ax', true); TR.stage = -2; setSlice(TR.top); });
-  $('#trV').addEventListener('click', () => { if (!TR) return; const o = byId[TR.st[0][0]]; pos[1] = Math.round(o.f[1] * ny - 0.5); setView('cor', true);
-    teach.notes = TR.st.flat().filter((i, j, a) => j % 2 === 0 || a.length < 2).map((i) => ({ arrow: byId[i].key, text: byId[i].name.replace(/ \(.*\)/, '') })); $('#tag').hidden = true; TR.stage = -2; draw(); });
+  $('#trR').addEventListener('click', () => { if (!TR) return; setView('ax', true); TR.stage = ''; setSlice(TR.top); });
+  $('#trV').addEventListener('click', () => { if (!TR) return; const o = byId[TR.tk[0].st[0][0]]; pos[1] = Math.round(o.f[1] * ny - 0.5); setView('cor', true);
+    teach.notes = TR.tk.flatMap((k) => k.st.flat().filter((i, j, a) => j % 2 === 0 || a.length < 2).map((i) => ({ arrow: byId[i].key, col: k.t.col, text: trShort(byId[i]) }))); $('#tag').hidden = true; TR.stage = ''; draw(); });
   $('#trX').addEventListener('click', () => { stopTrace(); draw(); });
   $('#trTxt').addEventListener('click', () => $('#trTxt').classList.toggle('open'));
   $('#trDone').addEventListener('click', () => { const les = TR && TR.les; if (les) markDone(les.id); stopTrace(); if (les) showDone(les); else drawLessonList(); draw(); });
@@ -1295,6 +1303,7 @@ header.vh h1 span{font-size:.62em}
   // ---------- lessons ----------
   const md = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
   let doneL = {}; try { doneL = JSON.parse(localStorage.getItem('rtv-done') || '{}'); } catch (e) {}
+  if (doneL['trace-art'] && doneL['trace-vein']) doneL['trace-vessels'] = 1;
   function drawLessonList() {
     $('#lessonRun').hidden = true; $('#lessonList').hidden = false; teach = null; setTimeout(syncSheet);
     const have = new Set(CASES.map((c) => c.id)), groups = [...new Set(LESSONS.map((l) => l.group))];
