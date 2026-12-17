@@ -54,9 +54,15 @@ One scan per run, fully prepared (image, outlines, labels, credit, case entry, a
 - [ ] Then each new module as its scan arrives
 
 ## Spaces and nodal regions (agent: Spaces and nodes)
-- [ ] Female pelvis (`gyn`): review the existing nodal regions; add obturator fossa, presacral space, mesorectum, ischioanal fossa, parametrium, inguinal region
+- [x] 2026-12-17 Female pelvis (`gyn`): existing nodal regions reviewed; obturator regions redrawn (the old strip sat too low); added inguinal nodal regions, mesorectum, ischioanal fossae and parametria. New "Spaces" layer in the viewer (off under "All types"; choose the Spaces chip). Script: `tools/spaces/build_gyn.py`.
+  - Not added: a separate presacral space (it would overlap the presacral nodal region; one voxel can hold one label). The presacral note now says where the space is.
+  - Found: the internal iliac regions stop at about S3 (the vessel outlines are short drafts), and there is a 2 cm gap between the lower end of the external iliac regions (top of the femoral heads) and the top of the inguinal regions. Both need longer vessel outlines.
+  - Found: `gyn` has no outline for levator ani, piriformis, vagina, anal canal or a separate rectum. With them the mesorectum, ischioanal fossae and parametria could be drawn more closely.
+  - Found: the uterus is bulky with large veins beside it, and its outline is a box-like draft. A proper uterus and cervix outline is needed before the parametria can be trusted.
 - [ ] Male pelvis (`mpelvis`): not outlined yet and needed for the rectal, anal and prostate modules: obturator internus, levator ani, piriformis, penile bulb, internal iliac veins, mesorectum, ischioanal fossa, pelvic and inguinal nodal regions
 - [ ] Head and neck (`headneck`): not outlined yet and needed for the module: brainstem, full parotid glands (the automatic ones are too small), oral cavity, external carotid and vertebral arteries, posterior belly of digastric, brachial plexus, cochleae, nodal levels I to X, parapharyngeal and retropharyngeal spaces
+- [ ] Liver in three phases (`liver`): porta hepatis, coeliac axis region, para-aortic and aortocaval regions
+- [ ] PET-CT (`pet`): mediastinal nodal stations, hila, supraclavicular fossae, axillary levels (if the outlines allow)
 - [ ] Each new case as it arrives (male pelvis; head and neck nodal levels and spaces; mediastinal stations; axillary levels and supraclavicular fossa)
 
 ## Easier to use (agent: Usability)

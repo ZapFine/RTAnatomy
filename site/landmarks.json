@@ -20,5 +20,8 @@
 "ischial_tuberosity": "Lower pelvic landmark; lateral wall of the ischiorectal fossa for anal and vulval volumes.",
 "pubic_symphysis": "Anterior-inferior pelvic landmark; the bladder base lies behind it.",
 "iliac_crest": "Top of the iliac crests is at about L4, the level of the aortic bifurcation.",
-"internal_iliac_artery": "Internal iliac nodes: 7 mm around the internal iliac vessels, from the common iliac bifurcation to where the vessels turn out of the pelvis (NRG gynae atlas); posteriorly the volume reaches the front of piriformis (prostate atlas)."
+"internal_iliac_artery": "Internal iliac nodes: 7 mm around the internal iliac vessels, from the common iliac bifurcation to where the vessels turn out of the pelvis (NRG gynae atlas); posteriorly the volume reaches the front of piriformis (prostate atlas).",
+"ischial_spine": "Back end of the origin of levator ani, the muscle that separates the mesorectum (above) from the ischioanal fossa (below).",
+"gluteus_maximus": "Back wall of the ischioanal fossa, behind and below the ischial tuberosity.",
+"femoral_head": "The femoral vessels pass in front of the femoral head just below the inguinal ligament: the inguinal nodes lie in the fat in front of and medial to them."
 }

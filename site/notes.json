@@ -777,13 +777,13 @@
 },
 "nodes_obturator": {
 "what": "The obturator lymph node region.",
-"identify": "A strip of fat along the inner pelvic sidewall, on the obturator internus, between the external iliac vessels (in front) and the internal iliac vessels (behind), down to the obturator canal.",
+"identify": "A strip of fat along the inner pelvic sidewall, on the obturator internus, between the external iliac vessels (in front) and the internal iliac vessels (behind), down to the obturator canal. A full bladder presses on it, so the strip can be thin.",
 "confuse": "The obturator nerve and vessels running through it, and bladder or bowel medially.",
 "relations": "Obturator internus laterally, bladder medially; ends at the obturator canal at the top of the obturator foramen.",
 "rt": "Often the first nodes involved by cervical cancer. Contoured as a strip about 18 mm wide along the pelvic sidewall, joining the external and internal iliac volumes, down to the top of the obturator foramen."
 },
 "nodes_presacral": {
-"what": "The presacral lymph node region.",
+"what": "The presacral lymph node region, in the presacral space between the sacrum and the mesorectal fascia.",
 "identify": "A thin band of fat directly in front of the upper sacrum (S1 to S3), between the sacral foramina.",
 "confuse": "Rectum and mesorectum in front, the median sacral vessels, and the sacral nerve roots at the foramina.",
 "relations": "Sacrum behind, rectum and sigmoid in front, internal iliac regions on each side.",
@@ -1224,5 +1224,33 @@
 "identify": "Count down from C7; the first rib joins T1.",
 "relations": "Oesophagus and trachea in front; lung apices at each side; spinal cord in the canal.",
 "rt": "The top of the manubrium lies at about T2 to T3. In the 2013 consensus the lower neck levels (IVb and VI) stop at the top of the manubrium (Grégoire 2014)."
+},
+"nodes_inguinal": {
+"what": "The inguinal (groin) lymph node region in the femoral triangle: superficial nodes in the fat under the skin, and deep nodes beside the femoral vein.",
+"identify": "Find the femoral artery and vein in front of the hip joint and pubic ramus. The nodes lie in the fat in front of and medial to these vessels, from the inguinal ligament down to where the great saphenous vein joins the femoral vein, and a little below. Sartorius and iliopsoas lie laterally; pectineus and adductor longus lie medially and behind. From lateral to medial: nerve, artery, vein, lymphatics.",
+"confuse": "Small oval groin nodes with a fatty centre are normal. A femoral hernia, a saphenous varix and the round ligament in the inguinal canal can each look like a node.",
+"relations": "Continuous above with the external iliac nodes, under the inguinal ligament. Skin and fat in front; hip joint and femoral head behind.",
+"rt": "First drainage for the vulva, the lower third of the vagina, the anal canal below the dentate line, the perianal skin and the leg. So the groins matter in vulval and anal cancer, and in vaginal or rectal tumours that reach these sites. Borders drawn here follow those listed in the AGITG anal atlas (Ng 2012): fat in front of and medial to the femoral vessels, down to the lower edge of the ischial tuberosities. A teaching guide, not a contour."
+},
+"space_mesorectum": {
+"what": "The mesorectum: the fat that wraps the rectum, with the superior rectal vessels, lymphatics and mesorectal nodes, enclosed by the mesorectal fascia.",
+"identify": "Find the rectum in front of the sacrum and coccyx. The mesorectum is the fat around it: thickest behind and at the sides, thin in front. It tapers away below, where levator ani meets the rectal wall, and ends above at the rectosigmoid junction, where the bowel swings forward off the sacrum (about S3). The mesorectal fascia is a fine line on MRI and is usually not seen on CT.",
+"confuse": "The presacral space lies behind the fascia, on the sacrum. The ischioanal fossa lies below and outside levator ani. In women the vagina and cervix sit directly in front, with very little fat between.",
+"relations": "Sacrum, coccyx and presacral space behind; levator ani, the pelvic side wall and the internal iliac vessels at the sides; vagina, cervix and the pouch of Douglas in front.",
+"rt": "The first site of nodal spread from rectal cancer, and the plane of total mesorectal excision. The distance from tumour to the mesorectal fascia on MRI helps decide on treatment before surgery. Anal cancer, and cervical cancer that reaches the uterosacral ligaments or rectum, can also spread here. Limits follow the international rectal consensus (Valentini 2016). Drawn here as the fat within about 1.5 cm of the rectum: a teaching guide, not a contour."
+},
+"space_ischioanal": {
+"what": "The ischioanal (ischiorectal) fossa: a wedge of fat on each side of the anal canal, below the pelvic floor.",
+"identify": "On axial slices below levator ani, a dark triangle of fat on each side of the anal canal. Medial wall: levator ani above and the external anal sphincter below. Lateral wall: obturator internus on the ischium, down to the ischial tuberosity. Behind: gluteus maximus. On coronal slices it is the fat under the funnel of levator ani, with its apex pointing up.",
+"confuse": "The mesorectum is above and inside levator ani. Small bright dots on the lateral wall, on obturator internus, are the internal pudendal vessels in the pudendal (Alcock's) canal, not nodes.",
+"relations": "The two fossae join behind the anal canal. Below, the fat runs on under the perianal skin. The inferior rectal vessels and nerves cross it from the lateral wall to the anal canal.",
+"rt": "Mostly fat, with few or no lymph nodes. It matters when tumour grows into it: anal or low rectal cancer through the external sphincter or levator ani. The international rectal consensus (Valentini 2016) revised when it should be included, and it is no longer covered as a routine. Borders drawn here follow those listed in the AGITG anal atlas (Ng 2012). A teaching guide, not a contour."
+},
+"space_parametrium": {
+"what": "The parametrium: the connective tissue and fat beside the cervix, in the base of the broad ligament. It carries the uterine artery and veins, the ureter and the lymphatics of the cervix.",
+"identify": "At the level of the cervix, the tissue between the side of the cervix and the pelvic side wall. Bladder in front; mesorectal fascia and uterosacral ligaments behind; pelvic floor below; uterine artery and broad ligament above. On this scan the bright, winding vessels beside the cervix and lower uterus are the uterine veins running in it. The ureter passes through it, under the uterine artery, about 2 cm from the cervix.",
+"confuse": "Its edges cannot be seen on CT, so this outline is a block estimate. The ovaries and bowel loops lie just above. The obturator nodal region lies lateral to it, on the side wall.",
+"relations": "Cervix medially; obturator internus and the obturator and internal iliac nodal regions laterally; continuous below with the tissue beside the vagina (paracolpium).",
+"rt": "Cervical cancer spreads sideways into the parametrium (stage IIB) and on to the pelvic side wall (stage IIIB), where it can block the ureter. Parametrial spread is judged by examination and MRI, not CT. Both parametria are part of the target for intact cervical cancer in consensus guidance (Lim 2011; updated by Fields 2024). This is the least certain outline on the scan."
 }
 }

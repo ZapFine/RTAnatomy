@@ -367,7 +367,7 @@ header.vh h1 span{font-size:.62em}
 <script>
 {
   // colour code: arteries red, veins blue, nerves yellow, gut green, solid organs their own colours
-  const GROUPS = { Organs: '#f0abfc', Arteries: '#ef4444', Veins: '#3b82f6', 'Nervous system': '#facc15', Cortex: '#a78bfa', 'Deep grey matter': '#fb923c', 'Ventricles and CSF': '#38bdf8', 'Cerebellum and brainstem': '#4ade80', Discs: '#22d3ee', 'Lymph nodes': '#a3e635', 'Joints and foramina': '#22d3ee', Muscles: '#d6a77a', Bones: '#e5e7eb' };
+  const GROUPS = { Organs: '#f0abfc', Arteries: '#ef4444', Veins: '#3b82f6', 'Nervous system': '#facc15', Cortex: '#a78bfa', 'Deep grey matter': '#fb923c', 'Ventricles and CSF': '#38bdf8', 'Cerebellum and brainstem': '#4ade80', Discs: '#22d3ee', 'Lymph nodes': '#a3e635', Spaces: '#2dd4bf', 'Joints and foramina': '#22d3ee', Muscles: '#d6a77a', Bones: '#e5e7eb' };
   const ORGAN = [[/^liver/, '#d97706'], [/^spleen/, '#c084fc'], [/^kidney/, '#f472b6'], [/^adrenal/, '#2dd4bf'], [/^pancreas/, '#fdba74'],
     [/^(esophagus|stomach|duodenum|small_bowel|colon|rectum)/, '#4ade80'], [/^lung/, '#67e8f9'], [/^heart/, '#fb7185'], [/^(urinary_bladder|prostate)/, '#fde68a']];
   const SWATCH = (g) => g === 'Organs' ? 'linear-gradient(90deg,#d97706,#f472b6,#4ade80,#c084fc)' : GROUPS[g];
@@ -375,7 +375,7 @@ header.vh h1 span{font-size:.62em}
   const colourOf = (o) => { if (!o) return '#fff'; if (o.c) return o.c; const g = groupOf(o); if (g === 'Organs') { const m = ORGAN.find((x) => x[0].test(o.key)); return m ? m[1] : GROUPS.Organs; } return GROUPS[g]; };
   const AMBER = [255, 183, 3];
   const WIN = { soft: [-160, 240], bone: [-450, 1050], lung: [-1350, 150] };
-  const ORDER = ['Organs', 'Arteries', 'Veins', 'Nervous system', 'Cortex', 'Deep grey matter', 'Ventricles and CSF', 'Cerebellum and brainstem', 'Discs', 'Joints and foramina', 'Lymph nodes', 'Muscles', 'Bones'];
+  const ORDER = ['Organs', 'Arteries', 'Veins', 'Nervous system', 'Cortex', 'Deep grey matter', 'Ventricles and CSF', 'Cerebellum and brainstem', 'Discs', 'Joints and foramina', 'Lymph nodes', 'Spaces', 'Muscles', 'Bones'];
   let grp = 'all';
   const OTHER = 255;
   let L = [], byId = {}, NOTES = {}, CAD = {}, sel = null, picks = new Set(), multiOn = false, mode = 'sel', view = 'ax', quiz = null, score = [0, 0], names = true;
@@ -384,7 +384,7 @@ header.vh h1 span{font-size:.62em}
   let CASES = [
     { id: 'gyn', title: 'Female pelvis', sub: 'Gynae · portal venous CT', start: 'uterus',
       credit: 'Scan: CPTAC-LUAD collection, woman in her 30s having a staging CT, with normal-appearing pelvic anatomy; contrast CT chest, abdomen and pelvis, portal venous phase, 1 mm slices (The Cancer Imaging Archive / NCI Imaging Data Commons, CC BY 4.0).',
-      outlines: 'Outlines were made automatically with TotalSegmentator and have not yet been checked by a consultant. The uterus and cervix outline is a rough draft, and the split between the common and external iliac vessels is estimated. The nodal regions are drawn by geometry as a teaching guide: about 7 mm of fat around the vessels, a strip along the pelvic side wall for the obturator nodes and about 1 cm in front of the sacrum for the presacral nodes.' },
+      outlines: 'Outlines were made automatically with TotalSegmentator and have not yet been checked by a consultant. The uterus and cervix outline is a rough draft, and the split between the common and external iliac vessels is estimated. The nodal regions and spaces are drawn by geometry as a teaching guide, not as contours, and need a consultant check: about 7 mm of fat around the iliac vessels and aorta; the fat along the pelvic side wall behind the external iliac vein for the obturator nodes; about 1 cm in front of the sacrum for the presacral nodes; the fat in front of and medial to the femoral vessels for the inguinal nodes; the fat around the rectum for the mesorectum; the fat between the anal canal, obturator internus and gluteus maximus for the ischioanal fossae; and a block of tissue between the cervix and the pelvic side wall for the parametria. The Spaces layer is off until you choose it.' },
     { id: 'mpelvis', title: 'Male pelvis', sub: 'Prostate, rectum, anal canal · contrast CT', start: 'prostate',
       credit: 'Scan: CPTAC-STAD collection (patient C3L-06707), man in his 50s with stomach cancer having a staging CT, with normal-appearing pelvic anatomy; contrast CT chest, abdomen and pelvis with 1 mm slices, cropped to the pelvis from L3 to the upper thighs (The Cancer Imaging Archive / NCI Imaging Data Commons, CC BY 4.0). The arteries are brighter than the veins. The left kidney at the top of the scan contains cysts.',
       outlines: 'Outlines were made automatically with TotalSegmentator and have not been checked by a consultant. The seminal vesicles, the anal canal and the internal iliac arteries were traced from the scan by density and are drafts. The splits between rectum, sigmoid and descending colon, between common and external iliac vessels, and between external iliac and femoral vessels (at a line from the anterior superior iliac spine to the pubic tubercle) are estimated. Femoral heads, ischial tuberosities, the pubic symphysis and the sacroiliac joints are drawn by geometry. Obturator internus, levator ani, piriformis, the penile bulb, nodal regions and the mesorectum are not outlined yet.' },
@@ -478,7 +478,7 @@ header.vh h1 span{font-size:.62em}
     const isSel = (l) => l === sel || picks.has(l);
     const want = appMode === 'contour' ? () => false : teach ? (l) => l && (teach.show.has(l) || isSel(l))
       : quiz && (quiz.type === 'find' || quiz.type === 'mcq') ? (l) => quiz.done && l === sel
-      : (l) => l && l !== OTHER && (isSel(l) || (mode !== 'none' && !quiz && byId[l] && ((mode === 'all' && tierOn.has(byId[l].tier || 'core') && (grp === 'all' || groupOf(byId[l]) === grp)) || (lmOn && lmOf(byId[l])))));
+      : (l) => l && l !== OTHER && (isSel(l) || (mode !== 'none' && !quiz && byId[l] && ((mode === 'all' && tierOn.has(byId[l].tier || 'core') && (grp === 'all' ? groupOf(byId[l]) !== 'Spaces' : groupOf(byId[l]) === grp)) || (lmOn && lmOf(byId[l])))));
     const fillMemo = new Map();
     for (let r = 0; r < H; r++) for (let c = 0; c < W; c++) {
       const v = P.idx(c, r), k = c + r * W; let g;

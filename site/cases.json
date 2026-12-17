@@ -4,7 +4,7 @@
 "title": "Female pelvis",
 "sub": "Gynae \u00b7 portal venous CT",
 "credit": "Scan: CPTAC-LUAD collection, woman in her 30s having a staging CT, with normal-appearing pelvic anatomy; contrast CT chest, abdomen and pelvis, portal venous phase, 1 mm slices (The Cancer Imaging Archive / NCI Imaging Data Commons, CC BY 4.0).",
-"outlines": "Outlines were made automatically with TotalSegmentator and have not yet been checked by a consultant. The uterus and cervix outline is a rough draft, and the split between the common and external iliac vessels is estimated. The nodal regions are drawn by geometry as a teaching guide: about 7 mm of fat around the vessels, a strip along the pelvic side wall for the obturator nodes and about 1 cm in front of the sacrum for the presacral nodes."
+"outlines": "Outlines were made automatically with TotalSegmentator and have not yet been checked by a consultant. The uterus and cervix outline is a rough draft, and the split between the common and external iliac vessels is estimated. The nodal regions and spaces are drawn by geometry as a teaching guide, not as contours, and need a consultant check: about 7 mm of fat around the iliac vessels and aorta; the fat along the pelvic side wall behind the external iliac vein for the obturator nodes; about 1 cm in front of the sacrum for the presacral nodes; the fat in front of and medial to the femoral vessels for the inguinal nodes; the fat around the rectum for the mesorectum; the fat between the anal canal, obturator internus and gluteus maximus for the ischioanal fossae; and a block of tissue between the cervix and the pelvic side wall for the parametria. The Spaces layer is off until you choose it."
 },
 {
 "id": "mpelvis",
