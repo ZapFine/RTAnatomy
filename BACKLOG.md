@@ -20,7 +20,11 @@ One scan per run, fully prepared (image, outlines, labels, credit, case entry, a
   - Found: in IDC almost every other neck CT has the head blanked or cut off above C2/C3 (de-facing), is 1.5 mm or thicker, or has a tiny field of view. If a diagnostic-dose thin neck CT with C1 and the skull base appears later, swap again.
   - Found: FDG-PET-CT-Lesions (CC BY 4.0) has diagnostic contrast CT at 1 mm slices (series "GK p.v.1 WF s", e.g. PETCT_a7b323b3fd, man aged 20; PETCT_8b74860ce6, woman aged 21). Head is removed above about C4, but lumbar and thoracic spine are complete: good first candidates for the next two CT items and for `_t` test scans.
   - Blocked hosts: storage.googleapis.com (extra IDC index tables with slice thickness), openneuro.org, zenodo.org (needed for the MRI items if IDC has nothing good enough).
-- [ ] Lumbosacral spine CT: same standard. Replace `lspine` likewise.
+- [x] 2026-12-17 Lumbosacral spine CT: replaced `lspine` with FDG-PET-CT-Lesions patient PETCT_a7b323b3fd (man aged 20, diagnostic contrast CT, 1 mm slices every 0.7 mm, resampled to 0.89 mm cubes, T11 to coccyx). Same label keys; L5/S1 disc, facets and foramina added; lung bases dropped (not in the field).
+  - Found: the scan is 31.6 MB to download (three parts), a little over the 30 MB aim. Trim the top or sides if phones struggle.
+  - Found: no open thin-slice lumbar CT with a sharp bone reconstruction AND low noise turned up; this one is a soft-tissue reconstruction. Swap again if one appears.
+  - Found: quadratus lumborum, piriformis and the sacral foramina are not outlined on `lspine`; the lesson mentions them.
+  - Found for test scans: PETCT_ea6c621616 (man aged 30, same protocol) looked clean and is a candidate for `lspine_t`; PETCT_8b74860ce6 (woman aged 21) has a curved or rotated spine, so not for spine teaching.
 - [ ] Cervical spine MRI: high-resolution sagittal and axial T2 (and T1) with clear cord, roots and discs.
 - [ ] Lumbar spine MRI: high-resolution sagittal and axial T1/T2 with clear conus and cauda equina.
 - [ ] Thoracic spine CT or MRI (currently missing).

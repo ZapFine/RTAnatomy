@@ -28,3 +28,8 @@ Agents add items here; Omar ticks them off.
 - [ ] `cspine`: the patient has myeloma. Small dark patches in the vertebral bodies may be deposits. Is this acceptable for teaching normal anatomy, or should the lesson text mention it?
 - [ ] `cspine`: the face is not removed. The scan shows the jaw, teeth and lower face up to the skull base (as the previous scan did). The collection is released openly (CC BY 4.0) in this form.
 - [ ] `cspine`: the "Occipital bone (skull base)" outline also covers the mastoid part of the temporal bones.
+- [ ] `lspine` (new scan, 2026-12-17, PETCT_a7b323b3fd): all outlines are automatic or drawn by geometry and unchecked. Please look at: the split of each vertebra into body, pedicle, lamina, articular and transverse process (the lamina / pars / articular process boundary is rough, and the superior and inferior articular processes share one outline); facet joints (thin bands) and neural foramina (boxy); discs, which spill a little past the body edge at the back corners.
+- [ ] `lspine`: vertebral numbering is TotalSegmentator's (five lumbar vertebrae, short 12th ribs on T12). Please confirm the count and that there is no transitional vertebra: the left L5 transverse process comes close to the sacral ala.
+- [ ] `lspine`: the "Spinal cord and thecal sac" and canal outlines stop at about S1; the sacral canal below is not outlined. The sacrum outline includes S1 and the coccyx.
+- [ ] `lspine`: this is a cancer patient's PET-CT (the dataset marks disease in the chest only). I saw nothing abnormal in the lumbar spine, but I cannot judge it: is it fair to teach as normal?
+- [ ] `lspine`: the scan shows the upper part of the male pelvis (no face, no identifiers).
