@@ -79,6 +79,19 @@ aside{display:flex;flex-direction:column;gap:12px}
 .info dd{margin:0;font-size:14px;line-height:1.45}
 .info .tip{background:#1d1a10;border-radius:8px;padding:6px 8px}
 .links{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cad{position:fixed;inset:0;z-index:100;background:#0b0c0f;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 14px 86px}
+.cad[hidden]{display:none}
+.cad h2{margin:2px 0 10px;font-size:18px}
+.cad figure{margin:0 auto 22px;max-width:900px}
+.cad .pic{position:relative;line-height:0;background:#000;border-radius:10px;overflow:hidden}
+.cad .pic img{width:100%;height:auto;display:block}
+.cad .ring{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border:3px solid #ffb703;border-radius:50%;box-shadow:0 0 0 2px rgba(0,0,0,.75),inset 0 0 0 2px rgba(0,0,0,.55);pointer-events:none}
+.cad figcaption b{display:block;margin-top:10px;font-size:15.5px}
+.cad figcaption .vw{color:var(--mut);font-size:13px;margin-top:2px}
+.cad figcaption p{margin:8px 0 0;font-size:14.5px;line-height:1.45}
+.cad figcaption small a{color:inherit}
+.cad figcaption small{display:block;margin-top:8px;color:var(--mut);font-size:12px;line-height:1.4}
+.cad .cadX{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:420px;margin:0 auto;justify-content:center;min-height:46px;font-size:15px;background:var(--amber);color:#1a1400;border-color:var(--amber)}
 .links span{font-size:12.5px;border:1px dashed var(--line);border-radius:8px;padding:5px 8px;color:var(--mut)}
 #q{width:100%;background:#0f1115;border:1px solid var(--line);border-radius:10px;color:var(--ink);font:inherit;font-size:16px;padding:9px 12px}
 .list{overflow:auto;max-height:min(52vh,520px);display:flex;flex-direction:column;gap:2px;margin-top:8px}
@@ -337,7 +350,7 @@ header.vh h1 span{font-size:.62em}
         <div class="k" id="icat">Tap the scan or choose from the list below.</div>
         <dl id="idl"></dl>
         <div class="step"><button type="button" id="prevS">‹ Previous structure</button><button type="button" id="nextS">Next structure ›</button></div>
-        <div class="links" id="ilinks" hidden><button type="button" class="btn" id="followBtn" hidden>▶ Run through this vessel</button></div>
+        <div class="links" id="ilinks" hidden><button type="button" class="btn" id="followBtn" hidden>▶ Run through this vessel</button><button type="button" class="btn" id="cadBtn" hidden>See on cadaver</button></div>
       </div>
       <div class="card" id="findCard">
         <div class="chips" id="tiers" role="group" aria-label="Layers"></div>
@@ -350,6 +363,7 @@ header.vh h1 span{font-size:.62em}
   <p class="note"><span id="credit"></span> <span id="outl"></span>  Educational prototype, not for clinical use. The patient's right is on the left of the screen, as in radiology.</p>
 </div>
 
+<div class="cad" id="cad" hidden role="dialog" aria-modal="true" aria-labelledby="cadH"><h2 id="cadH"></h2><div id="cadBody"></div><button type="button" class="btn cadX" id="cadX">Close</button></div>
 <script>
 {
   // colour code: arteries red, veins blue, nerves yellow, gut green, solid organs their own colours
@@ -364,7 +378,7 @@ header.vh h1 span{font-size:.62em}
   const ORDER = ['Organs', 'Arteries', 'Veins', 'Nervous system', 'Cortex', 'Deep grey matter', 'Ventricles and CSF', 'Cerebellum and brainstem', 'Discs', 'Joints and foramina', 'Lymph nodes', 'Muscles', 'Bones'];
   let grp = 'all';
   const OTHER = 255;
-  let L = [], byId = {}, NOTES = {}, sel = null, picks = new Set(), multiOn = false, mode = 'sel', view = 'ax', quiz = null, score = [0, 0], names = true;
+  let L = [], byId = {}, NOTES = {}, CAD = {}, sel = null, picks = new Set(), multiOn = false, mode = 'sel', view = 'ax', quiz = null, score = [0, 0], names = true;
   let CT, SG, nx, ny, nz, sp = [1, 1, 1], win = WIN.soft, pos = [0, 0, 0], LUT = null, CASE = null;
   // the scans: each has its own data files (NAME_case.json lists them)
   let CASES = [
@@ -412,6 +426,8 @@ header.vh h1 span{font-size:.62em}
   const hexRGB = (h) => { if (!/^#[0-9a-f]{6}$/i.test(h)) return [255, 255, 255]; const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
   let wkey = 'soft', appMode = 'explore', LESSONS = [], LS = null, teach = null, pen = false, INK = {}, stroke = null, penHow = 'click', poly = null, penHover = null;
   // left/right share a note; ribs and vertebrae fall back to a general note
+  // cadaver pictures (cadaver.json): one entry serves left and right, and the same key on every scan
+  const cadOf = (o) => { const p = CAD[o.key] || CAD[o.key.replace(/_(left|right)$/, '')] || CAD[o.key.replace(/_(left|right)(?=_)/, '')]; return p && p.length ? p : null; };
   const noteOf = (o) => NOTES[o.key] || NOTES[o.key.replace(/_(left|right)$/, '')] || NOTES[o.key.replace(/_(left|right)(?=_)/, '')] || NOTES[o.key.split('_')[0]];
   const isMR = () => !!(CASE && CASE.mr);
   const keyId = (k) => { const o = L.find((x) => x.key === k); return o ? o.id : null; };
@@ -751,7 +767,7 @@ header.vh h1 span{font-size:.62em}
     const n = noteOf(o);
     const lmt = lmOf(o);
     const rows = n ? [['What it is', n.what], ['How you know it is this', n.identify, 'tip'], ['On PET: normal or not?', PETV ? n.pet : null, 'tip'], ['On MRI', isMR() ? n.mri : null, 'tip'], ['Do not confuse with', n.confuse], ['Key relations', n.relations], ['Why it matters in radiotherapy', n.rt], ['Used as a boundary', lmt, 'tip']].filter((r) => r[1]) : [['Notes', 'Teaching notes for this structure are coming soon.']];
-    $('#ilinks').hidden = false; $('#followBtn').hidden = !traceFor(o.key);
+    $('#ilinks').hidden = false; $('#followBtn').hidden = !traceFor(o.key); $('#cadBtn').hidden = !cadOf(o);
     $('#idl').innerHTML = rows.map((r) => '<dt>' + esc(r[0]) + '</dt><dd' + (r[2] ? ' class="' + r[2] + '"' : '') + '>' + esc(r[1]) + '</dd>').join('');
     
   }
@@ -1304,6 +1320,18 @@ header.vh h1 span{font-size:.62em}
   $('#trX').addEventListener('click', () => { stopTrace(); draw(); });
   $('#trTxt').addEventListener('click', () => $('#trTxt').classList.toggle('open'));
   $('#trDone').addEventListener('click', () => { const les = TR && TR.les; if (les) markDone(les.id); stopTrace(); if (les) showDone(les); else drawLessonList(); draw(); });
+  // See on cadaver: a full-screen panel; Close, Escape and the back gesture all go through history
+  function cadClose() { $('#cad').hidden = true; $('#cadBody').innerHTML = ''; document.body.style.overflow = ''; }
+  $('#cadBtn').addEventListener('click', () => {
+    const o = byId[sel], ps = o && cadOf(o); if (!ps) return;
+    $('#cadH').textContent = o.name.replace(/ \(draft.*\)/, '') + ' on a cadaver';
+    $('#cadBody').innerHTML = ps.map((p) => '<figure><div class="pic"><img src="' + esc(p.img) + '" alt="' + esc(p.title) + '">' + (p.mark ? '<i class="ring" style="left:' + (p.mark[0] * 100) + '%;top:' + (p.mark[1] * 100) + '%"></i>' : '') + '</div><figcaption><b>' + esc(p.title) + '</b>' + (p.view ? '<div class="vw">' + esc(p.view) + '</div>' : '') + (p.where ? '<p>' + esc(p.where) + '</p>' : '') + '<small>' + esc(p.credit) + (p.licence ? ' Licence: ' + (p.licence_url ? '<a href="' + esc(p.licence_url) + '" target="_blank" rel="noopener">' + esc(p.licence) + '</a>' : esc(p.licence)) + '.' : '') + (p.source ? ' <a href="' + esc(p.source) + '" target="_blank" rel="noopener">Source</a>' : '') + '</small></figcaption></figure>').join('');
+    $('#cad').hidden = false; $('#cad').scrollTop = 0; document.body.style.overflow = 'hidden';
+    history.pushState({ cad: 1 }, ''); $('#cadX').focus();
+  });
+  $('#cadX').addEventListener('click', () => history.back());
+  window.addEventListener('popstate', () => { if (!$('#cad').hidden) cadClose(); });
+  document.addEventListener('keydown', (e) => { if ($('#cad').hidden) return; e.stopPropagation(); if (e.key === 'Escape') history.back(); }, true);
   $('#followBtn').addEventListener('click', () => { const o = byId[sel]; const t = o && traceFor(o.key); if (t) startTrace(t); });
 
   // ---------- lessons ----------
@@ -1447,6 +1475,7 @@ header.vh h1 span{font-size:.62em}
       if (MOD) { CASES = MOD.cases.map((id) => CASES.find((c) => c.id === id)).filter(Boolean); const a = $('#smod'); a.hidden = false; a.href = 'module.html?m=' + MOD.id; a.textContent = '← ' + MOD.title; }
     }
     NOTES = await fetch('notes.json').then((r) => r.json()).catch(() => ({}));
+    CAD = await fetch('cadaver.json').then((r) => r.json()).catch(() => ({}));
     LM = await fetch('landmarks.json').then((r) => r.json()).catch(() => ({}));
     MCQ = await fetch('mcq.json').then((r) => r.json()).catch(() => []);
     LESSONS = await fetch('lessons.json').then((r) => r.json()).catch(() => []);

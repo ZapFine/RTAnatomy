@@ -30,6 +30,22 @@ for m in mods:
         if c not in ids: fail(f'module {m["id"]}: unknown case {c}')
 for l in lessons:
     if l.get('case') and l['case'] not in ids: fail(f'lesson {l["id"]}: unknown case {l["case"]}')
+# cadaver pictures: file present, small enough, credited, and the key is used on some scan
+cad = load('cadaver.json') or {}
+allkeys = set()
+for c in ids:
+    for l in load((load(c + '_case.json') or {}).get('labels') or c + '_labels.json') or []:
+        k = l['key']; allkeys |= {k, re.sub(r'_(left|right)$', '', k), re.sub(r'_(left|right)(?=_)', '', k)}
+for k, ps in cad.items():
+    if k not in allkeys: fail(f'cadaver.json: key {k} is not a structure on any scan')
+    for p in ps:
+        f = os.path.join(SITE, p.get('img', ''))
+        if not os.path.isfile(f): fail(f'cadaver.json {k}: missing picture {p.get("img")}')
+        elif os.path.getsize(f) > 400_000: fail(f'cadaver.json {k}: {p["img"]} is over 400 KB')
+        for need in ('title', 'where', 'credit', 'licence'):
+            if not p.get(need): fail(f'cadaver.json {k}: no {need}')
+        m = p.get('mark')
+        if m and not (len(m) == 2 and all(0 <= v <= 1 for v in m)): fail(f'cadaver.json {k}: mark must be two fractions')
 # 2. browser
 H = re.search(r"hash: '([0-9a-f]{64})'", open(os.path.join(SITE, 'site.js')).read()).group(1)
 class Q(http.server.SimpleHTTPRequestHandler):

@@ -31,7 +31,10 @@ One scan per run, fully prepared (image, outlines, labels, credit, case entry, a
 - [ ] Then a SECOND, different scan for each body region already on the site (pelvis, abdomen, spine, thorax, head and neck...), ids ending `_t` (e.g. `gyn_t`), for the baseline and end-of-module tests so trainees are tested on scans they have not been taught on. Not listed in Free style.
 
 ## Cadaver pictures (agent: Cadaver linker)
-- [ ] Add the "See on cadaver" option to the structure panel and the data file that maps structure keys to pictures
+- [x] 2026-12-17 Add the "See on cadaver" option to the structure panel and the data file that maps structure keys to pictures. Built (`site/cadaver.json`, `site/cadaver/`, button and full-screen panel in viewer.html, credits on About, checks in tools/check.py). Seeded with 7 keys from two pictures: aorta, inferior vena cava, kidney, iliopsoas (psoas), sacrum, sacral foramina, sacral promontory.
+  - Found: the Bassett pictures could not be fetched (lane.stanford.edu is blocked) and the ExamTheatre repo was not attached to this run, so the seed pictures are from Wikimedia Commons (Anatomist90, CC BY-SA 3.0). Bassett licence is CC BY-SA 4.0, so it can be used once the host is allowed.
+  - Found: upload.wikimedia.org rate-limits this network heavily (most downloads refused with "too many requests"); fetch slowly, one picture a minute.
+  - Candidates on Commons to look at next (all Anatomist90, CC BY-SA 3.0, not yet viewed unless noted): Female_pelvic_cavity.jpg, Anatomical_dissection_of_the_pelvic_cavity.jpg, Bladder.jpg, Common_iliac_artery.jpg, Internal_iliac_arteries.jpg, Uterine_artery.jpg, Coxal_bone_-_lateral_view.jpg, Coxal_bone_-_medial_view.jpg, Acetabulum.jpg, Branches_of_lumbar_plexus.jpg. Several pictures in this set are of fetal specimens: check each and say so, or leave out.
 - [ ] Pelvis structures (gynae case)
 - [ ] Spine structures
 - [ ] Abdomen and liver structures

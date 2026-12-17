@@ -1,0 +1,102 @@
+{
+ "aorta": [
+  {
+   "img": "cadaver/abdominal_aorta_2.jpg",
+   "title": "Abdominal aorta",
+   "view": "Back wall of the abdomen seen from the front, bowel removed. The right side of the body is on the left of the picture, as on a CT slice.",
+   "where": "The pale tube in the midline under the red label, lying on the front of the spine. The blue-grey inferior vena cava is on its right (left of the picture).",
+   "mark": [
+    0.48,
+    0.23
+   ],
+   "credit": "\"Abdominal aorta 2\" by Anatomist90, Wikimedia Commons. Shown unchanged; labels are the photographer's.",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Abdominal_aorta_2.jpg"
+  }
+ ],
+ "inferior_vena_cava": [
+  {
+   "img": "cadaver/abdominal_aorta_2.jpg",
+   "title": "Inferior vena cava",
+   "view": "Back wall of the abdomen seen from the front, bowel removed. The right side of the body is on the left of the picture, as on a CT slice.",
+   "where": "The wide, flat, blue-grey vein to the right of the aorta (left of the picture). It is thin-walled, so it looks collapsed next to the round aorta.",
+   "mark": [
+    0.43,
+    0.39
+   ],
+   "credit": "\"Abdominal aorta 2\" by Anatomist90, Wikimedia Commons. Shown unchanged; labels are the photographer's.",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Abdominal_aorta_2.jpg"
+  }
+ ],
+ "kidney": [
+  {
+   "img": "cadaver/abdominal_aorta_2.jpg",
+   "title": "Kidneys",
+   "view": "Back wall of the abdomen seen from the front, bowel removed. The right side of the body is on the left of the picture, as on a CT slice.",
+   "where": "The two dark, rounded organs at the top corners, one each side of the great vessels. Each ureter runs down from its kidney on the front of psoas.",
+   "credit": "\"Abdominal aorta 2\" by Anatomist90, Wikimedia Commons. Shown unchanged; labels are the photographer's.",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Abdominal_aorta_2.jpg"
+  }
+ ],
+ "iliopsoas": [
+  {
+   "img": "cadaver/abdominal_aorta_2.jpg",
+   "title": "Psoas major",
+   "view": "Back wall of the abdomen seen from the front, bowel removed. The right side of the body is on the left of the picture, as on a CT slice.",
+   "where": "The long strap of muscle beside the spine on each side; the arrow marks the left one. The ureter runs down its front surface. Lower down it joins iliacus to form iliopsoas.",
+   "mark": [
+    0.716,
+    0.52
+   ],
+   "credit": "\"Abdominal aorta 2\" by Anatomist90, Wikimedia Commons. Shown unchanged; labels are the photographer's.",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Abdominal_aorta_2.jpg"
+  }
+ ],
+ "sacrum": [
+  {
+   "img": "cadaver/anterior_surface_of_sacrum.jpg",
+   "title": "Sacrum",
+   "view": "Dry sacrum seen from the front (the pelvic surface).",
+   "where": "The whole bone: five fused vertebrae. The ridges across the middle (transverse lines) show where the bodies fused. The wings at the top are the alae, which meet the iliac bones at the sacroiliac joints.",
+   "credit": "\"Anterior surface of sacrum\" by Anatomist90, Wikimedia Commons. Shown unchanged; labels are the photographer's.",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Anterior_surface_of_sacrum.jpg"
+  }
+ ],
+ "sacral_foramina": [
+  {
+   "img": "cadaver/anterior_surface_of_sacrum.jpg",
+   "title": "Anterior sacral foramina",
+   "view": "Dry sacrum seen from the front (the pelvic surface).",
+   "where": "The four pairs of holes either side of the midline. The anterior rami of S1 to S4 leave through them and join the sacral plexus on the front of piriformis.",
+   "mark": [
+    0.39,
+    0.4
+   ],
+   "credit": "\"Anterior surface of sacrum\" by Anatomist90, Wikimedia Commons. Shown unchanged; labels are the photographer's.",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Anterior_surface_of_sacrum.jpg"
+  }
+ ],
+ "sacral_promontory": [
+  {
+   "img": "cadaver/anterior_surface_of_sacrum.jpg",
+   "title": "Sacral promontory",
+   "view": "Dry sacrum seen from the front (the pelvic surface).",
+   "where": "The front upper edge of the S1 body, at the top centre of the bone beside the S1 label. It is the most forward point of the sacrum and marks the pelvic inlet.",
+   "credit": "\"Anterior surface of sacrum\" by Anatomist90, Wikimedia Commons. Shown unchanged; labels are the photographer's.",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Anterior_surface_of_sacrum.jpg"
+  }
+ ]
+}

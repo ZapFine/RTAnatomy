@@ -33,3 +33,7 @@ Agents add items here; Omar ticks them off.
 - [ ] `lspine`: the "Spinal cord and thecal sac" and canal outlines stop at about S1; the sacral canal below is not outlined. The sacrum outline includes S1 and the coccyx.
 - [ ] `lspine`: this is a cancer patient's PET-CT (the dataset marks disease in the chest only). I saw nothing abnormal in the lumbar spine, but I cannot judge it: is it fair to teach as normal?
 - [ ] `lspine`: the scan shows the upper part of the male pelvis (no face, no identifiers).
+- [ ] Cadaver pictures (added 2026-12-17): the first seven links use two Wikimedia Commons photographs by Anatomist90 (CC BY-SA 3.0), because the Stanford Bassett pictures could not be downloaded. Please check:
+  - "Abdominal aorta 2" (aorta, IVC, kidneys, psoas): the specimen looks small and the kidneys look lobulated, so it may be fetal or infant; the source does not say. The photographer's labels have spelling slips ("common ilac", "mesentertic", "descendent colon", "femoral cuteous nerve"). Is it good enough, or should it be swapped for a Bassett picture?
+  - The pointer rings for aorta, IVC, psoas and the first sacral foramen were placed by eye. Check they sit on the right structure.
+  - Both pictures are shown unchanged with the photographer's labels and logo. No identifiable person is shown.
