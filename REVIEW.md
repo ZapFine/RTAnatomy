@@ -54,3 +54,7 @@ Agents add items here; Omar ticks them off.
   - Sources: I read the NRG/RTOG gynae atlas (Small 2021) and its slide set directly. The AGITG anal atlas (Ng 2012), the international rectal consensus (Valentini 2016) and the intact cervix consensus (Lim 2011) are behind paywalls: I read their borders only as quoted in later open papers (Dapper 2020; White 2021; Peters 2020; Fields 2024) and a UCL thesis (Eminowicz). Please check the four new notes (inguinal nodes, mesorectum, ischioanal fossa, parametrium) against the originals.
   - RCR: the 2024 gynaecological consensus statements do not cover nodal outlining, so no RCR boundary is quoted.
   - Seen while working, for you to judge: the uterus looks bulky with large veins on both sides. Is this pelvis fair to call "normal-appearing"?
+- [ ] Easier to use (2026-12-17): please open the site on your phone and say if this is the direction you want.
+  - Home now shows only Free style, Modules and Test. The module cards and the Quiz, Spotter and Draw tiles are no longer on Home (quiz and spotter are under Test > Quick practice; drawing is under More on a scan).
+  - On a scan, the Bone and Lung windows and the Selected / All / None outline choice are now under More (two taps). Say if the windows should stay on show.
+  - Wording: "Free style" is the name in the top bar and on Home; the button on the scan still says "Explore". Which word do you want everywhere?

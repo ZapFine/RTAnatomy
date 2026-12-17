@@ -7,7 +7,7 @@ function authed() { if (NO_CODE) return true; try { return localStorage.getItem(
 function guard() { if (!authed()) location.replace('index.html'); }
 function signOut() { try { localStorage.removeItem('rtv-auth'); } catch (e) {} fetch('/__logout', { method: 'POST' }).catch(() => {}).finally(() => location.replace('index.html')); }
 function topbar(current) {
-  const links = [['home.html', 'Home'], ['modules.html', 'Modules'], ['viewer.html?mode=explore', 'Scans'], ['test.html', 'Test'], ['about.html', 'About']];
+  const links = [['home.html', 'Home'], ['viewer.html?mode=explore', 'Free style'], ['modules.html', 'Modules'], ['test.html', 'Test']];   // the same four links on every page (viewer.html has its own copy); About is in the footer
   return '<div class="top"><div class="wrap"><a class="brand" href="home.html">' + MARK + '<span>' + SITE.name + '</span></a><nav>' +
     links.map(([h, t]) => '<a href="' + h + '"' + (t === current ? ' aria-current="page"' : '') + '>' + t + '</a>').join('') +
     '<a href="#" id="signout">Sign out</a></nav></div></div>';

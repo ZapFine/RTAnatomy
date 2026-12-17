@@ -132,7 +132,7 @@ aside{display:flex;flex-direction:column;gap:12px}
 .stopin{max-width:1440px;margin:0 auto;display:flex;align-items:center;gap:14px;height:52px;padding:0 max(4vw,16px)}
 .sbrand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);font-weight:800}.sbrand svg{width:24px;height:24px}
 @media(max-width:480px){.stop nav a{padding:6px 6px;font-size:13px}.stop nav a[href="about.html"]{display:none}}
-.stop nav{margin-left:auto;display:flex;gap:2px}.stop nav a{color:var(--mut);text-decoration:none;font-weight:600;font-size:13.5px;padding:6px 9px;border-radius:8px}.stop nav a:hover{color:var(--ink);background:#1b1e25}
+.stop nav{margin-left:auto;display:flex;gap:2px}.stop nav a{color:var(--mut);text-decoration:none;font-weight:600;font-size:13.5px;padding:6px 9px;border-radius:8px}.stop nav a:hover,.stop nav a[aria-current=page]{color:var(--ink);background:#1b1e25}
 @media(max-width:600px){.sbrand span{display:none}}
 /* compact viewer header */
 header.vh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:10px}
@@ -198,9 +198,29 @@ header.vh h1 span{font-size:.62em}
   body:has(#smod:not([hidden])) .stop nav a[href="modules.html"]{display:none}
   header.vh h1{flex-basis:100%}
 }
+/* usability pass: fewer controls on screen */
+.mlab{font-size:12.5px;color:var(--mut);font-weight:700;align-self:center}
+.more .seg{flex:none}.more .seg button{padding:5px 9px;font-size:13px;min-height:32px}
+.mlab{min-width:58px}.brk{flex-basis:100%;height:0}
+.guide{position:absolute;inset:0;z-index:6;background:rgba(6,7,9,.8);display:grid;place-items:center;padding:12px;overflow:auto}
+.guide>div{background:var(--panel);border:1px solid #5a4610;border-radius:14px;padding:14px 16px;max-width:380px}
+.guide h2{margin:0 0 6px;font-size:18px}
+.guide ol{margin:0 0 12px;padding-left:20px;font-size:14.5px;line-height:1.4}.guide li{margin:6px 0}.guide li b{color:var(--amber)}
+.guide .btn{background:var(--amber);color:#1a1300;border-color:var(--amber);min-height:44px;width:100%;justify-content:center;font-size:15px}
+@media(max-width:700px){
+  header.vh h1{display:none}   /* the Scan menu already shows the title */
+  header.vh{gap:8px 6px}
+  .scansel{flex:1 1 100%}.scansel select{flex:1;max-width:none;min-height:40px}
+  .modes{gap:5px;flex:1}.modes button{padding:9px 11px;flex:1 1 auto}
+  body:not(.sheet) .bar{flex-wrap:wrap;overflow:visible}
+  .bar .seg button,.bar .btn{min-height:36px}
+  #moreBtn{margin-left:auto}
+  body.quizmode .stage{height:min(44vh,100vw)}
+  .qtype{flex-wrap:nowrap;overflow-x:auto}.qtype button{flex:none}
+}
 </style>
 <script src="site.js"></script><script>guard()</script>
-<div class="stop"><div class="stopin"><a class="sbrand" href="home.html" id="sbrand"></a><nav><a href="home.html">Home</a><a href="modules.html">Modules</a><a id="smod" hidden></a><a href="about.html">About</a><a href="#" onclick="signOut();return false">Sign out</a></nav></div></div>
+<div class="stop"><div class="stopin"><a class="sbrand" href="home.html" id="sbrand"></a><nav><a href="home.html">Home</a><a href="viewer.html?mode=explore" id="sfree">Free style</a><a href="modules.html" id="smods">Modules</a><a id="smod" hidden></a><a href="test.html">Test</a><a href="#" onclick="signOut();return false">Sign out</a></nav></div></div>
 <div class="wrap">
   <header class="vh">
     <h1 id="ctitle">Scans <span></span></h1>
@@ -218,6 +238,7 @@ header.vh h1 span{font-size:.62em}
     <p><b>Move through the slices:</b> scroll, drag up and down on the scan, or use the slider under it.</p>
     <p><b>Identify a structure:</b> tap it on the scan, tap its name, or pick it from the list. It is named on the scan and its card explains how to recognise it and why it matters for radiotherapy. Tap it again to clear it.</p>
     <p><b>Compare several structures:</b> hold <kbd>Ctrl</kbd> (<kbd>Cmd</kbd> on a Mac) as you click, or turn on <b>Pick several</b> under the scan, then tap each one.</p>
+    <p><b>More</b> (above the scan) holds the bone and lung windows, which outlines are shown, names, colour fill and drawing on the scan.</p>
     <p><b>Learn</b> is guided lessons with tasks, <b>Explore</b> is free browsing, <b>Quiz</b> tests you (name it, find it, MCQs, spotter exam), and <b>Contour</b> lets you practise contouring organs at risk, nodal regions and other structures with planning-style tools, then scores you against the outline.</p>
     <p class="keys">Keys: <kbd>↑</kbd> <kbd>↓</kbd> slices · <kbd>←</kbd> <kbd>→</kbd> previous or next structure · <kbd>A</kbd> <kbd>C</kbd> <kbd>S</kbd> views · <kbd>O</kbd> all outlines</p>
   </div>
@@ -230,6 +251,16 @@ header.vh h1 span{font-size:.62em}
         <button type="button" class="lvlbar" id="trLvl" hidden></button>
         <div class="tag" id="tag" hidden><b id="tname"></b><small id="tcat"></small></div>
         <div class="legend" id="legend" hidden></div>
+        <div class="guide" id="guide" hidden role="dialog" aria-labelledby="guideH"><div>
+          <h2 id="guideH">Quick guide</h2>
+          <ol>
+            <li><b>Move through the scan:</b> drag up or down on it, or use the slider underneath.</li>
+            <li><b>Tap any structure</b> to see its name, how to recognise it and why it matters.</li>
+            <li><b>Change scan</b> with the Scan menu at the top.</li>
+            <li><b>More</b> has bone and lung windows, outlines and drawing.</li>
+          </ol>
+          <button type="button" class="btn" id="guideX">Got it</button>
+        </div></div>
       </div>
       <div class="quizbox" id="quiz" hidden>
         <div class="seg qtype" role="group" aria-label="Question type" id="qtype"><button type="button" data-qt="name" aria-pressed="true">Name it</button><button type="button" data-qt="find" aria-pressed="false">Find it</button><button type="button" data-qt="mcq" aria-pressed="false">MCQs</button><button type="button" data-qt="spot" aria-pressed="false">Spotter exam</button><button type="button" data-qt="spott" aria-pressed="false">Spotter: type it</button></div>
@@ -245,15 +276,10 @@ header.vh h1 span{font-size:.62em}
           <button type="button" data-v="sag" aria-pressed="false">Sagittal</button>
           
         </div>
-        <div class="seg" role="group" aria-label="Window">
+        <div class="seg" role="group" aria-label="Window" id="winSeg">
           <button type="button" data-w="soft" aria-pressed="true">Soft tissue</button>
           <button type="button" data-w="bone" aria-pressed="false">Bone</button>
           <button type="button" data-w="lung" aria-pressed="false">Lung</button>
-        </div>
-        <div class="seg" role="group" aria-label="Outlines">
-          <button type="button" data-o="sel" aria-pressed="true">Selected</button>
-          <button type="button" data-o="all" aria-pressed="false">All</button>
-          <button type="button" data-o="none" aria-pressed="false">None</button>
         </div>
         <div class="seg" role="group" aria-label="Contrast phase" id="phases" hidden></div>
         <div class="seg" role="group" aria-label="PET display" id="petmode" hidden><button type="button" data-pm="ct" aria-pressed="false">CT</button><button type="button" data-pm="fused" aria-pressed="true">Fused</button><button type="button" data-pm="pet" aria-pressed="false">PET</button></div>
@@ -271,6 +297,14 @@ header.vh h1 span{font-size:.62em}
         <span id="cHint"></span>
       </div>
       <div class="more" id="moreBox" hidden>
+        <span class="mlab" id="winLab">Window</span>
+        <span class="brk"></span><span class="mlab" id="outLab">Outlines</span>
+        <div class="seg" role="group" aria-label="Outlines" id="outSeg">
+          <button type="button" data-o="sel" aria-pressed="true">Selected</button>
+          <button type="button" data-o="all" aria-pressed="false">All</button>
+          <button type="button" data-o="none" aria-pressed="false">None</button>
+        </div>
+        <span class="brk"></span>
         <button type="button" class="btn on" id="lblBtn" aria-pressed="true" title="Show names beside the outlined structures">Names</button>
         <button type="button" class="btn on" id="fillBtn" aria-pressed="true" title="Tint each structure with its colour">Colour fill</button>
         <button type="button" class="btn" id="lmBtn" aria-pressed="false" title="Highlight structures used as borders in contouring guidelines">Contouring borders</button>
@@ -360,7 +394,7 @@ header.vh h1 span{font-size:.62em}
       </div>
     </aside>
   </div>
-  <p class="note"><span id="credit"></span> <span id="outl"></span>  Educational prototype, not for clinical use. The patient's right is on the left of the screen, as in radiology.</p>
+  <p class="note"><span id="credit"></span> <span id="outl"></span>  Educational prototype, not for clinical use. The patient's right is on the left of the screen, as in radiology. <a href="about.html" style="color:inherit">About and credits</a></p>
 </div>
 
 <div class="cad" id="cad" hidden role="dialog" aria-modal="true" aria-labelledby="cadH"><h2 id="cadH"></h2><div id="cadBody"></div><button type="button" class="btn cadX" id="cadX">Close</button></div>
@@ -1032,9 +1066,14 @@ header.vh h1 span{font-size:.62em}
     $('#ctrCard').hidden = m !== 'contour'; if (m !== 'contour') { CTR = null; $('#ctools').hidden = true; }
     document.querySelectorAll('[data-v=cor],[data-v=sag]').forEach((b) => (b.hidden = m === 'contour' || (b.dataset.v === 'cor' && !!(CASE && CASE.sagOnly))));
     if (m === 'contour') { sel = null; picks.clear(); if (CASE && !CASE.sagOnly && view !== 'ax') setView('ax', true); ctrList(); }
+    // windows: beside the views in lessons (they are taught there), under More everywhere else
+    if (m === 'learn') $('#moreBtn').before($('#winSeg')); else $('#winLab').after($('#winSeg'));
+    $('#winLab').hidden = m === 'learn';
+    document.body.classList.toggle('quizmode', m === 'quiz');
     pickBar();
     if (m === 'learn') { drawLessonList(); sel = null; picks.clear(); showInfo(null); }
     if (m === 'quiz' && !quiz) toggleQuiz(true);
+    if (m === 'quiz' && innerWidth <= 960 && CT) requestAnimationFrame(() => $('.view').scrollIntoView());   // phones: scan and question on one screen
     if (m === 'explore') { showInfo(byId[sel] || null); }
     draw();
     syncSheet();
@@ -1458,6 +1497,9 @@ header.vh h1 span{font-size:.62em}
   $('#lPrev').addEventListener('click', () => { if (LS && LS.i > 0) { LS.i--; applyStep(); } });
   $('#lBack').addEventListener('click', () => { LS = null; drawLessonList(); draw(); });
   $('#caseSel').addEventListener('change', (e) => { if (LS) { LS = null; teach = null; } if (TR) stopTrace(); openCase(e.target.value).then(() => { if (appMode === 'learn') drawLessonList(); }); });
+  // first-visit guide: shown once, in Free style only (lessons explain themselves)
+  function guide() { let seen = 1; try { seen = localStorage.getItem('rtv-guide'); } catch (e) {} if (seen || appMode !== 'explore') return; $('#guide').hidden = false; $('#guideX').focus({ preventScroll: true }); }
+  $('#guideX').addEventListener('click', () => { $('#guide').hidden = true; try { localStorage.setItem('rtv-guide', '1'); } catch (e) {} });
   $('#helpBtn').addEventListener('click', () => { const b = $('#helpBox'); b.hidden = !b.hidden; $('#helpBtn').setAttribute('aria-expanded', String(!b.hidden)); });
   $('#moreBtn').addEventListener('click', () => { const b = $('#moreBox'); b.hidden = !b.hidden; $('#moreBtn').setAttribute('aria-expanded', String(!b.hidden)); $('#moreBtn').textContent = b.hidden ? 'More ▾' : 'Less ▴'; });
   $('#penExp').addEventListener('click', () => {
@@ -1472,8 +1514,9 @@ header.vh h1 span{font-size:.62em}
     if (QP.get('m')) {
       const mods = await fetch('modules.json').then((r) => r.json()).catch(() => []);
       MOD = mods.find((x) => x.id === QP.get('m') && !x.soon) || null;
-      if (MOD) { CASES = MOD.cases.map((id) => CASES.find((c) => c.id === id)).filter(Boolean); const a = $('#smod'); a.hidden = false; a.href = 'module.html?m=' + MOD.id; a.textContent = '← ' + MOD.title; }
+      if (MOD) { CASES = MOD.cases.map((id) => CASES.find((c) => c.id === id)).filter(Boolean); const a = $('#smod'); a.href = 'module.html?m=' + MOD.id; a.textContent = '← ' + MOD.title; $('#smods').href = a.href; }   // inside a module, Modules goes back to that module's page
     }
+    (MOD ? $('#smods') : $('#sfree')).setAttribute('aria-current', 'page');
     NOTES = await fetch('notes.json').then((r) => r.json()).catch(() => ({}));
     CAD = await fetch('cadaver.json').then((r) => r.json()).catch(() => ({}));
     LM = await fetch('landmarks.json').then((r) => r.json()).catch(() => ({}));
@@ -1489,6 +1532,7 @@ header.vh h1 span{font-size:.62em}
     if (QP.get('qt')) { const b = document.querySelector('[data-qt="' + QP.get('qt') + '"]'); if (b) b.click(); }
     if (QP.get('pen')) { $('#moreBtn').click(); const b = document.getElementById('penBtn'); if (b) b.click(); }
     if (QP.get('find')) { const id = keyId(QP.get('find')); if (id) { setMode('explore'); select(id, true); } }
+    if (!QP.get('pen') && !QP.get('find')) guide();
   }
   start();
 }

@@ -66,9 +66,19 @@ One scan per run, fully prepared (image, outlines, labels, credit, case entry, a
 - [ ] Each new case as it arrives (male pelvis; head and neck nodal levels and spaces; mediastinal stations; axillary levels and supraclavicular fossa)
 
 ## Easier to use (agent: Usability)
-- [ ] Home page with three clear routes: Free style, Modules, Test
-- [ ] Viewer: fewer controls on screen at once; advanced options tucked away
-- [ ] First-visit guide
+- [x] 2026-12-17 Home page with three clear routes: Free style, Modules, Test (one line each), "Carry on where you left off" once a lesson has been opened, search below. The old Tools tiles and module cards are gone from Home; quiz and spotter exam are now under Test > Quick practice, drawing is under More in the viewer.
+- [x] 2026-12-17 Top bar the same on every page: Home, Free style, Modules, Test, Sign out (site.js and viewer.html). About is in the footer and under the scan. Inside a module, Modules goes back to that module's page.
+- [x] 2026-12-17 Viewer, first pass: Window and Outlines moved under More (windows stay beside the views during lessons, because lessons teach them); on phones the scan title no longer repeats above the Scan menu, More is always on screen, and the quiz question and answers fit on one screen with the scan.
+- [x] 2026-12-17 First-visit guide: four tips over the scan the first time Free style opens ("Got it" hides it for good; localStorage `rtv-guide`).
+- [ ] Viewer: the four mode buttons (Learn, Explore, Quiz, Contour) still sit above every scan. In Free style show only the scan menu; reach Quiz from Test and Contour from More or its own entry. "Explore" and "Free style" are two words for one thing: settle on one.
+- [ ] Viewer: `viewer.html` with no `mode=` opens on the lesson list (old default "learn"). Search results whose key is not found (e.g. `find=bladder`) land there too. Default to explore.
+- [ ] Free style opens with a structure already chosen, so the hint reads "Tap it again to clear it" before the user has tapped anything. Open with nothing chosen, or reword.
+- [ ] Free style on phones: the structure list, layers and type chips are a long scroll below the scan (page is about 2,800 px). Fold the list behind one "All structures" control.
+- [ ] Quiz: five question types in one row (scrolls sideways on phones; "Spotter: type it" is off screen). Cut to three or four plain names.
+- [ ] Lesson text says the window and phase buttons are "under the scan"; they are above it. Small wording fix in lessons.json (lessons intro-ct, intro-phases, intro-mri).
+- [ ] About page "How to use it" still describes Learn / Explore / Quiz / Contour; rewrite around the three routes.
+- [ ] Modules page and module page: check tap sizes and whether "Quiz this module" / "Explore the scans" compete with "Start the module".
+- [ ] Test page: no footer (About link) and the result screen's way back; walk the whole 30-question test as a first-time user.
 
 ## Later (not scheduled yet; do not start)
 - Contouring guidance per tumour site: where the GTV and CTV (including nodal CTV) go, based on RCR and consensus guidelines
