@@ -68,6 +68,7 @@ h1 span{color:var(--mut);font-weight:600}
 input[type=range]{flex:1;accent-color:var(--amber);min-height:34px}
 aside{display:flex;flex-direction:column;gap:12px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px}
+.adm{border-color:#5a4610}.adm h2{margin:0 0 4px;font-size:15px;color:var(--amber)}.adm .sub{margin:6px 0;font-size:12.5px}.admrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0;font-size:13px}.adm input[type=text]{width:100%;box-sizing:border-box;background:#0f1115;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;font-size:14px}.adm input[type=range]{flex:1;min-width:90px}.admchk{display:flex;align-items:center;gap:5px;margin-left:auto}.adm .btn[aria-pressed=true]{background:#2a2410;border-color:#5a4610;color:var(--amber)}.list button b.am{margin-left:auto;font-weight:700}.list button b.ok{color:#4ade80}.list button b.fix{color:#f87171}
 .loc{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;align-items:center}
 .loc svg{width:92px;height:150px;display:block}
 .lvl{display:block;font-size:18px;font-weight:800;color:var(--amber)}
@@ -381,6 +382,28 @@ header.vh h1 span{font-size:.62em}
           <small id="locTxt">Axial slice: looking up from the feet. The amber line shows where you are in the body.</small>
         </div>
       </div>
+      <div class="card adm" id="admCard" hidden>
+        <h2>Admin: check and correct</h2>
+        <p class="sub" id="admSum"></p>
+        <div id="admOne" hidden>
+          <div class="admrow" role="group" aria-label="Is this outline correct?">
+            <button type="button" class="btn" data-rev="ok">✓ Correct</button><button type="button" class="btn" data-rev="fix">✗ Needs fixing</button><button type="button" class="btn" data-rev="">Not checked</button>
+          </div>
+          <input id="admNote" type="text" placeholder="Comment on this structure (optional)" aria-label="Comment on this structure">
+          <div class="admrow"><button type="button" class="btn" id="admEditBtn" aria-pressed="false">✎ Edit boundary</button></div>
+          <div id="admTools" hidden>
+            <div class="admrow" role="group" aria-label="Tool">
+              <button type="button" class="btn" data-tool="add">＋ Add</button><button type="button" class="btn" data-tool="erase">－ Erase</button><button type="button" class="btn" data-tool="move">✥ Move</button><button type="button" class="btn" id="admUndo">↶ Undo</button>
+            </div>
+            <label class="admrow">Brush <input type="range" id="admR" min="0" max="15" step="1" value="3" aria-label="Brush size"> <span id="admRv"></span></label>
+            <div class="admrow"><button type="button" class="btn" id="admZo" aria-label="Zoom out">－</button><span id="admZv">Zoom ×1</span><button type="button" class="btn" id="admZi" aria-label="Zoom in">＋</button>
+              <label class="admchk"><input type="checkbox" id="admKeep" checked> Do not paint over other outlines</label></div>
+            <p class="sub">Add and Erase change only the picked structure, on this slice. Use the slice arrows or slider to move through the scan. Works in all three views.</p>
+          </div>
+        </div>
+        <div class="admrow"><button type="button" class="btn" id="admExp">⬇ Save corrections file</button><button type="button" class="btn" id="admReset">Discard edits on this scan</button><button type="button" class="btn" id="admOff">Leave admin</button></div>
+        <p class="sub">Changes are kept on this device only. Trainees do not see them until the corrections file is sent to Claude and applied to the site.</p>
+      </div>
       <div class="card info" id="info">
         <h2 id="iname">Pick a structure</h2>
         <div class="k" id="icat">Tap the scan or choose from the list below.</div>
@@ -460,6 +483,7 @@ header.vh h1 span{font-size:.62em}
   const TIERS = { core: 'Essentials', sup: 'More', exp: 'Extra detail' };
   const lmOf = (o) => o && (LM[o.key] || LM[o.key.replace(/_(left|right)$/, '')]);
   const hexRGB = (h) => { if (!/^#[0-9a-f]{6}$/i.test(h)) return [255, 255, 255]; const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
+  const ADM = { on: false, edit: false, tool: 'add', r: 3, zoom: 1, zc: null, keep: true, diff: new Map(), undo: [], stroke: null, last: null, hover: null, rev: {} };
   let wkey = 'soft', appMode = 'explore', LESSONS = [], LS = null, teach = null, pen = false, INK = {}, stroke = null, penHow = 'click', poly = null, penHover = null;
   // left/right share a note; ribs and vertebrae fall back to a general note
   // cadaver pictures (cadaver.json): one entry serves left and right, and the same key on every scan
@@ -533,7 +557,8 @@ header.vh h1 span{font-size:.62em}
     const dpr = window.devicePixelRatio || 1, CW = cv.clientWidth, CH = cv.clientHeight;
     cv.width = Math.round(CW * dpr); cv.height = Math.round(CH * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.fillStyle = '#000'; ctx.fillRect(0, 0, CW, CH);
-    const ph = H * P.sy / P.sx, s = Math.min(CW / W, CH / ph) * 0.96, dw = W * s, dh = ph * s, ox = (CW - dw) / 2, oy = (CH - dh) / 2;
+    const ph = H * P.sy / P.sx; let s = Math.min(CW / W, CH / ph) * 0.96, dw = W * s, dh = ph * s, ox = (CW - dw) / 2, oy = (CH - dh) / 2;
+    if (ADM.edit && ADM.zoom > 1) { if (!ADM.zc) ADM.zc = admCentre(lab, W, H); s *= ADM.zoom; dw = W * s; dh = ph * s; ox = CW / 2 - (ADM.zc[0] + 0.5) * s; oy = CH / 2 - (ADM.zc[1] + 0.5) * s * P.sy / P.sx; }
     geo = { P, W, H, s, sy: s * P.sy / P.sx, ox, oy, lab, want }; tagBoxes = [];
     ctx.imageSmoothingEnabled = true; ctx.drawImage(off, ox, oy, dw, dh);
     // outlines: marching squares on a lightly blurred mask, so edges are smooth instead of stair-stepped
@@ -570,7 +595,7 @@ header.vh h1 span{font-size:.62em}
     // names beside the scan, joined to each structure by a leader line (never on top of each other)
     // picked structures are always named; the rest only when Names is on
     if (appMode === 'contour' && CTR && view === 'ax') ctrDraw();
-    if (!quiz && !teach && appMode !== 'contour') {
+    if (!quiz && !teach && appMode !== 'contour' && !ADM.edit) {
       const acc = {};
       for (let k = 0; k < W * H; k++) { const l = lab[k]; if (!want(l)) continue; const a = acc[l] || (acc[l] = [0, 0, 0]); a[0] += k % W; a[1] += (k / W) | 0; a[2]++; }
       const items = Object.keys(acc).map(Number).filter((l) => byId[l] && (isSel(l) || (names && acc[l][2] >= 25)))
@@ -584,6 +609,7 @@ header.vh h1 span{font-size:.62em}
     ctx.fillText(O[0], 6, CH - 22); ctx.textAlign = 'right'; ctx.fillText(O[1], CW - 6, CH - 22);
     ctx.textAlign = 'center'; ctx.fillText(O[2], CW / 2, 6); ctx.textBaseline = 'bottom'; ctx.fillText(O[3], CW / 2, CH - 6);
     if (teach) { drawTeach(lab, W, H); taskCheck({ lab }); }
+    if (ADM.edit) admOverlay();
     drawInk();
     locate(); lvlBar();
     const k = axisKey(); $('#zn').textContent = (pos[k] + 1) + ' / ' + (axisMax() + 1);
@@ -727,6 +753,7 @@ header.vh h1 span{font-size:.62em}
   let drag = null;
   cv.addEventListener('pointerdown', (e) => {
     cv.setPointerCapture(e.pointerId);
+    if (ADM.edit && geo) { admDown(e); return; }
     if (appMode === 'contour' && CTR && geo && view === 'ax') { ctrDown(e); return; }
     if (pen && geo && penHow === 'click') {
       const pt = imgPt(e);
@@ -738,6 +765,7 @@ header.vh h1 span{font-size:.62em}
     drag = { y: e.clientY, start: pos[axisKey()], moved: false }; pauseTrace();
   });
   cv.addEventListener('pointermove', (e) => {
+    if (ADM.edit && geo) { admMove(e); return; }
     if (appMode === 'contour' && CTR && geo && view === 'ax') { const h0 = voxAt(e); if (h0 && !isMR()) $('#hu').hidden = false, $('#huv').textContent = h0.hu; ctrMove(e); return; }
     if (!pen && !drag) cv.style.cursor = tagAt(e) ? 'pointer' : '';
     const h = voxAt(e); if (h && !isMR()) $('#hu').hidden = false, $('#huv').textContent = h.hu + (PETV ? ' · SUV ' + (PETV[h.v] / 20).toFixed(1) : '');
@@ -747,6 +775,7 @@ header.vh h1 span{font-size:.62em}
     if (drag.moved) setSlice(drag.start - dy / 4);
   });
   cv.addEventListener('pointerup', (e) => {
+    if (ADM.edit) { admUp(e); return; }
     if (appMode === 'contour' && CTR) { ctrUp(e); return; }
     if (stroke) { stroke = null; saveInk(); draw(); return; }
     if (pen) return;
@@ -793,7 +822,7 @@ header.vh h1 span{font-size:.62em}
     $('#pickClr').hidden = !n;
   }
   function showInfo(o) {
-    pickBar(); if (!TR) $('#tag').classList.remove('tr');
+    pickBar(); admUI(o); if (!TR) $('#tag').classList.remove('tr');
     $('#tag').hidden = true;
     if (o && !quiz) { $('#tname').textContent = o.name; $('#tcat').textContent = groupOf(o); $('#tag').style.setProperty('--sc', colourOf(o)); $('#info').style.setProperty('--sc', colourOf(o)); }
     document.querySelectorAll('.list button').forEach((b) => b.setAttribute('aria-current', String(!!o && +b.dataset.id === o.id)));
@@ -838,7 +867,7 @@ header.vh h1 span{font-size:.62em}
   function drawList(q) {
     q = (q || '').trim().toLowerCase();
     const groups = ORDER.filter((c) => grp === 'all' || c === grp).map((c) => [c, L.filter((o) => groupOf(o) === c && (q || tierOn.has(o.tier || 'core')) && (!q || o.name.toLowerCase().includes(q)))]).filter((g) => g[1].length);
-    $('#list').innerHTML = groups.map(([c, xs]) => '<h3>' + esc(c) + '</h3>' + xs.map((o) => '<button type="button" data-id="' + o.id + '" aria-current="' + (sel === o.id) + '"><i style="background:' + colourOf(o) + '"></i>' + esc(o.name) + (lmOf(o) ? '<em title="Used as a border in contouring guidelines">border</em>' : '') + '</button>').join('')).join('') || '<p class="sub" style="margin:8px">No match.</p>';
+    $('#list').innerHTML = groups.map(([c, xs]) => '<h3>' + esc(c) + '</h3>' + xs.map((o) => '<button type="button" data-id="' + o.id + '" aria-current="' + (sel === o.id) + '"><i style="background:' + colourOf(o) + '"></i>' + esc(o.name) + admMark(o) + (lmOf(o) ? '<em title="Used as a border in contouring guidelines">border</em>' : '') + '</button>').join('')).join('') || '<p class="sub" style="margin:8px">No match.</p>';
   }
 
   // ---------- quiz ----------
@@ -1019,7 +1048,7 @@ header.vh h1 span{font-size:.62em}
       CASE = Object.assign({}, meta, info, { cur: meta.phase || 0, cache: {} }); CASE.cache[CASE.cur] = [ct, sg]; LUT = info.lut ? Int16Array.from(info.lut) : null;
       $('#phases').hidden = !info.phases;
       $('#phases').innerHTML = info.phases ? meta.phaseNames.map((n, i) => '<button type="button" data-ph="' + i + '" aria-pressed="' + (i === CASE.cur) + '">' + esc(n) + '</button>').join('') : '';
-      CT = ct.data; SG = sg.data; PETV = pt ? pt.data : null; [nx, ny, nz] = ct.dim; sp = ct.pix;
+      CT = ct.data; SG = sg.data; PETV = pt ? pt.data : null; [nx, ny, nz] = ct.dim; sp = ct.pix; await admLoad();
       $('#petmode').hidden = !PETV; petMode = 'fused'; document.querySelectorAll('[data-pm]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.pm === 'fused')));
       L = labs; byId = {}; RGB = {}; L.forEach((o) => { byId[o.id] = o; RGB[o.id] = hexRGB(colourOf(o)); }); sel = null; picks.clear(); grp = 'all';
       { const hasLM = L.some(lmOf); $('#lmBtn').hidden = !hasLM; if (!hasLM && lmOn) { lmOn = false; $('#lmBtn').classList.remove('on'); $('#lmBtn').setAttribute('aria-pressed', 'false'); } }
@@ -1051,12 +1080,98 @@ header.vh h1 span{font-size:.62em}
     // sequences that share one outline file reuse the outlines already loaded
     if (!pair && JSON.stringify(c.phases[i].seg) === JSON.stringify(c.phases[c.cur].seg)) { $('#load').hidden = false; $('#load').style.background = 'rgba(0,0,0,.55)'; pair = [await get(c.phases[i].ct, CASE.phaseNames[i]), c.cache[c.cur][1]]; c.cache[i] = pair; $('#load').hidden = true; $('#load').style.background = ''; }
     if (!pair) { $('#load').hidden = false; $('#load').style.background = 'rgba(0,0,0,.55)'; pair = [await get(c.phases[i].ct, CASE.phaseNames[i].toLowerCase() + (c.mr ? '' : ' phase')), await get(c.phases[i].seg, 'the outlines')]; c.cache[i] = pair; $('#load').hidden = true; $('#load').style.background = ''; }
-    if (c !== CASE) return; c.cur = i; CT = pair[0].data; SG = pair[1].data;
+    if (c !== CASE) return; c.cur = i; CT = pair[0].data; SG = pair[1].data; await admLoad();
   }
   $('#petmode').addEventListener('click', (e) => { const b = e.target.closest('[data-pm]'); if (!b) return; petMode = b.dataset.pm; document.querySelectorAll('[data-pm]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); draw(); });
   $('#phases').addEventListener('click', async (e) => {
     const b = e.target.closest('[data-ph]'); if (!b) return; await setPhase(+b.dataset.ph); draw();
   });
+
+
+  // ---------- admin mode (for the site owner): mark each outline as checked and correct its boundary ----------
+  // Turned on with viewer.html?admin=1 (off with ?admin=0). Edits stay in this browser (IndexedDB) until exported as a corrections file,
+  // which an agent applies to the repo with tools/admin/apply_corrections.py. Trainees never see this card.
+  const admSeg = () => { const ph = CASE.phases ? CASE.phases[CASE.cur] : CASE; return ph.seg[0]; };
+  const admDB = () => new Promise((ok, no) => { const q = indexedDB.open('rtv-admin', 1); q.onupgradeneeded = () => q.result.createObjectStore('edits'); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); });
+  async function admStore(mode, val) { try { const db = await admDB(); return await new Promise((ok, no) => { const t = db.transaction('edits', mode ? 'readwrite' : 'readonly'), st = t.objectStore('edits'), k = admSeg(); const q = mode === 'put' ? st.put(val, k) : mode === 'del' ? st.delete(k) : st.get(k); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); }); } catch (e) { console.warn('admin store', e); return null; } }
+  function admPack() { const idx = [], val = []; for (const [v, o] of ADM.diff) if (SG[v] !== o) { idx.push(v); val.push(SG[v]); } return { idx: Uint32Array.from(idx), val: Uint8Array.from(val) }; }
+  let admT = null; function admSave() { clearTimeout(admT); admT = setTimeout(() => { const p = admPack(); admStore(p.idx.length ? 'put' : 'del', p); }, 400); }
+  async function admLoad() {
+    if (!ADM.on || !CASE) return; const pair = CASE.cache[CASE.cur]; ADM.undo = []; ADM.zc = null;
+    const sg = pair[1]; if (sg.adm) { ADM.diff = sg.adm; return; }
+    ADM.diff = sg.adm = new Map(); const rec = await admStore();
+    if (rec && rec.idx) for (let i = 0; i < rec.idx.length; i++) { const v = rec.idx[i]; if (v < SG.length) { ADM.diff.set(v, SG[v]); SG[v] = rec.val[i]; } }
+  }
+  function admCentre(lab, W, H) { let n = 0, sc = 0, sr = 0; if (sel) for (let k = 0; k < W * H; k++) if (lab[k] === sel) { n++; sc += k % W; sr += (k / W) | 0; } return n ? [sc / n, sr / n] : [W / 2, H / 2]; }
+  function admRevGet() { try { ADM.rev = JSON.parse(localStorage.getItem('rtv-admin-review') || '{}'); } catch (e) { ADM.rev = {}; } }
+  function admRevSet(o, st, note) { const c = (ADM.rev[CASE.id] = ADM.rev[CASE.id] || {}); if (!st && !note) delete c[o.key]; else c[o.key] = { s: st || '', note: note || '', at: new Date().toISOString().slice(0, 10) }; try { localStorage.setItem('rtv-admin-review', JSON.stringify(ADM.rev)); } catch (e) {} }
+  const admRev = (o) => (ADM.on && CASE && o && (ADM.rev[CASE.id] || {})[o.key]) || null;
+  function admMark(o) { const r = admRev(o); return r && r.s ? '<b class="am ' + r.s + '">' + (r.s === 'ok' ? '✓' : '✗') + '</b>' : ''; }
+  function admUI(o) {
+    const card = $('#admCard'); if (!card) return; if (o === undefined) o = byId[sel] || null;
+    card.hidden = !ADM.on || appMode !== 'explore' || !!quiz; if (card.hidden || !CASE) return;
+    const c = ADM.rev[CASE.id] || {}, ok = L.filter((x) => c[x.key] && c[x.key].s === 'ok').length, fix = L.filter((x) => c[x.key] && c[x.key].s === 'fix').length; let ch = 0; for (const [v, p] of ADM.diff) if (SG[v] !== p) ch++;
+    $('#admSum').textContent = ok + ' of ' + L.length + ' marked correct, ' + fix + ' need fixing. ' + (ch ? ch.toLocaleString() + ' voxels changed on this scan (not yet sent).' : 'No boundary edits on this scan.');
+    $('#admOne').hidden = !o; if (!o) { if (ADM.edit) admEdit(false); return; }
+    const r = c[o.key] || { s: '', note: '' };
+    document.querySelectorAll('[data-rev]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.rev === r.s)));
+    if (document.activeElement !== $('#admNote')) $('#admNote').value = r.note || '';
+    $('#admEditBtn').setAttribute('aria-pressed', String(ADM.edit)); $('#admEditBtn').textContent = ADM.edit ? '✓ Finish editing' : '✎ Edit boundary of ' + o.name; $('#admTools').hidden = !ADM.edit;
+    document.querySelectorAll('[data-tool]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tool === ADM.tool)));
+    $('#admRv').textContent = (2 * ADM.r + 1) + ' px'; $('#admZv').textContent = 'Zoom ×' + ADM.zoom; $('#admUndo').style.opacity = ADM.undo.length ? 1 : .45;
+  }
+  function admEdit(on) { ADM.edit = on && !!sel; ADM.zc = null; ADM.stroke = null; ADM.hover = null; if (!ADM.edit) ADM.zoom = 1; cv.style.cursor = ADM.edit ? 'crosshair' : ''; admUI(); draw(); }
+  function admPaint(c, r) {
+    const { P, W, H } = geo, R = ADM.r, add = ADM.tool === 'add';
+    for (let dr = -R; dr <= R; dr++) for (let dc = -R; dc <= R; dc++) {
+      if (dr * dr + dc * dc > R * R + R * 0.8) continue; const cc = c + dc, rr = r + dr; if (cc < 0 || rr < 0 || cc >= W || rr >= H) continue;
+      const v = P.idx(cc, rr), cur = SG[v]; let nv;
+      if (add) { if (cur === sel || (ADM.keep && cur !== 0)) continue; nv = sel; } else { if (cur !== sel) continue; nv = 0; }
+      if (!ADM.stroke.has(v)) ADM.stroke.set(v, cur); if (!ADM.diff.has(v)) ADM.diff.set(v, cur); SG[v] = nv;
+    }
+  }
+  const admCR = (e) => { const p = imgPt(e); return [Math.round(p[0]), Math.round(p[1])]; };
+  function admDown(e) {
+    const [c, r] = admCR(e);
+    if (ADM.tool === 'move') { ADM.pan = { x: e.clientX, y: e.clientY, zc: (ADM.zc || [geo.W / 2, geo.H / 2]).slice() }; return; }
+    if (!sel) return; ADM.stroke = new Map(); ADM.last = [c, r]; admPaint(c, r); draw();
+  }
+  function admMove(e) {
+    const [c, r] = admCR(e); ADM.hover = e.pointerType === 'touch' && !ADM.stroke ? null : [c, r];
+    if (ADM.pan) { ADM.zc = [ADM.pan.zc[0] - (e.clientX - ADM.pan.x) / geo.s, ADM.pan.zc[1] - (e.clientY - ADM.pan.y) / geo.sy]; draw(); return; }
+    if (ADM.stroke) { const [c0, r0] = ADM.last, n = Math.max(Math.abs(c - c0), Math.abs(r - r0), 1); for (let i = 1; i <= n; i++) admPaint(Math.round(c0 + (c - c0) * i / n), Math.round(r0 + (r - r0) * i / n)); ADM.last = [c, r]; }
+    draw();
+  }
+  function admUp() { ADM.pan = null; if (ADM.stroke) { if (ADM.stroke.size) { ADM.undo.push(ADM.stroke); if (ADM.undo.length > 60) ADM.undo.shift(); admSave(); } ADM.stroke = null; admUI(); draw(); } }
+  function admOverlay() { if (!ADM.hover || ADM.tool === 'move') return; const [c, r] = ADM.hover; ctx.save(); ctx.strokeStyle = ADM.tool === 'add' ? '#4ade80' : '#f87171'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.ellipse(geo.ox + (c + 0.5) * geo.s, geo.oy + (r + 0.5) * geo.sy, (ADM.r + 0.5) * geo.s, (ADM.r + 0.5) * geo.sy, 0, 0, 7); ctx.stroke(); ctx.restore(); }
+  function admExport() {
+    const p = admPack(), b64 = (u) => { const b = new Uint8Array(u.buffer); let t = ''; for (let i = 0; i < b.length; i += 8192) t += String.fromCharCode.apply(null, b.subarray(i, i + 8192)); return btoa(t); };
+    const ids = {}; L.forEach((o) => (ids[o.id] = o.key));
+    const out = { app: 'rtanatomy-corrections', v: 1, case: CASE.id, seg: admSeg(), dims: [nx, ny, nz], date: new Date().toISOString(), review: ADM.rev[CASE.id] || {}, labels: ids, edits: { n: p.idx.length, idx: b64(p.idx), val: b64(p.val) } };
+    const name = 'rtanatomy-corrections-' + CASE.id + '-' + out.date.slice(0, 10) + '.json', file = new File([JSON.stringify(out)], name, { type: 'application/json' });
+    if (navigator.canShare && navigator.canShare({ files: [file] }) && matchMedia('(pointer:coarse)').matches) { navigator.share({ files: [file], title: name }).catch(() => {}); return; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+  }
+  function admInit() {
+    const q = new URLSearchParams(location.search).get('admin');
+    try { if (q === '1') localStorage.setItem('rtv-admin', '1'); if (q === '0') localStorage.removeItem('rtv-admin'); ADM.on = localStorage.getItem('rtv-admin') === '1'; } catch (e) { ADM.on = q === '1'; }
+    if (!ADM.on) return; admRevGet();
+    $('#admCard').addEventListener('click', (e) => {
+      const o = byId[sel] || null, b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.rev !== undefined && o) { admRevSet(o, b.dataset.rev, $('#admNote').value.trim()); drawList($('#q').value); admUI(); }
+      else if (b.dataset.tool) { ADM.tool = b.dataset.tool; admUI(); }
+      else if (b.id === 'admEditBtn') admEdit(!ADM.edit);
+      else if (b.id === 'admUndo') { const st = ADM.undo.pop(); if (st) { for (const [v, prev] of st) SG[v] = prev; admSave(); admUI(); draw(); } }
+      else if (b.id === 'admZi' || b.id === 'admZo') { ADM.zoom = Math.max(1, Math.min(8, ADM.zoom * (b.id === 'admZi' ? 2 : 0.5))); if (ADM.zoom === 1) ADM.zc = null; admUI(); draw(); }
+      else if (b.id === 'admExp') admExport();
+      else if (b.id === 'admReset') { if (!confirm('Discard all boundary edits on this scan? Your ticks and comments are kept.')) return; for (const [v, prev] of ADM.diff) SG[v] = prev; ADM.diff.clear(); ADM.undo = []; admStore('del'); admUI(); draw(); }
+      else if (b.id === 'admOff') { try { localStorage.removeItem('rtv-admin'); } catch (e2) {} ADM.on = false; if (ADM.edit) admEdit(false); admUI(); alert('Admin mode is off on this device. Open viewer.html?admin=1 to turn it on again. Your edits are kept.'); }
+    });
+    $('#admNote').addEventListener('change', () => { const o = byId[sel]; if (!o) return; const r = admRev(o) || { s: '' }; admRevSet(o, r.s, $('#admNote').value.trim()); admUI(); });
+    $('#admR').addEventListener('input', (e) => { ADM.r = +e.target.value; admUI(); });
+    $('#admKeep').addEventListener('change', (e) => { ADM.keep = e.target.checked; });
+  }
+  admInit();
 
   // ---------- modes ----------
   function setMode(m) {
@@ -1066,6 +1181,7 @@ header.vh h1 span{font-size:.62em}
     if (m !== 'quiz') { clearInterval(spotTimer); spotTimer = null; }
     if (m !== 'learn') { LS = null; teach = null; }
     $('#lesson').hidden = m !== 'learn'; $('#findCard').hidden = m !== 'explore'; $('#info').hidden = m === 'learn' || m === 'contour';
+    if (m !== 'explore' && ADM.edit) admEdit(false);
     $('#ctrCard').hidden = m !== 'contour'; if (m !== 'contour') { CTR = null; $('#ctools').hidden = true; }
     document.querySelectorAll('[data-v=cor],[data-v=sag]').forEach((b) => (b.hidden = m === 'contour' || (b.dataset.v === 'cor' && !!(CASE && CASE.sagOnly))));
     if (m === 'contour') { sel = null; picks.clear(); if (CASE && !CASE.sagOnly && view !== 'ax') setView('ax', true); ctrList(); }

@@ -85,4 +85,4 @@ One scan per run, fully prepared (image, outlines, labels, credit, case entry, a
 ## Later (not scheduled yet; do not start)
 - Contouring guidance per tumour site: where the GTV and CTV (including nodal CTV) go, based on RCR and consensus guidelines
 - Before/after study features: participant codes, consent, confidence ratings, results page
-- Admin mode for Omar to correct outlines
+- [x] 2026-12-17 Admin mode for Omar to check and correct outlines: built (`viewer.html?admin=1`, `tools/admin/apply_corrections.py`). Any agent given a corrections file applies it, re-checks and updates REVIEW.md.
