@@ -1,0 +1,849 @@
+{
+ "baseline": {
+  "title": "Baseline test",
+  "version": 1,
+  "mins": 15,
+  "intro": "Thirty questions on real scans, to take before any teaching. It shows what you already know and gives you a score to beat later.",
+  "wifi": "The test loads seven scans (about 125 MB in all), so use Wi-Fi if you can.",
+  "questions": [
+   {
+    "id": "b01",
+    "case": "gyn",
+    "view": "cor",
+    "at": {
+     "s": 117,
+     "box": [
+      0.1047,
+      0,
+      0.9153,
+      1
+     ]
+    },
+    "type": "tap",
+    "key": "uterus",
+    "label": "Uterus",
+    "ask": "Tap the uterus.",
+    "region": "Female pelvis",
+    "mark": "none"
+   },
+   {
+    "id": "b02",
+    "case": "gyn",
+    "view": "ax",
+    "at": {
+     "s": 110,
+     "p": [
+      0.3828,
+      0.344
+     ],
+     "box": [
+      0.1626,
+      0.1409,
+      0.603,
+      0.7446
+     ]
+    },
+    "type": "name",
+    "key": "external_iliac_artery_right",
+    "label": "External iliac artery",
+    "ask": "What is the arrowed vessel?",
+    "region": "Female pelvis",
+    "mark": "arrow",
+    "opts": [
+     "External iliac artery",
+     "External iliac vein",
+     "Internal iliac artery",
+     "Common iliac artery",
+     "Femoral artery"
+    ],
+    "a": 0
+   },
+   {
+    "id": "b03",
+    "case": "gyn",
+    "view": "ax",
+    "at": {
+     "s": 95,
+     "box": [
+      0.0997,
+      0.1538,
+      0.9053,
+      1
+     ],
+     "span": 6
+    },
+    "type": "tap",
+    "key": "rectum",
+    "label": "Rectum",
+    "ask": "Tap the rectum.",
+    "region": "Female pelvis",
+    "mark": "none"
+   },
+   {
+    "id": "b04",
+    "case": "gyn",
+    "view": "ax",
+    "at": {
+     "s": 58,
+     "p": [
+      0.6247,
+      0.5235
+     ],
+     "box": [
+      0.3823,
+      0.1911,
+      0.8671,
+      0.8559
+     ]
+    },
+    "type": "name",
+    "key": "obturator_internus_left",
+    "label": "Obturator internus",
+    "ask": "What is the arrowed muscle?",
+    "region": "Female pelvis",
+    "mark": "arrow",
+    "opts": [
+     "Obturator internus",
+     "Piriformis",
+     "Levator ani",
+     "Iliopsoas",
+     "Pectineus"
+    ],
+    "a": 0
+   },
+   {
+    "id": "b05",
+    "case": "gyn",
+    "view": "ax",
+    "at": {
+     "s": 150,
+     "box": [
+      0.2785,
+      0.2817,
+      0.7215,
+      0.889
+     ]
+    },
+    "type": "level",
+    "key": "nodes_presacral",
+    "label": "Presacral nodal region",
+    "ask": "The outlined area is which pelvic nodal region?",
+    "region": "Female pelvis",
+    "mark": "outline",
+    "opts": [
+     "Presacral",
+     "Obturator",
+     "Internal iliac",
+     "External iliac",
+     "Common iliac"
+    ],
+    "a": 0
+   },
+   {
+    "id": "b06",
+    "case": "gyn",
+    "view": "cor",
+    "at": {
+     "s": 118,
+     "box": [
+      0.1022,
+      0,
+      0.9153,
+      1
+     ]
+    },
+    "type": "tap",
+    "key": "femoral_head_left",
+    "label": "Femoral head",
+    "ask": "Tap a femoral head.",
+    "region": "Female pelvis",
+    "mark": "none",
+    "also": [
+     "femoral_head_right"
+    ]
+   },
+   {
+    "id": "b07",
+    "case": "gyn",
+    "view": "ax",
+    "at": {
+     "s": 272,
+     "box": [
+      0.3148,
+      0.1077,
+      0.7369,
+      0.6862
+     ]
+    },
+    "type": "tap",
+    "key": "inferior_vena_cava",
+    "label": "Inferior vena cava",
+    "ask": "Tap the inferior vena cava.",
+    "region": "Abdomen and thorax",
+    "mark": "none"
+   },
+   {
+    "id": "b08",
+    "case": "mpelvis",
+    "view": "ax",
+    "at": {
+     "s": 60,
+     "box": [
+      0.0293,
+      0.3081,
+      0.9761,
+      1
+     ]
+    },
+    "type": "tap",
+    "key": "prostate",
+    "label": "Prostate",
+    "ask": "Tap the prostate.",
+    "region": "Male pelvis",
+    "mark": "none"
+   },
+   {
+    "id": "b09",
+    "case": "mpelvis",
+    "view": "ax",
+    "at": {
+     "s": 84,
+     "p": [
+      0.5243,
+      0.6922
+     ],
+     "box": [
+      0.2691,
+      0.4227,
+      0.7795,
+      0.9617
+     ]
+    },
+    "type": "name",
+    "key": "seminal_vesicles",
+    "label": "Seminal vesicle",
+    "ask": "What is the arrowed structure?",
+    "region": "Male pelvis",
+    "mark": "arrow",
+    "opts": [
+     "Seminal vesicle",
+     "Prostate",
+     "Bladder",
+     "Rectum",
+     "Ureter"
+    ],
+    "a": 0
+   },
+   {
+    "id": "b10",
+    "case": "mpelvis",
+    "view": "sag",
+    "at": {
+     "s": 185,
+     "box": [
+      0.0376,
+      0,
+      1,
+      1
+     ]
+    },
+    "type": "tap",
+    "key": "urinary_bladder_male",
+    "label": "Bladder",
+    "ask": "Tap the bladder.",
+    "region": "Male pelvis",
+    "mark": "none"
+   },
+   {
+    "id": "b11",
+    "case": "mpelvis",
+    "view": "cor",
+    "at": {
+     "s": 77,
+     "p": [
+      0.5054,
+      0.8442
+     ],
+     "box": [
+      0.1778,
+      0.2821,
+      0.833,
+      1
+     ]
+    },
+    "type": "name",
+    "key": "anal_canal",
+    "label": "Anal canal",
+    "ask": "What is the arrowed structure?",
+    "region": "Male pelvis",
+    "mark": "arrow",
+    "opts": [
+     "Anal canal",
+     "Rectum",
+     "Prostate",
+     "Penile bulb",
+     "Sigmoid colon"
+    ],
+    "a": 0
+   },
+   {
+    "id": "b12",
+    "case": "mpelvis",
+    "view": "ax",
+    "at": {
+     "s": 59,
+     "p": [
+      0.3383,
+      0.4217
+     ],
+     "box": [
+      0.0779,
+      0.3116,
+      0.5987,
+      0.8617
+     ],
+     "ang": 25
+    },
+    "type": "name",
+    "key": "femoral_vein_right",
+    "label": "Femoral vein",
+    "ask": "What is the arrowed vessel?",
+    "region": "Male pelvis",
+    "mark": "arrow",
+    "opts": [
+     "Femoral vein",
+     "Femoral artery",
+     "Great saphenous vein",
+     "External iliac vein",
+     "Obturator vein"
+    ],
+    "a": 0
+   },
+   {
+    "id": "b13",
+    "case": "lspine",
+    "view": "ax",
+    "at": {
+     "s": 249,
+     "box": [
+      0.2447,
+      0.1138,
+      0.7747,
+      0.6881
+     ],
+     "span": 5
+    },
+    "type": "tap",
+    "key": "pedicle_L3_left",
+    "label": "Pedicle",
+    "ask": "Tap a pedicle of this vertebra.",
+    "region": "Spine",
+    "mark": "none",
+    "also": [
+     "pedicle_L3_right"
+    ],
+    "win": "bone"
+   },
+   {
+    "id": "b14",
+    "case": "lspine",
+    "view": "ax",
+    "at": {
+     "s": 222,
+     "p": [
+      0.5422,
+      0.5098
+     ],
+     "box": [
+      0.2772,
+      0.2227,
+      0.8072,
+      0.7969
+     ]
+    },
+    "type": "name",
+    "key": "facet_L3_L4_left",
+    "label": "Facet joint",
+    "ask": "What is the arrowed joint?",
+    "region": "Spine",
+    "mark": "arrow",
+    "win": "bone",
+    "opts": [
+     "Facet (zygapophyseal) joint",
+     "Sacroiliac joint",
+     "Costovertebral joint",
+     "Uncovertebral joint",
+     "Intervertebral disc"
+    ],
+    "a": 0
+   },
+   {
+    "id": "b15",
+    "case": "lspine",
+    "view": "sag",
+    "at": {
+     "s": 168,
+     "p": [
+      0.3327,
+      0.466
+     ],
+     "box": [
+      0,
+      0,
+      0.908,
+      0.9596
+     ]
+    },
+    "type": "level",
+    "key": "disc_L3_L4",
+    "label": "L3/L4 disc (counting levels)",
+    "ask": "Which disc is arrowed?",
+    "region": "Spine",
+    "mark": "arrow",
+    "win": "bone",
+    "opts": [
+     "L1/L2",
+     "L2/L3",
+     "L3/L4",
+     "L4/L5",
+     "L5/S1"
+    ],
+    "a": 2
+   },
+   {
+    "id": "b16",
+    "case": "lmri",
+    "view": "sag",
+    "at": {
+     "s": 35,
+     "p": [
+      0.5279,
+      0.519
+     ],
+     "box": [
+      0.3361,
+      0,
+      0.7331,
+      1
+     ]
+    },
+    "type": "name",
+    "key": "cauda_equina",
+    "label": "Cauda equina",
+    "ask": "This is a T2 MRI of the lumbar spine. What is arrowed?",
+    "region": "Spine",
+    "mark": "arrow",
+    "opts": [
+     "Cauda equina",
+     "Conus medullaris",
+     "Spinal cord",
+     "Epidural fat",
+     "Intervertebral disc"
+    ],
+    "a": 0
+   },
+   {
+    "id": "b17",
+    "case": "lmri",
+    "view": "sag",
+    "at": {
+     "s": 33,
+     "box": [
+      0.1396,
+      0,
+      0.7354,
+      1
+     ],
+     "span": 4
+    },
+    "type": "tap",
+    "key": "conus",
+    "label": "Conus medullaris",
+    "ask": "Tap the conus medullaris.",
+    "region": "Spine",
+    "mark": "none"
+   },
+   {
+    "id": "b18",
+    "case": "lmri",
+    "view": "sag",
+    "at": {
+     "s": 32,
+     "box": [
+      0.3271,
+      0,
+      0.7354,
+      1
+     ],
+     "span": 4
+    },
+    "type": "tap",
+    "key": "disc_L5_S1",
+    "label": "L5/S1 disc",
+    "ask": "Tap the L5/S1 disc.",
+    "region": "Spine",
+    "mark": "none"
+   },
+   {
+    "id": "b19",
+    "case": "cspine",
+    "view": "sag",
+    "at": {
+     "s": 110,
+     "p": [
+      0.3781,
+      0.1384
+     ],
+     "box": [
+      0.1084,
+      0,
+      0.6478,
+      0.606
+     ],
+     "ang": -10
+    },
+    "type": "name",
+    "key": "dens_C2",
+    "label": "Dens of C2",
+    "ask": "What is the arrowed piece of bone?",
+    "region": "Spine",
+    "mark": "arrow",
+    "win": "bone",
+    "opts": [
+     "Dens (odontoid peg) of C2",
+     "Anterior arch of C1",
+     "Body of C3",
+     "Clivus",
+     "Posterior arch of C1"
+    ],
+    "a": 0
+   },
+   {
+    "id": "b20",
+    "case": "cspine",
+    "view": "ax",
+    "at": {
+     "s": 165,
+     "p": [
+      0.5996,
+      0.4483
+     ],
+     "box": [
+      0.4301,
+      0.3216,
+      0.7691,
+      0.575
+     ],
+     "ang": -60
+    },
+    "type": "name",
+    "key": "tforamen_C5_left",
+    "label": "Transverse foramen",
+    "ask": "What is the arrowed opening?",
+    "region": "Spine",
+    "mark": "arrow",
+    "win": "bone",
+    "opts": [
+     "Transverse foramen",
+     "Neural (intervertebral) foramen",
+     "Vertebral (spinal) canal",
+     "Facet joint",
+     "Jugular foramen"
+    ],
+    "a": 0
+   },
+   {
+    "id": "b21",
+    "case": "cspine",
+    "view": "sag",
+    "at": {
+     "s": 112,
+     "p": [
+      0.4236,
+      0.5045
+     ],
+     "box": [
+      0.0279,
+      0,
+      0.9267,
+      1
+     ]
+    },
+    "type": "level",
+    "key": "body_C5",
+    "label": "C5 vertebral body (counting levels)",
+    "ask": "Which vertebral body is arrowed?",
+    "region": "Spine",
+    "mark": "arrow",
+    "win": "bone",
+    "opts": [
+     "C3",
+     "C4",
+     "C5",
+     "C6",
+     "C7"
+    ],
+    "a": 2
+   },
+   {
+    "id": "b22",
+    "case": "headneck",
+    "view": "ax",
+    "at": {
+     "s": 83,
+     "box": [
+      0.1698,
+      0.2852,
+      0.8058,
+      0.7631
+     ]
+    },
+    "type": "tap",
+    "key": "thyroid_gland",
+    "label": "Thyroid gland",
+    "ask": "Tap the thyroid gland.",
+    "region": "Head and neck",
+    "mark": "none"
+   },
+   {
+    "id": "b23",
+    "case": "headneck",
+    "view": "ax",
+    "at": {
+     "s": 181,
+     "p": [
+      0.6371,
+      0.2955
+     ],
+     "box": [
+      0.3812,
+      0.0422,
+      0.7913,
+      0.5488
+     ]
+    },
+    "type": "name",
+    "key": "submandibular_gland_left",
+    "label": "Submandibular gland",
+    "ask": "What is the arrowed structure?",
+    "region": "Head and neck",
+    "mark": "arrow",
+    "opts": [
+     "Submandibular gland",
+     "Parotid gland",
+     "Sublingual gland",
+     "Palatine tonsil",
+     "Thyroid lobe"
+    ],
+    "a": 0
+   },
+   {
+    "id": "b24",
+    "case": "headneck",
+    "view": "ax",
+    "at": {
+     "s": 100,
+     "p": [
+      0.3242,
+      0.4167
+     ],
+     "box": [
+      0.0062,
+      0.2488,
+      0.6422,
+      0.7268
+     ]
+    },
+    "type": "name",
+    "key": "internal_jugular_vein_right",
+    "label": "Internal jugular vein",
+    "ask": "What is the arrowed vessel?",
+    "region": "Head and neck",
+    "mark": "arrow",
+    "opts": [
+     "Internal jugular vein",
+     "Common carotid artery",
+     "External jugular vein",
+     "Vertebral artery",
+     "Anterior jugular vein"
+    ],
+    "a": 0
+   },
+   {
+    "id": "b25",
+    "case": "headneck",
+    "view": "ax",
+    "at": {
+     "s": 136,
+     "box": [
+      0.0506,
+      0.1852,
+      0.8558,
+      0.8179
+     ]
+    },
+    "type": "tap",
+    "key": "sternocleidomastoid_left",
+    "label": "Sternocleidomastoid",
+    "ask": "Tap a sternocleidomastoid muscle.",
+    "region": "Head and neck",
+    "mark": "none",
+    "also": [
+     "sternocleidomastoid_right"
+    ]
+   },
+   {
+    "id": "b26",
+    "case": "headneck",
+    "view": "sag",
+    "at": {
+     "s": 142,
+     "p": [
+      0.2924,
+      0.4757
+     ],
+     "box": [
+      0,
+      0,
+      0.9603,
+      1
+     ]
+    },
+    "type": "level",
+    "key": "oropharynx",
+    "label": "Oropharynx",
+    "ask": "The arrow tip is in which part of the airway?",
+    "region": "Head and neck",
+    "mark": "arrow",
+    "opts": [
+     "Oropharynx",
+     "Nasopharynx",
+     "Hypopharynx",
+     "Larynx",
+     "Trachea"
+    ],
+    "a": 0
+   },
+   {
+    "id": "b27",
+    "case": "headneck",
+    "view": "ax",
+    "at": {
+     "s": 118,
+     "p": [
+      0.421,
+      0.3409
+     ],
+     "box": [
+      0.1721,
+      0.1973,
+      0.6699,
+      0.5713
+     ],
+     "ang": 180
+    },
+    "type": "name",
+    "key": "thyroid_cartilage",
+    "label": "Thyroid cartilage",
+    "ask": "What is the arrowed structure?",
+    "region": "Head and neck",
+    "mark": "arrow",
+    "opts": [
+     "Thyroid cartilage",
+     "Cricoid cartilage",
+     "Hyoid bone",
+     "Epiglottis",
+     "First tracheal ring"
+    ],
+    "a": 0
+   },
+   {
+    "id": "b28",
+    "case": "pet",
+    "view": "ax",
+    "at": {
+     "s": 206,
+     "p": [
+      0.4863,
+      0.6859
+     ],
+     "box": [
+      0.323,
+      0.5141,
+      0.6496,
+      0.8577
+     ]
+    },
+    "type": "name",
+    "key": "esophagus",
+    "label": "Oesophagus",
+    "ask": "What is the arrowed structure?",
+    "region": "Abdomen and thorax",
+    "mark": "arrow",
+    "pet": "ct",
+    "opts": [
+     "Oesophagus",
+     "Trachea",
+     "Azygos vein",
+     "Descending aorta",
+     "Left main bronchus"
+    ],
+    "a": 0
+   },
+   {
+    "id": "b29",
+    "case": "pet",
+    "view": "ax",
+    "at": {
+     "s": 144,
+     "p": [
+      0.623,
+      0.6603
+     ],
+     "box": [
+      0.3403,
+      0.4337,
+      0.8581,
+      0.8869
+     ]
+    },
+    "type": "name",
+    "key": "collecting_left",
+    "label": "Urine in the renal pelvis (normal FDG)",
+    "ask": "Fused PET-CT. What is the arrowed bright spot?",
+    "region": "PET-CT",
+    "mark": "arrow",
+    "pet": "fused",
+    "opts": [
+     "Urine in the renal pelvis",
+     "Adrenal gland",
+     "Para-aortic lymph node",
+     "Tail of the pancreas",
+     "Loop of small bowel"
+    ],
+    "a": 0
+   },
+   {
+    "id": "b30",
+    "case": "pet",
+    "view": "cor",
+    "at": {
+     "s": 120,
+     "box": [
+      0.1419,
+      0.3347,
+      0.8464,
+      0.9241
+     ]
+    },
+    "type": "tap",
+    "key": "liver",
+    "label": "Liver (on PET)",
+    "ask": "This is the PET on its own. Tap the liver.",
+    "region": "PET-CT",
+    "mark": "none",
+    "pet": "pet"
+   }
+  ]
+ }
+}

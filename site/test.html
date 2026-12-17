@@ -1,0 +1,262 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Test</title><meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+/* Guided tests: questions come from tests.json; the page loads the right scan, plane and slice for each one.
+   No answers are shown until the end. Results are kept on this device (localStorage 'rtv-tests'). */
+.tw{max-width:760px;margin:0 auto;padding:14px max(4vw,16px) 40px}
+.thead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;color:var(--mut);font-size:13.5px}
+.thead b{color:var(--ink);font-size:15px}
+.tprog{height:6px;background:#22262e;border-radius:99px;overflow:hidden;margin:6px 0 12px}.tprog i{display:block;height:100%;background:var(--amber);border-radius:99px;transition:width .25s}
+.ask{font-size:18px;font-weight:800;letter-spacing:-.01em;line-height:1.25;margin:0 0 4px}
+.hint{color:var(--mut);font-size:13.5px;margin:0 0 10px;min-height:1.4em}
+.stage{position:relative;background:#000;border:1px solid var(--line);border-radius:14px;overflow:hidden;height:min(calc(100vw - 2 * max(4vw,16px)),54vh,560px);min-height:250px}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+.stage .load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:var(--mut);background:#000}
+.nav{display:flex;align-items:center;gap:8px;margin:8px 0 4px;color:var(--mut);font-size:13px}
+.nav input{flex:1;accent-color:var(--amber);min-height:34px}
+.nav button,.lnk{all:unset;cursor:pointer;box-sizing:border-box;border:1px solid var(--line);border-radius:9px;min-width:38px;min-height:34px;display:grid;place-items:center;color:var(--ink);font-size:16px}
+.nav button:focus-visible,.opts button:focus-visible,.lnk:focus-visible{outline:2px solid var(--amber)}
+#back{font-size:13px;padding:0 10px;color:var(--amber);border-color:#5a4610}
+.opts{display:grid;gap:7px;margin-top:10px}
+.opts button{all:unset;cursor:pointer;box-sizing:border-box;border:1px solid var(--line);border-radius:11px;padding:11px 13px;font-size:15px;background:var(--panel)}
+.opts button[aria-pressed=true]{border-color:var(--amber);background:#2a2410;color:var(--amber);font-weight:700}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}
+.lnk{border:0;color:var(--mut);font-size:14px;padding:0 4px;min-width:0;text-decoration:underline}
+.big{font-size:54px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--amber)}.big small{font-size:22px;color:var(--mut);font-weight:600}
+.reg{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:4px 12px;align-items:center;margin:6px 0}.reg span{font-size:14.5px}.reg em{font-style:normal;text-align:right;color:var(--mut);font-variant-numeric:tabular-nums}.reg .bar{grid-column:1 / -1}
+.miss{margin:0;padding-left:18px}.miss li{margin:3px 0}.miss small{color:var(--mut)}
+.tcard{display:flex;flex-direction:column;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:10px}
+.tcard h3{margin:0;font-size:18px}.tcard p{margin:0;color:var(--mut);font-size:14px}.tcard .btns{margin-top:8px}
+.tcard.off{opacity:.55}
+</style></head><body>
+<script src="site.js"></script><script>guard()</script>
+<main class="tw" id="main"><p class="hint">Loading…</p></main>
+<script>
+{
+  const $ = (s) => document.querySelector(s), main = $('#main');
+  const QP = new URLSearchParams(location.search);
+  const RUN = 'rtv-test-run', RES = 'rtv-tests';
+  const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
+  const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const day = (iso) => { try { return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return ''; } };
+  const mmss = (s) => Math.floor(s / 60) + ' min ' + String(Math.round(s % 60)).padStart(2, '0') + ' s';
+  const WIN = { soft: [-160, 240], bone: [-450, 1050], lung: [-1350, 150] }, MRW = { soft: [0, 255], bone: [25, 190], lung: [0, 150] };
+  const HOT = Array.from({ length: 256 }, (_, i) => { const t = i / 255; return [Math.min(1, 3 * t) * 255, Math.max(0, Math.min(1, 3 * t - 1)) * 255, Math.max(0, Math.min(1, 3 * t - 2)) * 255]; });
+  let TESTS = {}, T = null, tid = null, run = null, q = null, V = null, view = 'ax', pos = 0, home = 0, geo = null, tick = null, shown = [];
+
+  // ---------- loading (same file format as the viewer): base64 text -> gzip -> NIfTI ----------
+  async function get(urls, say) {
+    let got = 0; const parts = [];
+    for (const u of [].concat(urls)) {
+      const r = await fetch(u); if (!r.ok) throw new Error('missing ' + u); const rd = r.body.getReader();
+      for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; if (say) say(got); }
+    }
+    const bin = atob(new TextDecoder().decode(await new Blob(parts).arrayBuffer()).replace(/\s+/g, '')); const u8 = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    const buf = await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+    const dv = new DataView(buf), le = dv.getInt32(0, true) === 348, dim = [1, 2, 3].map((i) => dv.getInt16(40 + i * 2, le)), type = dv.getInt16(70, le), pix = [1, 2, 3].map((i) => dv.getFloat32(76 + i * 4, le));
+    const off = Math.round(dv.getFloat32(108, le)), n = dim[0] * dim[1] * dim[2];
+    return { dim, pix, data: type === 4 ? new Int16Array(buf.slice(off, off + n * 2)) : new Uint8Array(buf.slice(off, off + n)) };
+  }
+  const vols = new Map(), volKey = (x) => x.case + '|' + (x.phase || 0);
+  function loadVol(x, say) {
+    const k = volKey(x); if (vols.has(k)) return vols.get(k);
+    const p = (async () => {
+      const info = await fetch(x.case + '_case.json').then((r) => r.json()), ph = info.phases ? info.phases[x.phase || 0] : info;
+      const labels = await fetch(info.labels).then((r) => r.json());
+      let a = 0, b = 0; const tell = () => say && say(a + b);
+      const ct = await get(ph.ct, (n) => { a = n; tell(); }), sg = await get(ph.seg, (n) => { b = n; tell(); });
+      const pt = info.pet ? await get(info.pet) : null;
+      return { ct: ct.data, sg: sg.data, pet: pt && pt.data, nx: ct.dim[0], ny: ct.dim[1], nz: ct.dim[2], sp: ct.pix, lut: info.lut || null, mr: !!info.mr, ids: Object.fromEntries(labels.map((o) => [o.key, o.id])) };
+    })();
+    p.catch(() => vols.delete(k)); vols.set(k, p); return p;
+  }
+
+  // ---------- drawing (radiological view: the patient's right is on the left of the screen) ----------
+  const cv = document.createElement('canvas'), ctx = cv.getContext('2d'), off = document.createElement('canvas'), octx = off.getContext('2d');
+  function plane() {
+    const { nx, ny, nz, sp } = V;
+    if (view === 'ax') return { w: nx, h: ny, n: nz, idx: (c, r) => (nx - 1 - c) + (ny - 1 - r) * nx + pos * nx * ny, sx: sp[0], sy: sp[1] };
+    if (view === 'cor') return { w: nx, h: nz, n: ny, idx: (c, r) => (nx - 1 - c) + pos * nx + (nz - 1 - r) * nx * ny, sx: sp[0], sy: sp[2] };
+    return { w: ny, h: nz, n: nx, idx: (c, r) => pos + (ny - 1 - c) * nx + (nz - 1 - r) * nx * ny, sx: sp[1], sy: sp[2] };
+  }
+  const targets = () => [q.key].concat(q.also || []).map((k) => V.ids[k]).filter(Boolean);
+  function draw() {
+    if (!V || !q || !q.case || !cv.clientWidth) return;
+    const P = plane(), W = P.w, H = P.h; off.width = W; off.height = H;
+    const img = octx.createImageData(W, H), d = img.data, lab = new Uint8Array(W * H);
+    const w = (V.mr ? MRW : WIN)[q.win || 'soft'], lo = w[0], span = w[1] - w[0], pm = V.pet ? (q.pet || 'fused') : 'ct';
+    const G = V.lut && V.lut.map((h) => Math.max(0, Math.min(255, (h - lo) / span * 255)));
+    for (let r = 0; r < H; r++) for (let c = 0; c < W; c++) {
+      const v = P.idx(c, r), k = c + r * W; let g = G ? G[V.ct[v]] : Math.max(0, Math.min(255, (V.ct[v] - lo) / span * 255)), R = g, Gn = g, B = g;
+      if (pm !== 'ct') { const p = V.pet[v]; if (pm === 'pet') R = Gn = B = 255 - Math.min(255, p * 2.1); else if (p > 30) { const a = Math.min(0.85, (p - 30) / 70), h = HOT[Math.min(255, p * 1.3 | 0)]; R = g + (h[0] - g) * a; Gn = g + (h[1] - g) * a; B = g + (h[2] - g) * a; } }
+      d[k * 4] = R; d[k * 4 + 1] = Gn; d[k * 4 + 2] = B; d[k * 4 + 3] = 255; lab[k] = V.sg[v];
+    }
+    octx.putImageData(img, 0, 0);
+    const dpr = window.devicePixelRatio || 1, CW = cv.clientWidth, CH = cv.clientHeight;
+    cv.width = Math.round(CW * dpr); cv.height = Math.round(CH * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = '#000'; ctx.fillRect(0, 0, CW, CH);
+    // at.box = the part of the picture to show, as fractions [left, top, right, bottom]: it crops the empty air and enlarges small structures
+    const bx = q.at.box || [0, 0, 1, 1], asp = P.sy / P.sx, bw = (bx[2] - bx[0]) * W, bh = (bx[3] - bx[1]) * H * asp;
+    const ph = H * asp, s = Math.min(CW / bw, CH / bh) * 0.98, dw = W * s, dh = ph * s, ox = (CW - bw * s) / 2 - bx[0] * dw, oy = (CH - bh * s) / 2 - bx[1] * dh;
+    geo = { P, W, H, s, sy: s * P.sy / P.sx, ox, oy, lab };
+    ctx.imageSmoothingEnabled = true; ctx.drawImage(off, ox, oy, dw, dh);
+    const X = (c) => ox + (c + 0.5) * s, Y = (r) => oy + (r + 0.5) * geo.sy;
+    ctx.lineJoin = ctx.lineCap = 'round';
+    // an outline is drawn only when the question needs one, and only on the marked slice
+    if (q.mark === 'outline' && pos === home) {
+      const ids = targets(), m = new Float32Array(W * H);
+      for (let r = 0; r < H; r++) for (let c = 0; c < W; c++) { let n = 0, t = 0;
+        for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) { const rr = r + dr, cc = c + dc; if (rr < 0 || cc < 0 || rr >= H || cc >= W) continue; n++; if (ids.includes(lab[cc + rr * W])) t++; }
+        m[c + r * W] = t / n; }
+      const lerp = (a, b) => (0.5 - a) / (b - a); ctx.beginPath();
+      for (let r = 0; r < H - 1; r++) for (let c = 0; c < W - 1; c++) {
+        const a = m[c + r * W], b = m[c + 1 + r * W], d2 = m[c + 1 + (r + 1) * W], e = m[c + (r + 1) * W];
+        const code = (a > 0.5 ? 8 : 0) | (b > 0.5 ? 4 : 0) | (d2 > 0.5 ? 2 : 0) | (e > 0.5 ? 1 : 0); if (code === 0 || code === 15) continue;
+        const Tp = [X(c + lerp(a, b)), Y(r)], Rp = [X(c + 1), Y(r + lerp(b, d2))], Bp = [X(c + lerp(e, d2)), Y(r + 1)], Lp = [X(c), Y(r + lerp(a, e))];
+        const seg = (p, z) => { ctx.moveTo(p[0], p[1]); ctx.lineTo(z[0], z[1]); };
+        switch (code) { case 1: case 14: seg(Lp, Bp); break; case 2: case 13: seg(Bp, Rp); break; case 3: case 12: seg(Lp, Rp); break; case 4: case 11: seg(Tp, Rp); break; case 6: case 9: seg(Tp, Bp); break; case 7: case 8: seg(Lp, Tp); break; case 5: seg(Lp, Tp); seg(Bp, Rp); break; case 10: seg(Tp, Rp); seg(Lp, Bp); break; }
+      }
+      ctx.strokeStyle = 'rgba(0,0,0,.7)'; ctx.lineWidth = 5; ctx.stroke(); ctx.strokeStyle = '#ffb703'; ctx.lineWidth = 2.4; ctx.stroke();
+    }
+    // the arrow: tip just short of the marked point, tail towards the nearer edge of the picture
+    if (q.mark === 'arrow' && q.at.p && pos === home) {
+      const x = ox + q.at.p[0] * dw, y = oy + q.at.p[1] * dh, ang = q.at.ang != null ? q.at.ang * Math.PI / 180 : Math.atan2(y - CH / 2, x - CW / 2) || -0.8;
+      let ux = Math.cos(ang), uy = Math.sin(ang); const len = 58;
+      if (x + ux * len < 8 || x + ux * len > CW - 8) ux = -ux; if (y + uy * len < 8 || y + uy * len > CH - 8) uy = -uy;
+      const tx = x + ux * 7, ty = y + uy * 7, bx = x + ux * len, by = y + uy * len, px = -uy, py = ux;
+      const path = () => { ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(tx + ux * 9, ty + uy * 9); ctx.stroke(); ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(tx + ux * 13 + px * 6.5, ty + uy * 13 + py * 6.5); ctx.lineTo(tx + ux * 13 - px * 6.5, ty + uy * 13 - py * 6.5); ctx.closePath(); ctx.fill(); ctx.stroke(); };
+      ctx.strokeStyle = ctx.fillStyle = 'rgba(0,0,0,.8)'; ctx.lineWidth = 7; path(); ctx.strokeStyle = ctx.fillStyle = '#ffb703'; ctx.lineWidth = 3; path();
+    }
+    // where you tapped (no right or wrong is shown)
+    const an = run && run.answers[q.id];
+    if (q.type === 'tap' && an && an.tap && an.tap[0] === pos) {
+      const x = X(an.tap[1]), y = Y(an.tap[2]);
+      for (const [col, lw] of [['rgba(0,0,0,.8)', 6], ['#ffb703', 2.6]]) { ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath(); ctx.arc(x, y, 11, 0, 7); ctx.moveTo(x - 17, y); ctx.lineTo(x - 5, y); ctx.moveTo(x + 5, y); ctx.lineTo(x + 17, y); ctx.moveTo(x, y - 17); ctx.lineTo(x, y - 5); ctx.moveTo(x, y + 5); ctx.lineTo(x, y + 17); ctx.stroke(); }
+    }
+    ctx.fillStyle = '#aab1bd'; ctx.font = '600 12px "Inter Tight", system-ui, sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.shadowColor = '#000'; ctx.shadowBlur = 4;
+    const O = { ax: ['R', 'L', 'Front', 'Back'], cor: ['R', 'L', 'Head', 'Feet'], sag: ['Front', 'Back', 'Head', 'Feet'] }[view];
+    ctx.fillText(O[0], 6, CH / 2 - 6); ctx.textAlign = 'right'; ctx.fillText(O[1], CW - 6, CH / 2 - 6); ctx.textAlign = 'center'; ctx.fillText(O[2], CW / 2, 5); ctx.textBaseline = 'bottom'; ctx.fillText(O[3], CW / 2, CH - 5); ctx.shadowBlur = 0;
+    const z = $('#z'); if (z) { z.value = pos; $('#back').hidden = pos === home; }
+  }
+  // a tap counts if it is on the structure, within a finger's width of it, or in a hole that it surrounds (same rule as the lessons)
+  function tapOK(c, r, touch) {
+    const ids = targets(), { lab, W, H } = geo, is = (cc, rr) => cc >= 0 && rr >= 0 && cc < W && rr < H && ids.includes(lab[cc + rr * W]);
+    if (is(c, r)) return true;
+    const R = Math.max(2, Math.ceil((touch ? 22 : 12) / geo.s));
+    for (let dr = -R; dr <= R; dr++) for (let dc = -R; dc <= R; dc++) if (dr * dr + dc * dc <= R * R && is(c + dc, r + dr)) return true;
+    let n = 0; const far = Math.ceil(60 / geo.s);
+    for (const [dc, dr] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) for (let k = 1; k <= far; k++) if (is(c + dc * k, r + dr * k)) { n++; break; }
+    return n >= 3;
+  }
+  const lim = () => { const sp = q.at.span != null ? q.at.span : 12, n = plane().n; return [Math.max(0, home - sp), Math.min(n - 1, home + sp)]; };
+  function setSlice(i) { const [a, b] = lim(); pos = Math.max(a, Math.min(b, Math.round(i))); draw(); }
+  let drag = null;
+  cv.addEventListener('pointerdown', (e) => { if (!geo) return; cv.setPointerCapture(e.pointerId); drag = { y: e.clientY, start: pos, moved: false }; });
+  cv.addEventListener('pointermove', (e) => { if (!drag) return; const dy = e.clientY - drag.y; if (Math.abs(dy) > 8) drag.moved = true; if (drag.moved) setSlice(drag.start - dy / 5); });
+  cv.addEventListener('pointerup', (e) => {
+    const was = drag; drag = null; if (!was || was.moved || !geo || !q || q.type !== 'tap') return;
+    const rc = cv.getBoundingClientRect(), c = Math.floor((e.clientX - rc.left - geo.ox) / geo.s), r = Math.floor((e.clientY - rc.top - geo.oy) / geo.sy);
+    if (c < 0 || r < 0 || c >= geo.W || r >= geo.H) return;
+    answer({ tap: [pos, c, r], ok: tapOK(c, r, e.pointerType === 'touch') }); draw();
+  });
+  cv.addEventListener('pointercancel', () => (drag = null));
+  cv.addEventListener('wheel', (e) => { if (!geo) return; e.preventDefault(); setSlice(pos + (e.deltaY > 0 ? -1 : 1)); }, { passive: false });
+  window.addEventListener('resize', draw);
+
+  // ---------- running a test ----------
+  const save = () => write(RUN, run);
+  function clock(on) { clearInterval(tick); tick = null; if (on) tick = setInterval(() => { if (run && !document.hidden) { run.secs++; if (run.secs % 5 === 0) save(); } }, 1000); }
+  function answer(a) { run.answers[q.id] = a; save(); $('#next').textContent = run.i === T.questions.length - 1 ? 'Finish' : 'Next'; }
+  function begin(fresh) {
+    if (fresh || !run || run.test !== tid || run.v !== (T.version || 1)) run = { test: tid, v: T.version || 1, started: new Date().toISOString(), i: 0, secs: 0, answers: {} };
+    save(); clock(true); show();
+  }
+  async function show() {
+    q = T.questions[run.i]; const n = T.questions.length, last = run.i === n - 1, mine = q, an = run.answers[q.id];
+    const tap = q.type === 'tap';
+    main.innerHTML = '<div class="thead"><b>Question ' + (run.i + 1) + ' of ' + n + '</b><span>' + esc(T.title) + '</span></div><div class="tprog"><i style="width:' + (100 * run.i / n) + '%"></i></div>' +
+      '<p class="ask">' + esc(q.ask) + '</p><p class="hint">' + (tap ? 'Tap the scan. Tap again to change your answer.' : 'Choose one answer.') + (q.case ? ' Drag up or down on the scan to see the slices either side.' : '') + '</p>' +
+      (q.case ? '<div class="stage" id="stage"><div class="load" id="load">Loading the scan…</div></div><div class="nav"><button type="button" id="dn" aria-label="Previous slice">‹</button><input type="range" id="z" step="1" aria-label="Slice"><button type="button" id="up" aria-label="Next slice">›</button><button type="button" id="back" hidden>Marked slice</button></div>' : '') +
+      '<div class="opts" id="opts"></div><div class="foot"><button type="button" class="lnk" id="pause">Pause and come back</button><button type="button" class="btn" id="next">' + (an ? (last ? 'Finish' : 'Next') : 'Skip') + '</button></div>';
+    if (q.opts) {
+      shown = q.opts.map((t, i) => i); for (let i = shown.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [shown[i], shown[j]] = [shown[j], shown[i]]; }
+      $('#opts').innerHTML = shown.map((i) => '<button type="button" data-i="' + i + '" aria-pressed="' + (!!an && an.given === i) + '">' + esc(q.opts[i]) + '</button>').join('');
+      $('#opts').onclick = (e) => { const b = e.target.closest('[data-i]'); if (!b) return; const i = +b.dataset.i; answer({ given: i, ok: i === q.a }); document.querySelectorAll('#opts button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); };
+    }
+    $('#next').onclick = () => { if (run.i < n - 1) { run.i++; save(); show(); } else finish(); };
+    $('#pause').onclick = () => { save(); clock(false); location.href = 'test.html'; };
+    window.scrollTo(0, 0);
+    if (!q.case) { V = null; return; }
+    V = null; geo = null;
+    try {
+      const vol = await loadVol(q, (b) => { const l = $('#load'); if (l && mine === q) l.textContent = 'Loading the scan… ' + (b / 1e6).toFixed(0) + ' MB'; });
+      if (mine !== q) return; V = vol;
+    } catch (err) { const l = $('#load'); if (l) l.innerHTML = 'This scan did not load. Check your connection.&nbsp;<button type="button" class="lnk" id="retry">Try again</button>'; const r = $('#retry'); if (r) r.onclick = show; return; }
+    view = q.view; home = pos = q.at.s; $('#load').remove(); $('#stage').appendChild(cv);
+    { const P = plane(), bx = q.at.box || [0, 0, 1, 1], st = $('#stage'); st.style.height = Math.round(Math.max(220, Math.min(st.clientWidth * ((bx[3] - bx[1]) * P.h * P.sy) / ((bx[2] - bx[0]) * P.w * P.sx), window.innerHeight * 0.54, 560))) + 'px'; }
+    const [a, b] = lim(), z = $('#z'); z.min = a; z.max = b; z.value = pos; z.oninput = () => setSlice(+z.value);
+    $('#dn').onclick = () => setSlice(pos - 1); $('#up').onclick = () => setSlice(pos + 1); $('#back').onclick = () => setSlice(home);
+    draw();
+    // keep only this scan and the next one in memory, and fetch the next one while this question is answered
+    const nxt = T.questions.slice(run.i + 1).find((x) => x.case && volKey(x) !== volKey(q)), keep = new Set([volKey(q), nxt && volKey(nxt)]);
+    for (const k of [...vols.keys()]) if (!keep.has(k)) vols.delete(k);
+    if (nxt) loadVol(nxt).catch(() => {});
+  }
+  function finish() {
+    clock(false);
+    const rows = T.questions.map((x) => { const a = run.answers[x.id]; return { id: x.id, type: x.type, key: x.key || null, label: x.label || x.key || '', region: x.region || 'Other', ok: !!(a && a.ok), given: a ? (a.given != null ? x.opts[a.given] : a.tap ? 'tap' : null) : null }; });
+    const regions = {}; rows.forEach((r) => { const g = regions[r.region] || (regions[r.region] = [0, 0]); g[1]++; if (r.ok) g[0]++; });
+    const res = { test: tid, title: T.title, version: T.version || 1, date: new Date().toISOString(), started: run.started, secs: run.secs, score: rows.filter((r) => r.ok).length, total: rows.length, regions,
+      missed: rows.filter((r) => !r.ok).map((r) => ({ id: r.id, key: r.key, label: r.label, region: r.region, type: r.type })), answers: rows };
+    // results are kept per test, oldest first, so later study features can compare before and after
+    const all = read(RES, {}); (all[tid] = all[tid] || []).push(res); write(RES, all);
+    try { localStorage.removeItem(RUN); } catch (e) {} run = null; vols.clear(); V = null;
+    result(res, true);
+  }
+  function result(res, fresh) {
+    const kind = { tap: 'find it on the scan', name: 'name the marked structure', level: 'level or space', mcq: 'question', clinical: 'clinical question' };
+    main.innerHTML = '<div class="hero" style="padding:18px 0 8px"><p class="eyebrow">' + esc(res.title) + ' · ' + day(res.date) + '</p><div class="big">' + res.score + '<small> out of ' + res.total + '</small></div>' +
+      '<p class="lead" style="margin-top:10px;font-size:15px">' + (fresh ? 'Saved on this device. ' : '') + 'Time taken: ' + mmss(res.secs) + '.' + (tid === 'baseline' ? ' This is your starting point: the modules teach these structures, and each module ends with its own test.' : '') + '</p></div>' +
+      '<section style="padding:10px 0"><h2>By region</h2>' + Object.entries(res.regions).map(([g, [a, b]]) => '<div class="reg"><span>' + esc(g) + '</span><em>' + a + ' / ' + b + '</em><span class="bar"><i style="width:' + (100 * a / b) + '%"></i></span></div>').join('') + '</section>' +
+      '<section style="padding:10px 0"><h2>' + (res.missed.length ? 'Structures to work on' : 'Nothing missed') + '</h2>' + (res.missed.length ? '<ul class="miss">' + res.missed.map((m) => '<li>' + esc(m.label) + ' <small>· ' + esc(m.region) + ' · ' + (kind[m.type] || '') + '</small></li>').join('') + '</ul>' : '<p class="hint">Full marks.</p>') + '</section>' +
+      '<div class="btns"><a class="btn" href="modules.html">Go to the modules</a><a class="btn ghost" href="test.html">All tests</a></div>';
+    window.scrollTo(0, 0);
+  }
+  // ---------- the list of tests ----------
+  async function list() {
+    const mods = await fetch('modules.json').then((r) => r.json()).catch(() => []), all = read(RES, {}), paused = read(RUN, null);
+    const card = (id, t, blurb) => {
+      const done = all[id] || [], lastR = done[done.length - 1], mid = paused && paused.test === id && paused.v === (t.version || 1);
+      return '<div class="tcard"><h3>' + esc(t.title) + '</h3><p>' + esc(blurb || t.intro || '') + '</p><p>' + t.questions.length + ' questions · about ' + t.mins + ' minutes' +
+        (lastR ? ' · last score <b style="color:var(--ink)">' + lastR.score + ' / ' + lastR.total + '</b> on ' + day(lastR.date) : '') + '</p><div class="btns">' +
+        (mid ? '<a class="btn" href="test.html?t=' + id + '&go=1">Carry on from question ' + (paused.i + 1) + '</a>' : '<a class="btn" href="test.html?t=' + id + '">' + (lastR ? 'Take it again' : 'Start') + '</a>') +
+        (lastR ? '<a class="btn ghost" href="test.html?t=' + id + '&result=1">See my result</a>' : '') + '</div></div>';
+    };
+    main.innerHTML = '<div class="hero" style="padding:22px 0 14px"><p class="eyebrow">Test</p><h1 style="font-size:32px">Test yourself</h1><p class="lead" style="font-size:15.5px">Take the baseline test before you start the modules, to see where you stand. Each module then has its own test.</p></div>' +
+      (TESTS.baseline ? card('baseline', TESTS.baseline) : '') + '<h2 style="margin:22px 0 10px;font-size:18px">Module tests</h2>' +
+      mods.filter((m) => !m.soon).map((m) => TESTS[m.id] && TESTS[m.id].questions && TESTS[m.id].questions.length ? card(m.id, TESTS[m.id]) : '<div class="tcard off"><h3>' + esc(m.title) + '</h3><p>Test coming soon.</p></div>').join('');
+  }
+  function intro() {
+    const paused = read(RUN, null), mid = paused && paused.test === tid && paused.v === (T.version || 1);
+    main.innerHTML = '<div class="hero" style="padding:22px 0 10px"><p class="eyebrow">Test</p><h1 style="font-size:32px">' + esc(T.title) + '</h1><p class="lead" style="font-size:15.5px">' + esc(T.intro || '') + '</p></div>' +
+      '<div class="box"><ul><li>' + T.questions.length + ' questions, about ' + T.mins + ' minutes. Do it in one sitting if you can.</li><li>The test opens the right scan and slice for each question. You only answer.</li><li>Some questions ask you to tap a structure on the scan. Others ask you to name what the arrow or outline marks.</li><li>No answers are shown as you go. You get your score at the end.</li>' + (T.wifi ? '<li>' + esc(T.wifi) + '</li>' : '') + '</ul></div>' +
+      '<div class="btns">' + (mid ? '<button type="button" class="btn" id="go">Carry on from question ' + (paused.i + 1) + '</button><button type="button" class="btn ghost" id="fresh">Start again</button>' : '<button type="button" class="btn" id="fresh">Start the test</button>') + '<a class="btn ghost" href="test.html">Not now</a></div>';
+    const g = $('#go'); if (g) g.onclick = () => { run = paused; begin(false); };
+    $('#fresh').onclick = () => begin(true);
+  }
+  (async () => {
+    mountTop('Test');
+    TESTS = await fetch('tests.json').then((r) => r.json()).catch(() => ({}));
+    tid = QP.get('t'); T = tid && TESTS[tid] && TESTS[tid].questions && TESTS[tid].questions.length ? TESTS[tid] : null;
+    if (!T) { document.title = 'Test'; return list(); }
+    document.title = T.title;
+    if (QP.get('result')) { const d = (read(RES, {})[tid] || []); if (d.length) return result(d[d.length - 1], false); }
+    const paused = read(RUN, null);
+    if (QP.get('go') && paused && paused.test === tid && paused.v === (T.version || 1)) { run = paused; return begin(false); }
+    intro();
+  })();
+}
+</script></body></html>

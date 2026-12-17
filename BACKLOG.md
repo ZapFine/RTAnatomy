@@ -41,7 +41,12 @@ One scan per run, fully prepared (image, outlines, labels, credit, case entry, a
 - [ ] Then each new case as it arrives
 
 ## Tests and questions (agent: Test builder)
-- [ ] Baseline test: 30 scan-based questions across regions, guided, no answers shown until the end, score saved
+- [x] 2026-12-17 Baseline test: 30 scan-based questions across regions, guided, no answers shown until the end, score saved. Built as `site/test.html` + `site/tests.json` (12 tap, 14 name-the-arrow, 4 level or space; female pelvis 6, male pelvis 5, spine 9, head and neck 6, abdomen and thorax 2, PET-CT 2). Reached from "Test" in the top bar and a tile on the home page.
+  - Found: there are no test scans (`_t`) yet, so all 30 questions use the teaching scans, on slices or planes the lessons do not open. Move each region's questions to its test scan when it arrives (edit `tools/test_builder/build_baseline.py`, rebuild, re-check every picture, and raise `version`).
+  - Found: the test loads seven scans, about 125 MB in all (`lspine` alone is 31.6 MB). Smaller test scans would make it quicker on a phone.
+  - Found: thorax, breast and brain have no scan yet, so the baseline has only one chest question (oesophagus, on the PET-CT's CT). Add questions for each new region as its scan arrives, keeping the total at 30.
+  - Found: the female pelvis `rectum` outline is the whole colon, so "Tap the rectum" is limited to a few low slices. A separate rectum outline on `gyn` would be better.
+  - Not done: module tests are listed on the Test page as "coming soon". The page already handles MCQ-only questions (no scan), so module tests only need their questions added to `tests.json`.
 - [ ] Gynae module test: 30 MCQs + 30 spotters + clinical nodal questions
 - [ ] Spine module test
 - [ ] PET-CT module test

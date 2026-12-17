@@ -37,3 +37,12 @@ Agents add items here; Omar ticks them off.
   - "Abdominal aorta 2" (aorta, IVC, kidneys, psoas): the specimen looks small and the kidneys look lobulated, so it may be fetal or infant; the source does not say. The photographer's labels have spelling slips ("common ilac", "mesentertic", "descendent colon", "femoral cuteous nerve"). Is it good enough, or should it be swapped for a Bassett picture?
   - The pointer rings for aorta, IVC, psoas and the first sacral foramen were placed by eye. Check they sit on the right structure.
   - Both pictures are shown unchanged with the photographer's labels and logo. No identifiable person is shown.
+- [ ] Baseline test (added 2026-12-17, `test.html?t=baseline`): please take it once and say if any question is unfair, unclear or wrongly keyed. The answer key rests on the automatic outlines, which are unchecked. Please look hardest at:
+  - Q5 "The outlined area is which pelvic nodal region?" (presacral): the outline is the geometric teaching approximation, not a checked contour.
+  - Q15 "Which disc is arrowed?" (L3/L4) and Q21 "Which vertebral body is arrowed?" (C5): they depend on the automatic vertebral numbering.
+  - Q26 "The arrow tip is in which part of the airway?" (oropharynx, behind the tongue base at about C2 to C3 on the head and neck scan).
+  - Q11 anal canal (draft outline), Q9 seminal vesicle (draft outline), Q4 obturator internus (draft outline), Q12 femoral vein (the external iliac / femoral split is estimated; the slice is at the pubic symphysis, well below the inguinal ligament).
+  - Q3 "Tap the rectum" on the female pelvis: the outline there covers all of the colon; the question is held to low pelvic slices where only rectum is present.
+  - Is the mix right for a before-and-after study (9 spine, 6 female pelvis, 6 head and neck, 5 male pelvis, 2 abdomen and thorax, 2 PET-CT), and is it right that the result screen lists what was missed but does not show the correct answers?
+  - The head and neck questions use a scan with the face removed and a tongue base cyst (visible on Q23).
+

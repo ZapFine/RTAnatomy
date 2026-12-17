@@ -46,6 +46,46 @@ for k, ps in cad.items():
             if not p.get(need): fail(f'cadaver.json {k}: no {need}')
         m = p.get('mark')
         if m and not (len(m) == 2 and all(0 <= v <= 1 for v in m)): fail(f'cadaver.json {k}: mark must be two fractions')
+# tests (tests.json): every question must point at a real scan, slice and structure, and the answer key must be usable
+import gzip, base64, struct
+def segvol(c, phase=0):
+    info = load(c + '_case.json') or {}; ph = (info.get('phases') or [info])[phase if info.get('phases') else 0]
+    raw = gzip.decompress(base64.b64decode(''.join(open(os.path.join(SITE, f)).read() for f in ph['seg'])))
+    nx, ny, nz = struct.unpack_from('<3h', raw, 42); off = int(round(struct.unpack_from('<f', raw, 108)[0]))
+    return raw[off:off + nx * ny * nz], nx, ny, nz, {l['key']: l['id'] for l in load(info.get('labels') or c + '_labels.json') or []}
+tests = load('tests.json') if os.path.exists(os.path.join(SITE, 'tests.json')) else {}
+segs = {}
+for tid, t in (tests or {}).items():
+    qs = t.get('questions') or []; seen = set()
+    if tid == 'baseline' and len(qs) != 30: fail(f'tests.json baseline: {len(qs)} questions, should be 30')
+    if not t.get('title') or not t.get('mins'): fail(f'tests.json {tid}: needs a title and mins')
+    for q in qs:
+        w = f'tests.json {tid} {q.get("id")}'
+        if not q.get('id') or q['id'] in seen: fail(w + ': missing or repeated id')
+        seen.add(q.get('id'))
+        if not q.get('ask') or not q.get('region') or q.get('type') not in ('tap', 'name', 'level', 'mcq', 'clinical'): fail(w + ': needs ask, region and a known type')
+        if q.get('type') != 'tap' and not (isinstance(q.get('opts'), list) and len(q['opts']) == 5 and len(set(q['opts'])) == 5 and q.get('a') in range(5)): fail(w + ': needs 5 different options and an answer 0 to 4')
+        if not q.get('case'):
+            if q.get('type') == 'tap': fail(w + ': a tap question needs a scan')
+            continue
+        if q['case'] not in ids: fail(w + f': unknown scan {q["case"]}'); continue
+        k = (q['case'], q.get('phase', 0))
+        if k not in segs:
+            try: segs[k] = segvol(*k)
+            except Exception as e: fail(w + f': outlines did not load ({e})'); continue
+        sg, nx, ny, nz, keyid = segs[k]; v = q.get('view'); at = q.get('at') or {}; s0 = at.get('s')
+        n = {'ax': nz, 'cor': ny, 'sag': nx}.get(v)
+        if n is None or not isinstance(s0, int) or not 0 <= s0 < n: fail(w + ': bad view or slice'); continue
+        want = [keyid.get(x) for x in [q.get('key')] + (q.get('also') or [])]
+        if None in want: fail(w + ': structure key is not on this scan'); continue
+        sl = sg[s0 * nx * ny:(s0 + 1) * nx * ny] if v == 'ax' else b''.join(sg[z * nx * ny + s0 * nx:z * nx * ny + (s0 + 1) * nx] for z in range(nz)) if v == 'cor' else sg[s0::nx]
+        if not any(i in sl for i in want): fail(w + f': {q["key"]} is not on {v} slice {s0}')
+        if q.get('mark', 'arrow' if q['type'] != 'tap' else 'none') == 'arrow':
+            p = at.get('p'); W, H = (nx, ny) if v == 'ax' else (nx, nz) if v == 'cor' else (ny, nz)
+            if not p: fail(w + ': arrow question has no point'); continue
+            c, r = min(W - 1, int(p[0] * W)), min(H - 1, int(p[1] * H))      # screen column and row -> voxel (same flips as the viewer)
+            vox = (nx - 1 - c) + (ny - 1 - r) * nx + s0 * nx * ny if v == 'ax' else (nx - 1 - c) + s0 * nx + (nz - 1 - r) * nx * ny if v == 'cor' else s0 + (ny - 1 - c) * nx + (nz - 1 - r) * nx * ny
+            if sg[vox] not in want: fail(w + f': the arrow tip is not on {q["key"]}')
 # 2. browser
 H = re.search(r"hash: '([0-9a-f]{64})'", open(os.path.join(SITE, 'site.js')).read()).group(1)
 class Q(http.server.SimpleHTTPRequestHandler):
@@ -60,7 +100,7 @@ async def browse():
         for w, h in ((390, 780), (1280, 800)):
             ctx = await b.new_context(viewport={'width': w, 'height': h})
             await ctx.add_init_script("try{localStorage.setItem('rtv-auth','%s')}catch(e){}" % H)
-            pages = ['home.html', 'modules.html', 'about.html'] + (['viewer.html?case=%s&mode=explore' % c for c in ids] if w == 390 else ['viewer.html?mode=explore', 'viewer.html?mode=quiz'])
+            pages = ['home.html', 'modules.html', 'about.html', 'test.html', 'test.html?t=baseline'] + (['viewer.html?case=%s&mode=explore' % c for c in ids] if w == 390 else ['viewer.html?mode=explore', 'viewer.html?mode=quiz'])
             for u in pages:
                 pg = await ctx.new_page(); errs = []
                 pg.on('pageerror', lambda e: errs.append(str(e)[:160]))
