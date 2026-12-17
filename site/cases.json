@@ -45,8 +45,8 @@
 "id": "lspine",
 "title": "Lumbosacral spine",
 "sub": "CT \u00b7 bones, joints, muscles",
-"credit": "Scan: Spinal-Multiple-Myeloma-SEG collection, whole-body low-dose CT of a man in his 50s (patient Myel_006), cropped to the lower back at about 1 mm (The Cancer Imaging Archive / NCI Imaging Data Commons, CC BY 4.0).",
-"outlines": "Vertebrae, muscles and organs were outlined automatically (TotalSegmentator); the vertebral parts, facet joints and foramina were then split out by geometry. All are teaching approximations and have not been checked by a radiologist."
+"credit": "Scan: FDG-PET-CT-Lesions (autoPET) collection, patient PETCT_a7b323b3fd, a slim man aged 20; the diagnostic contrast CT from a whole-body PET-CT, portal venous phase, 1 mm slices every 0.7 mm with 0.89 mm pixels, cropped from T11 to the coccyx and resampled to 0.89 mm cubes (The Cancer Imaging Archive / NCI Imaging Data Commons, CC BY 4.0). Soft-tissue reconstruction, so bone edges are a little softer than on a bone reconstruction, but the scan is low in noise and the spine is young with no degenerative change. Vessels are bright with contrast. The dataset marks his disease in the chest only, outside this crop.",
+"outlines": "Vertebrae, sacrum, muscles, vessels and organs were outlined automatically (TotalSegmentator). Each vertebra was then split into body, pedicles, laminae, spinous, transverse and articular processes by geometry around the canal, and the facet joints, discs and neural foramina were drawn by geometry. The split between lamina, pars and articular processes is rough. The 'spinal cord and thecal sac' outline stops at about S1. All are teaching approximations and have not been checked by a radiologist."
 },
 {
 "id": "cmri",

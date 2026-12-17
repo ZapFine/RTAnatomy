@@ -1837,6 +1837,7 @@
 "show": [
 "disc_L3_L4",
 "disc_L4_L5",
+"disc_L5_S1",
 "canal"
 ],
 "notes": [
@@ -1855,7 +1856,7 @@
 "text": "The **sacrum** is five fused vertebrae. Its top front edge is the **sacral promontory**. The **sacral foramina** carry the sacral nerves; the **sacroiliac joints** join it to the ilium. **L5** sits on top: count up from here.",
 "view": "cor",
 "at": {
-"key": "sacrum"
+"key": "disc_L5_S1"
 },
 "win": "bone",
 "show": [
@@ -1885,7 +1886,7 @@
 "text": "**Psoas** arises from the sides of the lumbar bodies and transverse processes and runs down into the pelvis; the **lumbar plexus** forms within it. **Quadratus lumborum** (not outlined here) lies lateral to the transverse processes, between the 12th rib and the iliac crest. The **kidneys** lie in front of it.",
 "view": "ax",
 "at": {
-"key": "iliopsoas_right"
+"key": "body_L2"
 },
 "win": "soft",
 "show": [
@@ -1915,7 +1916,7 @@
 "text": "Behind the spine are the **deep back muscles**: **multifidus** in the gutter beside the spinous process (deepest), and **erector spinae** lateral to it (iliocostalis, longissimus, spinalis). They are outlined together here. Fatty change in them is common with age and back pain.",
 "view": "ax",
 "at": {
-"key": "autochthon_right"
+"key": "spinous_L3"
 },
 "win": "soft",
 "show": [
