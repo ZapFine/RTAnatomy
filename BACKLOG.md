@@ -41,6 +41,8 @@ One scan per run, fully prepared (image, outlines, labels, credit, case entry, a
 - [ ] Then each new case as it arrives
 
 ## Tests and questions (agent: Test builder)
+- [x] 2026-12-17 (Omar's request, live) Nodal contouring: Contour mode has "Grow 7 mm" and "Trim bone and muscle" for nodal regions on `gyn`; Quiz has a new type "Nodal contours" (14 MCQs, `"set": "nodes"` in mcq.json; after each answer the region and its bordering landmarks are shown).
+  - Next: the same for `mpelvis` and `headneck` once their nodal regions are outlined; a guided lesson in the gynae module that walks through draw, grow, trim; add the nodal set to the gynae module test.
 - [x] 2026-12-17 Baseline test: 30 scan-based questions across regions, guided, no answers shown until the end, score saved. Built as `site/test.html` + `site/tests.json` (12 tap, 14 name-the-arrow, 4 level or space; female pelvis 6, male pelvis 5, spine 9, head and neck 6, abdomen and thorax 2, PET-CT 2). Reached from "Test" in the top bar and a tile on the home page.
   - Found: there are no test scans (`_t`) yet, so all 30 questions use the teaching scans, on slices or planes the lessons do not open. Move each region's questions to its test scan when it arrives (edit `tools/test_builder/build_baseline.py`, rebuild, re-check every picture, and raise `version`).
   - Found: the test loads seven scans, about 125 MB in all (`lspine` alone is 31.6 MB). Smaller test scans would make it quicker on a phone.

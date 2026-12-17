@@ -263,7 +263,7 @@ header.vh h1 span{font-size:.62em}
         </div></div>
       </div>
       <div class="quizbox" id="quiz" hidden>
-        <div class="seg qtype" role="group" aria-label="Question type" id="qtype"><button type="button" data-qt="name" aria-pressed="true">Name it</button><button type="button" data-qt="find" aria-pressed="false">Find it</button><button type="button" data-qt="mcq" aria-pressed="false">MCQs</button><button type="button" data-qt="spot" aria-pressed="false">Spotter exam</button><button type="button" data-qt="spott" aria-pressed="false">Spotter: type it</button></div>
+        <div class="seg qtype" role="group" aria-label="Question type" id="qtype"><button type="button" data-qt="name" aria-pressed="true">Name it</button><button type="button" data-qt="find" aria-pressed="false">Find it</button><button type="button" data-qt="mcq" aria-pressed="false">MCQs</button><button type="button" data-qt="nodes" aria-pressed="false">Nodal contours</button><button type="button" data-qt="spot" aria-pressed="false">Spotter exam</button><button type="button" data-qt="spott" aria-pressed="false">Spotter: type it</button></div>
         <p id="qq">What is the outlined structure?</p>
         <div class="opts" id="qopts"></div>
         <p id="qexp" hidden></p>
@@ -294,6 +294,8 @@ header.vh h1 span{font-size:.62em}
         <button type="button" class="btn" id="cCopyUp" title="Copy this contour to the next slice (›)">Copy to › slice</button>
         <button type="button" class="btn" id="cInterp" title="Fill the slices between your contours">Interpolate</button>
         <button type="button" class="btn" id="cClear">Clear slice</button>
+        <button type="button" class="btn" id="cGrow" hidden title="Add a 7 mm margin to your contour on every slice you have drawn">Grow 7 mm</button>
+        <button type="button" class="btn" id="cTrim" hidden title="Cut your contour back off the outlined bones and muscles">Trim bone and muscle</button>
         <span id="cHint"></span>
       </div>
       <div class="more" id="moreBox" hidden>
@@ -511,7 +513,7 @@ header.vh h1 span{font-size:.62em}
     const G = LUT && LUT.map((h) => Math.max(0, Math.min(255, (h - lo) / span * 255)));
     const isSel = (l) => l === sel || picks.has(l);
     const want = appMode === 'contour' ? () => false : teach ? (l) => l && (teach.show.has(l) || isSel(l))
-      : quiz && (quiz.type === 'find' || quiz.type === 'mcq') ? (l) => quiz.done && l === sel
+      : quiz && (quiz.type === 'find' || quiz.type === 'mcq' || quiz.type === 'nodes') ? (l) => quiz.done && l === sel
       : (l) => l && l !== OTHER && (isSel(l) || (mode !== 'none' && !quiz && byId[l] && ((mode === 'all' && tierOn.has(byId[l].tier || 'core') && (grp === 'all' ? groupOf(byId[l]) !== 'Spaces' : groupOf(byId[l]) === grp)) || (lmOn && lmOf(byId[l])))));
     const fillMemo = new Map();
     for (let r = 0; r < H; r++) for (let c = 0; c < W; c++) {
@@ -796,7 +798,7 @@ header.vh h1 span{font-size:.62em}
     if (o && !quiz) { $('#tname').textContent = o.name; $('#tcat').textContent = groupOf(o); $('#tag').style.setProperty('--sc', colourOf(o)); $('#info').style.setProperty('--sc', colourOf(o)); }
     document.querySelectorAll('.list button').forEach((b) => b.setAttribute('aria-current', String(!!o && +b.dataset.id === o.id)));
     $('#info .step').hidden = !!quiz;
-    if (!o || quiz) { $('#info').style.removeProperty('--sc'); $('#iname').textContent = quiz ? 'Quiz mode' : 'Pick a structure'; $('#icat').textContent = quiz ? ({ name: 'Name the structure outlined in amber.', find: 'Tap the structure named in the question.', mcq: 'Answer the question; the related structure is shown afterwards.', spot: 'Name the structure at the arrow. Results come at the end.', spott: 'Type the name of the structure at the arrow, as in the FRCR spotters. Small typos are accepted. Results come at the end.' }[quiz.type] || '') : 'Tap the scan or choose from the list below.'; $('#idl').innerHTML = ''; $('#ilinks').hidden = true; return; }
+    if (!o || quiz) { $('#info').style.removeProperty('--sc'); $('#iname').textContent = quiz ? 'Quiz mode' : 'Pick a structure'; $('#icat').textContent = quiz ? ({ name: 'Name the structure outlined in amber.', find: 'Tap the structure named in the question.', mcq: 'Answer the question; the related structure is shown afterwards.', nodes: 'How each nodal region is contoured. After you answer, the region and its landmarks are shown.', spot: 'Name the structure at the arrow. Results come at the end.', spott: 'Type the name of the structure at the arrow, as in the FRCR spotters. Small typos are accepted. Results come at the end.' }[quiz.type] || '') : 'Tap the scan or choose from the list below.'; $('#idl').innerHTML = ''; $('#ilinks').hidden = true; return; }
     $('#iname').textContent = o.name; $('#icat').textContent = groupOf(o);
     const n = noteOf(o);
     const lmt = lmOf(o);
@@ -859,10 +861,10 @@ header.vh h1 span{font-size:.62em}
   function nextQ() {
     const type = (quiz && quiz.type) || 'name';
     const spotT = type === 'spot' || type === 'spott';
-    $('#qexp').hidden = true; $('#qopts').classList.toggle('one', type === 'mcq' || spotT); $('#qnext').textContent = spotT ? 'Skip' : 'Next';
-    if (type === 'mcq') {
-      if (!quiz.mq || quiz.mqc !== CASE.id || quiz.mi >= quiz.mq.length - 1) { quiz.mq = shuffle(MCQ.filter((q) => (q.case ? q.case === CASE.id : !q.case && CASE.id === 'gyn' && L.some((x) => x.key === q.key)))); quiz.mqc = CASE.id; quiz.mi = -1; }
-      if (!quiz.mq.length) { $('#qq').textContent = 'No MCQs for this scan yet. Try the Female pelvis or PET-CT scans.'; $('#qopts').innerHTML = ''; return; }
+    $('#qexp').hidden = true; $('#qopts').classList.toggle('one', type === 'mcq' || type === 'nodes' || spotT); $('#qnext').textContent = spotT ? 'Skip' : 'Next';
+    if (type === 'mcq' || type === 'nodes') {
+      if (!quiz.mq || quiz.mqc !== CASE.id || quiz.mi >= quiz.mq.length - 1) { quiz.mq = shuffle(MCQ.filter((q) => (q.set === 'nodes') === (type === 'nodes') && (q.case ? q.case === CASE.id : !q.case && CASE.id === 'gyn' && L.some((x) => x.key === q.key)))); quiz.mqc = CASE.id; quiz.mi = -1; }
+      if (!quiz.mq.length) { $('#qq').textContent = type === 'nodes' ? 'The nodal contouring questions use the Female pelvis scan. Choose it from the scan list.' : 'No MCQs for this scan yet. Try the Female pelvis or PET-CT scans.'; $('#qopts').innerHTML = ''; return; }
       quiz.mi++; const q = quiz.mq[quiz.mi]; if (!q) return; teach = null; quiz.done = false; quiz.q = q;
       const o = L.find((x) => x.key === q.key); sel = o ? o.id : null; if (o) jumpTo(o); showInfo(null);
       $('#qq').textContent = q.stem;
@@ -983,10 +985,11 @@ header.vh h1 span{font-size:.62em}
     const rv = e.target.closest('[data-rev]'); if (rv) { const o = byId[+rv.dataset.rev]; sel = o.id; jumpTo(o); $('#tname').textContent = o.name; $('#tcat').textContent = groupOf(o); $('#tag').style.setProperty('--sc', colourOf(o)); $('#tag').hidden = false; $('#qq').textContent = o.name.replace(/ \(.*\)/, ''); showWhy(o); $('#qexp').scrollIntoView({ block: 'nearest' }); draw(); return; }
     if (quiz && (quiz.type === 'spot' || quiz.type === 'spott')) { const b = e.target.closest('[data-a]'); if (!b || !quiz.spot || quiz.spot.over) return;
       quiz.spot.ans[quiz.spot.i] = { o: quiz.ans, pick: +b.dataset.a, ok: +b.dataset.a === quiz.ans.id }; quiz.spot.i++; nextQ(); return; }
-    if (quiz && quiz.type === 'mcq') { const b = e.target.closest('[data-mi]'); if (!b || quiz.done) return;
+    if (quiz && (quiz.type === 'mcq' || quiz.type === 'nodes')) { const b = e.target.closest('[data-mi]'); if (!b || quiz.done) return;
+      if (quiz.q.show) { const ks = quiz.q.show.filter(keyId); teach = { show: new Set(ks.map(keyId)), notes: ks.map((k) => ({ arrow: k, text: byId[keyId(k)].name.replace(/ \(.*\)/, '') })), task: null, done: true }; }
       quiz.done = true; score[1]++; const ok = +b.dataset.mi === quiz.q.a; if (ok) score[0]++;
       document.querySelectorAll('#qopts [data-mi]').forEach((x) => { if (+x.dataset.mi === quiz.q.a) x.classList.add('right'); else if (x === b) x.classList.add('wrong'); });
-      $('#qexp').innerHTML = '<b style="color:' + (ok ? 'var(--ok)' : 'var(--bad)') + '">' + (ok ? 'Correct. ' : 'Not quite. ') + '</b>' + esc(quiz.q.explain) + (sel ? ' <span style="color:var(--mut)">The related structure is now outlined on the scan.</span>' : '');
+      $('#qexp').innerHTML = '<b style="color:' + (ok ? 'var(--ok)' : 'var(--bad)') + '">' + (ok ? 'Correct. ' : 'Not quite. ') + '</b>' + esc(quiz.q.explain) + (quiz.q.show ? ' <span style="color:var(--mut)">The region and the landmarks that border it are now shown on the scan. Scroll to follow them.</span>' : sel ? ' <span style="color:var(--mut)">The related structure is now outlined on the scan.</span>' : '');
       $('#qexp').hidden = false; $('#qscore').textContent = 'Score ' + score[0] + ' of ' + score[1]; draw(); return; }
     const b = e.target.closest('[data-a]'); if (!b || !quiz || quiz.done) return;
     quiz.done = true; score[1]++; const ok = +b.dataset.a === quiz.ans.id; if (ok) score[0]++;
@@ -1124,8 +1127,12 @@ header.vh h1 span{font-size:.62em}
       ctrLoad(); cShowRef = false; $('#cRef').textContent = 'Show answer';
       if (view !== 'ax') setView('ax', true);
       $('#ctools').hidden = false; ctrTool(ctool);
+      const nodal = /^nodes_/.test(o.key), vess = /^nodes_(common|external|internal)_iliac|^nodes_para_aortic/.test(o.key);
+      $('#cGrow').hidden = !vess; $('#cTrim').hidden = !nodal;
       const n = noteOf(o);
       $('#cTip').innerHTML = n ? [['How to find it', n.identify], ['Watch out for', n.confuse], ['For radiotherapy', n.rt]].filter((r) => r[1]).map((r) => '<p><b>' + esc(r[0]) + ':</b> ' + esc(r[1]) + '</p>').join('') : '<p>Outline the whole structure on each slice.</p>';
+      if (vess) $('#cTip').innerHTML = '<p><b>Do it the way the guidelines do:</b> 1. Draw round the artery and vein together on each key slice. 2. Tap <b>Grow 7 mm</b> (the margin used by Taylor 2005 and the RTOG atlas, Small 2008). 3. Tap <b>Trim bone and muscle</b>, then rub out any bowel. 4. Adjust by hand, then check.</p>' + $('#cTip').innerHTML;
+      else if (nodal) $('#cTip').innerHTML = '<p><b>This region is not a vessel margin:</b> draw the strip of fat by its borders, then tap <b>Trim bone and muscle</b> to tidy the edges.</p>' + $('#cTip').innerHTML;
       $('#cRes').innerHTML = '';
       if (CTR.keys.length) setSlice(CTR.keys[0]); else draw();
       ctrChips();
@@ -1140,7 +1147,8 @@ header.vh h1 span{font-size:.62em}
   }
   function ctrTool(t) { ctool = t; document.querySelectorAll('[data-ct]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.ct === t))); $('#cSizeBox').hidden = !(t === 'nudge' || t === 'erase'); $('#cFin').hidden = t !== 'points'; $('#cHint').textContent = C_HINT[t]; if (CTR) { CTR.poly = null; draw(); } }
   const cMask = (z) => CTR.m[z] || (CTR.m[z] = new Uint8Array(nx * ny));
-  function pushUndo(z) { CTR.undo.push([z, CTR.m[z] ? CTR.m[z].slice() : null, CTR.interp.has(z)]); if (CTR.undo.length > 60) CTR.undo.shift(); }
+  let cGroup = null;
+  function pushUndo(z) { CTR.undo.push([z, CTR.m[z] ? CTR.m[z].slice() : null, CTR.interp.has(z), cGroup]); if (CTR.undo.length > 60) CTR.undo.shift(); }
   function edited(z) { CTR.interp.delete(z); CTR.checked = false; ctrSave(); ctrChips(); }
   let fillCv = null;
   function fillPoly(pts, val, z) {
@@ -1252,7 +1260,18 @@ header.vh h1 span{font-size:.62em}
   $('#cSize').addEventListener('input', () => { cSize = +$('#cSize').value; $('#cSizeV').textContent = cSize + ' mm'; draw(); });
   $('#cFin').addEventListener('click', () => { if (CTR) closePoly(); });
   $('#cUndo').addEventListener('click', () => { if (!CTR) return; if (CTR.poly && CTR.poly.pts.length) { CTR.poly.pts.pop(); if (!CTR.poly.pts.length) CTR.poly = null; draw(); return; }
-    const u = CTR.undo.pop(); if (!u) return; const [z, prev, wasI] = u; if (prev) CTR.m[z] = prev; else delete CTR.m[z]; if (wasI) CTR.interp.add(z); else CTR.interp.delete(z); CTR.checked = false; ctrSave(); ctrChips(); draw(); });
+    let u = CTR.undo.pop(); if (!u) return;
+    for (;;) { const [z, prev, wasI, g] = u; if (prev) CTR.m[z] = prev; else delete CTR.m[z]; if (wasI) CTR.interp.add(z); else CTR.interp.delete(z); const t = CTR.undo[CTR.undo.length - 1]; if (g == null || !t || t[3] !== g) break; u = CTR.undo.pop(); }
+    CTR.checked = false; ctrSave(); ctrChips(); draw(); });
+  // nodal contouring helpers: margin in the slice plane, and trimming off the outlined bones and muscles (one Undo takes back the whole step)
+  function ctrAll(fn, none, done) { if (!CTR) return; closePoly(); const zs = Object.keys(CTR.m).map(Number).filter(hasAny); if (!zs.length) { $('#cHint').textContent = none; return; }
+    cGroup = Date.now(); let n = 0; for (const z of zs) { const out = fn(CTR.m[z], z); if (out) { pushUndo(z); CTR.m[z] = out; n++; } } cGroup = null;
+    CTR.checked = false; ctrSave(); ctrChips(); draw(); $('#cHint').textContent = done(n, zs.length); }
+  $('#cGrow').addEventListener('click', () => ctrAll((m) => { const d = edt(m, 1), out = new Uint8Array(m.length), mmpx = (sp[0] + sp[1]) / 2; for (let k = 0; k < out.length; k++) out[k] = +(m[k] || Math.sqrt(d[k]) * mmpx <= 7); return out; },
+    'Draw round the vessels first, then grow.', (n) => 'Grew ' + n + ' slice' + (n === 1 ? '' : 's') + ' by 7 mm in the slice plane. Now trim bone and muscle. Undo takes it back.'));
+  $('#cTrim').addEventListener('click', () => { const cut = new Uint8Array(256); for (const o of L) { const G = groupOf(o); if (G === 'Bones' || G === 'Muscles') cut[o.id] = 1; }
+    ctrAll((m, z) => { const out = m.slice(), b = z * nx * ny; let ch = 0; for (let k = 0; k < out.length; k++) if (out[k] && cut[SG[b + k]]) { out[k] = 0; ch = 1; } return ch ? out : null; },
+      'Nothing to trim yet.', (n) => n ? 'Trimmed ' + n + ' slice' + (n === 1 ? '' : 's') + ' off the outlined bones and muscles. Rub out any bowel by hand.' : 'Your contour does not touch any outlined bone or muscle.'); });
   const copyTo = (dz) => { if (!CTR) return; const z = pos[2], t = z + dz; if (t < 0 || t >= nz || !hasAny(z)) { $('#cHint').textContent = 'Contour this slice first, then copy it.'; return; } pushUndo(t); CTR.m[t] = CTR.m[z].slice(); edited(t); setSlice(t); ctrChips(); $('#cHint').textContent = 'Copied. Now nudge the edges to fit this slice.'; };
   $('#cCopyDn').addEventListener('click', () => copyTo(-1));
   $('#cCopyUp').addEventListener('click', () => copyTo(1));

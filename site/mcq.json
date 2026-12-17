@@ -857,5 +857,284 @@
 ],
 "a": 1,
 "explain": "Axial gradient-echo T2* gives the best grey-white contrast within the cord."
+},
+{
+"key": "nodes_external_iliac_right",
+"stem": "When pelvic nodes are contoured from the vessels, what margin is usually added around the iliac artery and vein?",
+"opts": [
+"3 mm",
+"5 mm",
+"7 mm",
+"15 mm",
+"20 mm"
+],
+"a": 2,
+"explain": "Normal nodes are too small to see, so the vessels stand in for them. Taylor 2005 found that a 7 mm margin, adjusted by hand, covered almost all pelvic nodes, and the RTOG atlas (Small 2008) uses the same figure.",
+"show": [
+"nodes_external_iliac_right",
+"external_iliac_artery_right",
+"external_iliac_vein_right",
+"iliopsoas_right"
+],
+"set": "nodes"
+},
+{
+"key": "nodes_common_iliac_right",
+"stem": "After growing the iliac vessels by the nodal margin, what should be cut back out of the volume?",
+"opts": [
+"Nothing: keep the full expansion",
+"Fat only",
+"Bone and muscle, and bowel where it overlaps",
+"The vessels themselves",
+"Only the bladder"
+],
+"a": 2,
+"explain": "Nodes lie in the fat beside the vessels, not in bone or muscle. Taylor 2005 and the RTOG atlas (Small 2008) both trim the expansion off bone and muscle and keep it out of bowel.",
+"show": [
+"nodes_common_iliac_right",
+"common_iliac_artery_right",
+"common_iliac_vein_right",
+"iliopsoas_right",
+"vertebrae_L5"
+],
+"set": "nodes"
+},
+{
+"key": "nodes_obturator_right",
+"stem": "How is the obturator nodal region drawn in the Taylor 2005 guideline?",
+"opts": [
+"A 7 mm ring around the obturator artery",
+"A strip about 18 mm wide along the pelvic side wall, joining the external and internal iliac volumes",
+"A 10 mm strip in front of the sacrum",
+"The whole obturator internus muscle",
+"The fat inside the obturator foramen only"
+],
+"a": 1,
+"explain": "The obturator vessels are too small to follow reliably, so this region is drawn by its borders: a strip of fat about 18 mm wide on the inner side of obturator internus, between the external and internal iliac volumes.",
+"show": [
+"nodes_obturator_right",
+"obturator_internus_right",
+"external_iliac_vein_right",
+"internal_iliac_artery_right"
+],
+"set": "nodes"
+},
+{
+"key": "nodes_obturator_left",
+"stem": "Which structure forms the lateral border of the obturator nodal region?",
+"opts": [
+"Psoas major",
+"Piriformis",
+"Obturator internus on the pelvic side wall",
+"The bladder wall",
+"The sacrum"
+],
+"a": 2,
+"explain": "The obturator nodes lie in the fat on the inner surface of obturator internus. The muscle is the lateral limit; the bladder and other pelvic organs lie medially.",
+"show": [
+"nodes_obturator_left",
+"obturator_internus_left",
+"urinary_bladder"
+],
+"set": "nodes"
+},
+{
+"key": "nodes_presacral",
+"stem": "How thick is the presacral nodal strip in front of the sacrum in the Taylor 2005 guideline?",
+"opts": [
+"About 3 mm",
+"About 10 mm",
+"About 25 mm",
+"About 40 mm",
+"It is not a strip: it is a ring around the median sacral artery"
+],
+"a": 1,
+"explain": "The presacral (subaortic) nodes lie on the front of the upper sacrum. Taylor 2005 covers them with a strip about 10 mm deep in front of the bone, joining the two sides of the pelvic volume.",
+"show": [
+"nodes_presacral",
+"sacrum",
+"sacral_promontory"
+],
+"set": "nodes"
+},
+{
+"key": "nodes_external_iliac_left",
+"stem": "Where do the external iliac nodes need more than the standard margin in the Taylor 2005 guideline?",
+"opts": [
+"Medially, towards the bladder",
+"Posteriorly, into the sacrum",
+"Anterolaterally, along iliopsoas (about 10 mm more)",
+"Superiorly, above the aortic bifurcation",
+"Nowhere: the margin is uniform"
+],
+"a": 2,
+"explain": "The lateral external iliac nodes sit in the groove between the vessels and iliopsoas. Taylor 2005 adds about a further 10 mm anterolaterally along the muscle to cover them.",
+"show": [
+"nodes_external_iliac_left",
+"external_iliac_artery_left",
+"external_iliac_vein_left",
+"iliopsoas_left"
+],
+"set": "nodes"
+},
+{
+"key": "nodes_internal_iliac_right",
+"stem": "How far laterally should the internal iliac nodal volume reach?",
+"opts": [
+"7 mm from the vessel wall and no further",
+"To the pelvic side wall",
+"To the skin",
+"To the midline only",
+"To the femoral head"
+],
+"a": 1,
+"explain": "Taylor 2005 extends the lateral border of the internal iliac volume to the pelvic side wall, so no gap of fat is left between the vessels and the muscle.",
+"show": [
+"nodes_internal_iliac_right",
+"internal_iliac_artery_right",
+"internal_iliac_vein_right",
+"obturator_internus_right"
+],
+"set": "nodes"
+},
+{
+"key": "nodes_common_iliac_left",
+"stem": "How should the back and outer edges of the common iliac nodal volume be adjusted?",
+"opts": [
+"Stopped 7 mm short of psoas",
+"Extended to psoas and the vertebral body",
+"Extended to the skin",
+"Extended through the vertebral body",
+"Left as a perfect ring"
+],
+"a": 1,
+"explain": "Common iliac nodes lie lateral and posterior to the vessels, against psoas and the spine. Taylor 2005 takes the posterior and lateral borders out to psoas and the vertebral body.",
+"show": [
+"nodes_common_iliac_left",
+"common_iliac_artery_left",
+"common_iliac_vein_left",
+"iliopsoas_left",
+"vertebrae_L5"
+],
+"set": "nodes"
+},
+{
+"key": "nodes_external_iliac_right",
+"stem": "Why are the artery and vein outlined together before the margin is added?",
+"opts": [
+"Nodes lie around and between both vessels",
+"The vein cannot be seen on CT",
+"The artery is not a nodal landmark",
+"It makes the volume smaller",
+"Only the vein has nodes beside it"
+],
+"a": 0,
+"explain": "Pelvic nodes lie in chains around both vessels and in the fat between them. Growing the pair as one shape covers the gap between artery and vein.",
+"show": [
+"nodes_external_iliac_right",
+"external_iliac_artery_right",
+"external_iliac_vein_right",
+"iliopsoas_right"
+],
+"set": "nodes"
+},
+{
+"key": "nodes_common_iliac_right",
+"stem": "Where does the common iliac nodal region begin superiorly?",
+"opts": [
+"At the renal veins",
+"At the aortic bifurcation",
+"At the sacral promontory",
+"At the top of the femoral heads",
+"At the pubic symphysis"
+],
+"a": 1,
+"explain": "The common iliac vessels start where the aorta divides, usually at about L4. Above that the nodes are para-aortic. The NRG/RTOG update (Small 2021) uses the aortic bifurcation; the 2008 RTOG atlas started 7 mm below the L4/5 disc space.",
+"show": [
+"nodes_common_iliac_right",
+"nodes_common_iliac_left",
+"aorta",
+"vertebrae_L4"
+],
+"set": "nodes"
+},
+{
+"key": "nodes_external_iliac_left",
+"stem": "Where do the external iliac nodes become inguinal (femoral) nodes?",
+"opts": [
+"At the common iliac bifurcation",
+"At the sacroiliac joint",
+"Where the vessels pass under the inguinal ligament, at about the top of the femoral heads",
+"At the lesser trochanter",
+"At the ischial tuberosity"
+],
+"a": 2,
+"explain": "The RTOG atlas (Small 2008) stops the external iliac volume at the top of the femoral heads, where the vessels leave the pelvis. Below this the nodes are inguinal.",
+"show": [
+"nodes_external_iliac_left",
+"external_iliac_artery_left",
+"femoral_head_left"
+],
+"set": "nodes"
+},
+{
+"key": "nodes_para_aortic",
+"stem": "What usually marks the top of the para-aortic nodal volume in cervical cancer?",
+"opts": [
+"The diaphragm",
+"The left renal vein",
+"The aortic bifurcation",
+"The coeliac axis",
+"The L5/S1 disc"
+],
+"a": 1,
+"explain": "The NRG/RTOG update (Small 2021) takes the para-aortic volume up to the left renal vein, at about L1 to L2. Kidneys, duodenum and small bowel then limit the dose.",
+"show": [
+"nodes_para_aortic",
+"aorta",
+"inferior_vena_cava",
+"kidney_left"
+],
+"set": "nodes"
+},
+{
+"key": "nodes_para_aortic",
+"stem": "On which side of the great vessels does the para-aortic volume need to reach furthest?",
+"opts": [
+"To the right of the inferior vena cava",
+"Behind the vertebral body",
+"To the left of the aorta, out to the left psoas",
+"In front of the aorta, to the abdominal wall",
+"It is symmetrical"
+],
+"a": 2,
+"explain": "Most para-aortic nodes lie to the left of the aorta and between the aorta and the vena cava; few lie to the right of the vena cava. So the volume is wider on the left, out to the medial edge of the left psoas, and tight around the vena cava.",
+"show": [
+"nodes_para_aortic",
+"aorta",
+"inferior_vena_cava",
+"iliopsoas_left"
+],
+"set": "nodes"
+},
+{
+"key": "nodes_internal_iliac_left",
+"stem": "Which pelvic nodal groups are always in the elective nodal volume for cervical cancer?",
+"opts": [
+"Inguinal only",
+"Obturator, internal iliac, external iliac and common iliac",
+"Para-aortic only",
+"Presacral and inguinal only",
+"Mesorectal only"
+],
+"a": 1,
+"explain": "These four groups are the main drainage of the cervix and are in every elective pelvic volume (RTOG atlas, Small 2008). Presacral nodes are usually added; para-aortic and inguinal nodes are added only when the risk is higher, for example involved pelvic nodes or tumour in the lower third of the vagina.",
+"show": [
+"nodes_internal_iliac_left",
+"nodes_obturator_left",
+"nodes_external_iliac_left",
+"nodes_common_iliac_left"
+],
+"set": "nodes"
 }
 ]
