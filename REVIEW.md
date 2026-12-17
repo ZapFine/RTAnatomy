@@ -3,6 +3,17 @@
 Agents add items here; Omar ticks them off.
 
 - [ ] All outlines on every current scan were made automatically (TotalSegmentator) or by geometry and have not been checked by a consultant or radiologist.
+- [ ] Head and neck (`headneck`), added 2026-12-17: every outline is automatic and unchecked. Please look at these first:
+  - Is this scan good enough to teach from? It was the best openly licensed one I could reach, but: the face is removed (black block over the eyes, nose, front of the maxilla and upper teeth); the part above the hard palate comes from 2 mm sagittal images only, so axial slices there are soft; there are dental streaks at C1 to C2; and there is a 3 cm cyst at the right tongue base.
+  - The cyst: I have called it a simple (vallecular-type) cyst from its look. The dataset gives no diagnosis. Please confirm or correct the wording in the note `cyst_hn`. It distorts the right vallecula and supraglottis.
+  - The image was made by combining the provider's axial, coronal and sagittal images of the same scan onto one grid. Say if you would rather use the plain axial images (sharper provenance, but they stop at the hard palate).
+  - Parotid glands: outlines are much too small (about 5 to 6 ml each). Named "draft" on the scan.
+  - Hypopharynx: only a little air is outlined. Brainstem: not outlined (inside "Brain and brainstem").
+  - Mandible: split from the skull by bone density; check the condyles and the jaw joints. Skull outline trimmed to bone.
+  - Carotid bifurcation: the internal carotid outlines start low (about C5, upper edge of the thyroid cartilage). Check the level.
+  - Digastric: anterior belly only. Left internal jugular vein is much smaller than the right (looks real).
+  - Head: the face is removed, but the skull, ears and scalp outline remain. The collection is released openly (CC BY 4.0) in this form.
+  - The 18 new notes (skull base, mandible, parotid, submandibular, naso-, oro- and hypopharynx, soft palate, tongue, cyst, brain, masseter, pterygoids, digastric, optic nerve, cervical and thoracic vertebrae) need a clinical read. They quote: nodal levels from the 2013 consensus (Grégoire 2014); QUANTEC 2010 for parotid (mean 20 Gy one gland, 25 Gy both), brainstem (54 Gy) and optic nerve (55 Gy); Murdoch-Kinch 2008 for submandibular gland (mean 39 Gy).
 - [ ] Male pelvis (`mpelvis`), added 2026-12-16: every outline is automatic and unchecked. Please look at these first:
   - Seminal vesicles, anal canal (with sphincters) and internal iliac arteries: traced by density, drafts. The top of the anal canal is set where levator ani meets the bowel on the coronal view; the anal verge is where the soft tissue column ends.
   - Rectum / sigmoid / descending colon split: estimated by distance along the bowel (rectum ends about 12.5 cm from the anal verge, near S3). Check it against the sigmoid take-off.
