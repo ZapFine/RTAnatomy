@@ -3,6 +3,16 @@
 Agents add items here; Omar ticks them off.
 
 - [ ] All outlines on every current scan were made automatically (TotalSegmentator) or by geometry and have not been checked by a consultant or radiologist.
+- [ ] Thorax (`thorax`), added 2026-12-18: every outline is automatic and unchecked. Please look at these first:
+  - Is the chest fair to call "normal-appearing"? I saw clear lungs and no enlarged nodes, but I cannot judge small findings. The patient has stomach cancer (same patient as the male pelvis scan).
+  - The arms are down, so streaks cross the shoulders and the root of the neck, and dense contrast in the right subclavian vein adds more. Say if you want an arms-up scan instead.
+  - Pulmonary trunk and arteries: cut from the software's heart outline (everything above the level where it is only the pulmonary trunk) and grown into the hila by density. Check where it meets the right ventricle, and that no pulmonary vein is included at the hila.
+  - Heart: one outline, with the gaps between chambers filled in by me. Its upper edge is where the pulmonary artery outline starts, not an atlas definition.
+  - Aorta: ascending, arch and descending are split by a flat cut at the slice where the arch closes into one piece. Trachea and main bronchi are split by a flat cut at the carina (about T5 to T6 on this deep breath). Each bronchus outline is air only and includes the lobar bronchi at the hilum.
+  - Lung lobes: check the fissures. Scalenes, sternocleidomastoid, jugular veins and cricoid come from the neck software run on the top 10 cm only.
+  - Vertebra and rib numbers are the software's count (C7 to T12, twelve rib pairs): please confirm.
+  - Not outlined: azygos vein (my trace failed), subclavian and axillary veins, heart chambers, coronary arteries, brachial plexus, diaphragm, pectoral muscles, nodal stations.
+  - The 11 new notes (heart, trachea, main bronchi, pulmonary artery, ascending aorta, arch, descending aorta, superior vena cava, oesophagus, thoracic vertebrae, humerus) need a clinical read. They quote: the IASLC nodal map (Rusch 2009) for station borders; TNM 8 for T4 by invasion and main bronchus; RTOG 0617 (Bradley 2015) and Darby 2013 for heart dose; the RTOG 1106 atlas for where the heart outline starts; Timmerman 2006 for central tumours and SABR; QUANTEC 2010 for mean oesophagus dose 34 Gy.
 - [ ] Head and neck (`headneck`), added 2026-12-17: every outline is automatic and unchecked. Please look at these first:
   - Is this scan good enough to teach from? It was the best openly licensed one I could reach, but: the face is removed (black block over the eyes, nose, front of the maxilla and upper teeth); the part above the hard palate comes from 2 mm sagittal images only, so axial slices there are soft; there are dental streaks at C1 to C2; and there is a 3 cm cyst at the right tongue base.
   - The cyst: I have called it a simple (vallecular-type) cyst from its look. The dataset gives no diagnosis. Please confirm or correct the wording in the note `cyst_hn`. It distorts the right vallecula and supraglottis.

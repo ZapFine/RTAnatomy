@@ -19,3 +19,12 @@ Working scripts used to prepare `headneck` from VAREPOP-APOLLO patient AP-RMFZ (
 - `build_lspine.py`: splits each vertebra by geometry around the canal; adds facet joints, foramina and discs, including L5/S1. TotalSegmentator labels S1 separately: it is merged into `sacrum`.
 - `export_lspine.py`: final trim, flips to the viewer's order, writes the site files.
 Memory: on an 8 GB machine give TotalSegmentator the body crop only, one run at a time; a killed run can leave a worker holding memory.
+
+## Thorax CT (`thorax/`, 2026-12-18)
+`thorax` from CPTAC-STAD patient C3L-06707 (series 1.3.6.1.4.1.14519.5.2.1.2099.3754.309848837545063969358025963748, the same series as `mpelvis`). Paths inside are the agent's scratch paths (`/root/w`): adjust before reuse. Order:
+- `fetch.py` (candidates), `d2n.py`, `look.py` and `ax.py` (overview pictures used to choose the scan).
+- Chest part = series slices 390 to 812, rows 85 to 467 (`nii/th_ts.nii.gz`). `run_ts.sh`: TotalSegmentator `total` on it (11 minutes on 2 CPUs). `lung_vessels` ran out of memory on 8 GB and hung: not used. `run_ts2.sh`: `headneck_bones_vessels` and `headneck_muscles` on a 250 mm wide crop of the top 106 mm.
+- `grid.py`: crop and resample to 1 mm cubes (CT cubic, labels nearest). `airway.py`: airway by region growing from the trachea (below -870 HU after a 3 mm mean filter; it leaks into the lungs at -860), carina = first slice going down with two separate lumens.
+- `vessels.py`: pulmonary artery = the TotalSegmentator heart label above slice 128 of the working grid (there it is only the pulmonary trunk and arteries) plus bright branches; aorta cut flat where the arch closes; an azygos trace that failed (vein is 4 mm and faint) and is not used.
+- `build.py` (label list, tidy), `export.py` (site files), `site_add.py` + `notes_thorax.py` (case row, viewer entry, search, module, notes). `ov.py`: overlay pictures for checking.
+If torch is newer than timm expects (`torch.jit has no attribute interface`), run `pip install -U timm`.

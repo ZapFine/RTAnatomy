@@ -6,7 +6,11 @@ One scan per run, fully prepared (image, outlines, labels, credit, case entry, a
 - [x] 2026-12-16 Male pelvis CT, contrast, thin slice, slim patient (for Rectum and anal canal, and Prostate): added as `mpelvis`
 - [x] 2026-12-17 Head and neck CT, contrast (skull base to clavicles): added as `headneck` (VAREPOP-APOLLO AP-RMFZ). A compromise scan: 2 mm source images, face removed, a tongue base cyst and dental streaks.
   - Found: IDC has no head and neck CT with the face intact (the head and neck collections are not public there; other neck CTs have the head blanked or are 3 mm). Swap this scan if a better one turns up from another open source.
-- [ ] Thorax CT, contrast (lung, mediastinum, supraclavicular fossa)
+- [x] 2026-12-18 Thorax CT, contrast (lung, mediastinum, supraclavicular fossa): added as `thorax` (CPTAC-STAD C3L-06707, the same patient as `mpelvis`; cricoid to lung bases, 1 mm). Arms are down, so there are streaks at the shoulders.
+  - Found: the azygos vein could not be traced (4 mm wide and faint in this contrast phase). It matters for stations 4R and 10R: draw it by hand in admin mode or with the nodal stations.
+  - Found: no open tool here gives heart chambers, coronary arteries, pectoral muscles or the subclavian and axillary veins (the TotalSegmentator tasks for them need a licence key: free for academic use, but Omar would have to register for it).
+  - Found for the breast scan: CPTAC-PDA C3L-04495 (woman aged 36, slim, 0.625 mm slices, bright arteries) starts only 13 mm above the lung apices and has a 340 mm field of view, so check the axillae and supraclavicular fossae before using it. CPTAC-CM C3N-02040 (woman aged 47) has abnormal left hilar tissue. Other women to look at: CPTAC-UCEC C3L-01246, C3L-05849, C3N-01219; CPTAC-CM C3L-06435.
+  - Rejected for the thorax: C3L-06706 (small nodules at the left apex), C3N-02324 (right axillary mass and heavy streaks), C3N-03232 (aged 20: almost no mediastinal fat, 2 mm slices), C3L-04495 (no neck above the apices).
 - [ ] Female chest wall and axilla CT suited to breast anatomy (breast, axillary levels, internal mammary chain)
 - [ ] Brain MRI with T1, T1 with contrast, T2 and FLAIR
 - [ ] Pelvis MRI, T2 (male) for prostate and rectum
@@ -64,6 +68,7 @@ One scan per run, fully prepared (image, outlines, labels, credit, case entry, a
 - [ ] Male pelvis (`mpelvis`): not outlined yet and needed for the rectal, anal and prostate modules: obturator internus, levator ani, piriformis, penile bulb, internal iliac veins, mesorectum, ischioanal fossa, pelvic and inguinal nodal regions
 - [ ] Head and neck (`headneck`): not outlined yet and needed for the module: brainstem, full parotid glands (the automatic ones are too small), oral cavity, external carotid and vertebral arteries, posterior belly of digastric, brachial plexus, cochleae, nodal levels I to X, parapharyngeal and retropharyngeal spaces
 - [ ] Liver in three phases (`liver`): porta hepatis, coeliac axis region, para-aortic and aortocaval regions
+- [ ] Thorax (`thorax`): not outlined yet and needed for the module: azygos vein, subclavian and axillary veins, brachial plexus, pectoralis major and minor, mediastinal nodal stations (IASLC), hila, supraclavicular fossae, axillary levels
 - [ ] PET-CT (`pet`): mediastinal nodal stations, hila, supraclavicular fossae, axillary levels (if the outlines allow)
 - [ ] Each new case as it arrives (male pelvis; head and neck nodal levels and spaces; mediastinal stations; axillary levels and supraclavicular fossa)
 
