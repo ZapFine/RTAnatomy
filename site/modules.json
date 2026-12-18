@@ -6,7 +6,7 @@
  {"id":"rectal","title":"Rectum and anal canal","tag":"Coming soon","colour":"#34d399","soon":true,"cases":["mpelvis"],"blurb":"Mesorectum, mesorectal fascia, lateral and inguinal nodes, levator ani and the ischiorectal fossa."},
  {"id":"prostate","title":"Prostate and male pelvis","tag":"Coming soon","colour":"#60a5fa","soon":true,"cases":["mpelvis"],"blurb":"Prostate zones, seminal vesicles, apex, rectum, penile bulb and pelvic nodes."},
  {"id":"headneck","title":"Head and neck","tag":"Coming soon","colour":"#f472b6","soon":true,"cases":["headneck"],"blurb":"Nodal levels I to VII, salivary glands, larynx and the organs at risk of the head and neck."},
- {"id":"thorax","title":"Thorax and lung","tag":"Coming soon","colour":"#facc15","soon":true,"blurb":"Mediastinal nodal stations, the hila, brachial plexus, heart and great vessels."},
+ {"id":"thorax","title":"Thorax and lung","tag":"Coming soon","colour":"#facc15","soon":true,"cases":["thorax"],"blurb":"Mediastinal nodal stations, the hila, brachial plexus, heart and great vessels."},
  {"id":"breast","title":"Breast","tag":"Coming soon","colour":"#fda4af","soon":true,"blurb":"Breast and chest wall, axillary levels I to IV, supraclavicular fossa and internal mammary chain."},
  {"id":"brain","title":"Brain and CNS","tag":"Coming soon","colour":"#c4b5fd","soon":true,"blurb":"Optic apparatus, brainstem, hippocampus, cochlea and the pituitary."}
 ]
