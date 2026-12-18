@@ -59,6 +59,19 @@ for tid, t in (tests or {}).items():
     qs = t.get('questions') or []; seen = set()
     if tid == 'baseline' and len(qs) != 30: fail(f'tests.json baseline: {len(qs)} questions, should be 30')
     if not t.get('title') or not t.get('mins'): fail(f'tests.json {tid}: needs a title and mins')
+    if t.get('draw'):   # a module test: so many questions drawn from its spotters here and from its tagged questions in mcq.json
+        pm = [q for q in (load((t.get('pool') or {}).get('file', 'mcq.json')) or []) if q.get('m') == (t.get('pool') or {}).get('m')]
+        have = {'spot': len(qs), 'mcq': sum(1 for q in pm if not q.get('set')), 'clinical': sum(1 for q in pm if q.get('set'))}
+        for k, n in t['draw'].items():
+            if have.get(k, 0) < n: fail(f'tests.json {tid}: draws {n} {k} questions but the pool has {have.get(k, 0)}')
+        pid = [q.get('id') for q in pm] + [q.get('id') for q in qs]
+        if None in pid or len(pid) != len(set(pid)): fail(f'tests.json {tid}: a pool question has no id, or an id is repeated')
+        for q in pm:
+            w = f'mcq.json {q.get("id")}'
+            if not (q.get('stem') and q.get('explain') and q.get('region') and q.get('label')): fail(w + ': needs stem, explain, region and label')
+            if not (isinstance(q.get('opts'), list) and len(q['opts']) == 5 and len(set(q['opts'])) == 5 and q.get('a') in range(5)): fail(w + ': needs 5 different options and an answer 0 to 4')
+            if q.get('key') not in allkeys: fail(w + ': key is not a structure on any scan')
+            if q.get('set') and not re.search(r'\b(19|20)\d\d\b', q['explain']): fail(w + ': a clinical question must name its guideline and year in the explanation')
     for q in qs:
         w = f'tests.json {tid} {q.get("id")}'
         if not q.get('id') or q['id'] in seen: fail(w + ': missing or repeated id')
@@ -100,7 +113,7 @@ async def browse():
         for w, h in ((390, 780), (1280, 800)):
             ctx = await b.new_context(viewport={'width': w, 'height': h})
             await ctx.add_init_script("try{localStorage.setItem('rtv-auth','%s')}catch(e){}" % H)
-            pages = ['home.html', 'modules.html', 'about.html', 'test.html', 'test.html?t=baseline'] + (['viewer.html?case=%s&mode=explore' % c for c in ids] if w == 390 else ['viewer.html?mode=explore', 'viewer.html?mode=quiz'])
+            pages = ['home.html', 'modules.html', 'about.html', 'test.html', 'test.html?t=baseline', 'test.html?t=gynae', 'module.html?m=gynae'] + (['viewer.html?case=%s&mode=explore' % c for c in ids] if w == 390 else ['viewer.html?mode=explore', 'viewer.html?mode=quiz'])
             for u in pages:
                 pg = await ctx.new_page(); errs = []
                 pg.on('pageerror', lambda e: errs.append(str(e)[:160]))

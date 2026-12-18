@@ -62,7 +62,12 @@ One scan per run, fully prepared (image, outlines, labels, credit, case entry, a
   - Found: thorax, breast and brain have no scan yet, so the baseline has only one chest question (oesophagus, on the PET-CT's CT). Add questions for each new region as its scan arrives, keeping the total at 30.
   - Found: the female pelvis `rectum` outline is the whole colon, so "Tap the rectum" is limited to a few low slices. A separate rectum outline on `gyn` would be better.
   - Not done: module tests are listed on the Test page as "coming soon". The page already handles MCQ-only questions (no scan), so module tests only need their questions added to `tests.json`.
-- [ ] Gynae module test: 30 MCQs + 30 spotters + clinical nodal questions
+- [x] 2026-12-18 Gynae module test: built. 38 MCQs, 30 spotters and 22 clinical questions (12 new, 1 reworded, 9 of the existing nodal contouring set). Each sitting draws 12 spotters, 12 MCQs and 6 clinical questions; answers to missed written questions are shown at the end. Reached from the Test page and from "Take the module test" on the module page.
+  - Found: no `gyn_t` test scan yet, so all 30 spotters use the teaching scan on slices the lessons and baseline do not open. Move them when `gyn_t` arrives (edit `tools/test_builder/build_gynae.py`, rebuild, re-check with `sheet.py`, raise `version`).
+  - Found: RCR has no nodal contouring guidance for cervix or endometrium. Its dose fractionation chapter points to the Taylor 2007 atlas and Small 2008; only the RCR vulval cancer recommendations (2024) give nodal borders. Questions therefore cite Small 2021 (NRG Oncology/RTOG), Taylor 2005, RCR vulval 2024 and Gay 2012.
+  - Found: five of the older nodal contouring questions could not be checked against a source tonight (the full text of Taylor 2005 and Small 2008 is not open access), so they are left out of the test but still show in Quiz > Nodal contours: trim bone, muscle and bowel; presacral strip 10 mm (Taylor 2005); why artery and vein are outlined together; external iliac to inguinal at the femoral heads; groups always in the cervix volume.
+  - Found: the Small 2021 paper and its atlas slides disagree on where the presacral volume starts (aortic bifurcation or iliac bifurcation). No question asks it.
+  - Not done: no questions yet on the vaginal cuff and parametrial volume, or on EMBRACE II volumes for intact cervix (Fields 2024 is the NRG update for intact cervix). No uterus, cervix, vagina, ovary, ureter, piriformis or levator ani spotters: `gyn` has no outlines for them.
 - [ ] Spine module test
 - [ ] PET-CT module test
 - [ ] Foundations module test

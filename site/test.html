@@ -26,7 +26,7 @@
 .lnk{border:0;color:var(--mut);font-size:14px;padding:0 4px;min-width:0;text-decoration:underline}
 .big{font-size:54px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--amber)}.big small{font-size:22px;color:var(--mut);font-weight:600}
 .reg{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:4px 12px;align-items:center;margin:6px 0}.reg span{font-size:14.5px}.reg em{font-style:normal;text-align:right;color:var(--mut);font-variant-numeric:tabular-nums}.reg .bar{grid-column:1 / -1}
-.miss{margin:0;padding-left:18px}.miss li{margin:3px 0}.miss small{color:var(--mut)}
+.miss{margin:0;padding-left:18px}.miss li{margin:3px 0}.miss small{color:var(--mut)}.miss .why{margin:3px 0 10px;font-size:13.5px;color:var(--mut);line-height:1.45}.miss .why b{color:var(--ink)}
 .tcard{display:flex;flex-direction:column;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:10px}
 .tcard h3{margin:0;font-size:18px}.tcard p{margin:0;color:var(--mut);font-size:14px}.tcard .btns{margin-top:8px}
 .tcard.off{opacity:.55}
@@ -44,6 +44,8 @@
   const mmss = (s) => Math.floor(s / 60) + ' min ' + String(Math.round(s % 60)).padStart(2, '0') + ' s';
   const WIN = { soft: [-160, 240], bone: [-450, 1050], lung: [-1350, 150] }, MRW = { soft: [0, 255], bone: [25, 190], lung: [0, 150] };
   const HOT = Array.from({ length: 256 }, (_, i) => { const t = i / 255; return [Math.min(1, 3 * t) * 255, Math.max(0, Math.min(1, 3 * t - 1)) * 255, Math.max(0, Math.min(1, 3 * t - 2)) * 255]; });
+  const count = (t) => t.draw ? Object.values(t.draw).reduce((a, b) => a + b, 0) : t.questions.length;
+  let POOL = null;   // a module test: every question it can draw from (its spotters in tests.json plus its tagged questions in mcq.json)
   let TESTS = {}, T = null, tid = null, run = null, q = null, V = null, view = 'ax', pos = 0, home = 0, geo = null, tick = null, shown = [];
 
   // ---------- loading (same file format as the viewer): base64 text -> gzip -> NIfTI ----------
@@ -170,8 +172,19 @@
   const save = () => write(RUN, run);
   function clock(on) { clearInterval(tick); tick = null; if (on) tick = setInterval(() => { if (run && !document.hidden) { run.secs++; if (run.secs % 5 === 0) save(); } }, 1000); }
   function answer(a) { run.answers[q.id] = a; save(); $('#next').textContent = run.i === T.questions.length - 1 ? 'Finish' : 'Next'; }
+  const kindOf = (x) => x.type === 'mcq' ? 'mcq' : x.type === 'clinical' ? 'clinical' : 'spot';
+  function pick() {   // a fresh sitting: so many from each pool, scan questions first
+    const out = [];
+    for (const k of ['spot', 'mcq', 'clinical']) { const a = POOL.filter((x) => kindOf(x) === k); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } out.push(...a.slice(0, T.draw[k] || 0)); }
+    return out.map((x) => x.id);
+  }
   function begin(fresh) {
     if (fresh || !run || run.test !== tid || run.v !== (T.version || 1)) run = { test: tid, v: T.version || 1, started: new Date().toISOString(), i: 0, secs: 0, answers: {} };
+    if (POOL) {
+      let qs = run.ids && run.ids.map((id) => POOL.find((x) => x.id === id));
+      if (!qs || qs.some((x) => !x)) { run.ids = pick(); run.i = 0; run.answers = {}; qs = run.ids.map((id) => POOL.find((x) => x.id === id)); }
+      T.questions = qs;
+    }
     save(); clock(true); show();
   }
   async function show() {
@@ -209,8 +222,8 @@
     clock(false);
     const rows = T.questions.map((x) => { const a = run.answers[x.id]; return { id: x.id, type: x.type, key: x.key || null, label: x.label || x.key || '', region: x.region || 'Other', ok: !!(a && a.ok), given: a ? (a.given != null ? x.opts[a.given] : a.tap ? 'tap' : null) : null }; });
     const regions = {}; rows.forEach((r) => { const g = regions[r.region] || (regions[r.region] = [0, 0]); g[1]++; if (r.ok) g[0]++; });
-    const res = { test: tid, title: T.title, version: T.version || 1, date: new Date().toISOString(), started: run.started, secs: run.secs, score: rows.filter((r) => r.ok).length, total: rows.length, regions,
-      missed: rows.filter((r) => !r.ok).map((r) => ({ id: r.id, key: r.key, label: r.label, region: r.region, type: r.type })), answers: rows };
+    const res = { test: tid, title: T.title, version: T.version || 1, date: new Date().toISOString(), started: run.started, secs: run.secs, score: rows.filter((r) => r.ok).length, total: rows.length, drawn: !!POOL, regions,
+      missed: rows.filter((r) => !r.ok).map((r) => { const x = T.questions.find((y) => y.id === r.id), m = { id: r.id, key: r.key, label: r.label, region: r.region, type: r.type }; if (T.review && x.opts && !x.case) { m.ask = x.ask; m.answer = x.opts[x.a]; if (x.explain) m.explain = x.explain; } return m; }), answers: rows };
     // results are kept per test, oldest first, so later study features can compare before and after
     const all = read(RES, {}); (all[tid] = all[tid] || []).push(res); write(RES, all);
     try { localStorage.removeItem(RUN); } catch (e) {} run = null; vols.clear(); V = null;
@@ -219,9 +232,9 @@
   function result(res, fresh) {
     const kind = { tap: 'find it on the scan', name: 'name the marked structure', level: 'level or space', mcq: 'question', clinical: 'clinical question' };
     main.innerHTML = '<div class="hero" style="padding:18px 0 8px"><p class="eyebrow">' + esc(res.title) + ' · ' + day(res.date) + '</p><div class="big">' + res.score + '<small> out of ' + res.total + '</small></div>' +
-      '<p class="lead" style="margin-top:10px;font-size:15px">' + (fresh ? 'Saved on this device. ' : '') + 'Time taken: ' + mmss(res.secs) + '.' + (tid === 'baseline' ? ' This is your starting point: the modules teach these structures, and each module ends with its own test.' : '') + '</p></div>' +
+      '<p class="lead" style="margin-top:10px;font-size:15px">' + (fresh ? 'Saved on this device. ' : '') + 'Time taken: ' + mmss(res.secs) + '.' + (tid === 'baseline' ? ' This is your starting point: the modules teach these structures, and each module ends with its own test.' : '') + (res.drawn ? ' Each sitting draws a different set of questions.' : '') + '</p></div>' +
       '<section style="padding:10px 0"><h2>By region</h2>' + Object.entries(res.regions).map(([g, [a, b]]) => '<div class="reg"><span>' + esc(g) + '</span><em>' + a + ' / ' + b + '</em><span class="bar"><i style="width:' + (100 * a / b) + '%"></i></span></div>').join('') + '</section>' +
-      '<section style="padding:10px 0"><h2>' + (res.missed.length ? 'Structures to work on' : 'Nothing missed') + '</h2>' + (res.missed.length ? '<ul class="miss">' + res.missed.map((m) => '<li>' + esc(m.label) + ' <small>· ' + esc(m.region) + ' · ' + (kind[m.type] || '') + '</small></li>').join('') + '</ul>' : '<p class="hint">Full marks.</p>') + '</section>' +
+      '<section style="padding:10px 0"><h2>' + (res.missed.length ? 'Structures to work on' : 'Nothing missed') + '</h2>' + (res.missed.length ? '<ul class="miss">' + res.missed.map((m) => '<li>' + esc(m.label) + ' <small>· ' + esc(m.region) + ' · ' + (kind[m.type] || '') + '</small>' + (m.answer ? '<p class="why">' + esc(m.ask) + ' ' + '<b>' + esc(m.answer) + '.</b>' + (m.explain ? ' ' + esc(m.explain) : '') + '</p>' : '') + '</li>').join('') + '</ul>' : '<p class="hint">Full marks.</p>') + '</section>' +
       '<div class="btns"><a class="btn" href="modules.html">Go to the modules</a><a class="btn ghost" href="test.html">All tests</a></div>';
     window.scrollTo(0, 0);
   }
@@ -230,7 +243,7 @@
     const mods = await fetch('modules.json').then((r) => r.json()).catch(() => []), all = read(RES, {}), paused = read(RUN, null);
     const card = (id, t, blurb) => {
       const done = all[id] || [], lastR = done[done.length - 1], mid = paused && paused.test === id && paused.v === (t.version || 1);
-      return '<div class="tcard"><h3>' + esc(t.title) + '</h3><p>' + esc(blurb || t.intro || '') + '</p><p>' + t.questions.length + ' questions · about ' + t.mins + ' minutes' +
+      return '<div class="tcard"><h3>' + esc(t.title) + '</h3><p>' + esc(blurb || t.intro || '') + '</p><p>' + count(t) + ' questions · about ' + t.mins + ' minutes' +
         (lastR ? ' · last score <b style="color:var(--ink)">' + lastR.score + ' / ' + lastR.total + '</b> on ' + day(lastR.date) : '') + '</p><div class="btns">' +
         (mid ? '<a class="btn" href="test.html?t=' + id + '&go=1">Carry on from question ' + (paused.i + 1) + '</a>' : '<a class="btn" href="test.html?t=' + id + '">' + (lastR ? 'Take it again' : 'Start') + '</a>') +
         (lastR ? '<a class="btn ghost" href="test.html?t=' + id + '&result=1">See my result</a>' : '') + '</div></div>';
@@ -245,7 +258,7 @@
   function intro() {
     const paused = read(RUN, null), mid = paused && paused.test === tid && paused.v === (T.version || 1);
     main.innerHTML = '<div class="hero" style="padding:22px 0 10px"><p class="eyebrow">Test</p><h1 style="font-size:32px">' + esc(T.title) + '</h1><p class="lead" style="font-size:15.5px">' + esc(T.intro || '') + '</p></div>' +
-      '<div class="box"><ul><li>' + T.questions.length + ' questions, about ' + T.mins + ' minutes. Do it in one sitting if you can.</li><li>The test opens the right scan and slice for each question. You only answer.</li><li>Some questions ask you to tap a structure on the scan. Others ask you to name what the arrow or outline marks.</li><li>No answers are shown as you go. You get your score at the end.</li>' + (T.wifi ? '<li>' + esc(T.wifi) + '</li>' : '') + '</ul></div>' +
+      '<div class="box"><ul><li>' + count(T) + ' questions, about ' + T.mins + ' minutes. Do it in one sitting if you can.</li><li>The test opens the right scan and slice for each question. You only answer.</li><li>Some questions ask you to tap a structure on the scan. Others ask you to name what the arrow or outline marks.</li><li>No answers are shown as you go. You get your score at the end' + (T.review ? ', with the answer to each question you missed' : '') + '.</li>' + (T.wifi ? '<li>' + esc(T.wifi) + '</li>' : '') + '</ul></div>' +
       '<div class="btns">' + (mid ? '<button type="button" class="btn" id="go">Carry on from question ' + (paused.i + 1) + '</button><button type="button" class="btn ghost" id="fresh">Start again</button>' : '<button type="button" class="btn" id="fresh">Start the test</button>') + '<a class="btn ghost" href="test.html">Not now</a></div>';
     const g = $('#go'); if (g) g.onclick = () => { run = paused; begin(false); };
     $('#fresh').onclick = () => begin(true);
@@ -256,6 +269,10 @@
     tid = QP.get('t'); T = tid && TESTS[tid] && TESTS[tid].questions && TESTS[tid].questions.length ? TESTS[tid] : null;
     if (!T) { document.title = 'Test'; return list(); }
     document.title = T.title;
+    if (T.draw) {   // questions tagged for this module in mcq.json join the test's own scan questions
+      const mc = T.pool ? await fetch(T.pool.file).then((r) => r.json()).catch(() => []) : [];
+      POOL = T.questions.concat(mc.filter((x) => x.m === T.pool.m && x.id).map((x) => ({ id: x.id, type: x.set ? 'clinical' : 'mcq', key: x.key, label: x.label || x.key, ask: x.stem, opts: x.opts, a: x.a, explain: x.explain, region: x.region || 'Other' })));
+    }
     if (QP.get('result')) { const d = (read(RES, {})[tid] || []); if (d.length) return result(d[d.length - 1], false); }
     const paused = read(RUN, null);
     if (QP.get('go') && paused && paused.test === tid && paused.v === (T.version || 1)) { run = paused; return begin(false); }

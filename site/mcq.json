@@ -10,7 +10,11 @@
 "S3"
 ],
 "a": 2,
-"explain": "The aortic bifurcation is usually at about L4, roughly the level of the iliac crests. It is where the common iliac nodal volume starts."
+"explain": "The aortic bifurcation is usually at about L4, roughly the level of the iliac crests. It is where the common iliac nodal volume starts.",
+"id": "gm01",
+"m": "gynae",
+"region": "Vessels",
+"label": "Level of the aortic bifurcation"
 },
 {
 "key": "inferior_vena_cava",
@@ -23,7 +27,11 @@
 "The aortic hiatus"
 ],
 "a": 2,
-"explain": "The IVC forms at about L5, slightly below and to the right of the aortic bifurcation."
+"explain": "The IVC forms at about L5, slightly below and to the right of the aortic bifurcation.",
+"id": "gm02",
+"m": "gynae",
+"region": "Vessels",
+"label": "Level where the IVC forms"
 },
 {
 "key": "uterus",
@@ -36,7 +44,11 @@
 "Inferior epigastric artery"
 ],
 "a": 0,
-"explain": "\"Water under the bridge\": the ureter runs under the uterine artery about 1.5\u20132 cm lateral to the cervix. This is why parametrial disease can block the ureter."
+"explain": "\"Water under the bridge\": the ureter runs under the uterine artery about 1.5–2 cm lateral to the cervix. This is why parametrial disease can block the ureter.",
+"id": "gm03",
+"m": "gynae",
+"region": "Organs",
+"label": "Ureter and uterine artery"
 },
 {
 "key": "vertebrae_L1",
@@ -49,7 +61,11 @@
 "Left common iliac vein"
 ],
 "a": 0,
-"explain": "The left ovarian vein drains into the left renal vein; the right drains directly into the IVC. Ovarian and fundal lymph follow these vessels to the para-aortic nodes."
+"explain": "The left ovarian vein drains into the left renal vein; the right drains directly into the IVC. Ovarian and fundal lymph follow these vessels to the para-aortic nodes.",
+"id": "gm04",
+"m": "gynae",
+"region": "Vessels",
+"label": "Left ovarian vein drainage"
 },
 {
 "key": "femur_left",
@@ -62,7 +78,11 @@
 "Mesorectal"
 ],
 "a": 0,
-"explain": "The lower third of the vagina drains to the inguinal nodes, so lower vaginal involvement means the groins are considered for treatment."
+"explain": "The lower third of the vagina drains to the inguinal nodes, so lower vaginal involvement means the groins are considered for treatment.",
+"id": "gm05",
+"m": "gynae",
+"region": "Nodal regions and spaces",
+"label": "Lymph drainage of the lower vagina"
 },
 {
 "key": "aorta",
@@ -75,7 +95,11 @@
 "Inferior epigastric vessels"
 ],
 "a": 0,
-"explain": "Fundal lymph runs with the ovarian vessels up to the para-aortic nodes, bypassing the pelvic nodes."
+"explain": "Fundal lymph runs with the ovarian vessels up to the para-aortic nodes, bypassing the pelvic nodes.",
+"id": "gm06",
+"m": "gynae",
+"region": "Nodal regions and spaces",
+"label": "Lymph drainage of the uterine fundus"
 },
 {
 "key": "iliopsoas_left",
@@ -88,11 +112,15 @@
 "Levator ani"
 ],
 "a": 0,
-"explain": "Iliopsoas runs lateral to the external iliac vessels along the pelvic brim; the external iliac nodal volume is limited laterally by it."
+"explain": "Iliopsoas runs lateral to the external iliac vessels along the pelvic brim; the external iliac nodal volume is limited laterally by it.",
+"id": "gm07",
+"m": "gynae",
+"region": "Muscles",
+"label": "Iliopsoas and the external iliac vessels"
 },
 {
 "key": "sacrum",
-"stem": "In the NRG gynae atlas, where does the presacral nodal volume end inferiorly?",
+"stem": "In the NRG Oncology/RTOG guideline (Small 2021), where does the presacral nodal volume end inferiorly?",
 "opts": [
 "First slice where piriformis appears",
 "Bottom of S3",
@@ -101,7 +129,12 @@
 "Ischial spines"
 ],
 "a": 0,
-"explain": "The NRG postoperative gynae atlas ends the presacral strip on the first CT slice where piriformis appears. (The prostate atlas uses the bottom of S3.)"
+"explain": "The NRG Oncology/RTOG guideline (Small 2021) ends the presacral volume on the first CT slice where piriformis appears on the sacrum. Other guidelines use a bony level instead: the RCR vulval cancer recommendations (2024) use the S2/S3 junction.",
+"id": "gc01",
+"m": "gynae",
+"region": "Contouring (clinical)",
+"label": "Lower end of the presacral nodes (Small 2021)",
+"set": "clinical"
 },
 {
 "key": "external_iliac_vein_left",
@@ -114,7 +147,11 @@
 "Lateral to psoas"
 ],
 "a": 0,
-"explain": "The external iliac vein lies medial (and slightly behind) the artery along the pelvic brim."
+"explain": "The external iliac vein lies medial (and slightly behind) the artery along the pelvic brim.",
+"id": "gm08",
+"m": "gynae",
+"region": "Vessels",
+"label": "External iliac vein and artery"
 },
 {
 "key": "rectum",
@@ -127,7 +164,11 @@
 "Pubic symphysis"
 ],
 "a": 0,
-"explain": "The rectum lies behind the cervix and upper vagina, separated by the pouch of Douglas higher up. It is a key organ at risk."
+"explain": "The rectum lies behind the cervix and upper vagina, separated by the pouch of Douglas higher up. It is a key organ at risk.",
+"id": "gm09",
+"m": "gynae",
+"region": "Organs",
+"label": "Rectum behind the cervix"
 },
 {
 "key": "urinary_bladder",
@@ -140,20 +181,24 @@
 "It shortens the planning CT"
 ],
 "a": 0,
-"explain": "The uterus moves with bladder filling, and a comfortably full bladder pushes small bowel up and out of the field. Consistent filling keeps the target where it was planned."
+"explain": "The uterus moves with bladder filling, and a comfortably full bladder pushes small bowel up and out of the field. Consistent filling keeps the target where it was planned.",
+"id": "gm10",
+"m": "gynae",
+"region": "Organs",
+"label": "Bladder filling"
 },
 {
 "key": "spinal_cord",
 "stem": "In adults, the spinal cord usually ends at about which level?",
 "opts": [
-"L1\u2013L2",
+"L1–L2",
 "T10",
 "L4",
 "S2",
-"L5\u2013S1"
+"L5–S1"
 ],
 "a": 0,
-"explain": "The conus usually ends at about L1\u2013L2; below this the canal holds the cauda equina."
+"explain": "The conus usually ends at about L1–L2; below this the canal holds the cauda equina."
 },
 {
 "key": "duodenum",
@@ -166,7 +211,11 @@
 "Duodenal bulb"
 ],
 "a": 0,
-"explain": "The third (horizontal) part crosses in front of the aorta and IVC, behind the superior mesenteric vessels. It is an organ at risk in para-aortic fields."
+"explain": "The third (horizontal) part crosses in front of the aorta and IVC, behind the superior mesenteric vessels. It is an organ at risk in para-aortic fields.",
+"id": "gm11",
+"m": "gynae",
+"region": "Organs",
+"label": "Third part of the duodenum"
 },
 {
 "key": "common_iliac_artery_left",
@@ -179,7 +228,11 @@
 "Pubic symphysis"
 ],
 "a": 0,
-"explain": "The common iliac arteries divide in front of the sacroiliac joints, at about L5\u2013S1."
+"explain": "The common iliac arteries divide in front of the sacroiliac joints, at about L5–S1.",
+"id": "gm12",
+"m": "gynae",
+"region": "Vessels",
+"label": "Level of the common iliac bifurcation"
 },
 {
 "key": "external_iliac_artery_left",
@@ -192,7 +245,11 @@
 "Compare it with the other side only"
 ],
 "a": 0,
-"explain": "Scrolling is the key skill: vessels and bowel continue from slice to slice, nodes are separate ovals."
+"explain": "Scrolling is the key skill: vessels and bowel continue from slice to slice, nodes are separate ovals.",
+"id": "gm13",
+"m": "gynae",
+"region": "Nodal regions and spaces",
+"label": "Telling a node from a vessel"
 },
 {
 "key": "kidney_right",
@@ -205,20 +262,28 @@
 "IVA"
 ],
 "a": 0,
-"explain": "Hydronephrosis or a non-functioning kidney from tumour is stage IIIB (FIGO 2018), because it implies side wall or ureteric involvement."
+"explain": "Hydronephrosis or a non-functioning kidney from tumour is stage IIIB (FIGO 2018), because it implies side wall or ureteric involvement.",
+"id": "gm14",
+"m": "gynae",
+"region": "Organs",
+"label": "Hydronephrosis and FIGO stage"
 },
 {
 "key": "internal_iliac_artery_left",
-"stem": "Where does the common iliac artery usually divide into the internal and external iliac arteries?",
+"stem": "After the common iliac artery divides, which way does the internal iliac artery run?",
 "opts": [
-"In front of the sacroiliac joint",
-"At the aortic hiatus",
-"At the inguinal ligament",
-"At the level of the femoral heads",
-"Behind the bladder"
+"Back and down into the pelvis, towards the greater sciatic foramen",
+"Forwards along the pelvic brim, beside psoas",
+"Up along the front of the sacral promontory",
+"Out under the inguinal ligament",
+"Across the midline, in front of L5"
 ],
 "a": 0,
-"explain": "The common iliac artery divides in front of the sacroiliac joint, at about L5\u2013S1. The internal iliac goes back and down into the pelvis; the external iliac runs along the pelvic brim to the groin."
+"explain": "The internal iliac artery turns back and down over the pelvic brim and breaks up into its branches near the greater sciatic foramen. The external iliac artery is the one that stays on the pelvic brim beside psoas and leaves under the inguinal ligament.",
+"id": "gm15",
+"m": "gynae",
+"region": "Vessels",
+"label": "Course of the internal iliac artery"
 },
 {
 "key": "internal_iliac_artery_right",
@@ -231,7 +296,11 @@
 "Supraclavicular nodes"
 ],
 "a": 0,
-"explain": "Cervical lymph drains laterally through the parametria to the internal iliac and obturator (and external iliac) nodes before the common iliac and para-aortic nodes."
+"explain": "Cervical lymph drains laterally through the parametria to the internal iliac and obturator (and external iliac) nodes before the common iliac and para-aortic nodes.",
+"id": "gm16",
+"m": "gynae",
+"region": "Nodal regions and spaces",
+"label": "First nodal drainage of the cervix"
 },
 {
 "key": "urinary_bladder",
@@ -510,7 +579,11 @@
 "Inguinal"
 ],
 "a": 1,
-"explain": "The obturator nodes sit on the inner pelvic sidewall and are often the first involved in cervical cancer."
+"explain": "The obturator nodes sit on the inner pelvic sidewall and are often the first involved in cervical cancer.",
+"id": "gm17",
+"m": "gynae",
+"region": "Nodal regions and spaces",
+"label": "Obturator nodes"
 },
 {
 "key": "nodes_external_iliac_right",
@@ -523,7 +596,11 @@
 "At the pubic symphysis"
 ],
 "a": 1,
-"explain": "Below the inguinal ligament the vessels become femoral; the top of the femoral heads is a practical lower border."
+"explain": "Below the inguinal ligament the vessels become femoral; the top of the femoral heads is a practical lower border.",
+"id": "gm18",
+"m": "gynae",
+"region": "Nodal regions and spaces",
+"label": "Lower end of the external iliac nodes"
 },
 {
 "key": "nodes_common_iliac_right",
@@ -536,7 +613,11 @@
 "Sympathetic trunk"
 ],
 "a": 1,
-"explain": "The ureter crosses the iliac vessels near the bifurcation; follow it on several slices."
+"explain": "The ureter crosses the iliac vessels near the bifurcation; follow it on several slices.",
+"id": "gm19",
+"m": "gynae",
+"region": "Nodal regions and spaces",
+"label": "Ureter at the pelvic brim"
 },
 {
 "key": "nodes_presacral",
@@ -549,7 +630,11 @@
 "The inguinal canal"
 ],
 "a": 0,
-"explain": "A thin strip in front of the upper sacrum, between the sacral foramina."
+"explain": "A thin strip in front of the upper sacrum, between the sacral foramina.",
+"id": "gm20",
+"m": "gynae",
+"region": "Nodal regions and spaces",
+"label": "Presacral nodal region"
 },
 {
 "key": "nodes_para_aortic",
@@ -562,7 +647,11 @@
 "S1 to S3"
 ],
 "a": 1,
-"explain": "Above the renal vessels is the cisterna chyli region; most extended fields stop at the renal vessels."
+"explain": "Above the renal vessels is the cisterna chyli region; most extended fields stop at the renal vessels.",
+"id": "gm21",
+"m": "gynae",
+"region": "Nodal regions and spaces",
+"label": "Extent of the para-aortic nodes"
 },
 {
 "key": "tforamen_C4_right",
@@ -645,7 +734,7 @@
 "C2"
 ],
 "a": 2,
-"explain": "Cricoid \u2248 C6, thyroid cartilage \u2248 C4 to C5, hyoid \u2248 C3.",
+"explain": "Cricoid ≈ C6, thyroid cartilage ≈ C4 to C5, hyoid ≈ C3.",
 "case": "cspine"
 },
 {
@@ -730,7 +819,11 @@
 ],
 "a": 1,
 "explain": "The lumbar plexus forms within psoas; femoral and obturator nerves emerge from its lateral and medial borders.",
-"case": "lspine"
+"case": "lspine",
+"id": "gm22",
+"m": "gynae",
+"region": "Muscles",
+"label": "Lumbar plexus and psoas"
 },
 {
 "key": "spinal_cord",
@@ -869,14 +962,18 @@
 "20 mm"
 ],
 "a": 2,
-"explain": "Normal nodes are too small to see, so the vessels stand in for them. Taylor 2005 found that a 7 mm margin, adjusted by hand, covered almost all pelvic nodes, and the RTOG atlas (Small 2008) uses the same figure.",
+"explain": "Normal nodes are too small to see, so the vessels stand in for them. Taylor 2005 found that a 7 mm margin, adjusted by hand, covered almost all pelvic nodes, and the NRG Oncology/RTOG guideline (Small 2021) uses the same figure.",
 "show": [
 "nodes_external_iliac_right",
 "external_iliac_artery_right",
 "external_iliac_vein_right",
 "iliopsoas_right"
 ],
-"set": "nodes"
+"set": "nodes",
+"id": "gc14",
+"m": "gynae",
+"region": "Contouring (clinical)",
+"label": "Margin around the iliac vessels"
 },
 {
 "key": "nodes_common_iliac_right",
@@ -910,14 +1007,18 @@
 "The fat inside the obturator foramen only"
 ],
 "a": 1,
-"explain": "The obturator vessels are too small to follow reliably, so this region is drawn by its borders: a strip of fat about 18 mm wide on the inner side of obturator internus, between the external and internal iliac volumes.",
+"explain": "The obturator vessels are too small to follow reliably, so Taylor 2005 draws this region by its borders: a strip of fat about 18 mm wide on the inner side of obturator internus, between the external and internal iliac volumes.",
 "show": [
 "nodes_obturator_right",
 "obturator_internus_right",
 "external_iliac_vein_right",
 "internal_iliac_artery_right"
 ],
-"set": "nodes"
+"set": "nodes",
+"id": "gc15",
+"m": "gynae",
+"region": "Contouring (clinical)",
+"label": "Obturator strip (Taylor 2005)"
 },
 {
 "key": "nodes_obturator_left",
@@ -930,13 +1031,17 @@
 "The sacrum"
 ],
 "a": 2,
-"explain": "The obturator nodes lie in the fat on the inner surface of obturator internus. The muscle is the lateral limit; the bladder and other pelvic organs lie medially.",
+"explain": "The obturator nodes lie in the fat on the inner surface of obturator internus: the NRG Oncology/RTOG guideline (Small 2021) draws them as a strip medial to the muscle. The muscle is the lateral limit; the bladder and other pelvic organs lie medially.",
 "show": [
 "nodes_obturator_left",
 "obturator_internus_left",
 "urinary_bladder"
 ],
-"set": "nodes"
+"set": "nodes",
+"id": "gc16",
+"m": "gynae",
+"region": "Contouring (clinical)",
+"label": "Lateral border of the obturator nodes"
 },
 {
 "key": "nodes_presacral",
@@ -975,7 +1080,11 @@
 "external_iliac_vein_left",
 "iliopsoas_left"
 ],
-"set": "nodes"
+"set": "nodes",
+"id": "gc17",
+"m": "gynae",
+"region": "Contouring (clinical)",
+"label": "Extra margin for external iliac nodes (Taylor 2005)"
 },
 {
 "key": "nodes_internal_iliac_right",
@@ -995,7 +1104,11 @@
 "internal_iliac_vein_right",
 "obturator_internus_right"
 ],
-"set": "nodes"
+"set": "nodes",
+"id": "gc18",
+"m": "gynae",
+"region": "Contouring (clinical)",
+"label": "Lateral edge of the internal iliac nodes"
 },
 {
 "key": "nodes_common_iliac_left",
@@ -1016,7 +1129,11 @@
 "iliopsoas_left",
 "vertebrae_L5"
 ],
-"set": "nodes"
+"set": "nodes",
+"id": "gc19",
+"m": "gynae",
+"region": "Contouring (clinical)",
+"label": "Common iliac volume beside psoas"
 },
 {
 "key": "nodes_external_iliac_right",
@@ -1049,14 +1166,18 @@
 "At the pubic symphysis"
 ],
 "a": 1,
-"explain": "The common iliac vessels start where the aorta divides, usually at about L4. Above that the nodes are para-aortic. The NRG/RTOG update (Small 2021) uses the aortic bifurcation; the 2008 RTOG atlas started 7 mm below the L4/5 disc space.",
+"explain": "The common iliac vessels start where the aorta divides, usually at about L4. Above that the nodes are para-aortic. The NRG Oncology/RTOG update (Small 2021) starts the common iliac volume at the aortic bifurcation; the 2008 version used bony landmarks as guides.",
 "show": [
 "nodes_common_iliac_right",
 "nodes_common_iliac_left",
 "aorta",
 "vertebrae_L4"
 ],
-"set": "nodes"
+"set": "nodes",
+"id": "gc20",
+"m": "gynae",
+"region": "Contouring (clinical)",
+"label": "Top of the common iliac nodes"
 },
 {
 "key": "nodes_external_iliac_left",
@@ -1095,7 +1216,11 @@
 "inferior_vena_cava",
 "kidney_left"
 ],
-"set": "nodes"
+"set": "nodes",
+"id": "gc21",
+"m": "gynae",
+"region": "Contouring (clinical)",
+"label": "Top of the para-aortic volume in cervical cancer"
 },
 {
 "key": "nodes_para_aortic",
@@ -1108,14 +1233,18 @@
 "It is symmetrical"
 ],
 "a": 2,
-"explain": "Most para-aortic nodes lie to the left of the aorta and between the aorta and the vena cava; few lie to the right of the vena cava. So the volume is wider on the left, out to the medial edge of the left psoas, and tight around the vena cava.",
+"explain": "Most para-aortic nodes lie to the left of the aorta and between the aorta and the vena cava; few lie to the right of the vena cava. So in the NRG Oncology/RTOG guideline (Small 2021) the volume is wider on the left, out to the medial edge of the left psoas, and tight around the vena cava.",
 "show": [
 "nodes_para_aortic",
 "aorta",
 "inferior_vena_cava",
 "iliopsoas_left"
 ],
-"set": "nodes"
+"set": "nodes",
+"id": "gc22",
+"m": "gynae",
+"region": "Contouring (clinical)",
+"label": "Para-aortic volume: left side"
 },
 {
 "key": "nodes_internal_iliac_left",
@@ -1136,5 +1265,493 @@
 "nodes_common_iliac_left"
 ],
 "set": "nodes"
+},
+{
+"key": "common_iliac_vein_left",
+"stem": "Which vein is crossed by the right common iliac artery, and can be squeezed between it and the spine?",
+"opts": [
+"Left common iliac vein",
+"Right common iliac vein",
+"Left renal vein",
+"Left external iliac vein",
+"Left ovarian vein"
+],
+"a": 0,
+"explain": "The left common iliac vein passes behind the right common iliac artery, in front of L5, to reach the IVC on the right. On axial CT it is the flattened vein between that artery and the vertebral body.",
+"id": "gm23",
+"m": "gynae",
+"region": "Vessels",
+"label": "Left common iliac vein crossing"
+},
+{
+"key": "ischial_spine_left",
+"stem": "The sacrospinous ligament runs from the side of the sacrum and coccyx to which bony landmark?",
+"opts": [
+"Ischial spine",
+"Ischial tuberosity",
+"Greater trochanter",
+"Pubic tubercle",
+"Iliac crest"
+],
+"a": 0,
+"explain": "The sacrospinous ligament attaches to the ischial spine. It separates the greater sciatic foramen above from the lesser sciatic foramen below. The sacrotuberous ligament goes to the ischial tuberosity.",
+"id": "gm24",
+"m": "gynae",
+"region": "Bones and landmarks",
+"label": "Ischial spine and sacrospinous ligament"
+},
+{
+"key": "obturator_internus_left",
+"stem": "Obturator internus lines the pelvic side wall. Through which opening does its tendon leave the pelvis?",
+"opts": [
+"Lesser sciatic foramen",
+"Greater sciatic foramen",
+"Obturator canal",
+"Femoral canal",
+"Inguinal canal"
+],
+"a": 0,
+"explain": "The tendon of obturator internus turns round the ischium below the ischial spine and leaves through the lesser sciatic foramen to reach the greater trochanter. Piriformis uses the greater sciatic foramen.",
+"id": "gm25",
+"m": "gynae",
+"region": "Muscles",
+"label": "Obturator internus and the lesser sciatic foramen"
+},
+{
+"key": "sacrum",
+"stem": "Which muscle arises from the front of the sacrum and leaves the pelvis through the greater sciatic foramen?",
+"opts": [
+"Piriformis",
+"Obturator internus",
+"Levator ani",
+"Coccygeus",
+"Iliacus"
+],
+"a": 0,
+"explain": "Piriformis arises from the front of the sacrum (about S2 to S4) and passes out through the greater sciatic foramen. On axial CT it is the muscle running sideways from the sacrum, behind the internal iliac branches and the sacral plexus.",
+"id": "gm26",
+"m": "gynae",
+"region": "Muscles",
+"label": "Piriformis"
+},
+{
+"key": "aorta",
+"stem": "Where do the ovarian arteries arise?",
+"opts": [
+"From the abdominal aorta, just below the renal arteries",
+"From the internal iliac arteries",
+"From the uterine arteries",
+"From the external iliac arteries",
+"From the common iliac arteries"
+],
+"a": 0,
+"explain": "The ovarian (gonadal) arteries leave the front of the aorta just below the renal arteries, at about L2, and run down on psoas. This is why lymph from the ovary, and some from the uterine fundus, drains straight to the para-aortic nodes.",
+"id": "gm27",
+"m": "gynae",
+"region": "Vessels",
+"label": "Origin of the ovarian arteries"
+},
+{
+"key": "internal_iliac_artery_right",
+"stem": "The uterine artery is a branch of which vessel?",
+"opts": [
+"Internal iliac artery",
+"External iliac artery",
+"Ovarian artery",
+"Abdominal aorta",
+"Inferior epigastric artery"
+],
+"a": 0,
+"explain": "The uterine artery comes from the anterior division of the internal iliac artery. It runs medially in the base of the broad ligament and crosses above the ureter beside the cervix.",
+"id": "gm28",
+"m": "gynae",
+"region": "Vessels",
+"label": "Origin of the uterine artery"
+},
+{
+"key": "uterus",
+"stem": "The rectouterine pouch (pouch of Douglas) lies between which structures?",
+"opts": [
+"The rectum, and the uterus and top of the vagina",
+"The bladder and the uterus",
+"The bladder and the pubic symphysis",
+"The rectum and the sacrum",
+"The uterus and the pelvic side wall"
+],
+"a": 0,
+"explain": "The pouch of Douglas is the fold of peritoneum between the front of the rectum and the back of the uterus and posterior vaginal fornix. It is the lowest part of the peritoneal cavity, so free fluid and bowel loops collect there.",
+"id": "gm29",
+"m": "gynae",
+"region": "Organs",
+"label": "Pouch of Douglas"
+},
+{
+"key": "nodes_inguinal_right",
+"stem": "In the femoral triangle, how do the femoral nerve, artery and vein lie from lateral to medial?",
+"opts": [
+"Nerve, artery, vein",
+"Vein, artery, nerve",
+"Artery, nerve, vein",
+"Artery, vein, nerve",
+"Nerve, vein, artery"
+],
+"a": 0,
+"explain": "From lateral to medial: nerve, artery, vein. So on axial CT at the groin the femoral vein is medial to the artery. The inguinal nodes lie in the fat in front of and medial to the vessels.",
+"id": "gm30",
+"m": "gynae",
+"region": "Vessels",
+"label": "Femoral nerve, artery and vein"
+},
+{
+"key": "kidney_left",
+"stem": "On its way to the IVC, where does the left renal vein normally pass?",
+"opts": [
+"In front of the aorta, below the origin of the superior mesenteric artery",
+"Behind the aorta",
+"Behind the IVC",
+"In front of the head of the pancreas",
+"Through the left crus of the diaphragm"
+],
+"a": 0,
+"explain": "The left renal vein crosses in front of the aorta, in the angle below the superior mesenteric artery, at about L1 to L2. It is the usual landmark for the top of a para-aortic nodal volume. In a few people it runs behind the aorta.",
+"id": "gm31",
+"m": "gynae",
+"region": "Vessels",
+"label": "Course of the left renal vein"
+},
+{
+"key": "iliopsoas_left",
+"stem": "In the abdomen, the ureter runs down on the front of which muscle?",
+"opts": [
+"Psoas major",
+"Quadratus lumborum",
+"Iliacus",
+"Erector spinae",
+"Rectus abdominis"
+],
+"a": 0,
+"explain": "The ureter lies on the front of psoas major, crosses the iliac vessels at the pelvic brim and then runs down the pelvic side wall. On one slice it can look like a small node: scroll to see that it is a tube.",
+"id": "gm32",
+"m": "gynae",
+"region": "Muscles",
+"label": "Ureter on psoas"
+},
+{
+"key": "external_iliac_artery_right",
+"stem": "Which two branches leave the external iliac artery just above the inguinal ligament?",
+"opts": [
+"Inferior epigastric and deep circumflex iliac arteries",
+"Obturator and uterine arteries",
+"Superior and inferior gluteal arteries",
+"Internal pudendal and middle rectal arteries",
+"Superficial epigastric and superficial circumflex iliac arteries"
+],
+"a": 0,
+"explain": "The inferior epigastric and deep circumflex iliac arteries arise just before the external iliac artery passes under the inguinal ligament. They mark the lower end of the external iliac chain. The superficial branches come from the femoral artery, below the ligament.",
+"id": "gm33",
+"m": "gynae",
+"region": "Vessels",
+"label": "Last branches of the external iliac artery"
+},
+{
+"key": "nodes_inguinal_left",
+"stem": "Lymph from the uterine fundus near the cornu can reach the inguinal nodes along which structure?",
+"opts": [
+"Round ligament of the uterus",
+"Ovarian ligament",
+"Uterosacral ligament",
+"Cardinal ligament",
+"Suspensory ligament of the ovary"
+],
+"a": 0,
+"explain": "The round ligament runs from the uterine cornu through the inguinal canal to the labium majus, and a few lymphatics follow it to the superficial inguinal nodes. The suspensory ligament of the ovary carries the ovarian vessels and lymphatics up to the para-aortic nodes.",
+"id": "gm34",
+"m": "gynae",
+"region": "Nodal regions and spaces",
+"label": "Round ligament and inguinal nodes"
+},
+{
+"key": "obturator_foramen_left",
+"stem": "The obturator nerve and vessels leave the pelvis through the obturator canal. Where is it?",
+"opts": [
+"At the top of the obturator foramen, under the superior pubic ramus",
+"At the lowest point of the obturator foramen",
+"In the greater sciatic foramen, below piriformis",
+"Under the inguinal ligament, medial to the femoral vein",
+"Between the ischial spine and the coccyx"
+],
+"a": 0,
+"explain": "Most of the obturator foramen is closed by the obturator membrane and muscles. The canal is the small gap at its top, under the superior pubic ramus. The obturator nodes lie along the nerve and vessels on the side wall above it.",
+"id": "gm35",
+"m": "gynae",
+"region": "Bones and landmarks",
+"label": "Obturator canal"
+},
+{
+"key": "internal_iliac_artery_left",
+"stem": "The ovary usually lies in a shallow fossa on the pelvic side wall. Between which vessels?",
+"opts": [
+"The external iliac vessels in front and the internal iliac vessels (with the ureter) behind",
+"The aorta and the IVC",
+"The common iliac artery and the common iliac vein",
+"The femoral artery and the femoral vein",
+"The uterine artery and the vaginal artery"
+],
+"a": 0,
+"explain": "The ovarian fossa lies in the angle between the external iliac vessels and the internal iliac vessels with the ureter. This is also where the obturator nodes sit, so a normal ovary can be mistaken for a side wall node on CT.",
+"id": "gm36",
+"m": "gynae",
+"region": "Organs",
+"label": "Ovarian fossa"
+},
+{
+"key": "vertebrae_L4",
+"stem": "The highest points of the iliac crests are level with about which vertebra?",
+"opts": [
+"L4",
+"L2",
+"L3",
+"S1",
+"S2"
+],
+"a": 0,
+"explain": "A line joining the tops of the iliac crests crosses L4 (often the L4/L5 disc). It is a quick way to count lumbar levels on a coronal view, and it is close to the level of the aortic bifurcation.",
+"id": "gm37",
+"m": "gynae",
+"region": "Bones and landmarks",
+"label": "Level of the iliac crests"
+},
+{
+"key": "sacral_promontory",
+"stem": "What is the sacral promontory?",
+"opts": [
+"The front upper edge of the body of S1",
+"The tip of the coccyx",
+"The spinous process of L5",
+"The lateral mass (ala) of the sacrum",
+"The joint between S2 and S3"
+],
+"a": 0,
+"explain": "The promontory is the projecting front upper edge of S1, just below the L5/S1 disc. It is part of the pelvic brim and is seen best on a sagittal view.",
+"id": "gm38",
+"m": "gynae",
+"region": "Bones and landmarks",
+"label": "Sacral promontory"
+},
+{
+"key": "nodes_external_iliac_right",
+"stem": "In the NRG Oncology/RTOG guideline (Small 2021), where does the external iliac nodal volume end inferiorly?",
+"opts": [
+"Where the deep circumflex iliac artery branches off, or the vessels turn laterally to become the femoral vessels",
+"At the lower edge of the lesser trochanter",
+"At the lowest level of the ischial tuberosities",
+"On the first slice where piriformis appears",
+"At the bifurcation of the common iliac artery"
+],
+"a": 0,
+"explain": "Small 2021 (NRG Oncology/RTOG) ends the external iliac volume where the deep circumflex iliac artery arises, or where the vessels turn laterally to become the inguinofemoral vessels. Below this the nodes are inguinal.",
+"set": "clinical",
+"id": "gc02",
+"m": "gynae",
+"region": "Contouring (clinical)",
+"label": "Lower end of the external iliac nodes (Small 2021)"
+},
+{
+"key": "nodes_internal_iliac_right",
+"stem": "In the NRG Oncology/RTOG guideline (Small 2021), where does the internal iliac nodal volume stop inferiorly?",
+"opts": [
+"Where the vessels turn laterally, before they leave the pelvis",
+"At the lowest level of the ischial tuberosities",
+"At the bottom of the obturator foramen",
+"At the anal verge",
+"At the tip of the coccyx"
+],
+"a": 0,
+"explain": "Small 2021 (NRG Oncology/RTOG) stops the internal iliac volume where the vessels turn laterally, before they actually leave the pelvis. Carrying it lower adds dose to the rectum for little nodal gain.",
+"set": "clinical",
+"id": "gc03",
+"m": "gynae",
+"region": "Contouring (clinical)",
+"label": "Lower end of the internal iliac nodes (Small 2021)"
+},
+{
+"key": "nodes_obturator_right",
+"stem": "In the NRG Oncology/RTOG guideline (Small 2021), where does the obturator nodal volume end inferiorly?",
+"opts": [
+"Where the obturator vessels leave the pelvis through the obturator foramen",
+"At the bifurcation of the common iliac artery",
+"On the first slice where piriformis appears",
+"At the lower edge of the lesser trochanter",
+"At the top of the sacroiliac joint"
+],
+"a": 0,
+"explain": "Small 2021 (NRG Oncology/RTOG) starts the obturator volume where the internal and external iliac vessels separate and ends it where the obturator vessels leave the pelvis through the obturator foramen.",
+"set": "clinical",
+"id": "gc04",
+"m": "gynae",
+"region": "Contouring (clinical)",
+"label": "Lower end of the obturator nodes (Small 2021)"
+},
+{
+"key": "nodes_presacral",
+"stem": "After hysterectomy, in which patients does the NRG Oncology/RTOG guideline (Small 2021) say the presacral nodes should be in the target?",
+"opts": [
+"All patients with cervical cancer, and patients with endometrial cancer that invades the cervical stroma",
+"Only patients with involved para-aortic nodes",
+"Only patients with tumour in the lower third of the vagina",
+"Only patients with endometrial cancer confined to the fundus",
+"None: presacral nodes are left out after surgery"
+],
+"a": 0,
+"explain": "Small 2021 (NRG Oncology/RTOG) includes the presacral nodes for all postoperative cervical cancer and for endometrial cancer with cervical stromal invasion. For other high-risk endometrial cancers it is decided case by case.",
+"set": "clinical",
+"id": "gc05",
+"m": "gynae",
+"region": "Contouring (clinical)",
+"label": "When to include presacral nodes (Small 2021)"
+},
+{
+"key": "nodes_para_aortic",
+"stem": "In the NRG Oncology/RTOG guideline (Small 2021) the top of the para-aortic volume for cervical cancer is the left renal vein. Where is it for endometrial cancer?",
+"opts": [
+"1 to 1.5 cm above the left renal vessels",
+"At the aortic bifurcation",
+"At the bifurcation of the common iliac artery",
+"At the dome of the diaphragm",
+"At the lower border of L3"
+],
+"a": 0,
+"explain": "Small 2021 (NRG Oncology/RTOG) takes the para-aortic volume 1 to 1.5 cm above the left renal vessels for endometrial cancer, and to the left renal vein for cervical cancer. The lower end is the aortic bifurcation in both. FDG-avid high nodes can justify going higher.",
+"set": "clinical",
+"id": "gc06",
+"m": "gynae",
+"region": "Contouring (clinical)",
+"label": "Top of the para-aortic volume in endometrial cancer (Small 2021)"
+},
+{
+"key": "inferior_vena_cava",
+"stem": "In the NRG Oncology/RTOG guideline (Small 2021), how much margin does the para-aortic volume take around the inferior vena cava?",
+"opts": [
+"3 to 5 mm",
+"10 mm",
+"15 mm",
+"20 mm",
+"30 mm"
+],
+"a": 0,
+"explain": "Small 2021 (NRG Oncology/RTOG) keeps the volume within 3 to 5 mm of the IVC. Few nodes lie to the right of it, and a wide margin there adds dose to the right kidney. The volume is wider on the left, out to the medial edge of the left psoas.",
+"set": "clinical",
+"id": "gc07",
+"m": "gynae",
+"region": "Contouring (clinical)",
+"label": "Margin around the IVC (Small 2021)"
+},
+{
+"key": "nodes_para_aortic",
+"stem": "In the NRG Oncology/RTOG guideline (Small 2021), how should the front edge of the para-aortic volume run between the aorta and the IVC?",
+"opts": [
+"Straight across, so the nodes between the two vessels are covered",
+"Curving in behind both vessels, to spare bowel",
+"It should leave out the space between the two vessels",
+"Forwards to the anterior abdominal wall",
+"Along the back of the vertebral body"
+],
+"a": 0,
+"explain": "Small 2021 (NRG Oncology/RTOG) asks for a straight edge, not a concave one, across the gap between the aorta and IVC, because the aortocaval nodes lie there. The para-aortic volume is not a uniform ring around the vessels.",
+"set": "clinical",
+"id": "gc08",
+"m": "gynae",
+"region": "Contouring (clinical)",
+"label": "Aortocaval space (Small 2021)"
+},
+{
+"key": "nodes_inguinal_right",
+"stem": "In the RCR recommendations for vulval cancer radiotherapy (2024), where does the elective inguinal nodal contour end inferiorly?",
+"opts": [
+"At the lower edge of the lesser trochanter",
+"At the top of the femoral head",
+"At the upper border of the pubic symphysis",
+"At the ischial spine",
+"At the middle of the femoral shaft"
+],
+"a": 0,
+"explain": "The RCR expert panel recommendations for vulval cancer (2024) start the inguinal contour where the external iliac vessels leave the pelvis and end it at the inferior aspect of the lesser trochanter. Other groups use different lower limits, so say which guideline you follow.",
+"set": "clinical",
+"id": "gc09",
+"m": "gynae",
+"region": "Contouring (clinical)",
+"label": "Lower end of the inguinal nodes (RCR 2024)"
+},
+{
+"key": "sacrum",
+"stem": "In the RCR recommendations for vulval cancer radiotherapy (2024), the presacral nodal region runs from the common iliac bifurcation down to which level?",
+"opts": [
+"The S2/S3 junction",
+"The L5/S1 disc",
+"The S1/S2 junction",
+"The S4/S5 junction",
+"The tip of the coccyx"
+],
+"a": 0,
+"explain": "The RCR expert panel recommendations for vulval cancer (2024) define the presacral region as the tissue in front of the lower lumbar spine and sacrum down to the S2/S3 junction. Below that level the same space is counted as mesorectum. The NRG Oncology/RTOG guideline (Small 2021) uses the first appearance of piriformis instead.",
+"set": "clinical",
+"id": "gc10",
+"m": "gynae",
+"region": "Contouring (clinical)",
+"label": "Lower end of the presacral nodes (RCR 2024)"
+},
+{
+"key": "femur_right",
+"stem": "In the RTOG pelvic normal tissue contouring atlas (Gay 2012), the proximal femur is outlined from the top of the femoral head down to which level?",
+"opts": [
+"The lowest level of the ischial tuberosities",
+"The top of the greater trochanter",
+"The base of the femoral neck",
+"The upper border of the pubic symphysis",
+"The middle of the femoral shaft"
+],
+"a": 0,
+"explain": "The RTOG pelvic normal tissue atlas (Gay 2012) outlines each proximal femur from the top of the femoral head down to the lowest level of the ischial tuberosities, including the trochanters. Local protocols may differ, so check which definition your dose constraints assume.",
+"set": "clinical",
+"id": "gc11",
+"m": "gynae",
+"region": "Contouring (clinical)",
+"label": "Proximal femur outline (Gay 2012)"
+},
+{
+"key": "rectum",
+"stem": "In the RTOG pelvic normal tissue contouring atlas (Gay 2012), where does the rectum outline stop superiorly?",
+"opts": [
+"Where the rectum loses its round shape on axial slices and joins the sigmoid in front",
+"At the sacral promontory",
+"At the aortic bifurcation",
+"At the top of the femoral heads",
+"At the top of the bladder"
+],
+"a": 0,
+"explain": "The RTOG pelvic normal tissue atlas (Gay 2012) stops the rectum where it loses its round shape on axial slices and connects forwards with the sigmoid. Bowel above that is outlined as sigmoid or within the bowel bag.",
+"set": "clinical",
+"id": "gc12",
+"m": "gynae",
+"region": "Contouring (clinical)",
+"label": "Upper end of the rectum outline (Gay 2012)"
+},
+{
+"key": "nodes_common_iliac_left",
+"stem": "How does the 2021 update of the NRG Oncology/RTOG guideline (Small 2021) define where each pelvic nodal volume starts and stops?",
+"opts": [
+"By vessels and soft tissue anatomy, with no bony landmarks",
+"By vertebral levels only",
+"By fixed distances from the pubic symphysis",
+"By the borders of a four-field box",
+"By skin marks and tattoos"
+],
+"a": 0,
+"explain": "The 2008 RTOG guideline used bony landmarks as guides. The update (Small 2021) removes them: each volume is defined by the vessels, for example from the aortic bifurcation to the common iliac bifurcation for the common iliac nodes.",
+"set": "clinical",
+"id": "gc13",
+"m": "gynae",
+"region": "Contouring (clinical)",
+"label": "Vessel-based borders (Small 2021)"
 }
 ]

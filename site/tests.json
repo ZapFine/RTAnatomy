@@ -845,5 +845,902 @@
     "pet": "pet"
    }
   ]
+ },
+ "gynae": {
+  "title": "Gynae pelvis test",
+  "version": 1,
+  "mins": 20,
+  "intro": "Thirty questions on the gynae pelvis: structures to find or name on the scan, questions on anatomy as seen on imaging, and clinical questions on nodal regions and their borders. Each sitting draws a fresh set.",
+  "wifi": "The test loads the female pelvis scan (about 20 MB), so use Wi-Fi if you can.",
+  "review": true,
+  "pool": {
+   "file": "mcq.json",
+   "m": "gynae"
+  },
+  "draw": {
+   "spot": 12,
+   "mcq": 12,
+   "clinical": 6
+  },
+  "questions": [
+   {
+    "id": "gs01",
+    "case": "gyn",
+    "view": "ax",
+    "at": {
+     "s": 250,
+     "p": [
+      0.5249,
+      0.391
+     ],
+     "box": [
+      0.3509,
+      0.1525,
+      0.6989,
+      0.6295
+     ]
+    },
+    "type": "name",
+    "key": "aorta",
+    "label": "Abdominal aorta",
+    "ask": "What is the arrowed vessel?",
+    "region": "Vessels",
+    "mark": "arrow",
+    "opts": [
+     "Abdominal aorta",
+     "Inferior vena cava",
+     "Superior mesenteric artery",
+     "Left renal vein",
+     "Left common iliac artery"
+    ],
+    "a": 0
+   },
+   {
+    "id": "gs02",
+    "case": "gyn",
+    "view": "cor",
+    "at": {
+     "s": 140,
+     "box": [
+      0.1022,
+      0,
+      0.9128,
+      1
+     ]
+    },
+    "type": "tap",
+    "key": "inferior_vena_cava",
+    "label": "Inferior vena cava",
+    "ask": "Tap the inferior vena cava.",
+    "region": "Vessels",
+    "mark": "none"
+   },
+   {
+    "id": "gs03",
+    "case": "gyn",
+    "view": "ax",
+    "at": {
+     "s": 186,
+     "p": [
+      0.5349,
+      0.438
+     ],
+     "box": [
+      0.3559,
+      0.1926,
+      0.7139,
+      0.6834
+     ]
+    },
+    "type": "name",
+    "key": "common_iliac_vein_left",
+    "label": "Left common iliac vein",
+    "ask": "What is the arrowed vessel?",
+    "region": "Vessels",
+    "mark": "arrow",
+    "opts": [
+     "Left common iliac vein",
+     "Left common iliac artery",
+     "Right common iliac artery",
+     "Inferior vena cava",
+     "Left internal iliac artery"
+    ],
+    "a": 0
+   },
+   {
+    "id": "gs04",
+    "case": "gyn",
+    "view": "ax",
+    "at": {
+     "s": 212,
+     "box": [
+      0.3326,
+      0.3427,
+      0.6843,
+      0.8249
+     ]
+    },
+    "type": "tap",
+    "key": "common_iliac_artery_right",
+    "label": "Right common iliac artery",
+    "ask": "Tap the right common iliac artery.",
+    "region": "Vessels",
+    "mark": "none"
+   },
+   {
+    "id": "gs05",
+    "case": "gyn",
+    "view": "ax",
+    "at": {
+     "s": 160,
+     "p": [
+      0.4451,
+      0.4637
+     ],
+     "box": [
+      0.2636,
+      0.2149,
+      0.6266,
+      0.7125
+     ]
+    },
+    "type": "name",
+    "key": "internal_iliac_artery_right",
+    "label": "Internal iliac artery",
+    "ask": "What is the arrowed vessel?",
+    "region": "Vessels",
+    "mark": "arrow",
+    "opts": [
+     "Internal iliac artery",
+     "External iliac artery",
+     "External iliac vein",
+     "Common iliac artery",
+     "Ureter"
+    ],
+    "a": 0
+   },
+   {
+    "id": "gs06",
+    "case": "gyn",
+    "view": "ax",
+    "at": {
+     "s": 90,
+     "p": [
+      0.6347,
+      0.3611
+     ],
+     "box": [
+      0.4132,
+      0.158,
+      0.8562,
+      0.7655
+     ]
+    },
+    "type": "name",
+    "key": "external_iliac_vein_left",
+    "label": "External iliac vein",
+    "ask": "What is the arrowed vessel?",
+    "region": "Vessels",
+    "mark": "arrow",
+    "opts": [
+     "External iliac vein",
+     "External iliac artery",
+     "Internal iliac vein",
+     "Obturator artery",
+     "Femoral nerve"
+    ],
+    "a": 0
+   },
+   {
+    "id": "gs07",
+    "case": "gyn",
+    "view": "ax",
+    "at": {
+     "s": 136,
+     "box": [
+      0.1246,
+      0.1196,
+      0.8829,
+      0.9232
+     ]
+    },
+    "type": "tap",
+    "key": "external_iliac_artery_left",
+    "label": "External iliac artery",
+    "ask": "Tap an external iliac artery.",
+    "region": "Vessels",
+    "mark": "none",
+    "also": [
+     "external_iliac_artery_right"
+    ]
+   },
+   {
+    "id": "gs08",
+    "case": "gyn",
+    "view": "sag",
+    "at": {
+     "s": 218,
+     "p": [
+      0.609,
+      0.4931
+     ],
+     "box": [
+      0.0469,
+      0,
+      0.9189,
+      1
+     ],
+     "ang": 180
+    },
+    "type": "name",
+    "key": "sacral_promontory",
+    "label": "Sacral promontory",
+    "ask": "What is the arrowed landmark?",
+    "region": "Bones and landmarks",
+    "mark": "arrow",
+    "opts": [
+     "Sacral promontory",
+     "Coccyx",
+     "Pubic symphysis",
+     "L4/L5 disc",
+     "Ischial spine"
+    ],
+    "a": 0
+   },
+   {
+    "id": "gs09",
+    "case": "gyn",
+    "view": "sag",
+    "at": {
+     "s": 192,
+     "p": [
+      0.485,
+      0.3771
+     ],
+     "box": [
+      0.0256,
+      0,
+      0.9445,
+      1
+     ]
+    },
+    "type": "level",
+    "key": "vertebrae_L4",
+    "label": "L4 vertebra (counting levels)",
+    "ask": "Which vertebra is arrowed?",
+    "region": "Bones and landmarks",
+    "mark": "arrow",
+    "win": "bone",
+    "opts": [
+     "L2",
+     "L3",
+     "L4",
+     "L5",
+     "S1"
+    ],
+    "a": 2
+   },
+   {
+    "id": "gs10",
+    "case": "gyn",
+    "view": "ax",
+    "at": {
+     "s": 138,
+     "p": [
+      0.3803,
+      0.5491
+     ],
+     "box": [
+      0.1536,
+      0.2383,
+      0.607,
+      0.8599
+     ]
+    },
+    "type": "name",
+    "key": "sacroiliac_joint",
+    "label": "Sacroiliac joint",
+    "ask": "What is the arrowed joint?",
+    "region": "Bones and landmarks",
+    "mark": "arrow",
+    "win": "bone",
+    "opts": [
+     "Sacroiliac joint",
+     "Hip joint",
+     "L5/S1 facet joint",
+     "Pubic symphysis",
+     "Sacrococcygeal joint"
+    ],
+    "a": 0
+   },
+   {
+    "id": "gs11",
+    "case": "gyn",
+    "view": "ax",
+    "at": {
+     "s": 66,
+     "p": [
+      0.6571,
+      0.5662
+     ],
+     "box": [
+      0.4139,
+      0.2328,
+      0.9003,
+      0.8996
+     ]
+    },
+    "type": "name",
+    "key": "ischial_spine_left",
+    "label": "Ischial spine",
+    "ask": "What is the arrowed piece of bone?",
+    "region": "Bones and landmarks",
+    "mark": "arrow",
+    "win": "bone",
+    "opts": [
+     "Ischial spine",
+     "Ischial tuberosity",
+     "Coccyx",
+     "Lesser trochanter",
+     "Superior pubic ramus"
+    ],
+    "a": 0
+   },
+   {
+    "id": "gs12",
+    "case": "gyn",
+    "view": "ax",
+    "at": {
+     "s": 22,
+     "p": [
+      0.3354,
+      0.6432
+     ],
+     "box": [
+      0.1097,
+      0.2092,
+      0.593,
+      0.8719
+     ]
+    },
+    "type": "name",
+    "key": "ischial_tuberosity_right",
+    "label": "Ischial tuberosity",
+    "ask": "What is the arrowed piece of bone?",
+    "region": "Bones and landmarks",
+    "mark": "arrow",
+    "win": "bone",
+    "opts": [
+     "Ischial tuberosity",
+     "Ischial spine",
+     "Lesser trochanter",
+     "Coccyx",
+     "Pubic tubercle"
+    ],
+    "a": 0
+   },
+   {
+    "id": "gs13",
+    "case": "gyn",
+    "view": "cor",
+    "at": {
+     "s": 112,
+     "box": [
+      0.1047,
+      0,
+      0.9128,
+      1
+     ]
+    },
+    "type": "tap",
+    "key": "greater_trochanter_right",
+    "label": "Greater trochanter",
+    "ask": "Tap a greater trochanter.",
+    "region": "Bones and landmarks",
+    "mark": "none",
+    "also": [
+     "greater_trochanter_left"
+    ],
+    "win": "bone"
+   },
+   {
+    "id": "gs14",
+    "case": "gyn",
+    "view": "ax",
+    "at": {
+     "s": 34,
+     "p": [
+      0.5125,
+      0.4038
+     ],
+     "box": [
+      0.3117,
+      0.1794,
+      0.7133,
+      0.7299
+     ]
+    },
+    "type": "name",
+    "key": "pubic_symphysis",
+    "label": "Pubic symphysis",
+    "ask": "What is arrowed?",
+    "region": "Bones and landmarks",
+    "mark": "arrow",
+    "win": "bone",
+    "opts": [
+     "Pubic symphysis",
+     "Sacroiliac joint",
+     "Obturator foramen",
+     "Hip joint",
+     "Ischial tuberosity"
+    ],
+    "a": 0
+   },
+   {
+    "id": "gs15",
+    "case": "gyn",
+    "view": "cor",
+    "at": {
+     "s": 88,
+     "p": [
+      0.6895,
+      0.4599
+     ],
+     "box": [
+      0.1022,
+      0,
+      0.9078,
+      1
+     ]
+    },
+    "type": "name",
+    "key": "iliac_crest_left",
+    "label": "Iliac crest",
+    "ask": "What is the arrowed part of the hip bone?",
+    "region": "Bones and landmarks",
+    "mark": "arrow",
+    "win": "bone",
+    "opts": [
+     "Iliac crest",
+     "Ischial tuberosity",
+     "Acetabulum",
+     "Superior pubic ramus",
+     "Ischial spine"
+    ],
+    "a": 0
+   },
+   {
+    "id": "gs16",
+    "case": "gyn",
+    "view": "ax",
+    "at": {
+     "s": 70,
+     "box": [
+      0.0997,
+      0.1623,
+      0.9103,
+      0.9958
+     ]
+    },
+    "type": "tap",
+    "key": "obturator_internus_right",
+    "label": "Obturator internus",
+    "ask": "Tap an obturator internus muscle.",
+    "region": "Muscles",
+    "mark": "none",
+    "also": [
+     "obturator_internus_left"
+    ]
+   },
+   {
+    "id": "gs17",
+    "case": "gyn",
+    "view": "ax",
+    "at": {
+     "s": 125,
+     "p": [
+      0.3454,
+      0.4167
+     ],
+     "box": [
+      0.1121,
+      0.1281,
+      0.5821,
+      0.7723
+     ]
+    },
+    "type": "name",
+    "key": "iliopsoas_right",
+    "label": "Iliopsoas",
+    "ask": "What is the arrowed muscle?",
+    "region": "Muscles",
+    "mark": "arrow",
+    "opts": [
+     "Iliopsoas",
+     "Gluteus minimus",
+     "Piriformis",
+     "Obturator internus",
+     "Rectus abdominis"
+    ],
+    "a": 0
+   },
+   {
+    "id": "gs18",
+    "case": "gyn",
+    "view": "ax",
+    "at": {
+     "s": 140,
+     "p": [
+      0.2007,
+      0.4808
+     ],
+     "box": [
+      0.1296,
+      0.1153,
+      0.8829,
+      0.9189
+     ]
+    },
+    "type": "name",
+    "key": "gluteus_medius_right",
+    "label": "Gluteus medius",
+    "ask": "What is the arrowed muscle?",
+    "region": "Muscles",
+    "mark": "arrow",
+    "opts": [
+     "Gluteus medius",
+     "Gluteus maximus",
+     "Iliopsoas",
+     "Piriformis",
+     "Erector spinae"
+    ],
+    "a": 0
+   },
+   {
+    "id": "gs19",
+    "case": "gyn",
+    "view": "sag",
+    "at": {
+     "s": 180,
+     "box": [
+      0.064,
+      0,
+      0.9317,
+      1
+     ]
+    },
+    "type": "tap",
+    "key": "urinary_bladder",
+    "label": "Bladder",
+    "ask": "Tap the bladder.",
+    "region": "Organs",
+    "mark": "none"
+   },
+   {
+    "id": "gs20",
+    "case": "gyn",
+    "view": "sag",
+    "at": {
+     "s": 199,
+     "p": [
+      0.5449,
+      0.692
+     ],
+     "box": [
+      0.0683,
+      0,
+      0.983,
+      1
+     ]
+    },
+    "type": "name",
+    "key": "uterus",
+    "label": "Uterus",
+    "ask": "What is the arrowed organ?",
+    "region": "Organs",
+    "mark": "arrow",
+    "opts": [
+     "Uterus",
+     "Bladder",
+     "Rectum",
+     "Sigmoid colon",
+     "Small bowel"
+    ],
+    "a": 0
+   },
+   {
+    "id": "gs21",
+    "case": "gyn",
+    "view": "ax",
+    "at": {
+     "s": 170,
+     "p": [
+      0.4102,
+      0.2585
+     ],
+     "box": [
+      0.1471,
+      0.0982,
+      0.8629,
+      0.8505
+     ]
+    },
+    "type": "name",
+    "key": "small_bowel",
+    "label": "Small bowel",
+    "ask": "What is arrowed?",
+    "region": "Organs",
+    "mark": "arrow",
+    "opts": [
+     "Small bowel",
+     "Uterus",
+     "Bladder",
+     "Psoas muscle",
+     "Common iliac vein"
+    ],
+    "a": 0
+   },
+   {
+    "id": "gs22",
+    "case": "gyn",
+    "view": "cor",
+    "at": {
+     "s": 104,
+     "p": [
+      0.4202,
+      0.0815
+     ],
+     "box": [
+      0.0997,
+      0,
+      0.9053,
+      1
+     ]
+    },
+    "type": "name",
+    "key": "kidney_right",
+    "label": "Right kidney",
+    "ask": "What is the arrowed organ?",
+    "region": "Organs",
+    "mark": "arrow",
+    "opts": [
+     "Right kidney",
+     "Liver",
+     "Spleen",
+     "Right adrenal gland",
+     "Gallbladder"
+    ],
+    "a": 0
+   },
+   {
+    "id": "gs23",
+    "case": "gyn",
+    "view": "ax",
+    "at": {
+     "s": 108,
+     "box": [
+      0.4069,
+      0.1942,
+      0.8873,
+      0.8528
+     ]
+    },
+    "type": "level",
+    "key": "nodes_obturator_left",
+    "label": "Obturator nodal region",
+    "ask": "The outlined area is which nodal region?",
+    "region": "Nodal regions and spaces",
+    "mark": "outline",
+    "opts": [
+     "Obturator",
+     "Internal iliac",
+     "External iliac",
+     "Common iliac",
+     "Presacral"
+    ],
+    "a": 0
+   },
+   {
+    "id": "gs24",
+    "case": "gyn",
+    "view": "ax",
+    "at": {
+     "s": 208,
+     "box": [
+      0.2616,
+      0.0633,
+      0.6836,
+      0.6419
+     ]
+    },
+    "type": "level",
+    "key": "nodes_common_iliac_right",
+    "label": "Common iliac nodal region",
+    "ask": "The outlined area is which nodal region?",
+    "region": "Nodal regions and spaces",
+    "mark": "outline",
+    "opts": [
+     "Common iliac",
+     "Obturator",
+     "Internal iliac",
+     "External iliac",
+     "Presacral"
+    ],
+    "a": 0
+   },
+   {
+    "id": "gs25",
+    "case": "gyn",
+    "view": "ax",
+    "at": {
+     "s": 30,
+     "box": [
+      0.1226,
+      0.1751,
+      0.603,
+      0.8337
+     ]
+    },
+    "type": "level",
+    "key": "nodes_inguinal_right",
+    "label": "Inguinal nodal region",
+    "ask": "The outlined area is which nodal region?",
+    "region": "Nodal regions and spaces",
+    "mark": "outline",
+    "opts": [
+     "Inguinal",
+     "Obturator",
+     "Internal iliac",
+     "External iliac",
+     "Common iliac"
+    ],
+    "a": 0
+   },
+   {
+    "id": "gs26",
+    "case": "gyn",
+    "view": "ax",
+    "at": {
+     "s": 128,
+     "box": [
+      0.3727,
+      0.2397,
+      0.8367,
+      0.8757
+     ]
+    },
+    "type": "level",
+    "key": "nodes_internal_iliac_left",
+    "label": "Internal iliac nodal region",
+    "ask": "The outlined area is which nodal region?",
+    "region": "Nodal regions and spaces",
+    "mark": "outline",
+    "opts": [
+     "Internal iliac",
+     "Obturator",
+     "External iliac",
+     "Common iliac",
+     "Presacral"
+    ],
+    "a": 0
+   },
+   {
+    "id": "gs27",
+    "case": "gyn",
+    "view": "ax",
+    "at": {
+     "s": 112,
+     "box": [
+      0.3753,
+      0.1409,
+      0.8541,
+      0.7975
+     ]
+    },
+    "type": "level",
+    "key": "nodes_external_iliac_left",
+    "label": "External iliac nodal region",
+    "ask": "The outlined area is which nodal region?",
+    "region": "Nodal regions and spaces",
+    "mark": "outline",
+    "opts": [
+     "External iliac",
+     "Obturator",
+     "Internal iliac",
+     "Common iliac",
+     "Presacral"
+    ],
+    "a": 0
+   },
+   {
+    "id": "gs28",
+    "case": "gyn",
+    "view": "ax",
+    "at": {
+     "s": 25,
+     "box": [
+      0.3299,
+      0.2071,
+      0.8147,
+      0.8719
+     ]
+    },
+    "type": "level",
+    "key": "space_ischioanal_left",
+    "label": "Ischioanal fossa",
+    "ask": "The outlined area is which space?",
+    "region": "Nodal regions and spaces",
+    "mark": "outline",
+    "opts": [
+     "Ischioanal (ischiorectal) fossa",
+     "Mesorectum",
+     "Presacral space",
+     "Parametrium",
+     "Femoral triangle"
+    ],
+    "a": 0
+   },
+   {
+    "id": "gs29",
+    "case": "gyn",
+    "view": "ax",
+    "at": {
+     "s": 86,
+     "box": [
+      0.1853,
+      0.3396,
+      0.6701,
+      1
+     ]
+    },
+    "type": "level",
+    "key": "space_mesorectum",
+    "label": "Mesorectum",
+    "ask": "The outlined area is which space?",
+    "region": "Nodal regions and spaces",
+    "mark": "outline",
+    "opts": [
+     "Mesorectum",
+     "Ischioanal (ischiorectal) fossa",
+     "Parametrium",
+     "Obturator nodal region",
+     "Pouch of Douglas"
+    ],
+    "a": 0
+   },
+   {
+    "id": "gs30",
+    "case": "gyn",
+    "view": "ax",
+    "at": {
+     "s": 72,
+     "p": [
+      0.293,
+      0.438
+     ],
+     "box": [
+      0.0997,
+      0.1623,
+      0.586,
+      0.8291
+     ]
+    },
+    "type": "name",
+    "key": "femoral_head_right",
+    "label": "Femoral head",
+    "ask": "What is the arrowed bone?",
+    "region": "Bones and landmarks",
+    "mark": "arrow",
+    "win": "bone",
+    "opts": [
+     "Femoral head",
+     "Acetabulum",
+     "Greater trochanter",
+     "Ischium",
+     "Pubis"
+    ],
+    "a": 0
+   }
+  ]
  }
 }

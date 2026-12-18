@@ -8,7 +8,7 @@
 mountTop('Modules'); document.body.insertAdjacentHTML('beforeend', footer());
 (async () => {
   const id = new URLSearchParams(location.search).get('m');
-  const [{ mods, byId }, cases] = await Promise.all([data(), fetch('cases.json').then((r) => r.json())]);
+  const [{ mods, byId }, cases, tests] = await Promise.all([data(), fetch('cases.json').then((r) => r.json()), fetch('tests.json').then((r) => r.json()).catch(() => ({}))]);
   const m = mods.find((x) => x.id === id && !x.soon) || mods[0];
   document.title = m.title;
   const d = done(), [a, b] = progress(m), cs = Object.fromEntries(cases.map((c) => [c.id, c]));
@@ -16,7 +16,7 @@ mountTop('Modules'); document.body.insertAdjacentHTML('beforeend', footer());
   document.getElementById('main').innerHTML =
     '<div class="hero"><p class="eyebrow" style="color:' + m.colour + '">' + esc(m.tag) + '</p><h1>' + esc(m.title) + '</h1><p class="lead">' + esc(m.blurb) + '</p>' +
     '<div class="btns"><a class="btn" href="viewer.html?m=' + m.id + '&lesson=' + first + '">' + (a ? (a === b ? 'Revisit the first lesson' : 'Continue') : 'Start the module') + '</a>' +
-    '<a class="btn ghost" href="viewer.html?m=' + m.id + '&mode=quiz">Quiz this module</a><a class="btn ghost" href="viewer.html?m=' + m.id + '&mode=explore">Explore the scans</a></div>' +
+    '<a class="btn ghost" href="viewer.html?m=' + m.id + '&mode=quiz">Quiz this module</a><a class="btn ghost" href="viewer.html?m=' + m.id + '&mode=explore">Explore the scans</a>' + (tests[m.id] ? '<a class="btn ghost" href="test.html?t=' + m.id + '">Take the module test</a>' : '') + '</div>' +
     '<div class="meta" style="display:flex;gap:10px;align-items:center;margin-top:18px;color:var(--mut);font-size:14px;max-width:420px"><span>' + a + ' of ' + b + ' lessons done</span><span class="bar"><i style="width:' + (100 * a / b) + '%"></i></span></div></div>' +
     '<div class="two"><section><h2>Lessons</h2><div class="list">' +
     m.lessons.map((lid, i) => { const l = byId[lid]; if (!l) return ''; const n = l.trace ? 'Scroll-through' : (l.steps || l.tour).length + (l.tour ? ' structures' : ' steps');

@@ -31,8 +31,12 @@ async def main():
         pg = await ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
         await pg.goto('http://127.0.0.1:8766/test.html'); await pg.wait_for_selector('.tcard'); await pg.screenshot(path=f'{out}/00_list.png')
         await pg.goto(f'http://127.0.0.1:8766/test.html?t={tid}'); await pg.wait_for_selector('#fresh'); await pg.screenshot(path=f'{out}/00_intro.png')
-        await pg.click('#fresh')
-        for i, q in enumerate(T['questions']):
+        await pg.click('#fresh'); qs = T['questions']
+        if T.get('draw'):   # a module test: this sitting's questions are the ids the page drew
+            mc = json.load(open(os.path.join(vol.SITE, T['pool']['file'])))
+            pool = {q['id']: q for q in qs}; pool.update({q['id']: dict(q, type='clinical' if q.get('set') else 'mcq') for q in mc if q.get('m') == T['pool']['m']})
+            qs = [pool[i] for i in (await pg.evaluate("JSON.parse(localStorage.getItem('rtv-test-run')).ids"))]
+        for i, q in enumerate(qs):
             await pg.wait_for_function(f"document.querySelector('.thead b').textContent.startsWith('Question {i + 1} ')")
             if q.get('case'): await pg.wait_for_selector('#stage canvas', timeout=120000); await pg.wait_for_timeout(250)
             await pg.screenshot(path=f'{out}/{q["id"]}.png')
@@ -51,5 +55,8 @@ async def main():
         await pg.wait_for_selector('.big'); await pg.screenshot(path=f'{out}/zz_result.png', full_page=True)
         print('score:', (await pg.locator('.big').inner_text()).replace('\n', ' '), '| errors:', errs)
         print(json.dumps(await pg.evaluate("JSON.parse(localStorage.getItem('rtv-tests'))"))[:600])
+        if tid != 'baseline':
+            await pg.goto(f'http://127.0.0.1:8766/module.html?m={tid}'); await pg.wait_for_selector('.btns'); await pg.screenshot(path=f'{out}/zz_module.png')
+            await pg.goto('http://127.0.0.1:8766/test.html'); await pg.wait_for_selector('.tcard'); await pg.screenshot(path=f'{out}/zz_list.png', full_page=True)
         await b.close()
 asyncio.run(main())
