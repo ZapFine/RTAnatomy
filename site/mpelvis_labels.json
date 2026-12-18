@@ -626,5 +626,173 @@
 0.8481
 ],
 "tier": "exp"
+},
+{
+"id": 54,
+"key": "nodes_common_iliac_male_right",
+"name": "Right common iliac nodal region",
+"cat": "Lymph nodes",
+"f": [
+0.5553,
+0.4662,
+0.7231
+],
+"tier": "core"
+},
+{
+"id": 55,
+"key": "nodes_common_iliac_male_left",
+"name": "Left common iliac nodal region",
+"cat": "Lymph nodes",
+"f": [
+0.4447,
+0.4698,
+0.75
+],
+"tier": "core"
+},
+{
+"id": 56,
+"key": "nodes_external_iliac_male_right",
+"name": "Right external iliac nodal region",
+"cat": "Lymph nodes",
+"f": [
+0.6119,
+0.4698,
+0.4462
+],
+"tier": "core"
+},
+{
+"id": 57,
+"key": "nodes_external_iliac_male_left",
+"name": "Left external iliac nodal region",
+"cat": "Lymph nodes",
+"f": [
+0.3908,
+0.4591,
+0.4692
+],
+"tier": "core"
+},
+{
+"id": 58,
+"key": "nodes_internal_iliac_male_right",
+"name": "Right internal iliac nodal region",
+"cat": "Lymph nodes",
+"f": [
+0.593,
+0.2811,
+0.45
+],
+"tier": "core"
+},
+{
+"id": 59,
+"key": "nodes_internal_iliac_male_left",
+"name": "Left internal iliac nodal region",
+"cat": "Lymph nodes",
+"f": [
+0.4016,
+0.274,
+0.4692
+],
+"tier": "core"
+},
+{
+"id": 60,
+"key": "nodes_obturator_male_right",
+"name": "Right obturator nodal region",
+"cat": "Lymph nodes",
+"f": [
+0.5984,
+0.3523,
+0.3308
+],
+"tier": "core"
+},
+{
+"id": 61,
+"key": "nodes_obturator_male_left",
+"name": "Left obturator nodal region",
+"cat": "Lymph nodes",
+"f": [
+0.3989,
+0.3594,
+0.3423
+],
+"tier": "core"
+},
+{
+"id": 62,
+"key": "nodes_presacral_male",
+"name": "Presacral nodal region",
+"cat": "Lymph nodes",
+"f": [
+0.4987,
+0.2811,
+0.5346
+],
+"tier": "core"
+},
+{
+"id": 63,
+"key": "nodes_inguinal_male_right",
+"name": "Right inguinal nodal region (femoral triangle)",
+"cat": "Lymph nodes",
+"f": [
+0.6765,
+0.6192,
+0.1962
+],
+"tier": "core"
+},
+{
+"id": 64,
+"key": "nodes_inguinal_male_left",
+"name": "Left inguinal nodal region (femoral triangle)",
+"cat": "Lymph nodes",
+"f": [
+0.3127,
+0.6014,
+0.2
+],
+"tier": "core"
+},
+{
+"id": 65,
+"key": "space_mesorectum_male",
+"name": "Mesorectum",
+"cat": "Spaces",
+"f": [
+0.4771,
+0.2349,
+0.3769
+],
+"tier": "core"
+},
+{
+"id": 66,
+"key": "space_ischioanal_male_right",
+"name": "Right ischioanal fossa",
+"cat": "Spaces",
+"f": [
+0.5526,
+0.1815,
+0.1577
+],
+"tier": "core"
+},
+{
+"id": 67,
+"key": "space_ischioanal_male_left",
+"name": "Left ischioanal fossa",
+"cat": "Spaces",
+"f": [
+0.4394,
+0.1779,
+0.1577
+],
+"tier": "core"
 }
 ]

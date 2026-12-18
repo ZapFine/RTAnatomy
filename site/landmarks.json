@@ -23,5 +23,9 @@
 "internal_iliac_artery": "Internal iliac nodes: 7 mm around the internal iliac vessels, from the common iliac bifurcation to where the vessels turn out of the pelvis (NRG gynae atlas); posteriorly the volume reaches the front of piriformis (prostate atlas).",
 "ischial_spine": "Back end of the origin of levator ani, the muscle that separates the mesorectum (above) from the ischioanal fossa (below).",
 "gluteus_maximus": "Back wall of the ischioanal fossa, behind and below the ischial tuberosity.",
-"femoral_head": "The femoral vessels pass in front of the femoral head just below the inguinal ligament: the inguinal nodes lie in the fat in front of and medial to them."
+"femoral_head": "The femoral vessels pass in front of the femoral head just below the inguinal ligament: the inguinal nodes lie in the fat in front of and medial to them.",
+"femoral_artery": "Femoral vessels: the inguinal nodes lie in the fat in front of and medial to them, from the inguinal ligament down to about the lesser trochanter (RCR anal guidance 2024).",
+"anal_canal": "External sphincter: medial wall of the ischioanal fossa. The anal verge is the lower limit of the fossa and of anal cancer volumes (RCR anal guidance 2024).",
+"rectum_male": "The mesorectum surrounds the rectum. It ends above where the sigmoid leaves the sacrum, and below where levator ani meets the rectal wall (the lower limit used by Valentini 2016).",
+"seminal_vesicles": "Front of the mesorectum: the seminal vesicles and prostate lie directly in front of the rectum, behind the bladder."
 }
