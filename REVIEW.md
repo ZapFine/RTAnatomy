@@ -3,6 +3,12 @@
 Agents add items here; Omar ticks them off.
 
 - [ ] All outlines on every current scan were made automatically (TotalSegmentator) or by geometry and have not been checked by a consultant or radiologist.
+- [ ] Cervical spine MRI: sequences (`cmri2`), replaced 2026-12-18 (CMB-BRCA MSB-01896, a woman with breast cancer). Please look at:
+  - A small bright spot on STIR and T2 in a spinous process at about T2 (sagittal slices 70 to 76, low on the scan). I cannot tell a haemangioma from a deposit. The vertebral bodies look normal to me. Is the scan fair to use as normal anatomy? The credit mentions the spot.
+  - Outlines are automatic and unchecked: vertebrae C1 to T3 (the software's count: please confirm), discs C2/3 to T2/3, cord and CSF split by brightness. The cord outline stops at the top of C1. Vertebra outlines are cut off 27 mm either side of the midline.
+  - Lesson "Cervical MRI: T1, T2, STIR and contrast": the new contrast step says the epidural and basivertebral veins enhance normally and the cord does not; the axial T2 step says the black dots beside the vertebral body are the vertebral arteries. The T2* picture has gone (this scan has none); T2* is now described in words only. Say if you want a T2* picture back.
+  - Face: the crop starts behind the pharynx, so no face, nose or lips are in any sequence (part of the tongue shows on the sagittal T1).
+  - Images are stored in 64 grey levels to keep downloads small. Say if you see banding.
 - [ ] Thorax (`thorax`), added 2026-12-18: every outline is automatic and unchecked. Please look at these first:
   - Is the chest fair to call "normal-appearing"? I saw clear lungs and no enlarged nodes, but I cannot judge small findings. The patient has stomach cancer (same patient as the male pelvis scan).
   - The arms are down, so streaks cross the shoulders and the root of the neck, and dense contrast in the right subclavian vein adds more. Say if you want an arms-up scan instead.

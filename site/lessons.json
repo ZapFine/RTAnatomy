@@ -2317,7 +2317,7 @@
 {
 "id": "cmri-seq",
 "group": "Spine in detail",
-"title": "Cervical MRI: T1, T2, STIR and T2*",
+"title": "Cervical MRI: T1, T2, STIR and contrast",
 "mins": 7,
 "case": "cmri2",
 "phase": 0,
@@ -2388,9 +2388,32 @@
 ]
 },
 {
-"h": "Axial T2",
-"text": "**Axial T2** shows the canal in cross-section: the cord, the **CSF rim** around it, and the exit foramina. Switch the view to **Axial**; the sagittal sequences look blocky in this plane, which is why we also scan axially.",
+"h": "T1 after gadolinium, fat suppressed",
+"text": "**T1 with fat switched off, after gadolinium.** Fat is now dark, so anything that **enhances** stands out as bright. Normal marrow is grey and the cord does not enhance. The **veins** in the epidural space and behind the vertebral bodies enhance: that is normal. This is the sequence for **epidural tumour, leptomeningeal disease and infection**.",
 "phase": 3,
+"view": "sag",
+"at": {
+"key": "vertebrae_C5"
+},
+"show": [
+"vertebrae_C5",
+"spinal_cord"
+],
+"notes": [
+{
+"arrow": "vertebrae_C5",
+"text": "Marrow: grey"
+},
+{
+"arrow": "spinal_cord",
+"text": "Cord: no enhancement"
+}
+]
+},
+{
+"h": "Axial T2",
+"text": "**Axial T2** shows the canal in cross-section: the cord, the **CSF rim** around it, and the neural foramina either side. The black dots beside the vertebral body are the **vertebral arteries** (flowing blood is dark). Switch the view to **Axial**; the sagittal sequences look blocky in this plane, which is why we also scan axially.",
+"phase": 4,
 "view": "ax",
 "at": {
 "key": "spinal_cord"
@@ -2416,26 +2439,31 @@
 }
 },
 {
-"h": "Axial T2* (gradient echo)",
-"text": "**T2\\* (gradient echo, FFE/MEDIC)** gives strong contrast inside the cord: the **grey matter** (butterfly shape) is brighter than the white matter around it, and the CSF is bright. It is also sensitive to blood products and calcium.",
-"phase": 4,
-"view": "ax",
+"h": "3D T2: any plane",
+"text": "A **3D T2** is one block of thin slices (1 mm here), so it stays sharp in **every plane**. It is heavily T2 weighted: CSF is very bright and almost everything else is dark, like a myelogram. This **coronal** view shows the cord from the front, lying in the bright CSF; try Axial and Sagittal too. Single rootlets need thinner slices still: see the lesson **Cervical cord on MRI**. This scan has no T2* (gradient echo) sequence: that is the axial sequence that shows the **grey matter** butterfly inside the cord.",
+"phase": 5,
+"view": "cor",
 "at": {
 "key": "spinal_cord"
 },
 "show": [
-"spinal_cord"
+"spinal_cord",
+"csf"
 ],
 "notes": [
 {
 "arrow": "spinal_cord",
-"text": "Grey matter: brighter centre"
+"text": "Cord"
+},
+{
+"arrow": "csf",
+"text": "CSF: very bright"
 }
 ]
 },
 {
 "h": "Which sequence for what?",
-"text": "**Cord and canal:** T2 (sagittal and axial). **Marrow metastases:** T1 plus STIR. **Enhancing tumour or infection:** T1 with fat suppression after gadolinium. **Inside the cord:** axial T2\\*. For suspected cord compression, a whole-spine sagittal T1 and T2 with axials at the abnormal levels is the minimum.",
+"text": "**Cord and canal:** T2 (sagittal and axial). **Marrow metastases:** T1 plus STIR. **Enhancing tumour or infection:** T1 with fat suppression after gadolinium. **Inside the cord:** axial T2* (not on this scan). For suspected cord compression, a whole-spine sagittal T1 and T2 with axials at the abnormal levels is the minimum.",
 "phase": 0,
 "view": "sag",
 "at": {

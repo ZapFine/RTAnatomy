@@ -72,9 +72,9 @@
 {
 "id": "cmri2",
 "title": "Cervical spine MRI: sequences",
-"sub": "T2, T1, STIR, axial T2, axial T2*",
-"credit": "Scan: Cancer Moonshot Biobank breast cancer collection (CMB-BRCA, patient MSB-02808), routine cervical spine MRI: sagittal T2, T1 and STIR (3 mm) and axial T2 and gradient-echo T2* (3 mm) from the same visit, aligned onto one grid (The Cancer Imaging Archive / NCI Imaging Data Commons, CC BY 4.0). Sagittal sequences are sharp in the sagittal view, axial sequences in the axial view.",
-"outlines": "Vertebrae, discs and canal outlined automatically (TotalSegmentator MRI); cord and CSF split by signal. Not checked by a radiologist."
+"sub": "T2, T1, STIR, contrast, axial T2, 3D T2",
+"credit": "Scan: Cancer Moonshot Biobank breast cancer collection (CMB-BRCA, patient MSB-01896), a woman with breast cancer; routine cervical spine MRI at 1.5 T from one visit: sagittal T2, T1 and STIR and fat-suppressed T1 after gadolinium (0.3 to 0.4 mm pixels, 3 mm slices), axial T2 (0.4 mm pixels, 3 mm slices) and a 3D T2 with 1 mm slices, all placed on one grid of 0.7 \u00d7 0.45 \u00d7 0.45 mm and cropped to the spine (The Cancer Imaging Archive / NCI Imaging Data Commons, CC BY 4.0). Sagittal sequences are sharp in the sagittal view, the axial T2 in the axial view, and the 3D T2 in every view. The spine looks normal apart from a small bright spot on STIR in a spinous process at about T2, which has not been reported.",
+"outlines": "Vertebrae, discs and the spinal canal were outlined automatically (TotalSegmentator MRI) on the 3D T2, which is 54 mm wide, so the tips of the transverse processes are not included. The cord and CSF were split by signal, and the cord outline stops at the top of C1. Teaching approximations: not checked by a radiologist."
 },
 {
 "id": "wspine",

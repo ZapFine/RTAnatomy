@@ -28,3 +28,11 @@ Memory: on an 8 GB machine give TotalSegmentator the body crop only, one run at 
 - `vessels.py`: pulmonary artery = the TotalSegmentator heart label above slice 128 of the working grid (there it is only the pulmonary trunk and arteries) plus bright branches; aorta cut flat where the arch closes; an azygos trace that failed (vein is 4 mm and faint) and is not used.
 - `build.py` (label list, tidy), `export.py` (site files), `site_add.py` + `notes_thorax.py` (case row, viewer entry, search, module, notes). `ov.py`: overlay pictures for checking.
 If torch is newer than timm expects (`torch.jit has no attribute interface`), run `pip install -U timm`.
+
+## Cervical spine MRI: sequences (`cmri2/`, 2026-12-18)
+`cmri2` from CMB-BRCA patient MSB-01896 (study 1.3.6.1.4.1.14519.5.2.1.50929836217105154400313409531803942562). Paths inside are the agent's scratch paths (`/root/w`): adjust before reuse. Order:
+- `fetch_cmri.py` (candidate studies from the IDC index), `dcm2niix` (pip) to NIfTI, `look.py` and `ax.py` (overview pictures used to choose).
+- `grid_cmri2.py`: every series onto one grid in the frame of the sagittal T2 (tilted 15 degrees like the acquisition), 0.7 x 0.45 x 0.45 mm, 96 x 111 x 192 mm, cropped behind the pharynx so no face is included. All series share one frame of reference; no registration was needed.
+- TotalSegmentator `total_mr` (canal, discs) and `vertebrae_mr` (C1 to T3) on the 3D T2, CPU, one minute each. `build_cmri2.py`: cord and CSF split by signal, discs named by the two vertebrae they touch.
+- `export_cmri2.py`: 8-bit with gamma on the T2-type sequences, background blanked, 64 grey levels (a third smaller to download). `site_cmri2.py`: files, case row, viewer entry, lesson `cmri-seq`. `ov.py`: overlay pictures.
+- Not used but prepared the same way: axial T1 (8.7 MB) and axial fat-suppressed T1 after contrast.

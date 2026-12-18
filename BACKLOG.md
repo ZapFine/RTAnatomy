@@ -29,7 +29,12 @@ One scan per run, fully prepared (image, outlines, labels, credit, case entry, a
   - Found: no open thin-slice lumbar CT with a sharp bone reconstruction AND low noise turned up; this one is a soft-tissue reconstruction. Swap again if one appears.
   - Found: quadratus lumborum, piriformis and the sacral foramina are not outlined on `lspine`; the lesson mentions them.
   - Found for test scans: PETCT_ea6c621616 (man aged 30, same protocol) looked clean and is a candidate for `lspine_t`; PETCT_8b74860ce6 (woman aged 21) has a curved or rotated spine, so not for spine teaching.
-- [ ] Cervical spine MRI: high-resolution sagittal and axial T2 (and T1) with clear cord, roots and discs.
+- [x] 2026-12-18 Cervical spine MRI: replaced `cmri2` (the sequences scan) with CMB-BRCA patient MSB-01896: sagittal T2, T1, STIR and T1 after contrast at 0.3 to 0.4 mm pixels, axial T2 at 0.4 mm, and a 3D T2 with 1 mm slices. Same label keys; lesson `cmri-seq` updated (new contrast step and 3D T2 step).
+  - Kept `cmri` as it is: it is already a 0.6 mm research scan with hand-drawn rootlets, and nothing open that I could reach shows the cord and rootlets better. Its limit is width (43 mm): no foramina or muscles.
+  - Lost: the new scan has no T2* (gradient echo) sequence, so the T2* step is now text only. CMB-MML patient MSB-03406 has an axial T2* (mFFE) if a picture is wanted again.
+  - Found: the same study has axial T1 and axial fat-suppressed T1 after contrast (left out to keep the scan at 31 MB).
+  - Found: the vertebra outlines stop at the edge of the 3D T2 (54 mm wide). No foramina, facet joints, vertebral arteries or neck muscles are outlined on any cervical MRI yet.
+  - Found: OpenNeuro files can be read through s3.amazonaws.com/openneuro.org (allowed); openneuro.org itself, zenodo.org and the spine-generic data store are still blocked. Other IDC cervical MRIs looked at: MSB-06305 and MSB-03127 (3D COSMIC axials, but 3.5 to 4 mm sagittals), MSB-03808, AP-R45K (axials only).
 - [ ] Lumbar spine MRI: high-resolution sagittal and axial T1/T2 with clear conus and cauda equina.
 - [ ] Thoracic spine CT or MRI (currently missing).
 - [ ] Then a SECOND, different scan for each body region already on the site (pelvis, abdomen, spine, thorax, head and neck...), ids ending `_t` (e.g. `gyn_t`), for the baseline and end-of-module tests so trainees are tested on scans they have not been taught on. Not listed in Free style.
