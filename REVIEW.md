@@ -53,6 +53,11 @@ Agents add items here; Omar ticks them off.
   - "Abdominal aorta 2" (aorta, IVC, kidneys, psoas): the specimen looks small and the kidneys look lobulated, so it may be fetal or infant; the source does not say. The photographer's labels have spelling slips ("common ilac", "mesentertic", "descendent colon", "femoral cuteous nerve"). Is it good enough, or should it be swapped for a Bassett picture?
   - The pointer rings for aorta, IVC, psoas and the first sacral foramen were placed by eye. Check they sit on the right structure.
   - Both pictures are shown unchanged with the photographer's labels and logo. No identifiable person is shown.
+- [ ] Cadaver pictures, second batch (added 2026-12-18): 12 structures on five more Commons photographs by Anatomist90 (CC BY-SA 3.0), shown unchanged with the photographer's labels. Please check:
+  - "Internal iliac arteries": I have relied on the photographer's labels for which vessel is which (common, internal, external iliac arteries; left common iliac vein). The rings sit on the labelled arrow tips. Is the labelling right?
+  - "Female pelvic cavity": an adult specimen with small ovaries; the bladder is empty and the rectum is cut short. The same picture is shown for bladder and rectum on the male pelvis scan (the text says it is a female pelvis). Is that acceptable until a male dissection is found?
+  - The hip bone pictures are of a right bone and are shown for both sides. The photographer's labels have slips ("body of ischion", "superior pubi ramus", "post.-inf. iliac line", one label left in Romanian).
+  - Sacroiliac joint is shown as the auricular surface of the ilium only (no sacrum, no ligaments).
 - [ ] Baseline test (added 2026-12-17, `test.html?t=baseline`): please take it once and say if any question is unfair, unclear or wrongly keyed. The answer key rests on the automatic outlines, which are unchecked. Please look hardest at:
   - Q5 "The outlined area is which pelvic nodal region?" (presacral): the outline is the geometric teaching approximation, not a checked contour.
   - Q15 "Which disc is arrowed?" (L3/L4) and Q21 "Which vertebral body is arrowed?" (C5): they depend on the automatic vertebral numbering.
