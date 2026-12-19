@@ -39,10 +39,10 @@ Q = [
  dict(case='lspine', view='sag', s=168, win='bone', type='level', key='disc_L3_L4', label='L3/L4 disc (counting levels)', ask='Which disc is arrowed?',
       opts=['L1/L2', 'L2/L3', 'L3/L4', 'L4/L5', 'L5/S1'], a=2, region=SP),
  # lumbar spine MRI (lmri)
- dict(case='lmri', view='sag', s=35, type='name', key='cauda_equina', rows=(0.52, 0.66), label='Cauda equina', ask='This is a T2 MRI of the lumbar spine. What is arrowed?',
+ dict(case='lmri', view='sag', s=106, type='name', key='cauda_equina', rows=(0.38, 0.52), label='Cauda equina', ask='This is a T2 MRI of the lumbar spine. What is arrowed?',
       opts=['Cauda equina', 'Conus medullaris', 'Spinal cord', 'Epidural fat', 'Intervertebral disc'], region=SP),
- dict(case='lmri', view='sag', s=33, span=4, type='tap', key='conus', label='Conus medullaris', ask='Tap the conus medullaris.', region=SP),
- dict(case='lmri', view='sag', s=32, span=4, type='tap', key='disc_L5_S1', label='L5/S1 disc', ask='Tap the L5/S1 disc.', region=SP),
+ dict(case='lmri', view='sag', s=104, span=4, type='tap', key='conus', label='Conus medullaris', ask='Tap the conus medullaris.', region=SP),
+ dict(case='lmri', view='sag', s=94, span=4, type='tap', key='disc_L5_S1', label='L5/S1 disc', ask='Tap the L5/S1 disc.', region=SP),
  # cervical spine CT (cspine)
  dict(case='cspine', view='sag', s=110, win='bone', type='name', ang=-10, zoom=0.6, key='dens_C2', label='Dens of C2', ask='What is the arrowed piece of bone?',
       opts=['Dens (odontoid peg) of C2', 'Anterior arch of C1', 'Body of C3', 'Clivus', 'Posterior arch of C1'], region=SP),
@@ -108,7 +108,7 @@ for i, q in enumerate(Q):
     out.append(o)
 path = os.path.join(vol.SITE, 'tests.json')
 T = json.load(open(path)) if os.path.exists(path) else {}
-T['baseline'] = {'title': 'Baseline test', 'version': 1, 'mins': 15,
+T['baseline'] = {'title': 'Baseline test', 'version': 2, 'mins': 15,
   'intro': 'Thirty questions on real scans, to take before any teaching. It shows what you already know and gives you a score to beat later.',
   'wifi': 'The test loads seven scans (about 125 MB in all), so use Wi-Fi if you can.', 'questions': out}
 json.dump(T, open(path, 'w'), indent=1, ensure_ascii=False); print('wrote', len(out), 'questions')

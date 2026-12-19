@@ -35,7 +35,12 @@ One scan per run, fully prepared (image, outlines, labels, credit, case entry, a
   - Found: the same study has axial T1 and axial fat-suppressed T1 after contrast (left out to keep the scan at 31 MB).
   - Found: the vertebra outlines stop at the edge of the 3D T2 (54 mm wide). No foramina, facet joints, vertebral arteries or neck muscles are outlined on any cervical MRI yet.
   - Found: OpenNeuro files can be read through s3.amazonaws.com/openneuro.org (allowed); openneuro.org itself, zenodo.org and the spine-generic data store are still blocked. Other IDC cervical MRIs looked at: MSB-06305 and MSB-03127 (3D COSMIC axials, but 3.5 to 4 mm sagittals), MSB-03808, AP-R45K (axials only).
-- [ ] Lumbar spine MRI: high-resolution sagittal and axial T1/T2 with clear conus and cauda equina.
+- [x] 2026-12-19 Lumbar spine MRI: replaced `lmri` with CMB-LCA patient MSB-05756: sagittal T2, T1 and fat-suppressed T2 at 0.3 to 0.4 mm pixels and axial T2 at 0.45 mm pixels from the sacrum to L1 (4 mm slices every 5 mm). Wider than the old scan (150 mm, so psoas, back muscles and kidneys show) and the roots are clear dots on the axial T2. Same label keys, plus kidneys; no `lesion_L1`.
+  - Kept the old scan (MSB-01772, L1 metastasis, contrast) as a new case `lmri2`, "Lumbar spine MRI: sequences": lesson `lmri-seq` and the metastasis question need a lesion and contrast, which the new scan does not have. Omar to say if he would rather drop it.
+  - Found: the new scan has no 3D sequence, so each sequence is sharp in its own plane only, and the axial T2 stops at L1 (blank above) with a wedge of no data in front of L3/L4 where the two tilted blocks part.
+  - Found: its discs are dark and the canal looks a little narrow at L4/5 (wear and tear). No open lumbar MRI I could reach was both high resolution and free of degenerative change; MSB-05714 (3D T2 Cube) and MSB-04415 were the runners-up.
+  - Found: axial T1 and coronal T2 of the same visit are ready (20 MB more) if wanted. Not outlined on any lumbar MRI yet: facet joints, foramina, exiting roots, quadratus lumborum, iliac vessels.
+  - Baseline test: questions b16 to b18 moved to new slices of the new scan; test version raised to 2.
 - [ ] Thoracic spine CT or MRI (currently missing).
 - [ ] Then a SECOND, different scan for each body region already on the site (pelvis, abdomen, spine, thorax, head and neck...), ids ending `_t` (e.g. `gyn_t`), for the baseline and end-of-module tests so trainees are tested on scans they have not been taught on. Not listed in Free style.
 

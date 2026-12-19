@@ -36,3 +36,12 @@ If torch is newer than timm expects (`torch.jit has no attribute interface`), ru
 - TotalSegmentator `total_mr` (canal, discs) and `vertebrae_mr` (C1 to T3) on the 3D T2, CPU, one minute each. `build_cmri2.py`: cord and CSF split by signal, discs named by the two vertebrae they touch.
 - `export_cmri2.py`: 8-bit with gamma on the T2-type sequences, background blanked, 64 grey levels (a third smaller to download). `site_cmri2.py`: files, case row, viewer entry, lesson `cmri-seq`. `ov.py`: overlay pictures.
 - Not used but prepared the same way: axial T1 (8.7 MB) and axial fat-suppressed T1 after contrast.
+
+## Lumbar spine MRI (`lmri/`, 2026-12-19)
+`lmri` from CMB-LCA patient MSB-05756 (study 1.3.6.1.4.1.14519.5.2.1.265411991830984874834901334518081836357). The old scan (MSB-01772, L1 metastasis) is kept as `lmri2`. Paths inside are the agent's scratch paths (`/root/w`): adjust before reuse. Order:
+- `fetch.py` (candidate studies by the last 8 digits of the study UID, from a spine MRI list made from the IDC index), `dcm2niix` (pip), `ext.py` (extent, tilt and timing of each series), `look.py` and `mont.py` (overview pictures used to choose).
+- `grid_lmri.py`: every series onto one grid in patient axes, 0.75 x 0.55 x 0.6 mm, 150 x 134 x 288 mm. The two axial blocks are tilted opposite ways (+15 and -11 degrees): they are joined with a 6 mm blend where they overlap behind the bodies, and leave a wedge with no data in front of L3/L4.
+- TotalSegmentator `total_mr` and `vertebrae_mr`, each run on the gridded sagittal T2 and on the gridded axial T2 (CPU, about a minute each; needs `pip install -U timm`).
+- `build_lmri.py`: axial-based outlines where axial slices exist, sagittal-based elsewhere; discs named by the two bones they touch; CSF = bright on T2 and dark on T1 near the canal outline; conus tip = where the dark tissue in the sac falls under 40% of the cord area above (slice 396, upper L1). `build2_lmri.py`: cord, conus (last 28 mm), roots (under 72% of the CSF brightness of that slice), CSF.
+- `export_lmri.py t2,t1,t2fs,axt2`: 64 grey levels; four sequences are 29 MB. Axial T1 (11.7 MB) and coronal T2 (8.1 MB) are gridded the same way and were left out for size.
+- `site_lmri.py`: case rows, viewer entries, search, module, lesson `lmri-detail`, moves lesson `lmri-seq` and the metastasis question to `lmri2`. `gv.py`, `nv.py`: overlay pictures. `shots.py`: phone-size screenshots of a scan and its lesson steps.
