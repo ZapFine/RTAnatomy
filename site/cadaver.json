@@ -286,5 +286,97 @@
    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
    "source": "https://commons.wikimedia.org/wiki/File:Coxal_bone_-_medial_view.jpg"
   }
+ ],
+ "hip": [
+  {
+   "img": "cadaver/coxal_bone_lateral_view.jpg",
+   "title": "Hip bone",
+   "view": "Dry right hip bone seen from the outer side. The front of the body is on the right of the picture.",
+   "where": "The whole bone. Three bones fuse to make it: the ilium (the fan above), the ischium (behind and below) and the pubis (in front and below). All three meet in the hip socket.",
+   "credit": "\"Coxal bone - lateral view\" by Anatomist90, Wikimedia Commons. Shown unchanged; labels are the photographer's.",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Coxal_bone_-_lateral_view.jpg"
+  }
+ ],
+ "ilium": [
+  {
+   "img": "cadaver/coxal_bone_lateral_view.jpg",
+   "title": "Ilium",
+   "view": "Dry right hip bone seen from the outer side. The front of the body is on the right of the picture.",
+   "where": "The broad fan that makes the upper half of the bone, from the iliac crest at the top down to the roof of the hip socket. The gluteal muscles attach to this outer surface.",
+   "mark": [
+    0.5,
+    0.2
+   ],
+   "credit": "\"Coxal bone - lateral view\" by Anatomist90, Wikimedia Commons. Shown unchanged; labels are the photographer's.",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Coxal_bone_-_lateral_view.jpg"
+  }
+ ],
+ "iliac_crest": [
+  {
+   "img": "cadaver/coxal_bone_medial_view.jpg",
+   "title": "Iliac crest",
+   "view": "Dry right hip bone seen from the inner (pelvic) side. The front of the body is on the left of the picture.",
+   "where": "The thick, curved upper rim of the ilium. It runs from the anterior superior iliac spine in front to the posterior superior iliac spine behind. Its highest point is at about the level of L4.",
+   "mark": [
+    0.45,
+    0.065
+   ],
+   "credit": "\"Coxal bone - medial view\" by Anatomist90, Wikimedia Commons. Shown unchanged; labels are the photographer's.",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Coxal_bone_-_medial_view.jpg"
+  }
+ ],
+ "ischium": [
+  {
+   "img": "cadaver/coxal_bone_lateral_view.jpg",
+   "title": "Ischium",
+   "view": "Dry right hip bone seen from the outer side. The front of the body is on the right of the picture.",
+   "where": "The lower back part of the bone. The ring is on its body, just below the hip socket. It carries the ischial spine and the ischial tuberosity, and its ramus runs forward under the obturator foramen to meet the pubis.",
+   "mark": [
+    0.41,
+    0.68
+   ],
+   "credit": "\"Coxal bone - lateral view\" by Anatomist90, Wikimedia Commons. Shown unchanged; labels are the photographer's.",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Coxal_bone_-_lateral_view.jpg"
+  }
+ ],
+ "pubis": [
+  {
+   "img": "cadaver/coxal_bone_lateral_view.jpg",
+   "title": "Pubis",
+   "view": "Dry right hip bone seen from the outer side. The front of the body is on the right of the picture.",
+   "where": "The front lower part of the bone. The ring is on its body and superior ramus, in front of the obturator foramen. The inferior ramus runs down and back to meet the ischium.",
+   "mark": [
+    0.6,
+    0.72
+   ],
+   "credit": "\"Coxal bone - lateral view\" by Anatomist90, Wikimedia Commons. Shown unchanged; labels are the photographer's.",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Coxal_bone_-_lateral_view.jpg"
+  }
+ ],
+ "pubic_symphysis": [
+  {
+   "img": "cadaver/coxal_bone_medial_view.jpg",
+   "title": "Pubic symphysis: symphysial surface of the pubis",
+   "view": "Dry right hip bone seen from the inner (pelvic) side. The front of the body is on the left of the picture.",
+   "where": "The rough oval surface at the front lower corner of the bone. It faces the same surface on the other pubis; a disc of fibrocartilage joins the two in the midline. The joint itself is not shown.",
+   "mark": [
+    0.335,
+    0.825
+   ],
+   "credit": "\"Coxal bone - medial view\" by Anatomist90, Wikimedia Commons. Shown unchanged; labels are the photographer's.",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Coxal_bone_-_medial_view.jpg"
+  }
  ]
 }
