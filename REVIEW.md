@@ -88,6 +88,9 @@ Agents add items here; Omar ticks them off.
   - "Female pelvic cavity": an adult specimen with small ovaries; the bladder is empty and the rectum is cut short. The same picture is shown for bladder and rectum on the male pelvis scan (the text says it is a female pelvis). Is that acceptable until a male dissection is found?
   - The hip bone pictures are of a right bone and are shown for both sides. The photographer's labels have slips ("body of ischion", "superior pubi ramus", "post.-inf. iliac line", one label left in Romanian).
   - Sacroiliac joint is shown as the auricular surface of the ilium only (no sacrum, no ligaments).
+- [ ] Cadaver pictures, third batch (added 2026-12-19): 6 structures on the two hip bone pictures already in use (Anatomist90, CC BY-SA 3.0). Please check:
+  - The rings for ilium, ischium (on its body, below the socket), pubis (body and superior ramus), iliac crest and pubic symphysis were placed by eye.
+  - Pubic symphysis is shown as the symphysial surface of one dry pubis (no disc, no joint), and the male pelvis "hip bone" opens the same right bone for both sides.
 - [ ] Baseline test (added 2026-12-17, `test.html?t=baseline`): please take it once and say if any question is unfair, unclear or wrongly keyed. The answer key rests on the automatic outlines, which are unchecked. Please look hardest at:
   - Q5 "The outlined area is which pelvic nodal region?" (presacral): the outline is the geometric teaching approximation, not a checked contour.
   - Q15 "Which disc is arrowed?" (L3/L4) and Q21 "Which vertebral body is arrowed?" (C5): they depend on the automatic vertebral numbering.
