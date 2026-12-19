@@ -1742,5 +1742,920 @@
     "a": 0
    }
   ]
+ },
+ "spine": {
+  "title": "Spine and cord test",
+  "version": 1,
+  "mins": 20,
+  "intro": "Thirty questions on the spine and cord: parts of the vertebrae to find or name on CT, the cord and roots on MRI, questions on anatomy as seen on imaging, and clinical questions on how the cord and spinal targets are outlined. Each sitting draws a fresh set.",
+  "wifi": "The test loads several spine scans (up to about 85 MB in all), so use Wi-Fi if you can.",
+  "review": true,
+  "pool": {
+   "file": "mcq.json",
+   "m": "spine"
+  },
+  "draw": {
+   "spot": 12,
+   "mcq": 12,
+   "clinical": 6
+  },
+  "questions": [
+   {
+    "id": "ss01",
+    "case": "cspine",
+    "view": "sag",
+    "at": {
+     "s": 113,
+     "p": [
+      0.5227,
+      0.1086
+     ],
+     "box": [
+      0.2419,
+      0,
+      0.8035,
+      0.606
+     ]
+    },
+    "type": "name",
+    "key": "posteriorarch_C1",
+    "label": "Posterior arch of C1",
+    "ask": "What is the arrowed piece of bone?",
+    "region": "Cervical spine on CT",
+    "mark": "arrow",
+    "win": "bone",
+    "opts": [
+     "Posterior arch of C1 (atlas)",
+     "Spinous process of C2",
+     "Dens of C2",
+     "Occipital bone",
+     "Lamina of C3"
+    ],
+    "a": 0
+   },
+   {
+    "id": "ss02",
+    "case": "cspine",
+    "view": "ax",
+    "at": {
+     "s": 300,
+     "box": [
+      0.3069,
+      0.2133,
+      0.7153,
+      0.5511
+     ],
+     "span": 5
+    },
+    "type": "tap",
+    "key": "dens_C2",
+    "label": "Dens of C2",
+    "ask": "Tap the dens (odontoid peg).",
+    "region": "Cervical spine on CT",
+    "mark": "none",
+    "win": "bone"
+   },
+   {
+    "id": "ss03",
+    "case": "cspine",
+    "view": "ax",
+    "at": {
+     "s": 151,
+     "p": [
+      0.4757,
+      0.5434
+     ],
+     "box": [
+      0.2372,
+      0.3652,
+      0.7142,
+      0.7216
+     ]
+    },
+    "type": "name",
+    "key": "lamina_C6",
+    "label": "Lamina",
+    "ask": "What is the arrowed part of the vertebra?",
+    "region": "Cervical spine on CT",
+    "mark": "arrow",
+    "win": "bone",
+    "opts": [
+     "Lamina",
+     "Pedicle",
+     "Transverse process",
+     "Vertebral body",
+     "Articular pillar"
+    ],
+    "a": 0
+   },
+   {
+    "id": "ss04",
+    "case": "cspine",
+    "view": "ax",
+    "at": {
+     "s": 124,
+     "box": [
+      0.2328,
+      0.4026,
+      0.7628,
+      0.7986
+     ],
+     "span": 5
+    },
+    "type": "tap",
+    "key": "spinous_C7",
+    "label": "Spinous process",
+    "ask": "Tap the spinous process.",
+    "region": "Cervical spine on CT",
+    "mark": "none",
+    "win": "bone"
+   },
+   {
+    "id": "ss05",
+    "case": "cspine",
+    "view": "ax",
+    "at": {
+     "s": 180,
+     "p": [
+      0.6084,
+      0.5021
+     ],
+     "box": [
+      0.4505,
+      0.3622,
+      0.7663,
+      0.642
+     ]
+    },
+    "type": "name",
+    "key": "articular_C5_left",
+    "label": "Articular pillar",
+    "ask": "What is the arrowed part of the vertebra?",
+    "region": "Cervical spine on CT",
+    "mark": "arrow",
+    "win": "bone",
+    "opts": [
+     "Articular pillar (lateral mass)",
+     "Vertebral body",
+     "Spinous process",
+     "Transverse process",
+     "Dens"
+    ],
+    "a": 0
+   },
+   {
+    "id": "ss06",
+    "case": "cspine",
+    "view": "sag",
+    "at": {
+     "s": 91,
+     "p": [
+      0.5186,
+      0.5432
+     ],
+     "box": [
+      0.2846,
+      0.2782,
+      0.7526,
+      0.8082
+     ]
+    },
+    "type": "name",
+    "key": "facet_C5_C6_left",
+    "label": "Facet joint",
+    "ask": "What is the arrowed joint?",
+    "region": "Cervical spine on CT",
+    "mark": "arrow",
+    "win": "bone",
+    "opts": [
+     "Facet (zygapophyseal) joint",
+     "Uncovertebral joint",
+     "Intervertebral disc",
+     "Atlanto-axial joint",
+     "Costovertebral joint"
+    ],
+    "a": 0
+   },
+   {
+    "id": "ss07",
+    "case": "cspine",
+    "view": "ax",
+    "at": {
+     "s": 232,
+     "box": [
+      0.3377,
+      0.2272,
+      0.6841,
+      0.5692
+     ],
+     "span": 3
+    },
+    "type": "tap",
+    "key": "tforamen_C3_left",
+    "label": "Transverse foramen",
+    "ask": "Tap a transverse foramen (the hole for the vertebral artery).",
+    "region": "Cervical spine on CT",
+    "mark": "none",
+    "also": [
+     "tforamen_C3_right"
+    ],
+    "win": "bone"
+   },
+   {
+    "id": "ss08",
+    "case": "cspine",
+    "view": "sag",
+    "at": {
+     "s": 106,
+     "p": [
+      0.4483,
+      0.6622
+     ],
+     "box": [
+      0.0279,
+      0,
+      0.9639,
+      1
+     ]
+    },
+    "type": "level",
+    "key": "disc_C6_C7",
+    "label": "C6/C7 disc (counting levels)",
+    "ask": "Which disc is arrowed?",
+    "region": "Cervical spine on CT",
+    "mark": "arrow",
+    "opts": [
+     "C3/C4",
+     "C4/C5",
+     "C5/C6",
+     "C6/C7",
+     "C7/T1"
+    ],
+    "a": 3
+   },
+   {
+    "id": "ss09",
+    "case": "cspine",
+    "view": "sag",
+    "at": {
+     "s": 116,
+     "p": [
+      0.5351,
+      0.808
+     ],
+     "box": [
+      0.0279,
+      0,
+      1,
+      1
+     ]
+    },
+    "type": "level",
+    "key": "body_T1",
+    "label": "T1 vertebral body (counting levels)",
+    "ask": "Which vertebral body is arrowed?",
+    "region": "Cervical spine on CT",
+    "mark": "arrow",
+    "win": "bone",
+    "opts": [
+     "C5",
+     "C6",
+     "C7",
+     "T1",
+     "T2"
+    ],
+    "a": 3
+   },
+   {
+    "id": "ss10",
+    "case": "cspine",
+    "view": "ax",
+    "at": {
+     "s": 225,
+     "box": [
+      0.3334,
+      0.3053,
+      0.6798,
+      0.6493
+     ],
+     "span": 5
+    },
+    "type": "tap",
+    "key": "canal",
+    "label": "Spinal canal",
+    "ask": "Tap the spinal canal.",
+    "region": "Cervical spine on CT",
+    "mark": "none",
+    "also": [
+     "spinal_cord"
+    ],
+    "win": "bone"
+   },
+   {
+    "id": "ss11",
+    "case": "cspine",
+    "view": "cor",
+    "at": {
+     "s": 152,
+     "p": [
+      0.5951,
+      0.0997
+     ],
+     "box": [
+      0.2771,
+      0,
+      0.9131,
+      0.606
+     ]
+    },
+    "type": "name",
+    "key": "lateralmass_C1_left",
+    "label": "Lateral mass of C1",
+    "ask": "What is the arrowed piece of bone?",
+    "region": "Cervical spine on CT",
+    "mark": "arrow",
+    "win": "bone",
+    "opts": [
+     "Lateral mass of C1 (atlas)",
+     "Occipital condyle",
+     "Dens of C2",
+     "Body of C2",
+     "Mastoid process"
+    ],
+    "a": 0
+   },
+   {
+    "id": "ss12",
+    "case": "lspine",
+    "view": "ax",
+    "at": {
+     "s": 284,
+     "p": [
+      0.6148,
+      0.5886
+     ],
+     "box": [
+      0.2638,
+      0.1651,
+      0.7618,
+      0.7047
+     ]
+    },
+    "type": "name",
+    "key": "transverse_L2_left",
+    "label": "Transverse process",
+    "ask": "What is the arrowed part of the vertebra?",
+    "region": "Lumbosacral spine on CT",
+    "mark": "arrow",
+    "win": "bone",
+    "opts": [
+     "Transverse process",
+     "Pedicle",
+     "Lamina",
+     "Spinous process",
+     "Twelfth rib"
+    ],
+    "a": 0
+   },
+   {
+    "id": "ss13",
+    "case": "lspine",
+    "view": "ax",
+    "at": {
+     "s": 300,
+     "box": [
+      0.2365,
+      0.3101,
+      0.7665,
+      0.8843
+     ],
+     "span": 5
+    },
+    "type": "tap",
+    "key": "spinous_L1",
+    "label": "Spinous process",
+    "ask": "Tap the spinous process.",
+    "region": "Lumbosacral spine on CT",
+    "mark": "none",
+    "win": "bone"
+   },
+   {
+    "id": "ss14",
+    "case": "lspine",
+    "view": "ax",
+    "at": {
+     "s": 250,
+     "p": [
+      0.484,
+      0.5217
+     ],
+     "box": [
+      0.219,
+      0.2346,
+      0.749,
+      0.8088
+     ]
+    },
+    "type": "name",
+    "key": "lamina_L3",
+    "label": "Lamina",
+    "ask": "What is the arrowed part of the vertebra?",
+    "region": "Lumbosacral spine on CT",
+    "mark": "arrow",
+    "win": "bone",
+    "opts": [
+     "Lamina",
+     "Pedicle",
+     "Transverse process",
+     "Vertebral body",
+     "Articular process"
+    ],
+    "a": 0
+   },
+   {
+    "id": "ss15",
+    "case": "lspine",
+    "view": "sag",
+    "at": {
+     "s": 155,
+     "p": [
+      0.4823,
+      0.4495
+     ],
+     "box": [
+      0.238,
+      0.1845,
+      0.7266,
+      0.7145
+     ]
+    },
+    "type": "name",
+    "key": "foramen_L3_L4_left",
+    "label": "Neural foramen",
+    "ask": "What is the arrowed opening?",
+    "region": "Lumbosacral spine on CT",
+    "mark": "arrow",
+    "win": "bone",
+    "opts": [
+     "Neural (intervertebral) foramen",
+     "Vertebral (spinal) canal",
+     "Facet joint",
+     "Sacral foramen",
+     "Greater sciatic foramen"
+    ],
+    "a": 0
+   },
+   {
+    "id": "ss16",
+    "case": "lspine",
+    "view": "cor",
+    "at": {
+     "s": 121,
+     "p": [
+      0.4608,
+      0.3251
+     ],
+     "box": [
+      0.1428,
+      0.0071,
+      0.7788,
+      0.6431
+     ]
+    },
+    "type": "name",
+    "key": "pedicle_L2_right",
+    "label": "Pedicle",
+    "ask": "What is the arrowed part of the vertebra?",
+    "region": "Lumbosacral spine on CT",
+    "mark": "arrow",
+    "win": "bone",
+    "opts": [
+     "Pedicle",
+     "Transverse process",
+     "Spinous process",
+     "Lamina",
+     "Twelfth rib"
+    ],
+    "a": 0
+   },
+   {
+    "id": "ss17",
+    "case": "lspine",
+    "view": "sag",
+    "at": {
+     "s": 176,
+     "p": [
+      0.4232,
+      0.3251
+     ],
+     "box": [
+      0,
+      0,
+      0.9119,
+      1
+     ]
+    },
+    "type": "level",
+    "key": "body_L2",
+    "label": "L2 vertebral body (counting levels)",
+    "ask": "Which vertebral body is arrowed?",
+    "region": "Lumbosacral spine on CT",
+    "mark": "arrow",
+    "win": "bone",
+    "opts": [
+     "T12",
+     "L1",
+     "L2",
+     "L3",
+     "L4"
+    ],
+    "a": 2
+   },
+   {
+    "id": "ss18",
+    "case": "lspine",
+    "view": "ax",
+    "at": {
+     "s": 205,
+     "p": [
+      0.3561,
+      0.3366
+     ],
+     "box": [
+      0.1066,
+      0,
+      1,
+      0.8371
+     ]
+    },
+    "type": "name",
+    "key": "iliopsoas_right",
+    "label": "Psoas",
+    "ask": "What is the arrowed muscle?",
+    "region": "Lumbosacral spine on CT",
+    "mark": "arrow",
+    "opts": [
+     "Psoas major",
+     "Quadratus lumborum",
+     "Erector spinae",
+     "Rectus abdominis",
+     "Gluteus medius"
+    ],
+    "a": 0
+   },
+   {
+    "id": "ss19",
+    "case": "lspine",
+    "view": "ax",
+    "at": {
+     "s": 240,
+     "p": [
+      0.6235,
+      0.6673
+     ],
+     "box": [
+      0,
+      0,
+      1,
+      0.841
+     ]
+    },
+    "type": "name",
+    "key": "autochthon_left",
+    "label": "Erector spinae",
+    "ask": "What is the arrowed muscle group?",
+    "region": "Lumbosacral spine on CT",
+    "mark": "arrow",
+    "opts": [
+     "Erector spinae (deep back muscles)",
+     "Psoas major",
+     "Quadratus lumborum",
+     "Latissimus dorsi",
+     "Gluteus maximus"
+    ],
+    "a": 0
+   },
+   {
+    "id": "ss20",
+    "case": "lspine",
+    "view": "ax",
+    "at": {
+     "s": 262,
+     "p": [
+      0.4608,
+      0.2815
+     ],
+     "box": [
+      0.1958,
+      0,
+      0.7258,
+      0.5686
+     ]
+    },
+    "type": "name",
+    "key": "inferior_vena_cava",
+    "label": "Inferior vena cava",
+    "ask": "What is the arrowed vessel?",
+    "region": "Lumbosacral spine on CT",
+    "mark": "arrow",
+    "opts": [
+     "Inferior vena cava",
+     "Abdominal aorta",
+     "Right renal vein",
+     "Superior mesenteric vein",
+     "Right common iliac artery"
+    ],
+    "a": 0
+   },
+   {
+    "id": "ss21",
+    "case": "lspine",
+    "view": "ax",
+    "at": {
+     "s": 152,
+     "box": [
+      0.2416,
+      0.1026,
+      0.7716,
+      0.6769
+     ],
+     "span": 4
+    },
+    "type": "tap",
+    "key": "facet_L5_S1_left",
+    "label": "Facet joint",
+    "ask": "Tap a facet joint.",
+    "region": "Lumbosacral spine on CT",
+    "mark": "none",
+    "also": [
+     "facet_L5_S1_right"
+    ],
+    "win": "bone"
+   },
+   {
+    "id": "ss22",
+    "case": "cmri",
+    "view": "sag",
+    "at": {
+     "s": 36,
+     "p": [
+      0.6107,
+      0.4492
+     ],
+     "box": [
+      0.5221,
+      0,
+      0.8555,
+      0.6967
+     ]
+    },
+    "type": "name",
+    "key": "csf",
+    "label": "CSF",
+    "ask": "This is an MRI of the neck. What is the arrowed bright band?",
+    "region": "Cord, roots and MRI",
+    "mark": "arrow",
+    "opts": [
+     "Cerebrospinal fluid",
+     "Epidural fat",
+     "Spinal cord",
+     "Posterior longitudinal ligament",
+     "Vertebral artery"
+    ],
+    "a": 0
+   },
+   {
+    "id": "ss23",
+    "case": "cmri",
+    "view": "sag",
+    "at": {
+     "s": 37,
+     "box": [
+      0.5169,
+      0,
+      0.8581,
+      0.7097
+     ],
+     "span": 3
+    },
+    "type": "tap",
+    "key": "vertebrae_C2",
+    "label": "C2 vertebra",
+    "ask": "Tap C2 (the axis).",
+    "region": "Cord, roots and MRI",
+    "mark": "none"
+   },
+   {
+    "id": "ss24",
+    "case": "cmri",
+    "view": "sag",
+    "at": {
+     "s": 33,
+     "box": [
+      0.5273,
+      0,
+      0.8972,
+      0.754
+     ]
+    },
+    "type": "level",
+    "key": "spinal_cord",
+    "label": "Recognising T2",
+    "ask": "Which kind of image is this?",
+    "region": "Cord, roots and MRI",
+    "mark": "none",
+    "phase": 0,
+    "opts": [
+     "T1",
+     "T2",
+     "STIR",
+     "CT with bone windows",
+     "CT myelogram"
+    ],
+    "a": 1
+   },
+   {
+    "id": "ss25",
+    "case": "cmri2",
+    "view": "sag",
+    "at": {
+     "s": 68,
+     "box": [
+      0.0631,
+      0,
+      1,
+      1
+     ]
+    },
+    "type": "level",
+    "key": "spinal_cord",
+    "label": "Recognising STIR",
+    "ask": "Which kind of image is this?",
+    "region": "Cord, roots and MRI",
+    "mark": "none",
+    "phase": 2,
+    "opts": [
+     "T1",
+     "T2",
+     "STIR",
+     "CT with bone windows",
+     "CT myelogram"
+    ],
+    "a": 2
+   },
+   {
+    "id": "ss26",
+    "case": "lmri",
+    "view": "ax",
+    "at": {
+     "s": 250,
+     "p": [
+      0.5125,
+      0.5184
+     ],
+     "box": [
+      0.274,
+      0.2799,
+      0.751,
+      0.7569
+     ]
+    },
+    "type": "name",
+    "key": "cauda_equina",
+    "label": "Cauda equina",
+    "ask": "This is an axial T2 MRI of the lumbar spine. What are the arrowed dark dots?",
+    "region": "Cord, roots and MRI",
+    "mark": "arrow",
+    "phase": 3,
+    "opts": [
+     "Nerve roots of the cauda equina",
+     "Conus medullaris",
+     "Epidural veins",
+     "Ligamentum flavum",
+     "Facet joints"
+    ],
+    "a": 0
+   },
+   {
+    "id": "ss27",
+    "case": "lmri",
+    "view": "sag",
+    "at": {
+     "s": 103,
+     "p": [
+      0.3381,
+      0.4115
+     ],
+     "box": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "type": "level",
+    "key": "vertebrae_L3",
+    "label": "L3 vertebra on MRI (counting levels)",
+    "ask": "Which vertebra is arrowed?",
+    "region": "Cord, roots and MRI",
+    "mark": "arrow",
+    "phase": 1,
+    "opts": [
+     "L1",
+     "L2",
+     "L3",
+     "L4",
+     "L5"
+    ],
+    "a": 2
+   },
+   {
+    "id": "ss28",
+    "case": "lmri",
+    "view": "ax",
+    "at": {
+     "s": 215,
+     "box": [
+      0,
+      0.2733,
+      1,
+      1
+     ],
+     "span": 6
+    },
+    "type": "tap",
+    "key": "autochthon_left",
+    "label": "Erector spinae on MRI",
+    "ask": "Tap the deep back muscles (erector spinae) on either side.",
+    "region": "Cord, roots and MRI",
+    "mark": "none",
+    "also": [
+     "autochthon_right"
+    ],
+    "phase": 3
+   },
+   {
+    "id": "ss29",
+    "case": "lmri",
+    "view": "sag",
+    "at": {
+     "s": 101,
+     "p": [
+      0.1988,
+      0.6156
+     ],
+     "box": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "type": "level",
+    "key": "disc_L4_L5",
+    "label": "L4/L5 disc on MRI (counting levels)",
+    "ask": "Which disc is arrowed?",
+    "region": "Cord, roots and MRI",
+    "mark": "arrow",
+    "phase": 0,
+    "opts": [
+     "L1/L2",
+     "L2/L3",
+     "L3/L4",
+     "L4/L5",
+     "L5/S1"
+    ],
+    "a": 3
+   },
+   {
+    "id": "ss30",
+    "case": "wspine",
+    "view": "sag",
+    "at": {
+     "s": 16,
+     "box": [
+      0.2105,
+      0,
+      1,
+      1
+     ]
+    },
+    "type": "level",
+    "key": "spinal_cord",
+    "label": "Recognising T1",
+    "ask": "Which kind of image is this?",
+    "region": "Cord, roots and MRI",
+    "mark": "none",
+    "phase": 1,
+    "opts": [
+     "T1",
+     "T2",
+     "STIR",
+     "CT with bone windows",
+     "CT myelogram"
+    ],
+    "a": 0
+   }
+  ]
  }
 }

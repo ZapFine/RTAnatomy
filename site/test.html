@@ -175,7 +175,9 @@
   const kindOf = (x) => x.type === 'mcq' ? 'mcq' : x.type === 'clinical' ? 'clinical' : 'spot';
   function pick() {   // a fresh sitting: so many from each pool, scan questions first
     const out = [];
-    for (const k of ['spot', 'mcq', 'clinical']) { const a = POOL.filter((x) => kindOf(x) === k); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } out.push(...a.slice(0, T.draw[k] || 0)); }
+    for (const k of ['spot', 'mcq', 'clinical']) { const a = POOL.filter((x) => kindOf(x) === k); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } let got = a.slice(0, T.draw[k] || 0);
+      if (k === 'spot') { const first = {}; got.forEach((x, i) => { if (!(volKey(x) in first)) first[volKey(x)] = i; }); got = got.map((x, i) => [x, i]).sort((u, v) => first[volKey(u[0])] - first[volKey(v[0])] || u[1] - v[1]).map((u) => u[0]); }   // questions on the same scan stay together, so each scan is loaded once
+      out.push(...got); }
     return out.map((x) => x.id);
   }
   function begin(fresh) {

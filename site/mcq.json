@@ -492,11 +492,15 @@
 "T2",
 "T1 with fat suppression",
 "Proton density only",
-"None"
+"T1 after gadolinium"
 ],
 "a": 1,
 "explain": "Fluid is bright on T2 (and STIR). On T1 CSF is dark and fat is bright.",
-"case": "wspine"
+"case": "wspine",
+"id": "sm01",
+"m": "spine",
+"region": "Cord, roots and MRI",
+"label": "CSF on T2"
 },
 {
 "key": "conus",
@@ -524,7 +528,11 @@
 ],
 "a": 1,
 "explain": "Fatty marrow is bright on T1. Marrow darker than the discs or muscle on T1 suggests infiltration, such as metastases or myeloma.",
-"case": "wspine"
+"case": "wspine",
+"id": "sm02",
+"m": "spine",
+"region": "Cord, roots and MRI",
+"label": "Normal marrow on T1"
 },
 {
 "key": "vertebrae_T12",
@@ -538,7 +546,11 @@
 ],
 "a": 1,
 "explain": "STIR suppresses fat, so oedema and tumour in marrow stand out as bright.",
-"case": "wspine"
+"case": "wspine",
+"id": "sm03",
+"m": "spine",
+"region": "Cord, roots and MRI",
+"label": "STIR for marrow oedema"
 },
 {
 "key": "spinal_cord",
@@ -552,7 +564,11 @@
 ],
 "a": 1,
 "explain": "Whole-spine MRI, ideally within 24 hours, because a third of patients have disease at more than one level.",
-"case": "wspine"
+"case": "wspine",
+"id": "sm04",
+"m": "spine",
+"region": "Cord, roots and MRI",
+"label": "Imaging for suspected cord compression"
 },
 {
 "key": "vertebrae_C2",
@@ -566,7 +582,11 @@
 ],
 "a": 1,
 "explain": "C2 (with the dens) is unmistakable at the top. Count down from it, and check against the sacrum counting up.",
-"case": "wspine"
+"case": "wspine",
+"id": "sm05",
+"m": "spine",
+"region": "Cord, roots and MRI",
+"label": "Counting vertebral levels"
 },
 {
 "key": "nodes_obturator_right",
@@ -665,7 +685,11 @@
 ],
 "a": 1,
 "explain": "The vertebral artery usually enters at C6 and climbs through the transverse foramina to C1, then enters the skull.",
-"case": "cspine"
+"case": "cspine",
+"id": "sm06",
+"m": "spine",
+"region": "Cervical spine on CT",
+"label": "Vertebral artery and transverse foramina"
 },
 {
 "key": "foramen_C4_C5_right",
@@ -679,7 +703,11 @@
 ],
 "a": 2,
 "explain": "Cervical roots exit above their own vertebra, so C5 leaves at C4/5. C8 exits at C7/T1.",
-"case": "cspine"
+"case": "cspine",
+"id": "sm07",
+"m": "spine",
+"region": "Cervical spine on CT",
+"label": "Cervical root numbering"
 },
 {
 "key": "spinous_C7",
@@ -693,7 +721,11 @@
 ],
 "a": 3,
 "explain": "C7 has a long, non-bifid spinous process: the prominent bump at the base of the neck.",
-"case": "cspine"
+"case": "cspine",
+"id": "sm08",
+"m": "spine",
+"region": "Cervical spine on CT",
+"label": "Vertebra prominens (C7)"
 },
 {
 "key": "dens_C2",
@@ -707,7 +739,11 @@
 ],
 "a": 1,
 "explain": "The dens sits behind the anterior arch of C1, held by the transverse ligament; C1 rotates around it.",
-"case": "cspine"
+"case": "cspine",
+"id": "sm09",
+"m": "spine",
+"region": "Cervical spine on CT",
+"label": "Dens and the arch of C1"
 },
 {
 "key": "anteriorarch_C1",
@@ -721,7 +757,11 @@
 ],
 "a": 1,
 "explain": "C1 is a ring with anterior and posterior arches and two lateral masses, but no body and no spinous process.",
-"case": "cspine"
+"case": "cspine",
+"id": "sm10",
+"m": "spine",
+"region": "Cervical spine on CT",
+"label": "C1 has no body"
 },
 {
 "key": "cricoid_cartilage",
@@ -735,7 +775,11 @@
 ],
 "a": 2,
 "explain": "Cricoid ≈ C6, thyroid cartilage ≈ C4 to C5, hyoid ≈ C3.",
-"case": "cspine"
+"case": "cspine",
+"id": "sm11",
+"m": "spine",
+"region": "Cervical spine on CT",
+"label": "Level of the cricoid"
 },
 {
 "key": "internal_jugular_vein_right",
@@ -763,7 +807,11 @@
 ],
 "a": 1,
 "explain": "Lumbar roots exit below the pedicle of their own vertebra, so L4 exits at L4/5. A posterolateral L4/5 disc usually affects the traversing L5 root.",
-"case": "lspine"
+"case": "lspine",
+"id": "sm12",
+"m": "spine",
+"region": "Lumbosacral spine on CT",
+"label": "Lumbar root numbering"
 },
 {
 "key": "facet_L4_L5_right",
@@ -773,11 +821,15 @@
 "In the sagittal plane, facing sideways",
 "At 45 degrees like roof tiles",
 "Coronally like the thoracic spine",
-"They have no facet joints"
+"In the coronal plane, facing forwards"
 ],
 "a": 1,
 "explain": "Lumbar facets face sideways (sagittal plane), allowing flexion and extension but limiting rotation. Cervical facets slope at about 45 degrees.",
-"case": "lspine"
+"case": "lspine",
+"id": "sm13",
+"m": "spine",
+"region": "Lumbosacral spine on CT",
+"label": "Lumbar facet joints"
 },
 {
 "key": "pedicle_L4_right",
@@ -791,7 +843,11 @@
 ],
 "a": 1,
 "explain": "A pars defect, usually at L5, may allow the vertebra to slip forwards (spondylolisthesis).",
-"case": "lspine"
+"case": "lspine",
+"id": "sm14",
+"m": "spine",
+"region": "Lumbosacral spine on CT",
+"label": "Pars interarticularis"
 },
 {
 "key": "canal",
@@ -805,7 +861,11 @@
 ],
 "a": 1,
 "explain": "The cord ends at about L1/2; below this the thecal sac contains the nerve roots of the cauda equina.",
-"case": "lspine"
+"case": "lspine",
+"id": "sm15",
+"m": "spine",
+"region": "Lumbosacral spine on CT",
+"label": "Contents of the lumbar canal"
 },
 {
 "key": "iliopsoas_right",
@@ -837,7 +897,11 @@
 ],
 "a": 1,
 "explain": "The cervical enlargement supplies the brachial plexus (C5 to T1), so the cord is widest at about C4 to C6.",
-"case": "cmri"
+"case": "cmri",
+"id": "sm17",
+"m": "spine",
+"region": "Cord, roots and MRI",
+"label": "Cervical enlargement of the cord"
 },
 {
 "key": "rootlets_C5_right",
@@ -851,7 +915,11 @@
 ],
 "a": 2,
 "explain": "The cord is shorter than the spine, so segments lie above their numbered vertebrae; the rootlets run down to their foramina.",
-"case": "cmri"
+"case": "cmri",
+"id": "sm18",
+"m": "spine",
+"region": "Cord, roots and MRI",
+"label": "Cord segments and vertebral levels"
 },
 {
 "key": "csf",
@@ -865,7 +933,11 @@
 ],
 "a": 1,
 "explain": "Effacement of the CSF comes first, then deformity and compression of the cord (Bilsky grades 1b to 3).",
-"case": "cmri"
+"case": "cmri",
+"id": "sm19",
+"m": "spine",
+"region": "Cord, roots and MRI",
+"label": "First sign of cord compression"
 },
 {
 "key": "conus",
@@ -879,7 +951,11 @@
 ],
 "a": 1,
 "explain": "A conus below about L2/3 suggests a tethered cord.",
-"case": "lmri"
+"case": "lmri",
+"id": "sm20",
+"m": "spine",
+"region": "Cord, roots and MRI",
+"label": "Level of the conus"
 },
 {
 "key": "thecal_sac",
@@ -893,7 +969,11 @@
 ],
 "a": 2,
 "explain": "The dural sac ends at about S2; below the conus it contains the cauda equina.",
-"case": "lmri"
+"case": "lmri",
+"id": "sm21",
+"m": "spine",
+"region": "Cord, roots and MRI",
+"label": "End of the thecal sac"
 },
 {
 "key": "disc_L4_L5",
@@ -907,7 +987,11 @@
 ],
 "a": 2,
 "explain": "It narrows the lateral recess and hits the traversing L5 root; a far lateral protrusion hits the exiting L4 root.",
-"case": "lmri"
+"case": "lmri",
+"id": "sm22",
+"m": "spine",
+"region": "Cord, roots and MRI",
+"label": "Disc protrusion and the traversing root"
 },
 {
 "key": "lesion_L1",
@@ -921,7 +1005,11 @@
 "Bone island"
 ],
 "a": 1,
-"explain": "Marrow replaced by tumour loses its fat (dark T1), contains more water (bright STIR) and enhances. Haemangiomas are usually bright on T1 and T2."
+"explain": "Marrow replaced by tumour loses its fat (dark T1), contains more water (bright STIR) and enhances. Haemangiomas are usually bright on T1 and T2.",
+"id": "sm23",
+"m": "spine",
+"region": "Cord, roots and MRI",
+"label": "Marrow metastasis on MRI"
 },
 {
 "key": "vertebrae_C5",
@@ -935,7 +1023,11 @@
 "DWI"
 ],
 "a": 2,
-"explain": "T1: fat bright, fluid dark. T2 and STIR: fluid bright."
+"explain": "T1: fat bright, fluid dark. T2 and STIR: fluid bright.",
+"id": "sm24",
+"m": "spine",
+"region": "Cord, roots and MRI",
+"label": "Recognising T1"
 },
 {
 "key": "spinal_cord",
@@ -949,7 +1041,11 @@
 "Sagittal T2"
 ],
 "a": 1,
-"explain": "Axial gradient-echo T2* gives the best grey-white contrast within the cord."
+"explain": "Axial gradient-echo T2* gives the best grey-white contrast within the cord.",
+"id": "sm25",
+"m": "spine",
+"region": "Cord, roots and MRI",
+"label": "Grey matter of the cord"
 },
 {
 "key": "nodes_external_iliac_right",
@@ -1753,5 +1849,449 @@
 "m": "gynae",
 "region": "Contouring (clinical)",
 "label": "Vessel-based borders (Small 2021)"
+},
+{
+"key": "foramen_C7_T1_right",
+"stem": "Through which neural foramen does the C8 nerve root leave the spine?",
+"opts": [
+"C6/C7",
+"C7/T1",
+"T1/T2",
+"C8/T1",
+"It has no foramen"
+],
+"a": 1,
+"explain": "There are eight cervical roots but seven cervical vertebrae. C1 to C7 leave above their own vertebra and C8 leaves between C7 and T1. From T1 down, each root leaves below its own vertebra.",
+"case": "cspine",
+"id": "sm26",
+"m": "spine",
+"region": "Cervical spine on CT",
+"label": "The C8 root"
+},
+{
+"key": "dens_C2",
+"stem": "Which movement happens mainly at the joint between C1 and C2?",
+"opts": [
+"Nodding (flexion and extension)",
+"Rotation of the head",
+"Side bending",
+"Forward sliding",
+"No movement: it is fused"
+],
+"a": 1,
+"explain": "The ring of C1 turns around the dens of C2, which gives about half of the rotation of the neck. Nodding happens mainly between the skull and C1.",
+"case": "cspine",
+"id": "sm27",
+"m": "spine",
+"region": "Cervical spine on CT",
+"label": "Movement at C1/C2"
+},
+{
+"key": "body_C5",
+"stem": "Uncinate processes and uncovertebral joints are a feature of which part of the spine?",
+"opts": [
+"C1 and C2 only",
+"C3 to C7",
+"The thoracic spine",
+"The lumbar spine",
+"The sacrum"
+],
+"a": 1,
+"explain": "The side edges of the upper surface of each body from C3 to C7 turn up as uncinate processes and meet the body above. On coronal CT they are the small lips at each side of the disc, just in front of the neural foramen.",
+"case": "cspine",
+"id": "sm28",
+"m": "spine",
+"region": "Cervical spine on CT",
+"label": "Uncovertebral joints"
+},
+{
+"key": "lamina_L4",
+"stem": "Which ligament joins the laminae of neighbouring vertebrae and lines the back of the spinal canal?",
+"opts": [
+"Anterior longitudinal ligament",
+"Posterior longitudinal ligament",
+"Ligamentum flavum",
+"Supraspinous ligament",
+"Transverse ligament of the atlas"
+],
+"a": 2,
+"explain": "The ligamentum flavum runs from lamina to lamina at the back and sides of the canal. When thickened it narrows the canal from behind. The posterior longitudinal ligament lies at the front of the canal, on the backs of the bodies and discs.",
+"case": "lspine",
+"id": "sm29",
+"m": "spine",
+"region": "Lumbosacral spine on CT",
+"label": "Ligamentum flavum"
+},
+{
+"key": "canal",
+"stem": "Where does the posterior longitudinal ligament lie?",
+"opts": [
+"On the front of the vertebral bodies",
+"Inside the canal, on the back of the vertebral bodies and discs",
+"Between the laminae",
+"Along the tips of the spinous processes",
+"Between the transverse processes"
+],
+"a": 1,
+"explain": "It runs inside the canal down the back of the bodies and discs. A disc that bulges backwards, or tumour growing back from a vertebral body, meets it first.",
+"case": "lspine",
+"id": "sm30",
+"m": "spine",
+"region": "Lumbosacral spine on CT",
+"label": "Posterior longitudinal ligament"
+},
+{
+"key": "body_L4",
+"stem": "On a coronal image, a line joining the tops of the iliac crests usually crosses the spine at about which level?",
+"opts": [
+"L1",
+"L2",
+"L4 or the L4/L5 disc",
+"S1",
+"S2"
+],
+"a": 2,
+"explain": "The line between the iliac crests usually crosses L4 or the L4/L5 disc. It is a quick check when counting lumbar levels, together with the last rib and the sacrum.",
+"case": "lspine",
+"id": "sm31",
+"m": "spine",
+"region": "Lumbosacral spine on CT",
+"label": "Level of the iliac crests"
+},
+{
+"key": "pedicle_L4_right",
+"stem": "On an axial CT slice through the upper half of a lumbar vertebral body, which part joins the body to the rest of the bony ring?",
+"opts": [
+"Pedicle",
+"Lamina",
+"Spinous process",
+"Transverse process",
+"Pars interarticularis"
+],
+"a": 0,
+"explain": "The two pedicles are short thick bars that run back from the upper half of the body. The laminae then join them to the spinous process and close the ring. The neural foramen lies below each pedicle.",
+"case": "lspine",
+"id": "sm32",
+"m": "spine",
+"region": "Lumbosacral spine on CT",
+"label": "The pedicle"
+},
+{
+"key": "body_T12",
+"stem": "On CT, which feature best tells T12 from L1?",
+"opts": [
+"T12 has a larger body",
+"T12 carries a rib",
+"T12 has no spinous process",
+"L1 has transverse foramina",
+"L1 has no pedicles"
+],
+"a": 1,
+"explain": "Thoracic vertebrae carry ribs; lumbar vertebrae have transverse processes instead. The lowest vertebra with a rib is usually T12, but short or extra ribs occur, so also count up from the sacrum.",
+"case": "lspine",
+"id": "sm33",
+"m": "spine",
+"region": "Lumbosacral spine on CT",
+"label": "Telling T12 from L1"
+},
+{
+"key": "sacrum",
+"stem": "Through which openings do the anterior branches of the S1 to S4 nerves enter the pelvis?",
+"opts": [
+"The anterior (pelvic) sacral foramina",
+"The posterior sacral foramina",
+"The greater sciatic foramen",
+"The sacral hiatus",
+"The L5/S1 neural foramen"
+],
+"a": 0,
+"explain": "The anterior rami of S1 to S4 leave through the anterior sacral foramina and join the L4 and L5 roots on the front of piriformis to form the sacral plexus. On coronal CT the foramina are paired holes each side of the midline of the sacrum.",
+"case": "lspine",
+"id": "sm34",
+"m": "spine",
+"region": "Lumbosacral spine on CT",
+"label": "Sacral foramina"
+},
+{
+"key": "body_L3",
+"stem": "On axial CT a short channel enters the middle of the back of a vertebral body from the canal. What is it most likely to be?",
+"opts": [
+"A fracture",
+"A lytic metastasis",
+"The channel of the basivertebral vein, a normal finding",
+"A Schmorl node",
+"The neural foramen"
+],
+"a": 2,
+"explain": "The basivertebral veins drain the body through a midline opening in its back wall. It is in the same place at every level, has a smooth edge and is often Y-shaped. A fracture or deposit does not repeat from level to level.",
+"case": "lspine",
+"id": "sm35",
+"m": "spine",
+"region": "Lumbosacral spine on CT",
+"label": "Basivertebral vein"
+},
+{
+"key": "disc_L4_L5",
+"stem": "On sagittal T2, the centre of a healthy lumbar disc in a young adult is:",
+"opts": [
+"Bright, because it holds water",
+"Black, like cortical bone",
+"The same as fat on every sequence",
+"Bright only after gadolinium",
+"Invisible"
+],
+"a": 0,
+"explain": "The nucleus of a healthy disc holds water and is bright on T2. A worn disc dries out, so it turns dark and loses height.",
+"case": "lmri",
+"id": "sm36",
+"m": "spine",
+"region": "Cord, roots and MRI",
+"label": "Discs on T2"
+},
+{
+"key": "thecal_sac",
+"stem": "The epidural fat behind the thecal sac is bright on T1 and on T2 without fat suppression. How does it look on STIR?",
+"opts": [
+"Bright",
+"Dark",
+"The same as CSF",
+"It enhances",
+"Grey, like the cord"
+],
+"a": 1,
+"explain": "STIR switches off the signal from fat, so epidural fat and fatty marrow turn dark while fluid stays bright. That is why oedema and tumour stand out on STIR.",
+"case": "lmri",
+"id": "sm37",
+"m": "spine",
+"region": "Cord, roots and MRI",
+"label": "Epidural fat on MRI"
+},
+{
+"key": "spinal_cord",
+"stem": "In the Global Harmonization Group organ at risk guideline (Mir 2020), what is outlined as the structure \"SpinalCord\"?",
+"opts": [
+"The true spinal cord",
+"The whole bony spinal canal",
+"The thecal sac",
+"The cord plus a 5 mm margin",
+"The vertebral bodies"
+],
+"a": 0,
+"explain": "Mir 2020 (Global Harmonization Group consensus) outlines the true cord as SpinalCord and has a separate structure, SpinalCanal, for the bony canal. Say which one your dose limit refers to. Needs consultant check.",
+"case": "cmri",
+"set": "clinical",
+"id": "sc01",
+"m": "spine",
+"region": "Contouring (clinical)",
+"label": "Cord outline: true cord (Mir 2020)"
+},
+{
+"key": "dens_C2",
+"stem": "In the same guideline (Mir 2020), at which landmark does the brainstem outline stop and the spinal cord outline start?",
+"opts": [
+"The top of the posterior clinoid",
+"The tip of the dens of C2",
+"The lower border of the body of C2",
+"The C3/C4 disc",
+"The lower edge of the pons"
+],
+"a": 1,
+"explain": "Mir 2020 (Global Harmonization Group) puts the lower border of the brainstem and the upper border of the spinal cord at the tip of the dens. Some other atlases use the foramen magnum, so check your trial protocol. Needs consultant check.",
+"case": "cspine",
+"set": "clinical",
+"id": "sc02",
+"m": "spine",
+"region": "Contouring (clinical)",
+"label": "Where brainstem becomes cord (Mir 2020)"
+},
+{
+"key": "canal",
+"stem": "How is the structure \"SpinalCanal\" outlined in the Global Harmonization Group guideline (Mir 2020)?",
+"opts": [
+"The inner edge of the bony canal, on bone windows",
+"The cord as seen on T2 MRI",
+"The cord plus 3 mm",
+"The outer edge of the vertebra",
+"The CSF only"
+],
+"a": 0,
+"explain": "Mir 2020 outlines the inner limit of the bony canal on bone windows, from the tip of the dens down to the lowest slice where the canal is seen, usually L5/S1. It is larger than the true cord. Needs consultant check.",
+"case": "lspine",
+"set": "clinical",
+"id": "sc03",
+"m": "spine",
+"region": "Contouring (clinical)",
+"label": "Spinal canal outline (Mir 2020)"
+},
+{
+"key": "cauda_equina",
+"stem": "In the Global Harmonization Group guideline (Mir 2020), what is outlined as the cauda equina?",
+"opts": [
+"Each nerve root, one by one",
+"The thecal sac from the lower end of the cord to the end of the sac",
+"The whole bony canal from T10 to the coccyx",
+"The conus only",
+"The sacral foramina"
+],
+"a": 1,
+"explain": "Mir 2020 outlines the thecal sac, which is best seen on MRI. It starts where the cord ends, usually at L1 to L2, and stops where the sac ends, usually at the bottom of S1 but often as low as S2 or beyond. Needs consultant check.",
+"case": "lmri",
+"set": "clinical",
+"id": "sc04",
+"m": "spine",
+"region": "Contouring (clinical)",
+"label": "Cauda equina outline (Mir 2020)"
+},
+{
+"key": "anterior_scalene_right",
+"stem": "When outlining the brachial plexus (Mir 2020, following the Hall 2008 atlas), the plexus is followed in the gap between which two muscles?",
+"opts": [
+"Sternocleidomastoid and trapezius",
+"Anterior and middle scalene",
+"Middle and posterior scalene",
+"Longus colli and anterior scalene",
+"Levator scapulae and trapezius"
+],
+"a": 1,
+"explain": "The roots leave their foramina and pass between the anterior and middle scalene muscles, then join the subclavian vessels. Mir 2020 (Global Harmonization Group) outlines this gap and ends the outline at the inner edge of the second rib. Needs consultant check.",
+"case": "cspine",
+"set": "clinical",
+"id": "sc05",
+"m": "spine",
+"region": "Contouring (clinical)",
+"label": "Brachial plexus: between the scalenes (Mir 2020)"
+},
+{
+"key": "foramen_C4_C5_right",
+"stem": "The brachial plexus outline in Mir 2020 starts at the neural foramina of which nerve roots?",
+"opts": [
+"C3 to C7",
+"C4 to C8",
+"C5 to T1",
+"C6 to T2",
+"C7 to T3"
+],
+"a": 2,
+"explain": "Mir 2020 (Global Harmonization Group) starts at the foramina of the C5, C6, C7, C8 and T1 roots. These are the foramina from C4/C5 down to T1/T2, because C5 leaves above its vertebra and T1 below its vertebra. Needs consultant check.",
+"case": "cspine",
+"set": "clinical",
+"id": "sc06",
+"m": "spine",
+"region": "Contouring (clinical)",
+"label": "Brachial plexus: roots (Mir 2020)"
+},
+{
+"key": "body_L3",
+"stem": "For stereotactic radiotherapy to a spinal metastasis in an unoperated spine, what does the CTV include beyond the visible tumour in the International Spine Radiosurgery Consortium guideline (Cox 2012)?",
+"opts": [
+"A fixed 2 cm margin in every direction",
+"One whole vertebra above and one below",
+"Marrow with abnormal signal, and neighbouring normal bone at risk of spread",
+"The whole spinal canal at that level",
+"The paraspinal muscles"
+],
+"a": 2,
+"explain": "Cox 2012 (International Spine Radiosurgery Consortium) includes marrow with abnormal signal that may hold tumour, plus an expansion into neighbouring normal bone for spread within the marrow space. The CTV follows the parts of the vertebra, not a fixed distance. Needs consultant check.",
+"case": "lspine",
+"set": "clinical",
+"id": "sc07",
+"m": "spine",
+"region": "Contouring (clinical)",
+"label": "Spine SABR: what the CTV adds (Cox 2012)"
+},
+{
+"key": "spinous_L3",
+"stem": "In the Cox 2012 guideline, when may the CTV form a full ring around the cord?",
+"opts": [
+"Always",
+"Whenever the vertebral body is involved",
+"Only when the body, both pedicles or laminae and the spinous process are all involved, or epidural disease runs right round the canal",
+"Whenever one pedicle is involved",
+"Never"
+],
+"a": 2,
+"explain": "Cox 2012 (International Spine Radiosurgery Consortium) keeps a CTV that encircles the cord for tumour in the body, both pedicles or laminae and the spinous process together, or for extensive disease around the whole epidural space. Otherwise uninvolved parts of the ring are left out. Needs consultant check.",
+"case": "lspine",
+"set": "clinical",
+"id": "sc08",
+"m": "spine",
+"region": "Contouring (clinical)",
+"label": "Spine SABR: ring-shaped CTV (Cox 2012)"
+},
+{
+"key": "thecal_sac",
+"stem": "A metastasis lies in a vertebral body with no epidural disease. In the Cox 2012 guideline, how far is the CTV expanded into the epidural space?",
+"opts": [
+"Not at all",
+"2 mm",
+"5 mm",
+"To the edge of the cord",
+"Around the whole thecal sac"
+],
+"a": 0,
+"explain": "Cox 2012 (International Spine Radiosurgery Consortium) recommends no epidural expansion of the CTV unless there is epidural disease. Needs consultant check.",
+"case": "lmri",
+"set": "clinical",
+"id": "sc09",
+"m": "spine",
+"region": "Contouring (clinical)",
+"label": "Spine SABR: epidural space (Cox 2012)"
+},
+{
+"key": "pedicle_L3_left",
+"stem": "Spine SABR contouring guidelines divide each vertebra into six sectors (the International Spine Radiosurgery Consortium system, as used in Redmond 2017). Which of these is one sector?",
+"opts": [
+"The transverse process and lamina of one side together",
+"The disc",
+"The front half of the body",
+"Both pedicles together",
+"The facet joint alone"
+],
+"a": 0,
+"explain": "The six sectors are the body, the left pedicle, the left transverse process with lamina, the spinous process, the right transverse process with lamina, and the right pedicle (Redmond 2017, using the system of Cox 2012). The CTV is built from whole sectors. Needs consultant check.",
+"case": "lspine",
+"set": "clinical",
+"id": "sc10",
+"m": "spine",
+"region": "Contouring (clinical)",
+"label": "Six sectors of a vertebra (Redmond 2017)"
+},
+{
+"key": "lamina_L3",
+"stem": "A patient has had decompression and fixation for a spinal metastasis and is planned for postoperative stereotactic radiotherapy. In the consensus guideline (Redmond 2017), which extent of disease defines the CTV?",
+"opts": [
+"Only tumour still seen after surgery",
+"The whole extent of bone and epidural disease before surgery, plus the neighbouring parts of the vertebra",
+"The metalwork and the scar",
+"The vertebra above and below",
+"The whole surgical field including the skin"
+],
+"a": 1,
+"explain": "Redmond 2017 treats the whole preoperative extent of bone and epidural disease with the adjoining bony compartments at risk. The metalwork is left out of the CTV. A ring-shaped CTV is used when epidural disease went right round the canal before surgery. Needs consultant check.",
+"case": "lspine",
+"set": "clinical",
+"id": "sc11",
+"m": "spine",
+"region": "Contouring (clinical)",
+"label": "Spine SABR after surgery (Redmond 2017)"
+},
+{
+"key": "vertebrae_T8",
+"stem": "Which set of MRI images does NICE guideline NG234 (2023) ask for in suspected spinal metastases or cord compression?",
+"opts": [
+"Axial T2 of the painful level only",
+"Sagittal T1 and/or STIR of the whole spine, sagittal T2, and axial images through any abnormality",
+"Coronal STIR of the lumbar spine",
+"Sagittal T2 of the cervical spine only",
+"Diffusion-weighted images only"
+],
+"a": 1,
+"explain": "NICE NG234 (2023): sagittal T1 and/or STIR of the whole spine finds the metastases, sagittal T2 shows the level and degree of compression, and axial images go through anything abnormal. The whole spine is imaged because compression at more than one level is seen in up to a third of patients (RCR Radiotherapy dose fractionation, fourth edition). Needs consultant check.",
+"case": "wspine",
+"set": "clinical",
+"id": "sc12",
+"m": "spine",
+"region": "Contouring (clinical)",
+"label": "MRI for suspected cord compression (NICE 2023)"
 }
 ]

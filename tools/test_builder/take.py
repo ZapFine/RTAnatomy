@@ -34,7 +34,7 @@ async def main():
         await pg.click('#fresh'); qs = T['questions']
         if T.get('draw'):   # a module test: this sitting's questions are the ids the page drew
             mc = json.load(open(os.path.join(vol.SITE, T['pool']['file'])))
-            pool = {q['id']: q for q in qs}; pool.update({q['id']: dict(q, type='clinical' if q.get('set') else 'mcq') for q in mc if q.get('m') == T['pool']['m']})
+            pool = {q['id']: q for q in qs}; pool.update({q['id']: dict(q, case=None, type='clinical' if q.get('set') else 'mcq') for q in mc if q.get('m') == T['pool']['m']})
             qs = [pool[i] for i in (await pg.evaluate("JSON.parse(localStorage.getItem('rtv-test-run')).ids"))]
         for i, q in enumerate(qs):
             await pg.wait_for_function(f"document.querySelector('.thead b').textContent.startsWith('Question {i + 1} ')")
