@@ -1,0 +1,398 @@
+{
+ "aorta": [
+  {
+   "img": "cadaver/abdominal_aorta_2.jpg",
+   "title": "Abdominal aorta",
+   "view": "Back wall of the abdomen seen from the front, bowel removed. The right side of the body is on the left of the picture, as on a CT slice.",
+   "where": "The pale tube in the midline under the red label, lying on the front of the spine. The blue-grey inferior vena cava is on its right (left of the picture).",
+   "mark": [
+    0.48,
+    0.23
+   ],
+   "credit": "\"Abdominal aorta 2\" by Anatomist90, Wikimedia Commons. Shown unchanged; labels are the photographer's.",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Abdominal_aorta_2.jpg"
+  }
+ ],
+ "inferior_vena_cava": [
+  {
+   "img": "cadaver/abdominal_aorta_2.jpg",
+   "title": "Inferior vena cava",
+   "view": "Back wall of the abdomen seen from the front, bowel removed. The right side of the body is on the left of the picture, as on a CT slice.",
+   "where": "The wide, flat, blue-grey vein to the right of the aorta (left of the picture). It is thin-walled, so it looks collapsed next to the round aorta.",
+   "mark": [
+    0.43,
+    0.39
+   ],
+   "credit": "\"Abdominal aorta 2\" by Anatomist90, Wikimedia Commons. Shown unchanged; labels are the photographer's.",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Abdominal_aorta_2.jpg"
+  }
+ ],
+ "kidney": [
+  {
+   "img": "cadaver/abdominal_aorta_2.jpg",
+   "title": "Kidneys",
+   "view": "Back wall of the abdomen seen from the front, bowel removed. The right side of the body is on the left of the picture, as on a CT slice.",
+   "where": "The two dark, rounded organs at the top corners, one each side of the great vessels. Each ureter runs down from its kidney on the front of psoas.",
+   "credit": "\"Abdominal aorta 2\" by Anatomist90, Wikimedia Commons. Shown unchanged; labels are the photographer's.",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Abdominal_aorta_2.jpg"
+  }
+ ],
+ "iliopsoas": [
+  {
+   "img": "cadaver/abdominal_aorta_2.jpg",
+   "title": "Psoas major",
+   "view": "Back wall of the abdomen seen from the front, bowel removed. The right side of the body is on the left of the picture, as on a CT slice.",
+   "where": "The long strap of muscle beside the spine on each side; the arrow marks the left one. The ureter runs down its front surface. Lower down it joins iliacus to form iliopsoas.",
+   "mark": [
+    0.716,
+    0.52
+   ],
+   "credit": "\"Abdominal aorta 2\" by Anatomist90, Wikimedia Commons. Shown unchanged; labels are the photographer's.",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Abdominal_aorta_2.jpg"
+  }
+ ],
+ "sacrum": [
+  {
+   "img": "cadaver/anterior_surface_of_sacrum.jpg",
+   "title": "Sacrum",
+   "view": "Dry sacrum seen from the front (the pelvic surface).",
+   "where": "The whole bone: five fused vertebrae. The ridges across the middle (transverse lines) show where the bodies fused. The wings at the top are the alae, which meet the iliac bones at the sacroiliac joints.",
+   "credit": "\"Anterior surface of sacrum\" by Anatomist90, Wikimedia Commons. Shown unchanged; labels are the photographer's.",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Anterior_surface_of_sacrum.jpg"
+  }
+ ],
+ "sacral_foramina": [
+  {
+   "img": "cadaver/anterior_surface_of_sacrum.jpg",
+   "title": "Anterior sacral foramina",
+   "view": "Dry sacrum seen from the front (the pelvic surface).",
+   "where": "The four pairs of holes either side of the midline. The anterior rami of S1 to S4 leave through them and join the sacral plexus on the front of piriformis.",
+   "mark": [
+    0.39,
+    0.4
+   ],
+   "credit": "\"Anterior surface of sacrum\" by Anatomist90, Wikimedia Commons. Shown unchanged; labels are the photographer's.",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Anterior_surface_of_sacrum.jpg"
+  }
+ ],
+ "sacral_promontory": [
+  {
+   "img": "cadaver/anterior_surface_of_sacrum.jpg",
+   "title": "Sacral promontory",
+   "view": "Dry sacrum seen from the front (the pelvic surface).",
+   "where": "The front upper edge of the S1 body, at the top centre of the bone beside the S1 label. It is the most forward point of the sacrum and marks the pelvic inlet.",
+   "credit": "\"Anterior surface of sacrum\" by Anatomist90, Wikimedia Commons. Shown unchanged; labels are the photographer's.",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Anterior_surface_of_sacrum.jpg"
+  }
+ ],
+ "uterus": [
+  {
+   "img": "cadaver/female_pelvic_cavity.jpg",
+   "title": "Uterus",
+   "view": "Female pelvis seen from above and in front, bowel lifted out. The back of the pelvis (sacrum) is at the top, the front (pubis) at the bottom. The right side of the body is on the left of the picture.",
+   "where": "The grey-brown organ in the centre, between the rectum behind and the bladder in front. An ovary lies on each side of its upper part, and the round ligament runs from it towards the groin.",
+   "mark": [
+    0.49,
+    0.57
+   ],
+   "credit": "\"Female pelvic cavity\" by Anatomist90, Wikimedia Commons. Shown unchanged; labels are the photographer's.",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Female_pelvic_cavity.jpg"
+  }
+ ],
+ "urinary_bladder": [
+  {
+   "img": "cadaver/female_pelvic_cavity.jpg",
+   "title": "Bladder",
+   "view": "Female pelvis seen from above and in front, bowel lifted out. The back of the pelvis (sacrum) is at the top, the front (pubis) at the bottom. The right side of the body is on the left of the picture.",
+   "where": "The pale, rounded organ at the bottom centre, just behind the pubis and in front of the uterus. It is empty and collapsed here.",
+   "mark": [
+    0.5,
+    0.87
+   ],
+   "credit": "\"Female pelvic cavity\" by Anatomist90, Wikimedia Commons. Shown unchanged; labels are the photographer's.",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Female_pelvic_cavity.jpg"
+  }
+ ],
+ "rectum": [
+  {
+   "img": "cadaver/female_pelvic_cavity.jpg",
+   "title": "Rectum",
+   "view": "Female pelvis seen from above and in front, bowel lifted out. The back of the pelvis (sacrum) is at the top, the front (pubis) at the bottom. The right side of the body is on the left of the picture.",
+   "where": "The pale tube at the top centre, coming down in front of the sacrum and passing behind the uterus. The pouch of Douglas lies between the two.",
+   "mark": [
+    0.46,
+    0.36
+   ],
+   "credit": "\"Female pelvic cavity\" by Anatomist90, Wikimedia Commons. Shown unchanged; labels are the photographer's.",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Female_pelvic_cavity.jpg"
+  }
+ ],
+ "common_iliac_artery": [
+  {
+   "img": "cadaver/internal_iliac_arteries.jpg",
+   "title": "Common iliac arteries",
+   "view": "Pelvic brim seen from the front and above, peritoneum removed. The sacral promontory is in the centre and the rectum at the bottom. The right side of the body is on the left of the picture.",
+   "where": "The two thick, pale arteries at the top, running down and outwards from the aortic bifurcation. Each ends at the pelvic brim, where the ureter crosses it, by dividing into the internal and external iliac arteries.",
+   "mark": [
+    0.3,
+    0.09
+   ],
+   "credit": "\"Internal iliac arteries\" by Anatomist90, Wikimedia Commons. Shown unchanged; labels are the photographer's.",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Internal_iliac_arteries.jpg"
+  }
+ ],
+ "common_iliac_vein": [
+  {
+   "img": "cadaver/internal_iliac_arteries.jpg",
+   "title": "Left common iliac vein",
+   "view": "Pelvic brim seen from the front and above, peritoneum removed. The sacral promontory is in the centre and the rectum at the bottom. The right side of the body is on the left of the picture.",
+   "where": "The broad, flat vessel crossing the midline at the top (green arrow). It lies behind and below the arteries, on its way to join the right vein and form the inferior vena cava.",
+   "mark": [
+    0.63,
+    0.18
+   ],
+   "credit": "\"Internal iliac arteries\" by Anatomist90, Wikimedia Commons. Shown unchanged; labels are the photographer's.",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Internal_iliac_arteries.jpg"
+  }
+ ],
+ "internal_iliac_artery": [
+  {
+   "img": "cadaver/internal_iliac_arteries.jpg",
+   "title": "Internal iliac arteries",
+   "view": "Pelvic brim seen from the front and above, peritoneum removed. The sacral promontory is in the centre and the rectum at the bottom. The right side of the body is on the left of the picture.",
+   "where": "The inner branch on each side, turning down and back into the pelvis over the pelvic brim. The ring marks the right one. The ureter crosses in front at its origin.",
+   "mark": [
+    0.26,
+    0.53
+   ],
+   "credit": "\"Internal iliac arteries\" by Anatomist90, Wikimedia Commons. Shown unchanged; labels are the photographer's.",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Internal_iliac_arteries.jpg"
+  }
+ ],
+ "external_iliac_artery": [
+  {
+   "img": "cadaver/internal_iliac_arteries.jpg",
+   "title": "External iliac arteries",
+   "view": "Pelvic brim seen from the front and above, peritoneum removed. The sacral promontory is in the centre and the rectum at the bottom. The right side of the body is on the left of the picture.",
+   "where": "The outer branch on each side, running on along the pelvic brim towards the groin, where it becomes the femoral artery. The ring marks the right one.",
+   "mark": [
+    0.14,
+    0.56
+   ],
+   "credit": "\"Internal iliac arteries\" by Anatomist90, Wikimedia Commons. Shown unchanged; labels are the photographer's.",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Internal_iliac_arteries.jpg"
+  }
+ ],
+ "acetabulum": [
+  {
+   "img": "cadaver/acetabulum.jpg",
+   "title": "Acetabulum",
+   "view": "Dry right hip bone seen from the outer side, close up of the hip socket.",
+   "where": "The deep cup in the centre (dotted outline) that holds the femoral head. The smooth horseshoe is the lunate (joint) surface; the rough floor is the acetabular fossa. Ilium, ischium and pubis all meet here.",
+   "credit": "\"Acetabulum\" by Anatomist90, Wikimedia Commons. Shown unchanged; labels are the photographer's.",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Acetabulum.jpg"
+  }
+ ],
+ "ischial_spine": [
+  {
+   "img": "cadaver/coxal_bone_lateral_view.jpg",
+   "title": "Ischial spine",
+   "view": "Dry right hip bone seen from the outer side. The front of the body is on the right of the picture.",
+   "where": "The small pointed process on the back edge of the bone, between the greater sciatic notch above and the lesser sciatic notch below. The sacrospinous ligament attaches here.",
+   "mark": [
+    0.31,
+    0.61
+   ],
+   "credit": "\"Coxal bone - lateral view\" by Anatomist90, Wikimedia Commons. Shown unchanged; labels are the photographer's.",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Coxal_bone_-_lateral_view.jpg"
+  }
+ ],
+ "ischial_tuberosity": [
+  {
+   "img": "cadaver/coxal_bone_lateral_view.jpg",
+   "title": "Ischial tuberosity",
+   "view": "Dry right hip bone seen from the outer side. The front of the body is on the right of the picture.",
+   "where": "The thick, rough lower back corner of the bone: the part you sit on. The hamstrings and the sacrotuberous ligament attach here.",
+   "mark": [
+    0.34,
+    0.85
+   ],
+   "credit": "\"Coxal bone - lateral view\" by Anatomist90, Wikimedia Commons. Shown unchanged; labels are the photographer's.",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Coxal_bone_-_lateral_view.jpg"
+  }
+ ],
+ "obturator_foramen": [
+  {
+   "img": "cadaver/coxal_bone_lateral_view.jpg",
+   "title": "Obturator foramen",
+   "view": "Dry right hip bone seen from the outer side. The front of the body is on the right of the picture.",
+   "where": "The large hole below the hip socket, ringed by the pubis and ischium. In life a membrane closes it, apart from the obturator canal at the top for the obturator nerve and vessels.",
+   "mark": [
+    0.5,
+    0.8
+   ],
+   "credit": "\"Coxal bone - lateral view\" by Anatomist90, Wikimedia Commons. Shown unchanged; labels are the photographer's.",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Coxal_bone_-_lateral_view.jpg"
+  }
+ ],
+ "sacroiliac_joint": [
+  {
+   "img": "cadaver/coxal_bone_medial_view.jpg",
+   "title": "Sacroiliac joint: auricular surface of the ilium",
+   "view": "Dry right hip bone seen from the inner (pelvic) side. The front of the body is on the left of the picture.",
+   "where": "The ear-shaped rough surface at the back of the ilium. It is the iliac half of the sacroiliac joint and meets the matching surface on the ala of the sacrum. The sacrum itself is not shown.",
+   "mark": [
+    0.65,
+    0.33
+   ],
+   "credit": "\"Coxal bone - medial view\" by Anatomist90, Wikimedia Commons. Shown unchanged; labels are the photographer's.",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Coxal_bone_-_medial_view.jpg"
+  }
+ ],
+ "hip": [
+  {
+   "img": "cadaver/coxal_bone_lateral_view.jpg",
+   "title": "Hip bone",
+   "view": "Dry right hip bone seen from the outer side. The front of the body is on the right of the picture.",
+   "where": "The whole bone. Three bones fuse to make it: the ilium (the fan above), the ischium (behind and below) and the pubis (in front and below). All three meet in the hip socket.",
+   "credit": "\"Coxal bone - lateral view\" by Anatomist90, Wikimedia Commons. Shown unchanged; labels are the photographer's.",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Coxal_bone_-_lateral_view.jpg"
+  }
+ ],
+ "ilium": [
+  {
+   "img": "cadaver/coxal_bone_lateral_view.jpg",
+   "title": "Ilium",
+   "view": "Dry right hip bone seen from the outer side. The front of the body is on the right of the picture.",
+   "where": "The broad fan that makes the upper half of the bone, from the iliac crest at the top down to the roof of the hip socket. The gluteal muscles attach to this outer surface.",
+   "mark": [
+    0.5,
+    0.2
+   ],
+   "credit": "\"Coxal bone - lateral view\" by Anatomist90, Wikimedia Commons. Shown unchanged; labels are the photographer's.",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Coxal_bone_-_lateral_view.jpg"
+  }
+ ],
+ "iliac_crest": [
+  {
+   "img": "cadaver/coxal_bone_medial_view.jpg",
+   "title": "Iliac crest",
+   "view": "Dry right hip bone seen from the inner (pelvic) side. The front of the body is on the left of the picture.",
+   "where": "The thick, curved upper rim of the ilium. It runs from the anterior superior iliac spine in front to the posterior superior iliac spine behind. Its highest point is at about the level of L4.",
+   "mark": [
+    0.45,
+    0.065
+   ],
+   "credit": "\"Coxal bone - medial view\" by Anatomist90, Wikimedia Commons. Shown unchanged; labels are the photographer's.",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Coxal_bone_-_medial_view.jpg"
+  }
+ ],
+ "ischium": [
+  {
+   "img": "cadaver/coxal_bone_lateral_view.jpg",
+   "title": "Ischium",
+   "view": "Dry right hip bone seen from the outer side. The front of the body is on the right of the picture.",
+   "where": "The lower back part of the bone. The ring is on its body, just below the hip socket. It carries the ischial spine and the ischial tuberosity, and its ramus runs forward under the obturator foramen to meet the pubis.",
+   "mark": [
+    0.41,
+    0.68
+   ],
+   "credit": "\"Coxal bone - lateral view\" by Anatomist90, Wikimedia Commons. Shown unchanged; labels are the photographer's.",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Coxal_bone_-_lateral_view.jpg"
+  }
+ ],
+ "pubis": [
+  {
+   "img": "cadaver/coxal_bone_lateral_view.jpg",
+   "title": "Pubis",
+   "view": "Dry right hip bone seen from the outer side. The front of the body is on the right of the picture.",
+   "where": "The front lower part of the bone. The ring is on its body and superior ramus, in front of the obturator foramen. The inferior ramus runs down and back to meet the ischium.",
+   "mark": [
+    0.6,
+    0.72
+   ],
+   "credit": "\"Coxal bone - lateral view\" by Anatomist90, Wikimedia Commons. Shown unchanged; labels are the photographer's.",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Coxal_bone_-_lateral_view.jpg"
+  }
+ ],
+ "pubic_symphysis": [
+  {
+   "img": "cadaver/coxal_bone_medial_view.jpg",
+   "title": "Pubic symphysis: symphysial surface of the pubis",
+   "view": "Dry right hip bone seen from the inner (pelvic) side. The front of the body is on the left of the picture.",
+   "where": "The rough oval surface at the front lower corner of the bone. It faces the same surface on the other pubis; a disc of fibrocartilage joins the two in the midline. The joint itself is not shown.",
+   "mark": [
+    0.335,
+    0.825
+   ],
+   "credit": "\"Coxal bone - medial view\" by Anatomist90, Wikimedia Commons. Shown unchanged; labels are the photographer's.",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Coxal_bone_-_medial_view.jpg"
+  }
+ ],
+ "obturator_internus": [
+  {
+   "img": "cadaver/obturator_internus_muscle.jpg",
+   "title": "Obturator internus: its tendon in the buttock",
+   "view": "Deep dissection of the buttock seen from behind, gluteus maximus removed and the area held open with retractors.",
+   "where": "The pale, fanned band under the top label, running sideways towards the hip. This is the muscle's tendon after it leaves the pelvis through the lesser sciatic foramen. The fleshy belly that lines the pelvic side wall on CT is not seen from this side. The sciatic nerve runs down over it; quadratus femoris lies below.",
+   "mark": [
+    0.51,
+    0.345
+   ],
+   "credit": "\"Obturator internus muscle\" by Anatomist90, Wikimedia Commons. Shown unchanged; labels are the photographer's.",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Obturator_internus_muscle.jpg"
+  }
+ ]
+}
