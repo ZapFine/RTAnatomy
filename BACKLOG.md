@@ -11,7 +11,12 @@ One scan per run, fully prepared (image, outlines, labels, credit, case entry, a
   - Found: no open tool here gives heart chambers, coronary arteries, pectoral muscles or the subclavian and axillary veins (the TotalSegmentator tasks for them need a licence key: free for academic use, but Omar would have to register for it).
   - Found for the breast scan: CPTAC-PDA C3L-04495 (woman aged 36, slim, 0.625 mm slices, bright arteries) starts only 13 mm above the lung apices and has a 340 mm field of view, so check the axillae and supraclavicular fossae before using it. CPTAC-CM C3N-02040 (woman aged 47) has abnormal left hilar tissue. Other women to look at: CPTAC-UCEC C3L-01246, C3L-05849, C3N-01219; CPTAC-CM C3L-06435.
   - Rejected for the thorax: C3L-06706 (small nodules at the left apex), C3N-02324 (right axillary mass and heavy streaks), C3N-03232 (aged 20: almost no mediastinal fat, 2 mm slices), C3L-04495 (no neck above the apices).
-- [ ] Female chest wall and axilla CT suited to breast anatomy (breast, axillary levels, internal mammary chain)
+- [x] 2026-12-19 Female chest wall and axilla CT for breast anatomy: added as `breast` (FDG-PET-CT-Lesions PETCT_987c8a1160, woman aged 47, arms up, 1 mm slices, C6 to lung bases, 25.6 MB).
+  - Found: no open planning CT on a breast board turned up; this is a PET-CT with the arms up, lying flat. All 1 mm scans of women in this collection have some disease; this one has it only near the right hip.
+  - Found: the axillary and subclavian veins are too faint in this contrast phase to trace by density (right side: dense contrast and streaks; left: same brightness as muscle). They are needed for the axillary levels: draw by hand in admin mode or with the nodal volumes.
+  - Found: pectoralis minor, subscapularis, deltoid and teres major, the heart chambers and the coronary arteries (left anterior descending) all need TotalSegmentator tasks with a licence key (free for academic use; Omar would have to register). Pectoralis minor is a density draft for now.
+  - Found: TotalSegmentator 2.18 has open tasks `breasts` and `abdominal_muscles` (pectoralis major, serratus anterior, latissimus dorsi, trapezius). The second needs the scan cut into blocks on this 8 GB machine. It could add pectoral and chest wall muscles to `thorax` too.
+  - Rejected: PETCT_f1501b1f45 (marked lesions at both sides of the chest wall), PETCT_1f6b6b0548 (aged 38, very little breast tissue, lesion in the neck), PETCT_62011ff15b (thyroid mass, head cut at the shoulders), PETCT_3fd361ec14 (left apical lung mass), PETCT_74bbceaeeb (one arm down, rotated), PETCT_4076ea9a15 (lesions in the chest, only 2 cm of neck), PETCT_8b74860ce6 (widespread disease).
 - [ ] Brain MRI with T1, T1 with contrast, T2 and FLAIR
 - [ ] Pelvis MRI, T2 (male) for prostate and rectum
 - [ ] Pelvis MRI, T2 (female) for cervix and uterus
@@ -92,6 +97,7 @@ One scan per run, fully prepared (image, outlines, labels, credit, case entry, a
 - [ ] Head and neck (`headneck`): not outlined yet and needed for the module: brainstem, full parotid glands (the automatic ones are too small), oral cavity, external carotid and vertebral arteries, posterior belly of digastric, brachial plexus, cochleae, nodal levels I to X, parapharyngeal and retropharyngeal spaces
 - [ ] Liver in three phases (`liver`): porta hepatis, coeliac axis region, para-aortic and aortocaval regions
 - [ ] Thorax (`thorax`): not outlined yet and needed for the module: azygos vein, subclavian and axillary veins, brachial plexus, pectoralis major and minor, mediastinal nodal stations (IASLC), hila, supraclavicular fossae, axillary levels
+- [ ] Breast and axilla (`breast`): not outlined yet and needed for the module: axillary and subclavian veins and axillary artery, brachial plexus, coracoid process, top of pectoralis minor, axillary levels I to IV, interpectoral nodes, internal mammary nodal volume, supraclavicular fossa
 - [ ] PET-CT (`pet`): mediastinal nodal stations, hila, supraclavicular fossae, axillary levels (if the outlines allow)
 - [ ] Each new case as it arrives (male pelvis; head and neck nodal levels and spaces; mediastinal stations; axillary levels and supraclavicular fossa)
 
