@@ -911,7 +911,7 @@
 },
 {
 "key": "lesion_L1",
-"case": "lmri",
+"case": "lmri2",
 "stem": "A vertebral body is dark on T1, bright on STIR and enhances with gadolinium. Most likely:",
 "opts": [
 "Normal red marrow",

@@ -65,9 +65,9 @@
 {
 "id": "lmri",
 "title": "Lumbar spine MRI",
-"sub": "T2, T1, STIR, contrast, axials",
-"credit": "Scan: Cancer Moonshot Biobank lung cancer collection (CMB-LCA, patient MSB-01772), 3D T2 (VISTA) at 0.67 \u00d7 0.67 \u00d7 1 mm plus sagittal T1, STIR and fat-suppressed T1 after contrast and axial T2 and T1 from the same visit, all aligned onto one grid (The Cancer Imaging Archive / NCI Imaging Data Commons, CC BY 4.0).",
-"outlines": "Vertebrae, discs, thecal sac and muscles were outlined automatically (TotalSegmentator MRI). The cord, conus and cauda equina were split from the CSF by signal, with the conus placed at the top of L2 from the images. Not checked by a radiologist."
+"sub": "T2, T1, fat-sat T2 \u00b7 axial T2",
+"credit": "Scan: Cancer Moonshot Biobank lung cancer collection (CMB-LCA, patient MSB-05756), an adult with lung cancer; routine lumbar spine MRI at 1.5 T from one visit: sagittal T2, T1 and fat-suppressed T2 (0.3 to 0.4 mm pixels, 4 mm slices every 5 mm) and axial T2 in two tilted blocks from the sacrum to L1 (0.45 mm pixels, 4 mm slices every 5 mm), all placed on one grid of 0.75 \u00d7 0.55 \u00d7 0.6 mm and cropped to the spine and its muscles (The Cancer Imaging Archive / NCI Imaging Data Commons, CC BY 4.0). Sagittal sequences are sharp in the sagittal view and cover the middle 80 mm; the axial T2 is sharp in the axial view. We saw no vertebral deposit. The discs are dark (dried out) and the canal looks a little narrow at L4/5. This is not a radiology report.",
+"outlines": "Vertebrae, discs, sacrum, muscles, vessels and kidneys were outlined automatically (TotalSegmentator MRI): on the axial T2 from the sacrum to L1, and on the sagittal T2 above that, where the outlines are only 80 mm wide. The CSF, cord, conus and nerve roots were split by signal (CSF is bright on T2 and dark on T1). The conus tip was placed behind the upper part of L1 from the sagittal images, and the root outline catches only the darkest roots. Vertebrae were numbered automatically; no ribs are in the picture to confirm the count. Teaching approximations: not checked by a radiologist."
 },
 {
 "id": "cmri2",
@@ -75,6 +75,13 @@
 "sub": "T2, T1, STIR, contrast, axial T2, 3D T2",
 "credit": "Scan: Cancer Moonshot Biobank breast cancer collection (CMB-BRCA, patient MSB-01896), a woman with breast cancer; routine cervical spine MRI at 1.5 T from one visit: sagittal T2, T1 and STIR and fat-suppressed T1 after gadolinium (0.3 to 0.4 mm pixels, 3 mm slices), axial T2 (0.4 mm pixels, 3 mm slices) and a 3D T2 with 1 mm slices, all placed on one grid of 0.7 \u00d7 0.45 \u00d7 0.45 mm and cropped to the spine (The Cancer Imaging Archive / NCI Imaging Data Commons, CC BY 4.0). Sagittal sequences are sharp in the sagittal view, the axial T2 in the axial view, and the 3D T2 in every view. The spine looks normal apart from a small bright spot on STIR in a spinous process at about T2, which has not been reported.",
 "outlines": "Vertebrae, discs and the spinal canal were outlined automatically (TotalSegmentator MRI) on the 3D T2, which is 54 mm wide, so the tips of the transverse processes are not included. The cord and CSF were split by signal, and the cord outline stops at the top of C1. Teaching approximations: not checked by a radiologist."
+},
+{
+"id": "lmri2",
+"title": "Lumbar spine MRI: sequences",
+"sub": "L1 metastasis \u00b7 T2, T1, STIR, contrast",
+"credit": "Scan: Cancer Moonshot Biobank lung cancer collection (CMB-LCA, patient MSB-01772), 3D T2 (VISTA) at 0.67 \u00d7 0.67 \u00d7 1 mm plus sagittal T1, STIR and fat-suppressed T1 after contrast and axial T2 and T1 from the same visit, all aligned onto one grid (The Cancer Imaging Archive / NCI Imaging Data Commons, CC BY 4.0).",
+"outlines": "Vertebrae, discs, thecal sac and muscles were outlined automatically (TotalSegmentator MRI). The cord, conus and cauda equina were split from the CSF by signal, with the conus placed at the top of L2 from the images. Not checked by a radiologist."
 },
 {
 "id": "wspine",

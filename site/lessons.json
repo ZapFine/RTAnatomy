@@ -2138,11 +2138,11 @@
 "title": "Lumbar spine and cauda equina on MRI",
 "mins": 8,
 "case": "lmri",
-"intro": "The conus, cauda equina, thecal sac and discs on a 3D T2 of the lumbar spine.",
+"intro": "The conus, cauda equina, thecal sac and discs on a sagittal and axial T2 of the lumbar spine.",
 "steps": [
 {
-"h": "Sagittal 3D T2",
-"text": "A **3D T2** of the lumbar spine. Bright **CSF** fills the **thecal sac**; the **cord** comes down from above and ends at the **conus**. Count up from the **sacrum**: L5, L4, L3, L2, L1, T12.",
+"h": "Sagittal T2",
+"text": "A **sagittal T2** of the lumbar spine. Bright **CSF** fills the **thecal sac**; the **cord** comes down from above and ends at the **conus**. Count up from the **sacrum**: L5, L4, L3, L2, L1, T12.",
 "view": "sag",
 "at": {
 "key": "conus"
@@ -2167,11 +2167,12 @@
 "arrow": "vertebrae_L5",
 "text": "L5"
 }
-]
+],
+"phase": 0
 },
 {
 "h": "The conus medullaris",
-"text": "The cord tapers to the **conus**, usually at **L1 to L2** (here at about the top of L2). A conus below L2 to L3 in an adult suggests a **tethered cord**.",
+"text": "The cord tapers to the **conus**, usually at **L1 to L2** (here behind the upper part of L1). A conus below L2 to L3 in an adult suggests a **tethered cord**.",
 "view": "sag",
 "at": {
 "key": "conus"
@@ -2196,15 +2197,13 @@
 "tap": "conus",
 "ask": "Tap the tip of the cord.",
 "ok": "Yes: the conus medullaris."
-}
+},
+"phase": 0
 },
 {
 "h": "Cauda equina",
-"text": "Below the conus the sac holds the **cauda equina**: the lumbar and sacral roots, dark threads in bright CSF. Lying supine they settle **towards the back** of the sac. On **axial** images they look like a cluster of dots.",
+"text": "Below the conus the sac holds the **cauda equina**: the lumbar and sacral roots, dark threads in bright CSF. Lying supine they settle **towards the back** of the sac. This is the **axial T2** at about L2: the roots are a cluster of dark dots.",
 "view": "ax",
-"at": {
-"key": "cauda_equina"
-},
 "show": [
 "cauda_equina",
 "thecal_sac"
@@ -2223,7 +2222,9 @@
 "tap": "cauda_equina",
 "ask": "Tap the nerve roots on the axial slice.",
 "ok": "Correct: the dark dots in the bright CSF."
-}
+},
+"phase": 3,
+"atz": 345
 },
 {
 "h": "Thecal sac and where it ends",
@@ -2251,11 +2252,12 @@
 "arrow": "sacrum",
 "text": "Sacrum"
 }
-]
+],
+"phase": 0
 },
 {
 "h": "Discs and roots",
-"text": "Healthy discs are **bright in the middle** on T2. A **posterolateral** disc bulge at L4/5 usually presses on the **traversing L5 root** in the lateral recess; a **far lateral** one hits the **exiting L4 root** in the foramen.",
+"text": "A healthy young disc is **bright in the middle** on T2. Here the discs are **dark**: they dry out with age. A **posterolateral** disc bulge at L4/5 usually presses on the **traversing L5 root** in the lateral recess; a **far lateral** one hits the **exiting L4 root** in the foramen.",
 "view": "sag",
 "at": {
 "key": "disc_L4_L5"
@@ -2280,15 +2282,13 @@
 "tap": "disc_L5_S1",
 "ask": "Tap the L5/S1 disc.",
 "ok": "Correct: between L5 and the sacrum."
-}
+},
+"phase": 0
 },
 {
 "h": "Muscles and vessels",
-"text": "**Psoas** lies beside the bodies (lumbar plexus inside it); the **deep back muscles** (multifidus, erector spinae) lie behind. The **aorta** and **IVC** lie in front of the bodies.",
+"text": "On the **axial T2** at L3: **psoas** lies beside the body (lumbar plexus inside it); the **deep back muscles** (multifidus, erector spinae) lie behind. The **aorta** and **IVC** lie in front of the body.",
 "view": "ax",
-"at": {
-"key": "iliopsoas_left"
-},
 "show": [
 "iliopsoas_right",
 "iliopsoas_left",
@@ -2310,9 +2310,12 @@
 "arrow": "aorta",
 "text": "Aorta"
 }
-]
+],
+"phase": 3,
+"atz": 285
 }
-]
+],
+"phase": 0
 },
 {
 "id": "cmri-seq",
@@ -2478,7 +2481,7 @@
 "group": "Spine in detail",
 "title": "Lumbar MRI: sequences and a marrow lesion",
 "mins": 8,
-"case": "lmri",
+"case": "lmri2",
 "phase": 0,
 "intro": "T2, T1, STIR and contrast on the same lumbar spine, including a vertebral lesion that changes on each sequence.",
 "steps": [
