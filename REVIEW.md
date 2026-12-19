@@ -90,6 +90,7 @@ Agents add items here; Omar ticks them off.
   - Sacroiliac joint is shown as the auricular surface of the ilium only (no sacrum, no ligaments).
 - [ ] Cadaver pictures, third batch (added 2026-12-19): 6 structures on the two hip bone pictures already in use (Anatomist90, CC BY-SA 3.0). Please check:
   - The rings for ilium, ischium (on its body, below the socket), pubis (body and superior ramus), iliac crest and pubic symphysis were placed by eye.
+  - Obturator internus links to a buttock dissection showing its tendon, not the belly on the pelvic side wall that trainees outline. Useful, or better left out until a pelvic side-wall picture is found?
   - Pubic symphysis is shown as the symphysial surface of one dry pubis (no disc, no joint), and the male pelvis "hip bone" opens the same right bone for both sides.
 - [ ] Baseline test (added 2026-12-17, `test.html?t=baseline`): please take it once and say if any question is unfair, unclear or wrongly keyed. The answer key rests on the automatic outlines, which are unchecked. Please look hardest at:
   - Q5 "The outlined area is which pelvic nodal region?" (presacral): the outline is the geometric teaching approximation, not a checked contour.

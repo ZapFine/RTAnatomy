@@ -378,5 +378,21 @@
    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
    "source": "https://commons.wikimedia.org/wiki/File:Coxal_bone_-_medial_view.jpg"
   }
+ ],
+ "obturator_internus": [
+  {
+   "img": "cadaver/obturator_internus_muscle.jpg",
+   "title": "Obturator internus: its tendon in the buttock",
+   "view": "Deep dissection of the buttock seen from behind, gluteus maximus removed and the area held open with retractors.",
+   "where": "The pale, fanned band under the top label, running sideways towards the hip. This is the muscle's tendon after it leaves the pelvis through the lesser sciatic foramen. The fleshy belly that lines the pelvic side wall on CT is not seen from this side. The sciatic nerve runs down over it; quadratus femoris lies below.",
+   "mark": [
+    0.51,
+    0.345
+   ],
+   "credit": "\"Obturator internus muscle\" by Anatomist90, Wikimedia Commons. Shown unchanged; labels are the photographer's.",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Obturator_internus_muscle.jpg"
+  }
  ]
 }
