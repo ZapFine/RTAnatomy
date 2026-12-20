@@ -2,6 +2,7 @@
 
 Agents add items here; Omar ticks them off.
 
+- [ ] Security review 2026-12-20 (see `SECURITY.md`): the 8-character access code can be worked out offline from the public hash. Decide whether that is acceptable for a pre-launch curtain or apply Fix 11 (long code kept as a Cloudflare secret, hash removed from `site.js`, rate limit). Fix 12 adds HSTS and CSP headers to the worker. Both touch `cloudflare/worker.js`, so only with your say-so.
 - [ ] All outlines on every current scan were made automatically (TotalSegmentator) or by geometry and have not been checked by a consultant or radiologist.
 - [ ] Brain MRI (`brain`), added 2026-12-20 (CPTAC-LUAD C3L-01330, a woman aged 68 with lung adenocarcinoma, staging MRI). Every outline is automatic, traced or geometric and unchecked. Please look at these first:
   - Is the brain fair to call normal for her age? I saw no enhancing lesion on the 3D T1 + contrast and only a few small white matter spots on FLAIR, with mild shrinkage. Not reported by a radiologist; the credit says so.
