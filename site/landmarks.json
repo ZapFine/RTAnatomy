@@ -27,5 +27,11 @@
 "femoral_artery": "Femoral vessels: the inguinal nodes lie in the fat in front of and medial to them, from the inguinal ligament down to about the lesser trochanter (RCR anal guidance 2024).",
 "anal_canal": "External sphincter: medial wall of the ischioanal fossa. The anal verge is the lower limit of the fossa and of anal cancer volumes (RCR anal guidance 2024).",
 "rectum_male": "The mesorectum surrounds the rectum. It ends above where the sigmoid leaves the sacrum, and below where levator ani meets the rectal wall (the lower limit used by Valentini 2016).",
-"seminal_vesicles": "Front of the mesorectum: the seminal vesicles and prostate lie directly in front of the rectum, behind the bladder."
+"seminal_vesicles": "Front of the mesorectum: the seminal vesicles and prostate lie directly in front of the rectum, behind the bladder.",
+"vertebrae_C1": "Lower edge of the transverse process of C1: top of nodal level II. Above it the same space is level VIIb, the retrostyloid nodes (Gr\u00e9goire 2014).",
+"hyoid": "Lower edge of the body of the hyoid: level II above, level III below. Its upper edge is the top of level V and the lower end of the retropharyngeal nodes, level VIIa (Gr\u00e9goire 2014).",
+"cricoid_cartilage": "Lower edge of the cricoid: level III above, level IVa below. The same plane splits level V into Va and Vb (Gr\u00e9goire 2014).",
+"sternocleidomastoid": "Levels II, III and IVa lie deep to sternocleidomastoid. Its back edge is their posterior limit and the front of level V (Gr\u00e9goire 2014).",
+"submandibular_gland": "The submandibular gland lies inside level Ib. Its back edge is the back of level Ib and the front of level II (Gr\u00e9goire 2014).",
+"internal_jugular_vein": "Back edge of the internal jugular vein: the line that splits level II into IIa (in front) and IIb (behind) (Gr\u00e9goire 2014)."
 }
