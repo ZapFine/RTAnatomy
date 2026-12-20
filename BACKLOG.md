@@ -94,7 +94,12 @@ One scan per run, fully prepared (image, outlines, labels, credit, case entry, a
   - Not asked, because the source could not be opened tonight: sacral SABR volumes (Dunne 2020), the lumbosacral plexus atlas (Yi 2012), the brachial plexus atlas itself (Hall 2008; asked only as restated in Mir 2020), the PTV margin and the sector-by-sector CTV rules of Cox 2012 (only its abstract is open).
   - Found: the automatic neural foramen outlines on `cspine` do not sit clearly on the foramen in the sagittal view, and the axial view of `cmri` is too blurred to use. No spotter uses either.
   - Not done: no thoracic spine questions (no thoracic scan yet); the three duplicate "where does the cord end" MCQs are left in the Quiz, with only one in the test pool.
-- [ ] PET-CT module test
+- [x] 2026-12-20 PET-CT module test: built. 32 MCQs (13 existing ones tagged, 19 new), 30 spotters (15 on the CT alone, 7 on the PET alone, 8 fused) and 12 clinical questions. Each sitting draws 12 spotters, 12 MCQs and 6 clinical questions. Reached from the Test page and from "Take the module test" on the module page.
+  - Found: no PET-CT test scan (`pet_t`) yet, so all 30 spotters use the teaching scan on slices or planes the lessons and the baseline do not open. There is only one tumour, so the three tumour spotters are within a few slices of the lesson slices. Move them when `pet_t` arrives (edit `tools/test_builder/build_pet.py`, rebuild, re-check with `sheet.py`, raise `version`).
+  - Found: the RCR has no contouring guidance for PET; its PET-CT indications document (2022, with the RCP) says when to scan. Clinical questions therefore cite the IAEA consensus report 2014 (Konert 2015) for lung volumes, RCR and RCP 2022 for indications, and Barrington 2014 for the Deauville scale.
+  - Not asked, because the source could not be opened tonight: anything from the ESTRO ACROP lung guideline (Nestle 2018; abstract only). The later sections of the EANM guideline (uptake time, gaps after chemotherapy and surgery) and of Barrington 2014 were not read word for word, so nothing is asked from them.
+  - Found: `tumour_2` looks right paratracheal, not hilar; small hot spots at the back of the right chest wall and the hot right ureter have no outlines (see REVIEW.md). A ureter outline would allow a "ureter or node" spotter.
+  - Not done: no head and neck PET questions on the scan (the field starts at C7); no PSMA or DOTATATE pictures (FDG scan only).
 - [ ] Foundations module test
 - [ ] Then each new module as its scan arrives
 

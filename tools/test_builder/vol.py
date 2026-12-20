@@ -18,7 +18,8 @@ def case(cid, phase=0):
     ct, pix = nifti(ph['ct']); sg, _ = nifti(ph['seg'])
     labels = json.load(open(os.path.join(SITE, info['labels'])))
     lut = np.array(info['lut'], dtype=np.int16) if info.get('lut') else None
-    _cache[k] = dict(info=info, ct=ct, sg=sg, pix=pix, labels=labels, lut=lut, byKey={o['key']: o for o in labels}, byId={o['id']: o for o in labels})
+    pet = nifti(info['pet'])[0] if info.get('pet') else None
+    _cache[k] = dict(info=info, pet=pet, ct=ct, sg=sg, pix=pix, labels=labels, lut=lut, byKey={o['key']: o for o in labels}, byId={o['id']: o for o in labels})
     return _cache[k]
 def cut(vol, view, s):
     """2D array [row, col] exactly as viewer.html draws it (radiological: patient's right on screen left)."""
@@ -35,3 +36,12 @@ def grey(C, view, s, win='soft'):
     if C['lut'] is not None: a = C['lut'][cut(C['ct'], view, s)].astype(np.float32); lo, hi = WIN[win]
     else: lo, hi = MRW[win] if C['info'].get('mr') else WIN[win]
     return np.clip((a - lo) / (hi - lo) * 255, 0, 255).astype(np.uint8)
+def rgb(C, view, s, win='soft', pm='ct'):
+    """the picture as test.html draws it: CT, PET alone (black on white) or fused (hot colours over the CT)"""
+    g = grey(C, view, s, win).astype(np.float32); out = np.stack([g, g, g], -1)
+    if C.get('pet') is None or pm == 'ct': return out.astype(np.uint8)
+    p = cut(C['pet'], view, s).astype(np.float32)
+    if pm == 'pet': v = 255 - np.minimum(255, p * 2.1); return np.stack([v, v, v], -1).astype(np.uint8)
+    t = np.minimum(255, np.floor(p * 1.3)) / 255; hot = np.stack([np.minimum(1, 3 * t), np.clip(3 * t - 1, 0, 1), np.clip(3 * t - 2, 0, 1)], -1) * 255
+    a = np.where(p > 30, np.minimum(0.85, (p - 30) / 70), 0)[..., None]
+    return (out + (hot - out) * a).astype(np.uint8)

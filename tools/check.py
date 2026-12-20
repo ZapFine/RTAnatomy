@@ -113,7 +113,7 @@ async def browse():
         for w, h in ((390, 780), (1280, 800)):
             ctx = await b.new_context(viewport={'width': w, 'height': h})
             await ctx.add_init_script("try{localStorage.setItem('rtv-auth','%s')}catch(e){}" % H)
-            pages = ['home.html', 'modules.html', 'about.html', 'test.html', 'test.html?t=baseline', 'test.html?t=gynae', 'module.html?m=gynae', 'test.html?t=spine', 'module.html?m=spine'] + (['viewer.html?case=%s&mode=explore' % c for c in ids] if w == 390 else ['viewer.html?mode=explore', 'viewer.html?mode=quiz'])
+            pages = ['home.html', 'modules.html', 'about.html', 'test.html', 'test.html?t=baseline', 'test.html?t=gynae', 'module.html?m=gynae', 'test.html?t=spine', 'module.html?m=spine', 'test.html?t=pet', 'module.html?m=pet'] + (['viewer.html?case=%s&mode=explore' % c for c in ids] if w == 390 else ['viewer.html?mode=explore', 'viewer.html?mode=quiz'])
             for u in pages:
                 pg = await ctx.new_page(); errs = []
                 pg.on('pageerror', lambda e: errs.append(str(e)[:160]))

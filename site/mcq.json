@@ -314,7 +314,11 @@
 ],
 "a": 1,
 "explain": "FDG is excreted in urine and not reabsorbed, so the bladder is usually the hottest thing on the scan. Here its mean SUV is about 39.",
-"case": "pet"
+"case": "pet",
+"id": "pm01",
+"m": "pet",
+"region": "Normal uptake",
+"label": "Bladder: the hottest normal structure"
 },
 {
 "key": "liver",
@@ -328,7 +332,11 @@
 ],
 "a": 2,
 "explain": "Liver has fairly steady, mild uptake (about 2 to 3). Uptake clearly above liver is suspicious; in lymphoma the Deauville score is based on blood pool and liver.",
-"case": "pet"
+"case": "pet",
+"id": "pm02",
+"m": "pet",
+"region": "PET basics and reference levels",
+"label": "Liver as the reference level"
 },
 {
 "key": "heart",
@@ -342,7 +350,11 @@
 ],
 "a": 1,
 "explain": "Myocardium uses glucose in the fed state, so uptake ranges from none to intense in normal people. It is not a reason to call disease.",
-"case": "pet"
+"case": "pet",
+"id": "pm03",
+"m": "pet",
+"region": "Normal uptake",
+"label": "Heart muscle uptake"
 },
 {
 "key": "collecting_right",
@@ -356,7 +368,11 @@
 ],
 "a": 1,
 "explain": "Urine in the ureter is very hot. Follow it over several slices: if it forms a tube joining the kidney or bladder, it is ureteric activity, not a node.",
-"case": "pet"
+"case": "pet",
+"id": "pm04",
+"m": "pet",
+"region": "Abnormal or not",
+"label": "Urine in the ureter or a node"
 },
 {
 "key": "spleen",
@@ -370,7 +386,11 @@
 ],
 "a": 2,
 "explain": "G-CSF and recent chemotherapy activate marrow and spleen. Normally the spleen is a little cooler than the liver.",
-"case": "pet"
+"case": "pet",
+"id": "pm05",
+"m": "pet",
+"region": "Abnormal or not",
+"label": "Spleen after G-CSF"
 },
 {
 "key": "tumour",
@@ -384,7 +404,11 @@
 ],
 "a": 1,
 "explain": "Abnormal uptake is focal, higher than liver and blood pool, and corresponds to an abnormal structure on the CT.",
-"case": "pet"
+"case": "pet",
+"id": "pm06",
+"m": "pet",
+"region": "Abnormal or not",
+"label": "What makes uptake abnormal"
 },
 {
 "key": "tumour",
@@ -398,7 +422,11 @@
 ],
 "a": 2,
 "explain": "Inflammatory cells use glucose, so infection, granulomas and recent radiotherapy can all be hot. The others are causes of false negatives.",
-"case": "pet"
+"case": "pet",
+"id": "pm07",
+"m": "pet",
+"region": "Abnormal or not",
+"label": "False positives in the lung"
 },
 {
 "key": "tumour",
@@ -412,7 +440,11 @@
 ],
 "a": 2,
 "explain": "Small lesions (below about 8 to 10 mm) are underestimated because of the scanner resolution, and indolent tumours such as lepidic adenocarcinoma and carcinoid have low glucose use.",
-"case": "pet"
+"case": "pet",
+"id": "pm08",
+"m": "pet",
+"region": "Abnormal or not",
+"label": "False negatives in the lung"
 },
 {
 "key": "tumour",
@@ -426,7 +458,11 @@
 ],
 "a": 2,
 "explain": "Radiation causes inflammation that is FDG-avid for weeks. Response PET is usually done about 3 months after radiotherapy to reduce false positives.",
-"case": "pet"
+"case": "pet",
+"id": "pm09",
+"m": "pet",
+"region": "Abnormal or not",
+"label": "Timing of PET after radiotherapy"
 },
 {
 "key": "tumour",
@@ -440,7 +476,11 @@
 ],
 "a": 2,
 "explain": "PET is blurred (resolution about 4 to 6 mm) and thresholds vary. Use PET to find disease and separate tumour from collapse, then define edges on the CT.",
-"case": "pet"
+"case": "pet",
+"id": "pm10",
+"m": "pet",
+"region": "Abnormal or not",
+"label": "PET and the lung GTV"
 },
 {
 "key": "thyroid_gland",
@@ -454,7 +494,11 @@
 ],
 "a": 1,
 "explain": "Focal thyroid uptake found by chance carries a real risk of cancer and needs an ultrasound. Diffuse uptake usually means thyroiditis.",
-"case": "pet"
+"case": "pet",
+"id": "pm11",
+"m": "pet",
+"region": "Abnormal or not",
+"label": "Focal thyroid uptake"
 },
 {
 "key": "vertebrae_T8",
@@ -468,7 +512,11 @@
 ],
 "a": 1,
 "explain": "Dense sclerotic metastases have few active cells, so they can be FDG-cold. Check the bone window on the CT, or use a better tracer (PSMA for prostate).",
-"case": "pet"
+"case": "pet",
+"id": "pm12",
+"m": "pet",
+"region": "Abnormal or not",
+"label": "Sclerotic bone metastases"
 },
 {
 "key": "liver",
@@ -482,7 +530,11 @@
 ],
 "a": 2,
 "explain": "Well-differentiated NETs express somatostatin receptors and show best on DOTATATE PET. Normal DOTATATE uptake: spleen, adrenals, pituitary, kidneys and liver.",
-"case": "pet"
+"case": "pet",
+"id": "pm13",
+"m": "pet",
+"region": "PET basics and reference levels",
+"label": "Tracer for neuroendocrine tumours"
 },
 {
 "key": "thecal_sac",
@@ -2293,5 +2345,575 @@
 "m": "spine",
 "region": "Contouring (clinical)",
 "label": "MRI for suspected cord compression (NICE 2023)"
+},
+{
+"key": "tumour",
+"stem": "Why does FDG build up in cells that use a lot of glucose?",
+"opts": [
+"It binds to DNA",
+"It is taken up like glucose and then trapped in the cell",
+"It is stored as fat",
+"It sticks to the cell membrane only",
+"It is made inside the cell"
+],
+"a": 1,
+"explain": "FDG is a glucose analogue labelled with fluorine-18. It enters cells on glucose transporters and is phosphorylated, but cannot go further down the glucose pathway, so it stays in the cell.",
+"case": "pet",
+"id": "pm14",
+"m": "pet",
+"region": "PET basics and reference levels",
+"label": "Why FDG stays in cells"
+},
+{
+"key": "liver",
+"stem": "The standardised uptake value (SUV) is the measured activity in tissue corrected for which two things?",
+"opts": [
+"Injected dose and body weight",
+"Age and sex",
+"Blood glucose and height",
+"Tumour size and depth",
+"Heart rate and blood pressure"
+],
+"a": 0,
+"explain": "SUV is the activity concentration in the tissue divided by the injected activity per unit of body weight. It still varies with scanner, uptake time and blood glucose, so it is a guide and not a cut-off.",
+"case": "pet",
+"id": "pm15",
+"m": "pet",
+"region": "PET basics and reference levels",
+"label": "What SUV corrects for"
+},
+{
+"key": "aorta",
+"stem": "Where is the \"blood pool\" reference level measured on an FDG PET-CT?",
+"opts": [
+"In the bladder",
+"In the blood of the aorta in the mediastinum",
+"In the liver",
+"In the femoral head",
+"In the brain"
+],
+"a": 1,
+"explain": "Mediastinal blood pool is the lower reference level and liver is the upper one. Uptake at or below blood pool is generally not significant.",
+"case": "pet",
+"id": "pm16",
+"m": "pet",
+"region": "PET basics and reference levels",
+"label": "Where blood pool is measured"
+},
+{
+"key": "tumour",
+"stem": "Why should the edge of a tumour not be drawn from the PET picture alone?",
+"opts": [
+"PET has a resolution of only about 4 to 6 mm, so edges are blurred",
+"PET cannot show the chest",
+"PET shows only bone",
+"The PET is always upside down",
+"PET pictures cannot be fused with CT"
+],
+"a": 0,
+"explain": "PET is blurred by its limited resolution and by breathing during the minutes it takes to acquire. It finds disease; the CT gives the sharp edge.",
+"case": "pet",
+"id": "pm17",
+"m": "pet",
+"region": "PET basics and reference levels",
+"label": "Resolution of PET"
+},
+{
+"key": "lung_right",
+"stem": "What is the normal FDG uptake of aerated lung?",
+"opts": [
+"Higher than liver",
+"About the same as liver",
+"About the same as blood pool",
+"Very low, well below blood pool",
+"The same as the bladder"
+],
+"a": 3,
+"explain": "Normal lung is nearly cold (SUV about 0.3 on this scan), so any focal uptake stands out. Infection, inflammation and radiation pneumonitis are hot as well as tumour.",
+"case": "pet",
+"id": "pm18",
+"m": "pet",
+"region": "Normal uptake",
+"label": "Normal lung uptake"
+},
+{
+"key": "heart",
+"stem": "Why is FDG PET poor at finding brain metastases?",
+"opts": [
+"The skull blocks the signal",
+"FDG does not reach the brain",
+"Normal brain is very hot, so lesions are hidden",
+"The brain is outside every PET field of view",
+"Brain metastases never use glucose"
+],
+"a": 2,
+"explain": "The brain runs on glucose, so normal grey matter is intensely FDG-avid and hides metastases. MRI is the test for brain metastases.",
+"case": "pet",
+"id": "pm19",
+"m": "pet",
+"region": "Normal uptake",
+"label": "Brain uptake"
+},
+{
+"key": "kidney_right",
+"stem": "Which part of a normal kidney is hottest on FDG PET?",
+"opts": [
+"The cortex",
+"The fat around the kidney",
+"The renal vein",
+"The capsule",
+"Urine in the calyces and renal pelvis"
+],
+"a": 4,
+"explain": "FDG is filtered by the kidney and not reabsorbed, so urine is hot. The cortex has only mild uptake; the intense part is urine in the collecting system.",
+"case": "pet",
+"id": "pm20",
+"m": "pet",
+"region": "Normal uptake",
+"label": "Where the kidney is hot"
+},
+{
+"key": "spleen",
+"stem": "How does normal spleen uptake compare with liver?",
+"opts": [
+"Spleen is much hotter",
+"Spleen is a little lower than liver",
+"Spleen has no uptake at all",
+"Spleen equals the bladder",
+"Spleen equals the heart"
+],
+"a": 1,
+"explain": "Normal spleen is a little less active than liver (about 1.6 against 2.1 on this scan). Spleen hotter than liver suggests stimulation (G-CSF, chemotherapy, infection) or lymphoma.",
+"case": "pet",
+"id": "pm21",
+"m": "pet",
+"region": "Normal uptake",
+"label": "Spleen compared with liver"
+},
+{
+"key": "colon",
+"stem": "Intense uptake follows the whole colon in a patient with diabetes. Which drug is the likely cause?",
+"opts": [
+"Insulin",
+"Metformin",
+"Gliclazide",
+"Dexamethasone",
+"Ondansetron"
+],
+"a": 1,
+"explain": "Metformin causes intense FDG uptake along the bowel, most of all the colon. It follows the shape of the bowel over many slices and does not match a mass on CT.",
+"case": "pet",
+"id": "pm22",
+"m": "pet",
+"region": "Normal uptake",
+"label": "Metformin and the colon"
+},
+{
+"key": "thyroid_gland",
+"stem": "Both lobes of the thyroid show even, diffuse FDG uptake with no nodule on CT. What is the most likely cause?",
+"opts": [
+"Thyroiditis",
+"Thyroid cancer",
+"Metastases",
+"Lymphoma",
+"Brown fat"
+],
+"a": 0,
+"explain": "Diffuse thyroid uptake is usually thyroiditis. Focal uptake in a nodule is different: it carries a real risk of cancer and needs an ultrasound.",
+"case": "pet",
+"id": "pm23",
+"m": "pet",
+"region": "Abnormal or not",
+"label": "Diffuse thyroid uptake"
+},
+{
+"key": "vertebrae_T8",
+"stem": "Every vertebra shows even, raised uptake two weeks after chemotherapy with G-CSF. What does this most likely mean?",
+"opts": [
+"Widespread bone metastases",
+"Marrow stimulation",
+"Osteoporosis",
+"Radiation damage to the marrow",
+"Paget disease"
+],
+"a": 1,
+"explain": "Diffuse, even marrow uptake follows G-CSF, chemotherapy or anaemia. Focal uptake in one vertebra suggests a metastasis or a fracture.",
+"case": "pet",
+"id": "pm24",
+"m": "pet",
+"region": "Abnormal or not",
+"label": "Diffuse marrow uptake"
+},
+{
+"key": "liver",
+"stem": "A hot focus appears to lie in the right lung base on the fused picture, but the CT shows normal lung there and a lesion in the dome of the liver. What is the likely explanation?",
+"opts": [
+"A second tumour in the lung",
+"Breathing: the PET and the CT were acquired at different positions of the diaphragm",
+"Contrast in the liver",
+"Brown fat",
+"Urine"
+],
+"a": 1,
+"explain": "PET is acquired over minutes of breathing and the CT in seconds, so lesions near the diaphragm can be put in the wrong place on the fused picture.",
+"case": "pet",
+"id": "pm25",
+"m": "pet",
+"region": "Abnormal or not",
+"label": "Breathing and the diaphragm"
+},
+{
+"key": "hip_right",
+"stem": "A band of apparent uptake lies beside a metal hip replacement on the fused picture. Which images help to show whether it is real?",
+"opts": [
+"The CT in lung windows",
+"The non-attenuation-corrected PET images",
+"A repeat CT with contrast",
+"The scout view",
+"The sagittal view"
+],
+"a": 1,
+"explain": "Metal and dense contrast can create false hot spots when the CT is used to correct the PET for attenuation. Real uptake is still there on the non-attenuation-corrected images.",
+"case": "pet",
+"id": "pm26",
+"m": "pet",
+"region": "Abnormal or not",
+"label": "Uptake beside metal"
+},
+{
+"key": "iliopsoas_left",
+"stem": "How does a high blood glucose at the time of injection affect an FDG PET?",
+"opts": [
+"It has no effect",
+"Tumour uptake falls, so disease can be missed",
+"Tumour uptake rises",
+"The bladder becomes cold",
+"The liver becomes cold"
+],
+"a": 1,
+"explain": "Glucose competes with FDG for uptake, so a high blood glucose lowers tumour uptake. Insulin drives FDG into muscle instead. Both can cause false negatives.",
+"case": "pet",
+"id": "pm27",
+"m": "pet",
+"region": "Abnormal or not",
+"label": "High blood glucose"
+},
+{
+"key": "urinary_bladder",
+"stem": "Which of these cancers most often shows little FDG uptake?",
+"opts": [
+"Squamous cell carcinoma of the lung",
+"Hodgkin lymphoma",
+"Prostate adenocarcinoma",
+"Squamous cell carcinoma of the anus",
+"Diffuse large B-cell lymphoma"
+],
+"a": 2,
+"explain": "Prostate cancer is often not FDG-avid, and urine in the bladder next to it is intensely hot. PSMA PET is used instead. The other four are reliably FDG-avid.",
+"case": "pet",
+"id": "pm28",
+"m": "pet",
+"region": "Abnormal or not",
+"label": "Cancers with low FDG uptake"
+},
+{
+"key": "urinary_bladder",
+"stem": "Why can FDG PET miss disease in the cervix or a pelvic node close to the bladder?",
+"opts": [
+"The pelvis is outside the field of view",
+"Pelvic tumours do not take up FDG",
+"Intense activity in the urine hides uptake next to it",
+"Bowel gas blocks the signal",
+"The hips cause streaks on PET"
+],
+"a": 2,
+"explain": "The bladder is usually the hottest thing on the scan. Its activity can hide or mimic disease beside it. Emptying the bladder just before the scan, diuretics or late images help.",
+"case": "pet",
+"id": "pm29",
+"m": "pet",
+"region": "Normal uptake",
+"label": "Hot urine in the pelvis"
+},
+{
+"key": "sacrum",
+"stem": "A year after pelvic radiotherapy, FDG uptake runs down both sacral alae. Which finding on the CT supports a benign cause?",
+"opts": [
+"A fracture line with sclerosis in the bone window",
+"A soft tissue mass",
+"Enlarged pelvic nodes",
+"A lytic hole in the bone",
+"A full bladder"
+],
+"a": 0,
+"explain": "Insufficiency fractures of the sacrum after pelvic radiotherapy are FDG-avid and can look like metastases. Look for fracture lines in the bone window; MRI helps if unsure.",
+"case": "pet",
+"id": "pm30",
+"m": "pet",
+"region": "Abnormal or not",
+"label": "Sacrum after pelvic radiotherapy"
+},
+{
+"key": "liver",
+"stem": "For how long, at least, should a patient without diabetes fast before the FDG injection, according to the EANM procedure guideline (2015)?",
+"opts": [
+"1 hour",
+"4 hours",
+"12 hours",
+"24 hours",
+"No fasting is needed"
+],
+"a": 1,
+"explain": "The EANM procedure guideline for FDG tumour imaging (version 2.0, 2015) asks for at least 4 hours with nothing but plain water. Food raises insulin, which sends FDG into muscle and heart and away from tumour.",
+"case": "pet",
+"id": "pm31",
+"m": "pet",
+"region": "PET basics and reference levels",
+"label": "Fasting before FDG PET"
+},
+{
+"key": "liver",
+"stem": "In the EANM procedure guideline (2015), above which blood glucose should a clinical FDG PET normally be rescheduled?",
+"opts": [
+"4 mmol/L",
+"7 mmol/L",
+"11 mmol/L",
+"15 mmol/L",
+"20 mmol/L"
+],
+"a": 2,
+"explain": "The EANM guideline (version 2.0, 2015) allows a clinical scan when blood glucose is below 11 mmol/L (about 200 mg/dL). At or above this the scan should usually be rescheduled.",
+"case": "pet",
+"id": "pm32",
+"m": "pet",
+"region": "PET basics and reference levels",
+"label": "Blood glucose limit"
+},
+{
+"key": "tumour",
+"stem": "A PET-CT is used to draw the target volume for radical radiotherapy of non-small cell lung cancer. According to the IAEA consensus report (2014), radiotherapy should start no later than how long after the PET-CT?",
+"opts": [
+"1 week",
+"4 weeks",
+"8 weeks",
+"12 weeks",
+"6 months"
+],
+"a": 1,
+"explain": "The IAEA consensus report 2014 (Konert et al, 2015) says radiotherapy should start no later than 4 weeks after the PET-CT, because the tumour can grow and spread in the meantime. Needs consultant check.",
+"case": "pet",
+"set": "clinical",
+"id": "pc01",
+"m": "pet",
+"region": "Staging and planning (clinical)",
+"label": "PET to treatment: how recent (IAEA 2014)"
+},
+{
+"key": "lung_right",
+"stem": "How should the patient lie for a PET-CT that will be used to draw lung target volumes (IAEA consensus report 2014)?",
+"opts": [
+"On the curved diagnostic couch with arms down",
+"Prone",
+"In the radiotherapy treatment position, on a flat couch top with the positioning devices used for treatment",
+"Sitting",
+"In any position, because the pictures can be reshaped afterwards"
+],
+"a": 2,
+"explain": "The IAEA consensus report 2014 prefers a single PET-CT in the treatment position, on a flat radiotherapy couch top with the positioning devices (arms usually above the head). It advises against co-registering a staging scan done in a different position, and against deformable registration for this purpose. Needs consultant check.",
+"case": "pet",
+"set": "clinical",
+"id": "pc02",
+"m": "pet",
+"region": "Staging and planning (clinical)",
+"label": "Position for a planning PET-CT (IAEA 2014)"
+},
+{
+"key": "tumour",
+"stem": "What does the IAEA consensus report (2014) say about automatic PET contours when drawing the lung GTV?",
+"opts": [
+"Use them unchanged",
+"Do not use them unchanged: the final contour rests on visual reading of PET and CT",
+"Use a threshold of 40% of SUVmax for every tumour",
+"Use an SUV of 2.5 for every tumour",
+"Never look at the PET"
+],
+"a": 1,
+"explain": "The IAEA consensus report 2014 does not recommend unmodified automatic delineation, and found no agreement on which automatic method is best. The final contour is a visual judgement, ideally by a clinical oncologist working with a nuclear medicine physician or PET radiologist. Needs consultant check.",
+"case": "pet",
+"set": "clinical",
+"id": "pc03",
+"m": "pet",
+"region": "Staging and planning (clinical)",
+"label": "Automatic PET contours (IAEA 2014)"
+},
+{
+"key": "tumour",
+"stem": "A central lung tumour has collapsed the lobe beyond it, and tumour and collapse look the same on CT. How does the IAEA consensus report (2014) suggest the GTV edge is found there?",
+"opts": [
+"Include the whole collapsed lobe",
+"Follow the FDG-avid area on the PET",
+"Use bone windows",
+"Add 2 cm to the bronchus",
+"It cannot be drawn"
+],
+"a": 1,
+"explain": "Where CT is unreliable because of atelectasis or pneumonia beyond the tumour, the IAEA consensus report 2014 uses the FDG-avid area to separate tumour from collapsed lung. Needs consultant check.",
+"case": "pet",
+"set": "clinical",
+"id": "pc04",
+"m": "pet",
+"region": "Staging and planning (clinical)",
+"label": "Tumour and collapsed lung (IAEA 2014)"
+},
+{
+"key": "tumour_2",
+"stem": "A mediastinal node is not FDG-avid, but endobronchial ultrasound biopsy shows cancer in it. In the IAEA consensus report (2014), is it part of the nodal GTV?",
+"opts": [
+"No: only FDG-avid nodes are included",
+"Yes: any biopsy-proven node is included",
+"Only if it is over 2 cm",
+"Only if it is next to the primary",
+"Only after a second PET"
+],
+"a": 1,
+"explain": "In the IAEA consensus report 2014 the nodal GTV is the nodes judged involved on PET, plus any node proven by biopsy, even when PET is negative. Enlarged nodes that are PET negative need not always be included. Needs consultant check.",
+"case": "pet",
+"set": "clinical",
+"id": "pc05",
+"m": "pet",
+"region": "Staging and planning (clinical)",
+"label": "Biopsy-proven node that is PET negative (IAEA 2014)"
+},
+{
+"key": "lung_left",
+"stem": "A PET is acquired in free breathing and a 4D-CT is also available. According to the IAEA consensus report (2014), how are they used for the GTV?",
+"opts": [
+"Draw the GTV on the PET and ignore the 4D-CT",
+"Base the GTV on the 4D-CT and use the PET to tell tumour from non-tumour",
+"Average the two volumes",
+"Use the smaller volume",
+"Use the PET for the primary and the CT for nothing"
+],
+"a": 1,
+"explain": "A free-breathing PET is blurred by breathing and shows the average position of the tumour. The IAEA consensus report 2014 bases the GTV on the 4D-CT when there is one and uses PET to decide what is tumour. A PET volume does not reliably show the full range of motion of small or mobile tumours. Needs consultant check.",
+"case": "pet",
+"set": "clinical",
+"id": "pc06",
+"m": "pet",
+"region": "Staging and planning (clinical)",
+"label": "PET and breathing (IAEA 2014)"
+},
+{
+"key": "lung_right",
+"stem": "Which CT window does the IAEA consensus report (2014) advise for the edge of a tumour that is surrounded by lung?",
+"opts": [
+"Bone window",
+"Lung window",
+"Soft tissue (mediastinal) window",
+"Brain window",
+"Any window"
+],
+"a": 1,
+"explain": "The IAEA consensus report 2014 uses lung windows where tumour borders lung, and soft tissue windows for nodes and for tumour against the mediastinum or chest wall. Needs consultant check.",
+"case": "pet",
+"set": "clinical",
+"id": "pc07",
+"m": "pet",
+"region": "Staging and planning (clinical)",
+"label": "CT windows for the lung GTV (IAEA 2014)"
+},
+{
+"key": "esophagus",
+"stem": "For which of these cancers does the RCR and RCP guidance \"Evidence-based indications for the use of PET-CT in the United Kingdom\" (2022) list radiotherapy planning and volume delineation as an indication for FDG PET-CT?",
+"opts": [
+"Oesophageal cancer",
+"Prostate cancer",
+"Renal cell cancer",
+"Hepatocellular cancer",
+"Bladder cancer"
+],
+"a": 0,
+"explain": "The RCR and RCP indications (2022) list FDG PET-CT for radiotherapy planning and volume delineation of oesophageal and oesophago-gastric junction cancers, as well as for staging. The same document notes that many renal cell and hepatocellular cancers are not FDG-avid. Needs consultant check.",
+"case": "pet",
+"set": "clinical",
+"id": "pc08",
+"m": "pet",
+"region": "Staging and planning (clinical)",
+"label": "PET for planning: RCR indications (2022)"
+},
+{
+"key": "thyroid_gland",
+"stem": "When does the RCR and RCP guidance on PET-CT indications (2022) place the response PET-CT after chemoradiotherapy for head and neck cancer?",
+"opts": [
+"1 to 2 weeks after",
+"4 weeks after",
+"3 to 6 months after",
+"12 months after",
+"It is not an indication"
+],
+"a": 2,
+"explain": "The RCR and RCP indications (2022) list response assessment 3 to 6 months after chemoradiotherapy. Earlier scans are confused by inflammation from treatment. Needs consultant check.",
+"case": "pet",
+"set": "clinical",
+"id": "pc09",
+"m": "pet",
+"region": "Staging and planning (clinical)",
+"label": "PET after head and neck chemoradiotherapy (RCR 2022)"
+},
+{
+"key": "hip_left",
+"stem": "For which patients with anal cancer does the RCR and RCP guidance on PET-CT indications (2022) list FDG PET-CT for staging?",
+"opts": [
+"All T1 tumours",
+"T2 to T4 tumours suitable for radical treatment",
+"Only after surgery",
+"Only if the inguinal nodes can be felt",
+"It is not listed"
+],
+"a": 1,
+"explain": "The RCR and RCP indications (2022) list staging of T2 to T4 anal tumours suitable for radical treatment, and reassessment after radical chemoradiotherapy. PET often changes the nodal stage, for example by showing inguinal or pelvic nodes, and so changes the volumes. Needs consultant check.",
+"case": "pet",
+"set": "clinical",
+"id": "pc10",
+"m": "pet",
+"region": "Staging and planning (clinical)",
+"label": "PET in anal cancer (RCR 2022)"
+},
+{
+"key": "vertebrae_C7",
+"stem": "Which PET tracer does the RCR and RCP guidance on PET-CT indications (2022) list for defining the radiotherapy target volume of a meningioma?",
+"opts": [
+"FDG",
+"A gallium-68 DOTA-peptide such as DOTATATE",
+"PSMA",
+"Fluoride",
+"Choline"
+],
+"a": 1,
+"explain": "Meningiomas express somatostatin receptors. The RCR and RCP indications (2022) list gallium-68 DOTATATE PET for delineating meningioma before resection and for defining the radiotherapy target volume. FDG is poor in the brain because normal brain is hot. Needs consultant check.",
+"case": "pet",
+"set": "clinical",
+"id": "pc11",
+"m": "pet",
+"region": "Staging and planning (clinical)",
+"label": "Tracer for meningioma volumes (RCR 2022)"
+},
+{
+"key": "liver",
+"stem": "At the end of chemotherapy for lymphoma, the hottest residual node has uptake above mediastinal blood pool but not above liver. What is the Deauville score, and what does it usually mean after standard treatment?",
+"opts": [
+"Score 1: no uptake",
+"Score 2: partial response",
+"Score 3: probably complete metabolic response",
+"Score 4: residual disease",
+"Score 5: progression"
+],
+"a": 2,
+"explain": "In the five-point scale (Barrington et al, 2014, the imaging consensus behind the Lugano classification) score 3 is uptake above mediastinum but not above liver. Scores 1 and 2 are complete metabolic response, and score 3 probably is too after standard treatment. Scores 4 and 5 at the end of treatment mean residual disease. Needs consultant check.",
+"case": "pet",
+"set": "clinical",
+"id": "pc12",
+"m": "pet",
+"region": "Staging and planning (clinical)",
+"label": "Deauville score 3 (Barrington 2014)"
 }
 ]

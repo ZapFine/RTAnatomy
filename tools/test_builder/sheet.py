@@ -13,7 +13,7 @@ qs = [q for q in json.load(open(os.path.join(vol.SITE, 'tests.json')))[tid]['que
 if len(sys.argv) > 3: qs = [q for q in qs if q['id'] in sys.argv[3:]]
 S = int(os.environ.get('SHEET_SIZE', 380))
 def tile(q):
-    C = vol.case(q['case'], q.get('phase', 0)); g = vol.grey(C, q['view'], q['at']['s'], q.get('win', 'soft')); H, W = g.shape
+    C = vol.case(q['case'], q.get('phase', 0)); g = vol.rgb(C, q['view'], q['at']['s'], q.get('win', 'soft'), (q.get('pet') or 'fused') if C.get('pet') is not None else 'ct'); H, W = g.shape[:2]
     sx, sy = vol.aspect(C['pix'], q['view']); asp = sy / sx; bx = q['at'].get('box') or [0, 0, 1, 1]
     x0, y0, x1, y1 = int(bx[0] * W), int(bx[1] * H), int(math.ceil(bx[2] * W)), int(math.ceil(bx[3] * H))
     k = min(S / (x1 - x0), S / ((y1 - y0) * asp)); w, h = int((x1 - x0) * k), int((y1 - y0) * asp * k)

@@ -2657,5 +2657,838 @@
     "a": 0
    }
   ]
+ },
+ "pet": {
+  "title": "PET-CT test",
+  "version": 1,
+  "mins": 20,
+  "intro": "Thirty questions on PET-CT: structures to find or name on the CT, the PET and the fused pictures, questions on normal uptake and pitfalls, and clinical questions on using PET-CT for staging and for drawing target volumes. Each sitting draws a fresh set.",
+  "wifi": "The test loads the PET-CT scan (about 12 MB), so use Wi-Fi if you can.",
+  "review": true,
+  "pool": {
+   "file": "mcq.json",
+   "m": "pet"
+  },
+  "draw": {
+   "spot": 12,
+   "mcq": 12,
+   "clinical": 6
+  },
+  "questions": [
+   {
+    "id": "ps01",
+    "case": "pet",
+    "view": "ax",
+    "at": {
+     "s": 252,
+     "p": [
+      0.459,
+      0.6004
+     ],
+     "box": [
+      0.2409,
+      0.4102,
+      0.6771,
+      0.792
+     ]
+    },
+    "type": "name",
+    "key": "trachea",
+    "label": "Trachea",
+    "ask": "CT alone. What is the arrowed structure?",
+    "region": "Anatomy on the CT of a PET-CT",
+    "mark": "arrow",
+    "pet": "ct",
+    "opts": [
+     "Trachea",
+     "Oesophagus",
+     "Right main bronchus",
+     "Thyroid",
+     "Brachiocephalic vein"
+    ],
+    "a": 0
+   },
+   {
+    "id": "ps02",
+    "case": "pet",
+    "view": "ax",
+    "at": {
+     "s": 188,
+     "box": [
+      0.0989,
+      0.282,
+      0.862,
+      0.9531
+     ],
+     "span": 5
+    },
+    "type": "tap",
+    "key": "aorta",
+    "label": "Descending aorta",
+    "ask": "CT alone. Tap the descending aorta.",
+    "region": "Anatomy on the CT of a PET-CT",
+    "mark": "none",
+    "pet": "ct"
+   },
+   {
+    "id": "ps03",
+    "case": "pet",
+    "view": "cor",
+    "at": {
+     "s": 80,
+     "p": [
+      0.6777,
+      0.5191
+     ],
+     "box": [
+      0.3588,
+      0.2558,
+      0.9128,
+      0.7824
+     ]
+    },
+    "type": "name",
+    "key": "spleen",
+    "label": "Spleen",
+    "ask": "CT alone. What is the arrowed organ?",
+    "region": "Anatomy on the CT of a PET-CT",
+    "mark": "arrow",
+    "pet": "ct",
+    "opts": [
+     "Spleen",
+     "Left kidney",
+     "Stomach",
+     "Liver",
+     "Tail of the pancreas"
+    ],
+    "a": 0
+   },
+   {
+    "id": "ps04",
+    "case": "pet",
+    "view": "ax",
+    "at": {
+     "s": 121,
+     "box": [
+      0.1184,
+      0.3546,
+      0.8659,
+      0.889
+     ],
+     "span": 4
+    },
+    "type": "tap",
+    "key": "gallbladder",
+    "label": "Gallbladder",
+    "ask": "CT alone. Tap the gallbladder.",
+    "region": "Anatomy on the CT of a PET-CT",
+    "mark": "none",
+    "pet": "ct"
+   },
+   {
+    "id": "ps05",
+    "case": "pet",
+    "view": "ax",
+    "at": {
+     "s": 140,
+     "p": [
+      0.6465,
+      0.4551
+     ],
+     "box": [
+      0.1145,
+      0.3033,
+      0.8581,
+      0.8975
+     ]
+    },
+    "type": "name",
+    "key": "stomach",
+    "label": "Stomach",
+    "ask": "CT alone. What is the arrowed organ?",
+    "region": "Anatomy on the CT of a PET-CT",
+    "mark": "arrow",
+    "pet": "ct",
+    "opts": [
+     "Stomach",
+     "Spleen",
+     "Transverse colon",
+     "Left lobe of the liver",
+     "Pancreas"
+    ],
+    "a": 0
+   },
+   {
+    "id": "ps06",
+    "case": "pet",
+    "view": "sag",
+    "at": {
+     "s": 124,
+     "p": [
+      0.6731,
+      0.7015
+     ],
+     "box": [
+      0.4957,
+      0.499,
+      0.8505,
+      0.904
+     ]
+    },
+    "type": "level",
+    "key": "vertebrae_L5",
+    "label": "L5 vertebra (counting levels)",
+    "ask": "CT alone. Which vertebra is arrowed?",
+    "region": "Anatomy on the CT of a PET-CT",
+    "mark": "arrow",
+    "win": "bone",
+    "pet": "ct",
+    "opts": [
+     "L2",
+     "L3",
+     "L4",
+     "L5",
+     "S1"
+    ],
+    "a": 3
+   },
+   {
+    "id": "ps07",
+    "case": "pet",
+    "view": "ax",
+    "at": {
+     "s": 100,
+     "box": [
+      0.1184,
+      0.3931,
+      0.8972,
+      0.9103
+     ],
+     "span": 6
+    },
+    "type": "tap",
+    "key": "iliopsoas_right",
+    "label": "Psoas",
+    "ask": "CT alone. Tap psoas on either side.",
+    "region": "Anatomy on the CT of a PET-CT",
+    "mark": "none",
+    "also": [
+     "iliopsoas_left"
+    ],
+    "pet": "ct"
+   },
+   {
+    "id": "ps08",
+    "case": "pet",
+    "view": "ax",
+    "at": {
+     "s": 266,
+     "p": [
+      0.4121,
+      0.5449
+     ],
+     "box": [
+      0.1823,
+      0.3437,
+      0.6419,
+      0.7461
+     ]
+    },
+    "type": "name",
+    "key": "thyroid_gland",
+    "label": "Thyroid",
+    "ask": "CT alone. What is the arrowed gland?",
+    "region": "Anatomy on the CT of a PET-CT",
+    "mark": "arrow",
+    "pet": "ct",
+    "opts": [
+     "Thyroid",
+     "Submandibular gland",
+     "Thymus",
+     "Parotid gland",
+     "Parathyroid gland"
+    ],
+    "a": 0
+   },
+   {
+    "id": "ps09",
+    "case": "pet",
+    "view": "sag",
+    "at": {
+     "s": 122,
+     "box": [
+      0.2649,
+      0.1524,
+      0.9744,
+      0.9741
+     ],
+     "span": 5
+    },
+    "type": "tap",
+    "key": "sacrum",
+    "label": "Sacrum",
+    "ask": "CT alone. Tap the sacrum.",
+    "region": "Anatomy on the CT of a PET-CT",
+    "mark": "none",
+    "pet": "ct"
+   },
+   {
+    "id": "ps10",
+    "case": "pet",
+    "view": "cor",
+    "at": {
+     "s": 78,
+     "box": [
+      0,
+      0.1288,
+      0.9089,
+      1
+     ],
+     "span": 5
+    },
+    "type": "tap",
+    "key": "kidney_left",
+    "label": "Left kidney",
+    "ask": "CT alone. Tap the left kidney.",
+    "region": "Anatomy on the CT of a PET-CT",
+    "mark": "none",
+    "pet": "ct"
+   },
+   {
+    "id": "ps11",
+    "case": "pet",
+    "view": "ax",
+    "at": {
+     "s": 222,
+     "box": [
+      0.0638,
+      0.4828,
+      0.8777,
+      0.9744
+     ],
+     "span": 4
+    },
+    "type": "tap",
+    "key": "tumour",
+    "label": "Lung mass on CT",
+    "ask": "CT alone, lung windows. Tap the mass in the lung.",
+    "region": "Abnormal or not",
+    "mark": "none",
+    "win": "lung",
+    "pet": "ct"
+   },
+   {
+    "id": "ps12",
+    "case": "pet",
+    "view": "ax",
+    "at": {
+     "s": 178,
+     "p": [
+      0.502,
+      0.6047
+     ],
+     "box": [
+      0.3308,
+      0.4359,
+      0.6732,
+      0.7735
+     ]
+    },
+    "type": "name",
+    "key": "esophagus",
+    "label": "Oesophagus",
+    "ask": "CT alone. What is the arrowed structure?",
+    "region": "Anatomy on the CT of a PET-CT",
+    "mark": "arrow",
+    "pet": "ct",
+    "opts": [
+     "Oesophagus",
+     "Trachea",
+     "Descending aorta",
+     "Azygos vein",
+     "Thoracic duct"
+    ],
+    "a": 0
+   },
+   {
+    "id": "ps13",
+    "case": "pet",
+    "view": "cor",
+    "at": {
+     "s": 96,
+     "box": [
+      0.3347,
+      0.2414,
+      0.8957,
+      0.791
+     ],
+     "span": 5
+    },
+    "type": "tap",
+    "key": "stomach",
+    "label": "Stomach",
+    "ask": "CT alone. Tap the stomach.",
+    "region": "Anatomy on the CT of a PET-CT",
+    "mark": "none",
+    "pet": "ct"
+   },
+   {
+    "id": "ps14",
+    "case": "pet",
+    "view": "ax",
+    "at": {
+     "s": 156,
+     "box": [
+      0.1106,
+      0.2691,
+      0.862,
+      0.9146
+     ],
+     "span": 5
+    },
+    "type": "tap",
+    "key": "spleen",
+    "label": "Spleen",
+    "ask": "CT alone. Tap the spleen.",
+    "region": "Anatomy on the CT of a PET-CT",
+    "mark": "none",
+    "pet": "ct"
+   },
+   {
+    "id": "ps15",
+    "case": "pet",
+    "view": "cor",
+    "at": {
+     "s": 84,
+     "p": [
+      0.6113,
+      0.6779
+     ],
+     "box": [
+      0.3683,
+      0.4473,
+      0.8543,
+      0.9085
+     ]
+    },
+    "type": "name",
+    "key": "iliopsoas_left",
+    "label": "Psoas (iliopsoas)",
+    "ask": "CT alone. What is the arrowed muscle?",
+    "region": "Anatomy on the CT of a PET-CT",
+    "mark": "arrow",
+    "pet": "ct",
+    "opts": [
+     "Psoas",
+     "Quadratus lumborum",
+     "Erector spinae",
+     "Gluteus medius",
+     "Rectus abdominis"
+    ],
+    "a": 0
+   },
+   {
+    "id": "ps16",
+    "case": "pet",
+    "view": "cor",
+    "at": {
+     "s": 86,
+     "box": [
+      0.1067,
+      0.2582,
+      0.9128,
+      1
+     ],
+     "span": 5
+    },
+    "type": "tap",
+    "key": "urinary_bladder",
+    "label": "Bladder (on PET)",
+    "ask": "This is the PET on its own. Tap the bladder.",
+    "region": "Normal uptake",
+    "mark": "none",
+    "pet": "pet"
+   },
+   {
+    "id": "ps17",
+    "case": "pet",
+    "view": "cor",
+    "at": {
+     "s": 118,
+     "box": [
+      0.1302,
+      0.3288,
+      0.905,
+      1
+     ],
+     "span": 5
+    },
+    "type": "tap",
+    "key": "heart",
+    "label": "Heart (on PET)",
+    "ask": "This is the PET on its own. Tap the heart.",
+    "region": "Normal uptake",
+    "mark": "none",
+    "pet": "pet"
+   },
+   {
+    "id": "ps18",
+    "case": "pet",
+    "view": "cor",
+    "at": {
+     "s": 68,
+     "p": [
+      0.3848,
+      0.5574
+     ],
+     "box": [
+      0,
+      0.1406,
+      0.8933,
+      1
+     ]
+    },
+    "type": "name",
+    "key": "collecting_right",
+    "label": "Urine in the renal pelvis (on PET)",
+    "ask": "PET on its own. What is the arrowed dark spot?",
+    "region": "Normal uptake",
+    "mark": "arrow",
+    "pet": "pet",
+    "opts": [
+     "Urine in the right renal pelvis",
+     "Right adrenal gland",
+     "Gallbladder",
+     "A para-aortic lymph node",
+     "Head of the pancreas"
+    ],
+    "a": 0
+   },
+   {
+    "id": "ps19",
+    "case": "pet",
+    "view": "ax",
+    "at": {
+     "s": 158,
+     "box": [
+      0.1106,
+      0.2649,
+      0.862,
+      0.9189
+     ],
+     "span": 5
+    },
+    "type": "tap",
+    "key": "liver",
+    "label": "Liver (on PET)",
+    "ask": "PET on its own. Tap the liver.",
+    "region": "Normal uptake",
+    "mark": "none",
+    "pet": "pet"
+   },
+   {
+    "id": "ps20",
+    "case": "pet",
+    "view": "sag",
+    "at": {
+     "s": 150,
+     "box": [
+      0.2777,
+      0.1524,
+      0.9744,
+      1
+     ],
+     "span": 5
+    },
+    "type": "tap",
+    "key": "tumour",
+    "label": "Abnormal focus (on PET)",
+    "ask": "PET on its own, seen from the side. Tap the abnormal hot spot in the chest.",
+    "region": "Abnormal or not",
+    "mark": "none",
+    "also": [
+     "tumour_2"
+    ],
+    "pet": "pet"
+   },
+   {
+    "id": "ps21",
+    "case": "pet",
+    "view": "ax",
+    "at": {
+     "s": 140,
+     "box": [
+      0.1145,
+      0.3033,
+      0.8581,
+      0.8975
+     ],
+     "span": 4
+    },
+    "type": "tap",
+    "key": "collecting_left",
+    "label": "Urine in the renal pelvis (on PET)",
+    "ask": "PET on its own. Tap the hot urine in either kidney.",
+    "region": "Normal uptake",
+    "mark": "none",
+    "also": [
+     "collecting_right"
+    ],
+    "pet": "pet"
+   },
+   {
+    "id": "ps22",
+    "case": "pet",
+    "view": "ax",
+    "at": {
+     "s": 195,
+     "p": [
+      0.5254,
+      0.4936
+     ],
+     "box": [
+      0.2278,
+      0.3632,
+      0.8659,
+      0.9574
+     ]
+    },
+    "type": "name",
+    "key": "heart",
+    "label": "Heart muscle (on PET)",
+    "ask": "PET on its own, through the chest. What is the arrowed uptake?",
+    "region": "Normal uptake",
+    "mark": "arrow",
+    "pet": "pet",
+    "opts": [
+     "Heart muscle",
+     "Lung tumour",
+     "Oesophagus",
+     "Liver",
+     "Thymus"
+    ],
+    "a": 0
+   },
+   {
+    "id": "ps23",
+    "case": "pet",
+    "view": "sag",
+    "at": {
+     "s": 124,
+     "p": [
+      0.5833,
+      0.8426
+     ],
+     "box": [
+      0.2691,
+      0.1524,
+      0.9787,
+      0.9624
+     ]
+    },
+    "type": "name",
+    "key": "urinary_bladder",
+    "label": "Urine in the bladder",
+    "ask": "Fused PET-CT. What is the arrowed intense uptake?",
+    "region": "Normal uptake",
+    "mark": "arrow",
+    "pet": "fused",
+    "opts": [
+     "Urine in the bladder",
+     "A tumour of the rectum",
+     "A tumour of the sacrum",
+     "Small bowel",
+     "A pelvic lymph node"
+    ],
+    "a": 0
+   },
+   {
+    "id": "ps24",
+    "case": "pet",
+    "view": "ax",
+    "at": {
+     "s": 214,
+     "box": [
+      0.0755,
+      0.2905,
+      0.8738,
+      0.9744
+     ],
+     "span": 3
+    },
+    "type": "tap",
+    "key": "tumour",
+    "label": "Lung tumour (fused)",
+    "ask": "Fused PET-CT. Tap the lung tumour.",
+    "region": "Abnormal or not",
+    "mark": "none",
+    "pet": "fused"
+   },
+   {
+    "id": "ps25",
+    "case": "pet",
+    "view": "cor",
+    "at": {
+     "s": 90,
+     "p": [
+      0.4355,
+      0.3015
+     ],
+     "box": [
+      0,
+      0.12,
+      0.9128,
+      1
+     ]
+    },
+    "type": "name",
+    "key": "tumour_2",
+    "label": "Abnormal focus in the mediastinum",
+    "ask": "Fused PET-CT. What best explains the arrowed hot focus?",
+    "region": "Abnormal or not",
+    "mark": "arrow",
+    "pet": "fused",
+    "opts": [
+     "Abnormal uptake, suspicious for a lymph node",
+     "Normal heart muscle",
+     "Urine",
+     "Normal thyroid",
+     "Normal bone marrow"
+    ],
+    "a": 0
+   },
+   {
+    "id": "ps26",
+    "case": "pet",
+    "view": "cor",
+    "at": {
+     "s": 114,
+     "box": [
+      0.1184,
+      0.32,
+      0.9089,
+      1
+     ],
+     "span": 5
+    },
+    "type": "tap",
+    "key": "liver",
+    "label": "Liver: the upper reference level",
+    "ask": "Fused PET-CT. Tap the organ used as the upper reference level for uptake.",
+    "region": "Normal uptake",
+    "mark": "none",
+    "pet": "fused"
+   },
+   {
+    "id": "ps27",
+    "case": "pet",
+    "view": "ax",
+    "at": {
+     "s": 234,
+     "box": [
+      0.0559,
+      0.4914,
+      0.8855,
+      0.9702
+     ],
+     "span": 4
+    },
+    "type": "tap",
+    "key": "aorta",
+    "label": "Aorta: the blood pool reference",
+    "ask": "Fused PET-CT. Tap the vessel whose blood is used as the lower reference level (blood pool).",
+    "region": "Normal uptake",
+    "mark": "none",
+    "pet": "fused"
+   },
+   {
+    "id": "ps28",
+    "case": "pet",
+    "view": "ax",
+    "at": {
+     "s": 186,
+     "p": [
+      0.5293,
+      0.4765
+     ],
+     "box": [
+      0.1028,
+      0.2777,
+      0.862,
+      0.9531
+     ]
+    },
+    "type": "name",
+    "key": "heart",
+    "label": "Heart muscle uptake (normal)",
+    "ask": "Fused PET-CT. What best explains the arrowed uptake?",
+    "region": "Normal uptake",
+    "mark": "arrow",
+    "pet": "fused",
+    "opts": [
+     "Normal heart muscle",
+     "A tumour next to the heart",
+     "A mediastinal lymph node",
+     "Oesophagitis",
+     "Brown fat"
+    ],
+    "a": 0
+   },
+   {
+    "id": "ps29",
+    "case": "pet",
+    "view": "cor",
+    "at": {
+     "s": 80,
+     "p": [
+      0.627,
+      0.575
+     ],
+     "box": [
+      0,
+      0.1524,
+      0.9128,
+      1
+     ]
+    },
+    "type": "name",
+    "key": "collecting_left",
+    "label": "Urine in the renal pelvis (fused)",
+    "ask": "Fused PET-CT. What is the arrowed hot spot?",
+    "region": "Normal uptake",
+    "mark": "arrow",
+    "pet": "fused",
+    "opts": [
+     "Urine in the left renal pelvis",
+     "Left adrenal gland",
+     "A tumour of the kidney",
+     "A para-aortic lymph node",
+     "Splenic flexure of the colon"
+    ],
+    "a": 0
+   },
+   {
+    "id": "ps30",
+    "case": "pet",
+    "view": "ax",
+    "at": {
+     "s": 52,
+     "box": [
+      0.1106,
+      0.4444,
+      0.9128,
+      0.9317
+     ],
+     "span": 4
+    },
+    "type": "tap",
+    "key": "urinary_bladder",
+    "label": "Bladder (fused)",
+    "ask": "Fused PET-CT. Tap the hottest normal structure on this slice.",
+    "region": "Normal uptake",
+    "mark": "none",
+    "pet": "fused"
+   }
+  ]
  }
 }
