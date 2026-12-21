@@ -22,7 +22,10 @@ One scan per run, fully prepared (image, outlines, labels, credit, case entry, a
   - Found: zenodo.org now answers (FastSurfer and HypVINN checkpoints came from it); b2share.fz-juelich.de is blocked.
   - Found: FastSurfer's split of the cortex into lobes failed on this contrast scan (grey and white matter too alike; occipital cortex almost missing), so no lobes are outlined. A 3D T1 without contrast, or SynthSeg (contrast-agnostic), would fix it. HypVINN missed the chiasm and right optic nerve: drawn by tracing. Cochleae and lacrimal glands are not outlined (need a thin T2 or CT): the brain CT item could add them.
   - Swap candidates if a better scan turns up: an OpenNeuro healthy-volunteer set with 3D T1, T2 and FLAIR (no contrast) read through s3.amazonaws.com/openneuro.org, paired with this one for the contrast lesson.
-- [ ] Pelvis MRI, T2 (male) for prostate and rectum
+- [x] 2026-12-21 Pelvis MRI, T2 (male) for prostate and rectum: added as `pmri` (Prostate-MRI-US-Biopsy-0486, man aged 50, 3 T, 3D T2 + ADC + DWI b 1400, 13.4 MB). Radiologist's prostate outline from the collection; zones split by us.
+  - Found: every T2 in Prostate-MRI-US-Biopsy (CC BY 4.0, 842 men) is a prostate-only field of view (17 x 17 x 9 cm): no upper rectum, mesorectum above the seminal vesicles, nodes or penile bulb. For rectal teaching a large field T2 pelvis is still needed: look at CMB-CRC (rectal cancer, CC BY 4.0: AX T2 and COR T2 BLADE) or CMB-PCA MSB-06178 (AX, SAG, COR T2, about 30 slices each).
+  - Found: the lowest 6 slices of these 3D T2 blocks are blurred (slab edge); I cut them off, which also cut off the penile bulb. Obturator internus by signal leaked into box shapes: not used. Levator ani, neurovascular bundles, urethra, mesorectal fascia not outlined.
+  - Rejected: 0374 (fine, softer image), 0835 and 0596 (large glands), 0283, 0523, 0598, 0788 (interpolated 0.33 mm, no sharper), 0348.
 - [ ] Pelvis MRI, T2 (female) for cervix and uterus
 - [ ] Head and neck MRI (T1, T2)
 - [ ] Brain CT (planning-style) to pair with the brain MRI

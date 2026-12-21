@@ -4,6 +4,13 @@ Agents add items here; Omar ticks them off.
 
 - [ ] Security review 2026-12-20 (see `SECURITY.md`): the 8-character access code can be worked out offline from the public hash. Decide whether that is acceptable for a pre-launch curtain or apply Fix 11 (long code kept as a Cloudflare secret, hash removed from `site.js`, rate limit). Fix 12 adds HSTS and CSP headers to the worker. Both touch `cloudflare/worker.js`, so only with your say-so.
 - [ ] All outlines on every current scan were made automatically (TotalSegmentator) or by geometry and have not been checked by a consultant or radiologist.
+- [ ] Prostate MRI (`pmri`), added 2026-12-21 (Prostate-MRI-US-Biopsy-0486, man aged 50, pre-biopsy 3 T MRI). Please look at:
+  - Prostate outline is the collection radiologist's (UCLA), not ours. Our split into peripheral zone and "transition and central zones, anterior stroma" is by T2 signal: check the boundary at the apex (all called peripheral zone there) and the base (central zone lumped with the transition zone).
+  - Seminal vesicles (5 ml) traced by bright fluid: thin dark walls added by 1 to 2 voxels; small side veins excluded. Check the lowest parts next to the prostate base.
+  - Anal canal: a draft disc 22 mm across on non-fat tissue below the rectum, slices just below the anorectal junction to the cut-off. Least sure.
+  - Rectal wall added by signal round the TotalSegmentator lumen; may include some of the mesorectal fascia in places.
+  - Credit says the transition zone is "mildly nodular" and names the biopsy target as right peripheral zone towards the apex (from the dataset's lesion SEG; side read from the image axes). Please confirm the side on the viewer.
+  - New notes need a clinical read: the six `_mr` notes (PI-RADS v2.1 dominant sequences, 1 mm circumferential margin, T3a/T3b, 70% of cancers in the peripheral zone, quoted from memory).
 - [ ] Brain MRI (`brain`), added 2026-12-20 (CPTAC-LUAD C3L-01330, a woman aged 68 with lung adenocarcinoma, staging MRI). Every outline is automatic, traced or geometric and unchecked. Please look at these first:
   - Is the brain fair to call normal for her age? I saw no enhancing lesion on the 3D T1 + contrast and only a few small white matter spots on FLAIR, with mild shrinkage. Not reported by a radiologist; the credit says so.
   - Face: the data provider did not remove it. I blanked everything in front of the eyes (from 1 cm above them down) and everything in front of the back of the maxillary sinuses below the orbits: nose, cheeks, mouth and jaw are gone. The eyes, eyelid edges, forehead, brow and ears remain, because the eyes and orbits are taught. Is that enough de-identification for you to publish?

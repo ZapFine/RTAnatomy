@@ -1560,5 +1560,47 @@
 "confuse": "The internal carotid artery, which can loop medially behind the pharynx; the sympathetic trunk and superior cervical ganglion on longus capitis; the parapharyngeal fat, which is further forward and lateral; level VIIb (retrostyloid nodes), lateral to the medial edge of the internal carotid.",
 "relations": "Pharyngeal constrictors in front; longus capitis and longus colli behind; internal carotid artery and the carotid space laterally.",
 "rt": "Receives lymph from the nasopharynx, the back wall of the pharynx and the oropharynx, mainly the tonsillar fossa and soft palate (Grégoire 2014). These nodes cannot be felt and are not removed in a standard neck dissection, so imaging is the only way to find them. Drawn here as a block about 5 mm deep on the front of the lateral part of the prevertebral muscles, medial to the internal carotid. It is wider and thicker than the true fat plane, and the top is in the part of the scan spoiled by dental streaks: a teaching guide, not a contour."
+},
+"prostate_pz_mr": {
+"what": "The peripheral zone: the outer, posterior and lateral part of the prostate, from apex to base (draft split from the rest of the gland). It holds about 70% of the glandular tissue in young men and is where about 70% of prostate cancers start.",
+"identify": "On T2 it is the bright (high signal) crescent at the back and sides of the gland, wrapped around the darker centre. A thin dark line, the capsule, marks its outer edge.",
+"confuse": "A dark area in the bright peripheral zone is suspicious for cancer, but prostatitis, scarring and bleeding after a biopsy look the same: diffusion (ADC and high b value) decides. Here the radiologist marked a small target in the right peripheral zone towards the apex (not outlined).",
+"relations": "Rectum directly behind, separated by the rectoprostatic (Denonvilliers) fascia; neurovascular bundles at about 5 and 7 o'clock; transition zone in front and in the middle.",
+"rt": "Part of the whole-gland target: the zones are not contoured separately for standard treatment. Its back edge, right against the anterior rectal wall, is where the rectal dose comes from, and extracapsular spread (T3a) is most often here."
+},
+"prostate_tz_mr": {
+"what": "The rest of the gland (draft split): the transition zone around the urethra, the central zone at the base around the ejaculatory ducts, and the anterior fibromuscular stroma at the front.",
+"identify": "On T2 it is darker and patchy, with rounded nodules (benign enlargement), separated from the bright peripheral zone by a thin dark band (the 'surgical capsule'). The anterior stroma is a dark band across the front.",
+"confuse": "Benign nodules are well defined with a dark rim; cancer here is a smudgy dark area without a rim ('erased charcoal'). In the transition zone T2 is the main sequence for PI-RADS scoring; in the peripheral zone diffusion is.",
+"relations": "Urethra runs through its middle; bladder neck above; peripheral zone behind and at the sides; pubic symphysis and the dorsal venous complex in front.",
+"rt": "Part of the whole-gland target. It grows with age and decides gland volume. The urethra inside it is the structure behind urinary side effects and is a planning constraint in stereotactic and brachytherapy plans."
+},
+"seminal_vesicles_mr": {
+"what": "The paired seminal vesicles (draft outline traced by their fluid).",
+"identify": "On T2 a cluster of very bright fluid-filled tubules, like a bunch of grapes, behind the bladder base and above the prostate, each with a thin dark wall.",
+"confuse": "Do not mistake the bright veins of the pelvic venous plexus at their sides for vesicle. Dark, thickened or solid tissue inside a vesicle suggests tumour spread (T3b); bleeding after biopsy can look similar (bright on T1).",
+"relations": "Bladder in front; rectum behind, separated by Denonvilliers fascia; prostate base below; the vasa deferentia run along their inner sides to join them.",
+"rt": "MRI is the best way to judge seminal vesicle invasion (T3b). In intermediate and high risk disease the proximal 1 to 2 cm is usually in the target; the whole vesicles if involved."
+},
+"urinary_bladder_mr": {
+"what": "The bladder (only the lowest part is in this small field of view).",
+"identify": "Urine is very bright on T2 and the wall is a thin dark band. The bladder neck sits on the prostate base.",
+"confuse": "Contour the outer wall, not only the urine. On ADC urine is bright; on the high b value image it is dark.",
+"relations": "Pubic symphysis in front; prostate below; seminal vesicles and rectum behind.",
+"rt": "Organ at risk in prostate and rectal radiotherapy. Filling changes its shape and moves the prostate, so planning and treatment follow a bladder-filling protocol."
+},
+"rectum_mr": {
+"what": "The lower rectum (the upper rectum is above this field of view).",
+"identify": "A tube behind the prostate with dark gas or bright fluid inside. On T2 its wall shows layers: bright mucosa and submucosa, then the dark muscle layer (muscularis propria). Bright mesorectal fat surrounds it, bounded by the thin dark mesorectal fascia.",
+"confuse": "The lowest part narrows into the anal canal where levator ani (puborectalis) wraps round it. Do not include the mesorectal fat in the rectum outline.",
+"relations": "Prostate and seminal vesicles in front, with Denonvilliers fascia between; coccyx behind; levator ani below and at the sides.",
+"rt": "MRI is the standard staging scan for rectal cancer: depth of spread through the muscle and the distance to the mesorectal fascia (circumferential margin; 1 mm or less is threatened) guide treatment. In prostate radiotherapy the anterior wall is the main organ at risk."
+},
+"anal_canal_mr": {
+"what": "The anal canal with its sphincters (draft outline: a disc of muscle below the rectum). The lowest part of this scan is blurred and was cut off, so the anal verge is not shown.",
+"identify": "On T2 a ring below the rectum: the internal sphincter is a thin, slightly brighter inner ring; the external sphincter is the darker outer ring; bright ischioanal fat lies on both sides.",
+"confuse": "At the top, puborectalis slings round the back of the anorectal junction and blends with the external sphincter. In front the perineal body separates it from the prostate apex and urethra.",
+"relations": "Ischioanal fossae at the sides; levator ani at its top; perineal body and prostate apex in front; anococcygeal ligament behind.",
+"rt": "Target in anal cancer and an organ at risk in prostate radiotherapy (dose to the anal canal is linked to bowel urgency and incontinence)."
 }
 }

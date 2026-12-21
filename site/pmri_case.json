@@ -1,0 +1,1 @@
+{"ct": ["pmri_t2_part00.txt"], "seg": ["pmri_seg.b64.txt"], "phases": [{"ct": ["pmri_t2_part00.txt"], "seg": ["pmri_seg.b64.txt"]}, {"ct": ["pmri_adc_part00.txt"], "seg": ["pmri_seg.b64.txt"]}, {"ct": ["pmri_dwi_part00.txt"], "seg": ["pmri_seg.b64.txt"]}], "labels": "pmri_labels.json", "dims": [256, 256, 107], "fig": [2, 22], "mr": true}
