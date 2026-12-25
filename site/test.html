@@ -30,6 +30,27 @@
 .tcard{display:flex;flex-direction:column;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:10px}
 .tcard h3{margin:0;font-size:18px}.tcard p{margin:0;color:var(--mut);font-size:14px}.tcard .btns{margin-top:8px}
 .tcard.off{opacity:.55}
+/* a running test fits on one screen: scan and question side by side, or scan above question on an upright phone; long answers scroll inside the panel */
+html:has(body.run){height:100dvh;overflow:hidden}
+body.run{height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+.run .top{position:relative;flex:none}
+.run .tw{flex:1 1 0;min-height:0;width:100%;max-width:1440px;display:grid;grid-template:"scan head" auto "scan q" minmax(0,1fr) / minmax(0,1fr) 380px;gap:0 18px;padding-top:12px;padding-bottom:max(12px,env(safe-area-inset-bottom,0px))}
+.run .tw.noscan{grid-template:"head" auto "q" minmax(0,1fr) / minmax(0,720px);justify-content:center}
+.qhead{grid-area:head}.qscan{grid-area:scan;display:flex;flex-direction:column;min-height:0}.qpan{grid-area:q;display:flex;flex-direction:column;min-height:0}
+.run .stage{flex:1 1 0;height:auto;min-height:0}.run .nav{flex:none;margin:6px 0 0}
+.qtext{min-height:0;overflow-y:auto;overscroll-behavior:contain;flex:0 1 auto}.qpan .foot{flex:none;margin-top:10px}
+.run .opts button{min-height:44px;display:flex;align-items:center;padding:7px 12px;line-height:1.25}
+@media(max-width:860px) and (orientation:portrait){
+  .run .top .wrap{height:44px}
+  .run .tw{padding:6px 0 max(8px,env(safe-area-inset-bottom,0px));grid-template:"head" auto "scan" minmax(40dvh,1fr) "q" auto / minmax(0,1fr);gap:0}
+  .run .tw.noscan{grid-template:"head" auto "q" minmax(0,1fr) / minmax(0,1fr)}
+  .qhead,.qpan{padding:0 12px}.run .tprog{margin:3px 0 6px}
+  .run .stage{border-width:1px 0;border-radius:0}.run .nav{margin:0;padding:3px 10px}
+  .run .ask{font-size:16px}.run .hint{font-size:12.5px;line-height:1.35;margin:0;min-height:0}
+  .run .opts{gap:5px;margin-top:6px}.run .opts.short{grid-template-columns:repeat(2,minmax(0,1fr))}.run .opts button{min-height:42px;font-size:14px;padding:5px 10px}
+  .qpan .foot{margin-top:6px}.run .foot .btn{padding:9px 20px}
+}
+@media(max-width:960px) and (orientation:landscape){.run .top .wrap{height:44px}.run .tw{grid-template-columns:minmax(0,1fr) minmax(260px,42%);padding-top:6px;gap:0 10px}}
 </style></head><body>
 <script src="site.js"></script><script>guard()</script>
 <main class="tw" id="main"><p class="hint">Loading…</p></main>
@@ -167,6 +188,7 @@
   cv.addEventListener('pointercancel', () => (drag = null));
   cv.addEventListener('wheel', (e) => { if (!geo) return; e.preventDefault(); setSlice(pos + (e.deltaY > 0 ? -1 : 1)); }, { passive: false });
   window.addEventListener('resize', draw);
+  new ResizeObserver(() => draw()).observe(cv);   // the scan fills the space the question leaves
 
   // ---------- running a test ----------
   const save = () => write(RUN, run);
@@ -192,10 +214,11 @@
   async function show() {
     q = T.questions[run.i]; const n = T.questions.length, last = run.i === n - 1, mine = q, an = run.answers[q.id];
     const tap = q.type === 'tap';
-    main.innerHTML = '<div class="thead"><b>Question ' + (run.i + 1) + ' of ' + n + '</b><span>' + esc(T.title) + '</span></div><div class="tprog"><i style="width:' + (100 * run.i / n) + '%"></i></div>' +
-      '<p class="ask">' + esc(q.ask) + '</p><p class="hint">' + (tap ? 'Tap the scan. Tap again to change your answer.' : 'Choose one answer.') + (q.case ? ' Drag up or down on the scan to see the slices either side.' : '') + '</p>' +
-      (q.case ? '<div class="stage" id="stage"><div class="load" id="load">Loading the scan…</div></div><div class="nav"><button type="button" id="dn" aria-label="Previous slice">‹</button><input type="range" id="z" step="1" aria-label="Slice"><button type="button" id="up" aria-label="Next slice">›</button><button type="button" id="back" hidden>Marked slice</button></div>' : '') +
-      '<div class="opts" id="opts"></div><div class="foot"><button type="button" class="lnk" id="pause">Pause and come back</button><button type="button" class="btn" id="next">' + (an ? (last ? 'Finish' : 'Next') : 'Skip') + '</button></div>';
+    document.body.classList.add('run'); main.classList.toggle('noscan', !q.case);
+    main.innerHTML = '<div class="qhead"><div class="thead"><b>Question ' + (run.i + 1) + ' of ' + n + '</b><span>' + esc(T.title) + '</span></div><div class="tprog"><i style="width:' + (100 * run.i / n) + '%"></i></div></div>' +
+      (q.case ? '<div class="qscan"><div class="stage" id="stage"><div class="load" id="load">Loading the scan…</div></div><div class="nav"><button type="button" id="dn" aria-label="Previous slice">‹</button><input type="range" id="z" step="1" aria-label="Slice"><button type="button" id="up" aria-label="Next slice">›</button><button type="button" id="back" hidden>Marked slice</button></div></div>' : '') +
+      '<div class="qpan"><div class="qtext"><p class="ask">' + esc(q.ask) + '</p><p class="hint">' + (tap ? 'Tap the scan. Tap again to change your answer.' : 'Choose one answer.') + (q.case ? ' Drag up or down on the scan to see the slices either side.' : '') + '</p>' +
+      '<div class="opts' + (q.opts && q.opts.every((t) => t.length < 40) ? ' short' : '') + '" id="opts"></div></div><div class="foot"><button type="button" class="lnk" id="pause">Pause and come back</button><button type="button" class="btn" id="next">' + (an ? (last ? 'Finish' : 'Next') : 'Skip') + '</button></div></div>';
     if (q.opts) {
       shown = q.opts.map((t, i) => i); for (let i = shown.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [shown[i], shown[j]] = [shown[j], shown[i]]; }
       $('#opts').innerHTML = shown.map((i) => '<button type="button" data-i="' + i + '" aria-pressed="' + (!!an && an.given === i) + '">' + esc(q.opts[i]) + '</button>').join('');
@@ -211,7 +234,6 @@
       if (mine !== q) return; V = vol;
     } catch (err) { const l = $('#load'); if (l) l.innerHTML = 'This scan did not load. Check your connection.&nbsp;<button type="button" class="lnk" id="retry">Try again</button>'; const r = $('#retry'); if (r) r.onclick = show; return; }
     view = q.view; home = pos = q.at.s; $('#load').remove(); $('#stage').appendChild(cv);
-    { const P = plane(), bx = q.at.box || [0, 0, 1, 1], st = $('#stage'); st.style.height = Math.round(Math.max(220, Math.min(st.clientWidth * ((bx[3] - bx[1]) * P.h * P.sy) / ((bx[2] - bx[0]) * P.w * P.sx), window.innerHeight * 0.54, 560))) + 'px'; }
     const [a, b] = lim(), z = $('#z'); z.min = a; z.max = b; z.value = pos; z.oninput = () => setSlice(+z.value);
     $('#dn').onclick = () => setSlice(pos - 1); $('#up').onclick = () => setSlice(pos + 1); $('#back').onclick = () => setSlice(home);
     draw();
@@ -232,6 +254,7 @@
     result(res, true);
   }
   function result(res, fresh) {
+    document.body.classList.remove('run'); main.classList.remove('noscan');
     const kind = { tap: 'find it on the scan', name: 'name the marked structure', level: 'level or space', mcq: 'question', clinical: 'clinical question' };
     main.innerHTML = '<div class="hero" style="padding:18px 0 8px"><p class="eyebrow">' + esc(res.title) + ' · ' + day(res.date) + '</p><div class="big">' + res.score + '<small> out of ' + res.total + '</small></div>' +
       '<p class="lead" style="margin-top:10px;font-size:15px">' + (fresh ? 'Saved on this device. ' : '') + 'Time taken: ' + mmss(res.secs) + '.' + (tid === 'baseline' ? ' This is your starting point: the modules teach these structures, and each module ends with its own test.' : '') + (res.drawn ? ' Each sitting draws a different set of questions.' : '') + '</p></div>' +

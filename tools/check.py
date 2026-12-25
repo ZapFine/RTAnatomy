@@ -42,10 +42,17 @@ for k, ps in cad.items():
         f = os.path.join(SITE, p.get('img', ''))
         if not os.path.isfile(f): fail(f'cadaver.json {k}: missing picture {p.get("img")}')
         elif os.path.getsize(f) > 400_000: fail(f'cadaver.json {k}: {p["img"]} is over 400 KB')
+        elif not os.path.isfile(f.replace('cadaver/', 'cadaver/thumbs/')): fail(f'cadaver.json {k}: no small picture for {p["img"]}: run python3 tools/make_thumbs.py')
         for need in ('title', 'where', 'credit', 'licence'):
             if not p.get(need): fail(f'cadaver.json {k}: no {need}')
         m = p.get('mark')
         if m and not (len(m) == 2 and all(0 <= v <= 1 for v in m)): fail(f'cadaver.json {k}: mark must be two fractions')
+# search.json must list every structure on every scan
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import build_search
+try:
+    if build_search.build() != load('search.json'): fail('search.json is out of date: run python3 tools/build_search.py')
+except Exception as e: fail(f'search index: {e}')
 # tests (tests.json): every question must point at a real scan, slice and structure, and the answer key must be usable
 import gzip, base64, struct
 def segvol(c, phase=0):
@@ -105,6 +112,33 @@ class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 srv = http.server.ThreadingHTTPServer(('127.0.0.1', 8765), functools.partial(Q, directory=SITE))
 threading.Thread(target=srv.serve_forever, daemon=True).start()
+# one screen: in every mode the page must not scroll, Next must be on screen and not covered, and the scan must keep a readable height
+FIT = '''() => { const R = (e) => e.getBoundingClientRect(), up = (q) => [...document.querySelectorAll(q)].find((e) => e.offsetParent), d = document.documentElement, st = up('.stage'), n = up('#qnext,#lNext,#next'), out = [];
+  if (d.scrollHeight > innerHeight + 1 || document.body.scrollHeight > innerHeight + 1) out.push('page scrolls: ' + document.body.scrollHeight + ' px'); if (d.scrollWidth > innerWidth) out.push('page is too wide');
+  if (st && R(st).height < innerHeight * 0.33) out.push('scan only ' + Math.round(R(st).height) + ' px high');
+  if (n) { const b = R(n), t = document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2); if (b.bottom > innerHeight || t !== n) out.push('Next is not on screen'); } return out.join('; '); }'''
+async def onescreen(b):
+    for w, h in ((390, 664), (390, 844), (768, 1024), (1280, 720)):
+        ctx = await b.new_context(viewport={'width': w, 'height': h})
+        await ctx.add_init_script("try{localStorage.setItem('rtv-auth','1');localStorage.setItem('rtv-guide','1')}catch(e){}")
+        async def fits(pg, what):
+            await pg.wait_for_timeout(200); r = await pg.evaluate(FIT)
+            if r: fail(f'one screen, {what} ({w}x{h}): {r}')
+        for u in ('viewer.html?case=gyn&find=uterus', 'viewer.html?lesson=intro-ct', 'viewer.html?case=gyn&mode=quiz', 'test.html?t=baseline'):
+            pg = await ctx.new_page()
+            try:
+                await pg.goto('http://127.0.0.1:8765/' + u)
+                if 'viewer' in u: await pg.wait_for_function("document.querySelector('#load').hidden && document.body.classList.contains('fit')", timeout=90000)
+                else: await pg.click('#fresh'); await pg.wait_for_function("!document.querySelector('#load')", timeout=90000)
+                await fits(pg, u)
+                if 'quiz' in u:
+                    for t in ('name', 'find', 'mcq', 'nodes', 'spot', 'spott'):
+                        await pg.select_option('#qtSel', t); await fits(pg, 'quiz ' + t)
+                        if await pg.locator('#ssBtn').is_visible(): fail('structure search is showing during a quiz')
+                        if t in ('name', 'mcq', 'nodes'): await pg.locator('#qopts button').first.click(); await fits(pg, 'quiz ' + t + ' answered')
+            except Exception as e: fail(f'one screen, {u} ({w}x{h}): {str(e)[:120]}')
+            await pg.close()
+        await ctx.close()
 async def browse():
     from playwright.async_api import async_playwright
     async with async_playwright() as p:
@@ -127,6 +161,7 @@ async def browse():
                 if errs: fail(f'{u} ({w}px): {errs[:2]}')
                 await pg.close()
             await ctx.close()
+        await onescreen(b)
         await b.close()
 try: asyncio.run(browse())
 except ImportError: print('WARN playwright not installed: browser checks skipped (pip install playwright)')
