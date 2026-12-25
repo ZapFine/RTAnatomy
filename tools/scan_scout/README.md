@@ -6,6 +6,7 @@ Working scripts used to prepare `cspine` from Spinal-Multiple-Myeloma-SEG patien
 Memory: TotalSegmentator neck tasks need the volume cropped to about 250 mm wide on an 8 GB machine.
 
 # Head and neck CT (`headneck/`, 2026-12-17)
+(Replaced on 2026-12-25: see `headneck2/` at the end of this file.)
 Working scripts used to prepare `headneck` from VAREPOP-APOLLO patient AP-RMFZ (three series of one scan: axial, coronal and sagittal, each 2 mm). Paths inside are the agent's scratch paths (`/root/w`): adjust before reuse.
 - `fetch_series.py`: downloads candidate series with idc-index. Do not name a script `dl.py`: the `gdcm` package imports a module called `dl`.
 - `fuse.py`: resamples the three stacks onto one 0.8 mm grid and combines them in the Fourier domain, weighting each stack down along its own slice direction. Where a stack is missing (the axial stack stops at the hard palate; the de-face box) the others fill in.
@@ -85,3 +86,9 @@ If torch is newer than timm expects (`torch.jit has no attribute interface`), ru
 
 ## Rectal MRI (`rmri/`, 2026-12-25)
 `rmri` from CMB-CRC patient MSB-01262 (three T2 BLADE series, one frame, no registration needed). Paths inside are scratch paths (`/root/rc`). Order: `get.py` (candidates), `dcm2niix`, `look.py` and `mont.py` (pictures used to choose), `grid.py` (0.75 mm RAS grid), TotalSegmentator `total_mr` on the gridded axial and coronal, `big.py` (large pictures with voxel grid lines, used to place polygons), `build.py` (outlines), `export.py`, `site_rmri.py`, `notes_rmri.py`, `lessons_rectal.py` (lessons, module row, landmarks), `shots.py` (phone screenshots of each lesson step). Test: `tools/test_builder/mcq_rectal.py`, `build_rectal.py`.
+## Head and neck CT, second version (`headneck2/`, 2026-12-25)
+`headneck` from CPTAC-CM patient C3L-06113, series 1.3.6.1.4.1.14519.5.2.1.2099.3159.274480269778397244400706671478 ("Neck 0.75 B20s"). Scratch paths are `/root/wi`: adjust before reuse. Order:
+- `../d2n.py`; crop to columns 66 to 456, rows 56 to 400, slices 66 to 537 and blank everything outside the body (as in `headneck/crop.py`), saved as `nii/hn.nii.gz`; then `grid.py` (resample to 0.68 mm cubes).
+- `run2.sh` + `crop_run.py`: TotalSegmentator tasks on blocks, pasted back on the full grid. On this 8 GB machine the neck tasks on the whole grid run out of memory, and a killed run leaves a child holding memory and the lock: `crop_run.py` ends its own process group.
+- `build.py` (+ `fixes.py`, `track.py`): merges tasks, splits the mandible by watershed, traces the carotids by brightness, writes the site files with `--write`. Needs the previous labels file as `labels_old.json`.
+- `../../spaces/build_headneck.py --write` (nodal levels), `site_text.py` (credit, notes, search), `../../test_builder/build_baseline.py`.

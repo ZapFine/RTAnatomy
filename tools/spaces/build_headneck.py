@@ -3,7 +3,7 @@
 Teaching approximations, NOT contours. Run from the repo root:  python3 tools/spaces/build_headneck.py [--write] [--skip=key,key]
 Without --write it only saves the new label map to $OUT (default /tmp) for checking with tools/spaces/render.py.
 Boundaries follow the 2013 consensus on neck node levels (Gregoire et al, Radiother Oncol 2014;110:172-181), in our own words.
-Axes of the arrays: [z, y, x]; z up, y to the front, x to the patient's right (x high = right). 0.8 mm voxels."""
+Axes of the arrays: [z, y, x]; z up, y to the front, x to the patient's right (x high = right). Cubic voxels (size read from the scan)."""
 import sys, os, json, gzip, base64, struct
 import numpy as np
 from scipy import ndimage as ni
@@ -11,8 +11,9 @@ from skimage.morphology import convex_hull_image
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..', 'test_builder'))
 import vol
 SITE = vol.SITE; OUT = os.environ.get('OUT', '/tmp')
-C = vol.case('headneck'); SG0 = C['sg']; HU = C['lut'][C['ct']].astype(np.int16); K = {k: o['id'] for k, o in C['byKey'].items()}
-nz, ny, nx = SG0.shape; MM = 0.8
+C = vol.case('headneck'); SG0 = np.where((C['sg'] >= 96) & (C['sg'] <= 107), 0, C['sg']).astype(np.uint8);   # drop levels drawn by an earlier run
+HU = C['lut'][C['ct']].astype(np.int16); K = {k: o['id'] for k, o in C['byKey'].items()}
+nz, ny, nx = SG0.shape; MM = float(C['pix'][0])
 def vx(mm): return int(round(mm / MM))
 Z, Y, X = np.mgrid[0:nz, 0:ny, 0:nx].astype(np.int16)
 def ball(r):
@@ -71,7 +72,7 @@ c1 = ids('vertebrae_C1')
 Z_C1TP = {s: zr(c1 & SIDE[s] & (np.abs(X - XMID) > vx(24)))[0] for s in SIDE}   # lower edge of the transverse process of C1
 Z_C1_HI = zr(c1 & (np.abs(X - XMID) < vx(6)) & (Y > edge(cord, 1, np.max)))[1]  # top of the anterior arch of C1
 Z_CLAV = max(zr(ids('clavicula_right'))[1], zr(ids('clavicula_left'))[1])
-Z_V_LO = Z_CLAV + vx(10)                                                 # stand-in for "just below the transverse cervical vessels"
+Z_V_LO = min(Z_CLAV + vx(10), Z_CRIC_LO)                                                        # lower edge of the cricoid (Va only) or 1 cm above the clavicles, whichever is lower
 print('hyoid body z', Z_HY_LO, Z_HY_HI, 'cricoid lower edge', Z_CRIC_LO, 'manubrium top', Z_MAN, 'C1 transverse process', Z_C1TP, 'C1 arch top', Z_C1_HI, 'level V lower end', Z_V_LO)
 
 # ---- 1. Levels II, III and IVa: the fat deep to sternocleidomastoid around the carotid and the internal jugular vein ----
@@ -159,7 +160,7 @@ NEW = [  # id, key, name, cat, tier
     (107, 'nodes_level7a_left', 'Left level VIIa (retropharyngeal nodes)', 'Lymph nodes', 'core'),
 ]
 SKIP = set(sum([a[7:].split(',') for a in sys.argv if a.startswith('--skip=')], []))
-out = SG0.copy(); labels = [l for l in json.load(open(os.path.join(SITE, 'headneck_labels.json'))) if l['id'] < 96]
+out = SG0.copy(); labels = [l for l in json.load(open(os.path.join(SITE, 'headneck_labels.json'))) if not 96 <= l['id'] <= 107]
 for i, key, name, cat, tier in NEW:
     if key in SKIP or key not in new or not new[key].any(): print('skipped', key); continue
     m = new[key] & (out == 0); out[m] = i

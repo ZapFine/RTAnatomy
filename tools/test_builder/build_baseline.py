@@ -51,15 +51,15 @@ Q = [
  dict(case='cspine', view='sag', s=112, win='bone', type='level', key='body_C5', label='C5 vertebral body (counting levels)', ask='Which vertebral body is arrowed?',
       opts=['C3', 'C4', 'C5', 'C6', 'C7'], a=2, region=SP),
  # head and neck (headneck)
- dict(case='headneck', view='ax', s=83, type='tap', zoom=0.6, zkey='trachea', key='thyroid_gland', label='Thyroid gland', ask='Tap the thyroid gland.', region=HN),
- dict(case='headneck', view='ax', s=181, type='name', zoom=0.7, key='submandibular_gland_left', label='Submandibular gland', ask='What is the arrowed structure?',
+ dict(case='headneck', view='ax', s=92, type='tap', zoom=0.6, zkey='trachea', key='thyroid_gland', label='Thyroid gland', ask='Tap the thyroid gland.', region=HN),
+ dict(case='headneck', view='ax', s=172, type='name', zoom=0.7, key='submandibular_gland_left', label='Submandibular gland', ask='What is the arrowed structure?',
       opts=['Submandibular gland', 'Parotid gland', 'Sublingual gland', 'Palatine tonsil', 'Thyroid lobe'], region=HN),
- dict(case='headneck', view='ax', s=100, type='name', zoom=0.6, key='internal_jugular_vein_right', label='Internal jugular vein', ask='What is the arrowed vessel?',
+ dict(case='headneck', view='ax', s=120, type='name', zoom=0.6, key='internal_jugular_vein_right', label='Internal jugular vein', ask='What is the arrowed vessel?',
       opts=['Internal jugular vein', 'Common carotid artery', 'External jugular vein', 'Vertebral artery', 'Anterior jugular vein'], region=HN),
- dict(case='headneck', view='ax', s=136, type='tap', key='sternocleidomastoid_left', also=['sternocleidomastoid_right'], label='Sternocleidomastoid', ask='Tap a sternocleidomastoid muscle.', region=HN),
- dict(case='headneck', view='sag', s=142, type='level', key='oropharynx', label='Oropharynx', ask='The arrow tip is in which part of the airway?',
+ dict(case='headneck', view='ax', s=146, type='tap', key='sternocleidomastoid_left', also=['sternocleidomastoid_right'], label='Sternocleidomastoid', ask='Tap a sternocleidomastoid muscle.', region=HN),
+ dict(case='headneck', view='sag', s=205, type='level', key='oropharynx', rows=(0.41, 0.48), label='Oropharynx', ask='The arrow tip is in which part of the airway?',
       opts=['Oropharynx', 'Nasopharynx', 'Hypopharynx', 'Larynx', 'Trachea'], region=HN),
- dict(case='headneck', view='ax', s=118, type='name', zoom=0.5, ang=180, key='thyroid_cartilage', label='Thyroid cartilage', ask='What is the arrowed structure?',
+ dict(case='headneck', view='ax', s=130, type='name', zoom=0.5, ang=180, key='thyroid_cartilage', label='Thyroid cartilage', ask='What is the arrowed structure?',
       opts=['Thyroid cartilage', 'Cricoid cartilage', 'Hyoid bone', 'Epiglottis', 'First tracheal ring'], region=HN),
  # PET-CT (pet)
  dict(case='pet', view='ax', s=206, pet='ct', type='name', zoom=0.6, key='esophagus', label='Oesophagus', ask='What is the arrowed structure?',
@@ -108,7 +108,7 @@ for i, q in enumerate(Q):
     out.append(o)
 path = os.path.join(vol.SITE, 'tests.json')
 T = json.load(open(path)) if os.path.exists(path) else {}
-T['baseline'] = {'title': 'Baseline test', 'version': 2, 'mins': 15,
+T['baseline'] = {'title': 'Baseline test', 'version': 3, 'mins': 15,
   'intro': 'Thirty questions on real scans, to take before any teaching. It shows what you already know and gives you a score to beat later.',
-  'wifi': 'The test loads seven scans (about 125 MB in all), so use Wi-Fi if you can.', 'questions': out}
+  'wifi': 'The test loads seven scans (about 135 MB in all), so use Wi-Fi if you can.', 'questions': out}
 json.dump(T, open(path, 'w'), indent=1, ensure_ascii=False); print('wrote', len(out), 'questions')
