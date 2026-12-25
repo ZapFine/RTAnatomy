@@ -13,7 +13,7 @@ Agents add items here; Omar ticks them off.
   - Is the grey tissue in the wall all tumour, and is it fair to say it reaches the lower and upper thirds? Lesson `rc-rectum` step 4 points at it. No T stage or margin status is given anywhere.
   - Seminal vesicles look thin and dark: the notes say so and give no reason.
   - The lowest slices show the external genitalia (no face, no identifiers). Say if you want them cropped.
-- [ ] Rectal module text and questions, added 2026-12-25: 17 notes, six lessons, 40 questions. Please check:
+- [ ] Rectal module text and questions, added 2026-12-25: 16 notes, six lessons, 40 questions. Please check:
   - RCR rectal IMRT guidance (2021) and RCR anal guidance (2024) were read through a summarising tool. Check against the PDFs: elective groups always mesorectal, presacral, internal iliac and obturator; upper border S1/S2; obturator strip 17 mm; femoral head outline to the lesser trochanter; ischiorectal fossa only with gross infiltration.
   - The older `mpelvis` obturator note follows Valentini 2016 (obturator nodes by stage). I added one line saying the RCR 2021 guidance differs. Which should the module teach first?
   - From memory, not re-read: Valentini 2016 (staged use of obturator nodes) and Taylor 2014 (MERCURY five-year results).

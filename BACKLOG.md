@@ -173,4 +173,5 @@ One scan per run, fully prepared (image, outlines, labels, credit, case entry, a
 - [ ] `rmri`: add ADC/T1 (the study has T1, no diffusion), lymph nodes, superior rectal vessels, sacral nerve roots, puborectalis apart from the rest of levator ani, peritoneal reflection as a landmark.
 - [ ] A normal rectum on MRI: every open rectal MRI found has a tumour. MSB-07059 (upper and middle rectum normal, very clear levator ani) is the best candidate for `rmri_t`.
 - [ ] `mpelvis`: presacral region stops at S3 and the internal iliac region at the femoral heads; RCR 2021 takes the presacral region down to the lower end of the mesorectum. Extend both, or keep the lesson's warning.
+- [ ] Phone layout: in lesson `rc-anal` steps 1, 3 and 6 the lesson sheet covers the bottom of the scan, where the sphincters are (scroll to see them). Needs a viewer change.
 - [ ] A short lesson on the female pelvis (`gmri`): vagina, cervix and the pouch of Douglas in front of the rectum. Levator ani and mesorectum are not outlined there yet.
