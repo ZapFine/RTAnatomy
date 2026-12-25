@@ -426,5 +426,149 @@
    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
    "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=172-7"
   }
+ ],
+ "femoral_head": [
+  {
+   "img": "cadaver/bassett_175-7.jpg",
+   "title": "Upper end of the right femur from the front",
+   "view": "Dry bone, right femur, seen from the front. The head points towards the midline (right of the picture); the greater trochanter is on the outer side (left).",
+   "where": "The smooth ball at the top, which sits in the acetabulum. The narrower bone joining it to the shaft is the femoral neck.",
+   "mark": [
+    0.72,
+    0.25
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 175-7, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=175-7"
+  }
+ ],
+ "greater_trochanter": [
+  {
+   "img": "cadaver/bassett_175-7.jpg",
+   "title": "Upper end of the right femur from the front",
+   "view": "Dry bone, right femur, seen from the front. The head points towards the midline (right of the picture); the greater trochanter is on the outer side (left).",
+   "where": "The large rough block at the top outer corner of the shaft, level with the neck. Gluteus medius and minimus attach to it. It is the bony point you can feel at the side of the hip.",
+   "mark": [
+    0.22,
+    0.33
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 175-7, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=175-7"
+  }
+ ],
+ "femur": [
+  {
+   "img": "cadaver/bassett_175-7.jpg",
+   "title": "Upper end of the right femur from the front",
+   "view": "Dry bone, right femur, seen from the front. The head points towards the midline (right of the picture); the greater trochanter is on the outer side (left).",
+   "where": "The whole bone; the ring is on the shaft. From the top: head, neck, greater trochanter on the outer side, and lesser trochanter projecting from the inner side of the shaft below the neck.",
+   "mark": [
+    0.35,
+    0.82
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 175-7, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=175-7"
+  }
+ ],
+ "lesser_trochanter": [
+  {
+   "img": "cadaver/bassett_176-1.jpg",
+   "title": "Upper end of the right femur from behind",
+   "view": "Dry bone, right femur, seen from behind. The head is on the left of the picture, the greater trochanter on the right.",
+   "where": "The rounded knob on the back and inner side of the shaft, just below the neck. The iliopsoas tendon attaches to it.",
+   "mark": [
+    0.56,
+    0.7
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 176-1, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=176-1"
+  }
+ ],
+ "gluteus_maximus": [
+  {
+   "img": "cadaver/bassett_179-3.jpg",
+   "title": "Gluteus maximus from behind",
+   "view": "Both buttocks seen from behind with the skin, fat and fascia removed. The sacrum is in the midline at the top; the thighs are at the bottom.",
+   "where": "The large, coarse-fibred muscle that forms the buttock on each side (the ring is on the left one). Its fibres run down and outwards from the back of the ilium, sacrum and coccyx towards the upper femur and the iliotibial tract.",
+   "mark": [
+    0.3,
+    0.4
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 179-3, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=179-3"
+  }
+ ],
+ "gluteus_medius": [
+  {
+   "img": "cadaver/bassett_180-2.jpg",
+   "title": "Gluteus medius, with gluteus maximus cut away",
+   "view": "Left buttock seen from behind and the side. Gluteus maximus has been cut from its origin and turned down (lower left). The iliac crest is at the top; the sacrum is on the right.",
+   "where": "The broad fan of muscle arising from the outer surface of the ilium below the iliac crest. Its fibres converge downwards onto the greater trochanter. It lies under gluteus maximus and over gluteus minimus.",
+   "mark": [
+    0.35,
+    0.3
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 180-2, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=180-2"
+  }
+ ],
+ "gluteus_minimus": [
+  {
+   "img": "cadaver/bassett_180-3.jpg",
+   "title": "Gluteus minimus, with gluteus medius turned down",
+   "view": "Left buttock seen from the side and behind. Gluteus maximus is removed and gluteus medius has been cut from the ilium and turned down (the large muscle at the bottom). The bare bone at the top is the ilium, where gluteus medius was attached.",
+   "where": "The smaller fan of muscle lying directly on the ilium, deepest of the three gluteal muscles. Its fibres converge on a shiny tendon that runs down to the front of the greater trochanter.",
+   "mark": [
+    0.33,
+    0.42
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 180-3, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=180-3"
+  }
+ ],
+ "femoral_artery": [
+  {
+   "img": "cadaver/bassett_186-4.jpg",
+   "title": "Femoral vessels in the femoral triangle",
+   "view": "Front of the left groin and upper thigh. The inguinal ligament is the pale band running up and to the right across the picture. The midline is to the left, the outer side of the thigh to the right. Arteries are pale or red, veins blue.",
+   "where": "The thick pale tube running straight down the thigh from under the middle of the inguinal ligament. The femoral vein (blue) lies on its inner side; the femoral nerve is on its outer side.",
+   "mark": [
+    0.555,
+    0.62
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 186-4, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=186-4"
+  }
+ ],
+ "femoral_vein": [
+  {
+   "img": "cadaver/bassett_186-4.jpg",
+   "title": "Femoral vessels in the femoral triangle",
+   "view": "Front of the left groin and upper thigh. The inguinal ligament is the pale band running up and to the right across the picture. The midline is to the left, the outer side of the thigh to the right. Arteries are pale or red, veins blue.",
+   "where": "The blue vessel just below the inguinal ligament, on the inner (midline) side of the pale femoral artery. Further down the thigh it passes behind the artery.",
+   "mark": [
+    0.495,
+    0.4
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 186-4, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=186-4"
+  }
  ]
 }

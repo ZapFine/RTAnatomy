@@ -122,6 +122,7 @@ Agents add items here; Omar ticks them off.
   - Least sure: the prostate and seminal vesicle (the specimen is pulled forwards, so they sit higher than in life; placed from the key drawing), and the common iliac artery (only its last 2 cm is in the picture).
   - The pubic symphysis picture is a female pelvis; it also shows on the male pelvis scan.
   - Second batch (same day), 15 more: sacral foramina, sacral promontory, internal iliac vein, sacroiliac joint, hip bone, ilium, iliac crest, acetabulum, obturator foramen, ischial tuberosity, ischial spine, ischium, pubis, obturator internus, iliopsoas. Least sure: iliopsoas (the ring is on the iliac fossa muscle mass; psoas and iliacus are not separately labelled) and the sacroiliac joint (seen end-on from above, small in the picture).
+  - Third batch (same day), 9 more: femur, femoral head, greater trochanter, lesser trochanter, gluteus maximus, medius, minimus, femoral artery, femoral vein. Least sure: femoral vein (only a short blue length shows below the inguinal ligament).
   - Are you happy with the credit wording, and with pictures being resized (the licence allows it if we say so)?
 - [x] Cadaver pictures (2026-12-17 to 19): withdrawn at Omar's request on 2026-12-19; nothing to check until the Bassett pictures arrive. The old notes are in git history.
 - [ ] Baseline test (added 2026-12-17, `test.html?t=baseline`): please take it once and say if any question is unfair, unclear or wrongly keyed. The answer key rests on the automatic outlines, which are unchecked. Please look hardest at:
