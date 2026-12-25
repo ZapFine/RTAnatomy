@@ -2915,5 +2915,695 @@
 "m": "pet",
 "region": "Staging and planning (clinical)",
 "label": "Deauville score 3 (Barrington 2014)"
+},
+{
+"key": "rectum_mid",
+"stem": "A rectal tumour has its lower edge 7 cm from the anal verge, measured along the bowel. Which third is it in?",
+"opts": [
+"Lower third",
+"Upper third",
+"Anal canal",
+"Middle third",
+"Sigmoid colon"
+],
+"a": 3,
+"explain": "The usual split is up to 5 cm (lower), 5 to 10 cm (middle) and 10 to 15 cm (upper) from the anal verge.",
+"id": "rcm01",
+"m": "rectal",
+"region": "Rectum",
+"label": "Thirds of the rectum"
+},
+{
+"key": "rectum_upper",
+"stem": "On a sagittal MRI, what is the sigmoid take-off?",
+"opts": [
+"The point where the bowel leaves the sacrum and swings forwards",
+"The level of the sacral promontory",
+"The lower edge of S3",
+"The lowest point of the peritoneum",
+"The top of the anal canal"
+],
+"a": 0,
+"explain": "It marks the top of the rectum on imaging. Vertebral levels are only a rough guide, because the junction varies between people.",
+"id": "rcm02",
+"m": "rectal",
+"region": "Rectum",
+"label": "Sigmoid take-off"
+},
+{
+"key": "rectum_low",
+"stem": "Which part of the rectum has no peritoneum?",
+"opts": [
+"The front of the upper third",
+"The sides of the upper third",
+"The lower third",
+"The front of the middle third",
+"The rectosigmoid junction"
+],
+"a": 2,
+"explain": "Peritoneum covers the front and sides of the upper third and the front of the middle third. The lower third lies below the reflection.",
+"id": "rcm03",
+"m": "rectal",
+"region": "Rectum",
+"label": "Peritoneum and the lower third"
+},
+{
+"key": "seminal_vesicles_rmr",
+"stem": "In men, the peritoneum turns onto the front of the rectum at about the level of which structure?",
+"opts": [
+"Prostate apex",
+"Penile bulb",
+"Sacral promontory",
+"Upper edge of the pubic symphysis",
+"Tips of the seminal vesicles"
+],
+"a": 4,
+"explain": "On a midline sagittal T2 the reflection is a thin dark line. In men it reaches the rectum at about the tips of the seminal vesicles.",
+"id": "rcm04",
+"m": "rectal",
+"region": "Rectum",
+"label": "Peritoneal reflection in men"
+},
+{
+"key": "prostate_rmr",
+"stem": "Which organ lies directly in front of the lower third of the rectum in men?",
+"opts": [
+"Sigmoid colon",
+"Prostate",
+"Bladder dome",
+"Small bowel",
+"Penile bulb"
+],
+"a": 1,
+"explain": "The prostate lies in front of the lower third, with Denonvilliers fascia between. Seminal vesicles and bladder base are higher, in front of the middle third.",
+"id": "rcm05",
+"m": "rectal",
+"region": "Rectum",
+"label": "In front of the lower rectum in men"
+},
+{
+"key": "vagina_mr",
+"stem": "Which structure lies directly in front of the lower rectum in women?",
+"opts": [
+"Fundus of the uterus",
+"Bladder dome",
+"Ovary",
+"Vagina",
+"Round ligament"
+],
+"a": 3,
+"explain": "The rectovaginal septum is all that separates them, so a front wall tumour here can invade the vagina.",
+"id": "rcm06",
+"m": "rectal",
+"region": "Rectum",
+"label": "In front of the lower rectum in women"
+},
+{
+"key": "rectum_mid",
+"stem": "On T2 MRI, which layer of the normal rectal wall is the dark outer line?",
+"opts": [
+"Muscularis propria",
+"Mucosa",
+"Submucosa",
+"Peritoneum",
+"Mesorectal fascia"
+],
+"a": 0,
+"explain": "The submucosa is bright and the muscularis propria is dark. A tumour that breaks through the dark line into the fat is T3.",
+"id": "rcm07",
+"m": "rectal",
+"region": "Rectum",
+"label": "Rectal wall on T2"
+},
+{
+"key": "rectum_mid",
+"stem": "How does a typical (non-mucinous) rectal cancer look on T2 MRI?",
+"opts": [
+"As bright as urine",
+"As dark as cortical bone",
+"Grey: brighter than muscle, darker than fat",
+"The same as mesorectal fat",
+"It cannot be seen"
+],
+"a": 2,
+"explain": "Tumour has intermediate signal. Mucinous tumour is the exception: it is very bright.",
+"id": "rcm08",
+"m": "rectal",
+"region": "Rectum",
+"label": "Rectal cancer on T2"
+},
+{
+"key": "space_mesorectum_mr",
+"stem": "The superior rectal artery is the continuation of which artery?",
+"opts": [
+"Superior mesenteric artery",
+"Internal iliac artery",
+"Internal pudendal artery",
+"Median sacral artery",
+"Inferior mesenteric artery"
+],
+"a": 4,
+"explain": "It runs down in the mesorectum behind the rectum. The lymphatics follow it up to the inferior mesenteric nodes.",
+"id": "rcm09",
+"m": "rectal",
+"region": "Rectum",
+"label": "Arterial supply of the upper rectum"
+},
+{
+"key": "space_mesorectum_mr",
+"stem": "What does the mesorectum contain?",
+"opts": [
+"The obturator nerve and vessels",
+"Fat, superior rectal vessels, lymphatics and lymph nodes",
+"The internal iliac artery and vein",
+"The sacral plexus",
+"The pudendal nerve and internal pudendal vessels"
+],
+"a": 1,
+"explain": "It is the fatty envelope round the rectum. The other structures lie outside the mesorectal fascia.",
+"id": "rcm10",
+"m": "rectal",
+"region": "Mesorectum and fascia",
+"label": "Contents of the mesorectum"
+},
+{
+"key": "mesorectal_fascia",
+"stem": "How does the mesorectal fascia look on T2 MRI?",
+"opts": [
+"A thick bright band",
+"A row of bright dots",
+"A thick dark band attached to the pubis",
+"A thin dark line in bright fat",
+"A dark band attached to the ischial spine"
+],
+"a": 3,
+"explain": "It is the thin dark line around the mesorectal fat. A thicker dark band lower down is levator ani.",
+"id": "rcm11",
+"m": "rectal",
+"region": "Mesorectum and fascia",
+"label": "Mesorectal fascia on T2"
+},
+{
+"key": "space_mesorectum_mr",
+"stem": "Where is the mesorectal fat usually thinnest?",
+"opts": [
+"In front of the rectum",
+"Behind the rectum",
+"On the patient's right",
+"On the patient's left",
+"It is the same all round"
+],
+"a": 0,
+"explain": "The fat is thickest behind and at the sides. In front, prostate, seminal vesicles or vagina lie close to the wall.",
+"id": "rcm12",
+"m": "rectal",
+"region": "Mesorectum and fascia",
+"label": "Shape of the mesorectum"
+},
+{
+"key": "levator_ani",
+"stem": "Where does the mesorectum end at its lower end?",
+"opts": [
+"At the anal verge",
+"At the ischial tuberosities",
+"Where levator ani meets the rectal wall",
+"At the tip of the coccyx",
+"At the seminal vesicles"
+],
+"a": 2,
+"explain": "The fat tapers away as levator ani closes in round the bowel at the anorectal junction. Below that there are only sphincters and ischioanal fat.",
+"id": "rcm13",
+"m": "rectal",
+"region": "Mesorectum and fascia",
+"label": "Lower end of the mesorectum"
+},
+{
+"key": "mesorectal_fascia",
+"stem": "In total mesorectal excision, which layer does the surgeon follow?",
+"opts": [
+"The muscularis propria",
+"The fascia of obturator internus",
+"The external sphincter",
+"The iliac vessels",
+"The mesorectal fascia"
+],
+"a": 4,
+"explain": "The rectum is removed inside its fat envelope. The mesorectal fascia therefore becomes the edge of the specimen.",
+"id": "rcm14",
+"m": "rectal",
+"region": "Mesorectum and fascia",
+"label": "The plane of TME"
+},
+{
+"key": "sacrum",
+"stem": "The presacral space lies between which two structures?",
+"opts": [
+"Rectal wall and mesorectal fascia",
+"Mesorectal fascia and sacrum",
+"Bladder and rectum",
+"Levator ani and obturator internus",
+"Internal and external sphincters"
+],
+"a": 1,
+"explain": "It holds presacral veins and the median sacral vessels, and is a common site of local recurrence.",
+"id": "rcm15",
+"m": "rectal",
+"region": "Mesorectum and fascia",
+"label": "Presacral space"
+},
+{
+"key": "space_mesorectum_mr",
+"stem": "A 4 mm dot is seen in the mesorectal fat on one axial slice. What is the best first step to tell node from vessel?",
+"opts": [
+"Measure its density in Hounsfield units",
+"Look at the bone window",
+"Give rectal gel",
+"Scroll up and down: a vessel becomes a tube",
+"Call it a node because it is round"
+],
+"a": 3,
+"explain": "A vessel carries on from slice to slice. A node appears and disappears within a few slices.",
+"id": "rcm16",
+"m": "rectal",
+"region": "Mesorectum and fascia",
+"label": "Node or vessel?"
+},
+{
+"key": "levator_ani",
+"stem": "Which muscle forms a sling behind the anorectal junction and pulls it forwards?",
+"opts": [
+"Puborectalis",
+"Piriformis",
+"Obturator internus",
+"Gluteus maximus",
+"Coccygeus"
+],
+"a": 0,
+"explain": "Puborectalis is the lowest part of levator ani. It makes the anorectal angle and marks the top of the anal canal on imaging.",
+"id": "rcm17",
+"m": "rectal",
+"region": "Anal canal and pelvic floor",
+"label": "Puborectalis"
+},
+{
+"key": "anal_canal_inner",
+"stem": "The internal anal sphincter is a continuation of which layer?",
+"opts": [
+"Levator ani",
+"External sphincter",
+"Circular muscle of the rectal wall",
+"Mesorectal fascia",
+"Rectal mucosa"
+],
+"a": 2,
+"explain": "It is smooth muscle, not under voluntary control, and gives most of the resting tone.",
+"id": "rcm18",
+"m": "rectal",
+"region": "Anal canal and pelvic floor",
+"label": "Internal sphincter"
+},
+{
+"key": "external_sphincter",
+"stem": "Which nerve supplies the external anal sphincter?",
+"opts": [
+"Obturator nerve",
+"Sciatic nerve",
+"Femoral nerve",
+"Hypogastric nerve",
+"Pudendal nerve (inferior rectal branch)"
+],
+"a": 4,
+"explain": "The external sphincter is voluntary muscle. The pudendal nerve reaches it along the side wall of the ischioanal fossa.",
+"id": "rcm19",
+"m": "rectal",
+"region": "Anal canal and pelvic floor",
+"label": "Nerve to the external sphincter"
+},
+{
+"key": "anal_canal_inner",
+"stem": "How is the dentate line seen on CT or MRI?",
+"opts": [
+"A dark line on T2 MRI",
+"It cannot be seen on either",
+"A bright line on T2 MRI",
+"A calcified ring on CT",
+"The point where the mesorectum begins"
+],
+"a": 1,
+"explain": "It is a line in the lining, found by examination or endoscopy. On imaging you can only estimate where it is.",
+"id": "rcm20",
+"m": "rectal",
+"region": "Anal canal and pelvic floor",
+"label": "Dentate line on imaging"
+},
+{
+"key": "nodes_inguinal_male_right",
+"stem": "Lymph from the anal canal below the dentate line drains first to which nodes?",
+"opts": [
+"Inferior mesenteric",
+"Obturator",
+"Presacral",
+"Superficial inguinal",
+"Para-aortic"
+],
+"a": 3,
+"explain": "Above the dentate line lymph goes up to mesorectal and internal iliac nodes. Below it, lymph goes to the groins.",
+"id": "rcm21",
+"m": "rectal",
+"region": "Anal canal and pelvic floor",
+"label": "Drainage below the dentate line"
+},
+{
+"key": "space_ischioanal_mr_right",
+"stem": "Which muscle forms the outer (lateral) wall of the ischioanal fossa?",
+"opts": [
+"Obturator internus",
+"Levator ani",
+"Piriformis",
+"External sphincter",
+"Iliopsoas"
+],
+"a": 0,
+"explain": "Obturator internus and the ischium form the outer wall. Levator ani and the external sphincter form the inner wall and roof.",
+"id": "rcm22",
+"m": "rectal",
+"region": "Anal canal and pelvic floor",
+"label": "Side wall of the ischioanal fossa"
+},
+{
+"key": "space_ischioanal_mr_left",
+"stem": "On a coronal MRI, bright fat lies just below the slope of levator ani, beside the anal canal. What is this space?",
+"opts": [
+"Mesorectum",
+"Presacral space",
+"Ischioanal fossa",
+"Obturator nodal region",
+"Retropubic space"
+],
+"a": 2,
+"explain": "Levator ani divides them: mesorectal and side wall fat above, ischioanal fat below.",
+"id": "rcm23",
+"m": "rectal",
+"region": "Anal canal and pelvic floor",
+"label": "Above or below levator ani"
+},
+{
+"key": "external_sphincter",
+"stem": "Where does the pudendal canal run?",
+"opts": [
+"Between the internal and external sphincters",
+"In the presacral space",
+"Inside the mesorectum",
+"Between the bladder and the rectum",
+"On the outer wall of the ischioanal fossa, over obturator internus"
+],
+"a": 4,
+"explain": "It carries the pudendal nerve and internal pudendal vessels, in the fascia of obturator internus.",
+"id": "rcm24",
+"m": "rectal",
+"region": "Anal canal and pelvic floor",
+"label": "Pudendal canal"
+},
+{
+"key": "nodes_internal_iliac_male_right",
+"stem": "How do the internal iliac nodes lie in relation to the mesorectal fascia?",
+"opts": [
+"Inside it, so TME removes them",
+"Outside it, so a standard TME leaves them behind",
+"Below levator ani",
+"In the ischioanal fossa",
+"Between the rectal wall muscle and the mucosa"
+],
+"a": 1,
+"explain": "They lie on the pelvic side wall. That is why they must be looked for and reported separately on MRI.",
+"id": "rcm25",
+"m": "rectal",
+"region": "Vessels and nodes",
+"label": "Side wall nodes and the fascia"
+},
+{
+"key": "nodes_obturator_male_right",
+"stem": "Spread to the internal iliac and obturator nodes is most often seen with tumours of which part?",
+"opts": [
+"Rectosigmoid junction",
+"Upper rectum",
+"Sigmoid colon",
+"Lower rectum",
+"Descending colon"
+],
+"a": 3,
+"explain": "Lymph from the lower rectum can drain sideways as well as up. The upper rectum drains mainly up, along the superior rectal vessels.",
+"id": "rcm26",
+"m": "rectal",
+"region": "Vessels and nodes",
+"label": "Which tumours spread sideways"
+},
+{
+"key": "piriformis_right",
+"stem": "Which muscle lies directly behind the internal iliac vessels and nodes as they reach the greater sciatic notch?",
+"opts": [
+"Piriformis",
+"Obturator internus",
+"Iliacus",
+"Gluteus minimus",
+"Levator ani"
+],
+"a": 0,
+"explain": "Piriformis runs from the front of the sacrum through the greater sciatic foramen, with the sacral plexus on its surface.",
+"id": "rcm27",
+"m": "rectal",
+"region": "Vessels and nodes",
+"label": "Behind the internal iliac region"
+},
+{
+"key": "external_iliac_vein_right",
+"stem": "External iliac nodes are a more likely site of spread when a rectal cancer has invaded which organ?",
+"opts": [
+"Sacrum",
+"Sigmoid mesocolon",
+"Prostate or bladder",
+"Piriformis",
+"Coccyx"
+],
+"a": 2,
+"explain": "The rectum does not drain to them directly. The organs in front of it do.",
+"id": "rcm28",
+"m": "rectal",
+"region": "Vessels and nodes",
+"label": "External iliac nodes"
+},
+{
+"key": "small_bowel_male",
+"stem": "Which of these usually brings more small bowel into a rectal radiotherapy field?",
+"opts": [
+"A comfortably full bladder",
+"A belly board (prone)",
+"Smaller margins",
+"Gas in the rectum",
+"An empty bladder"
+],
+"a": 4,
+"explain": "A full bladder and a belly board both push loops up and out. An empty bladder lets them fall into the pelvis.",
+"id": "rcm29",
+"m": "rectal",
+"region": "Organs at risk",
+"label": "Small bowel in the pelvis"
+},
+{
+"key": "femoral_head_right",
+"stem": "On axial CT, the femoral heads are at about the same level as which structures?",
+"opts": [
+"Aortic bifurcation",
+"Bladder and seminal vesicles",
+"L5/S1 disc",
+"Anal verge",
+"Iliac crests"
+],
+"a": 1,
+"explain": "They sit at each side of the middle and lower rectum, so side beams and arcs pass through them.",
+"id": "rcm30",
+"m": "rectal",
+"region": "Organs at risk",
+"label": "Femoral heads"
+},
+{
+"key": "mesorectal_fascia",
+"stem": "According to the ESGAR consensus (2018), at what distance from tumour is the mesorectal fascia called involved on MRI?",
+"opts": [
+"1 mm or less",
+"2 mm or less",
+"5 mm or less",
+"10 mm or less",
+"Only when tumour passes through it"
+],
+"a": 0,
+"explain": "The ESGAR consensus (2018) uses 1 mm or less between tumour and the fascia. The MERCURY study found that margin status on MRI predicts local recurrence and survival (Taylor 2014).",
+"id": "rcc01",
+"m": "rectal",
+"region": "Guidelines (clinical)",
+"label": "Involved fascia (ESGAR 2018)",
+"set": "clinical"
+},
+{
+"key": "space_mesorectum_mr",
+"stem": "Before treatment, a mesorectal node is 9 mm in short axis, oval, smooth and even in signal. How does the ESGAR consensus (2018) classify it?",
+"opts": [
+"Benign, because its edge is smooth",
+"Benign, because it is oval",
+"Suspicious, on size alone",
+"Suspicious only if the signal is mixed",
+"Suspicious only if there is a second node"
+],
+"a": 2,
+"explain": "ESGAR (2018): 9 mm or more is suspicious whatever it looks like. From 5 to 8 mm two suspicious features are needed, and under 5 mm all three (round, irregular edge, mixed signal).",
+"id": "rcc02",
+"m": "rectal",
+"region": "Guidelines (clinical)",
+"label": "Node size (ESGAR 2018)",
+"set": "clinical"
+},
+{
+"key": "levator_ani",
+"stem": "MRI shows a low rectal cancer growing into levator ani. What is the T stage in the ESGAR consensus (2018)?",
+"opts": [
+"T1",
+"T2",
+"T3",
+"It does not change the stage",
+"T4"
+],
+"a": 4,
+"explain": "ESGAR (2018) counts invasion of the pelvic floor muscles as T4. Invasion of the internal sphincter alone stays T3.",
+"id": "rcc03",
+"m": "rectal",
+"region": "Guidelines (clinical)",
+"label": "Levator ani and T stage (ESGAR 2018)",
+"set": "clinical"
+},
+{
+"key": "rectum_upper",
+"stem": "Which landmark did the international Delphi consensus (Rutten 2019) choose for the top of the rectum on imaging?",
+"opts": [
+"Sacral promontory",
+"Sigmoid take-off",
+"S3 vertebra",
+"Peritoneal reflection",
+"15 cm from the anal verge"
+],
+"a": 1,
+"explain": "Rutten 2019: the sigmoid take-off seen on MRI or CT. It depends on the patient's own anatomy rather than a fixed distance or a vertebral level.",
+"id": "rcc04",
+"m": "rectal",
+"region": "Guidelines (clinical)",
+"label": "Top of the rectum (Rutten 2019)",
+"set": "clinical"
+},
+{
+"key": "nodes_obturator_male_left",
+"stem": "Which nodal groups does the RCR rectal cancer IMRT guidance (2021) always include in the elective volume?",
+"opts": [
+"Mesorectal and presacral only",
+"Mesorectal, presacral, external iliac and inguinal",
+"Mesorectal, common iliac and para-aortic",
+"Mesorectal, presacral, internal iliac and obturator",
+"Internal iliac, external iliac and inguinal"
+],
+"a": 3,
+"explain": "RCR 2021 includes all four groups for every patient. The consensus by Valentini (2016) adds the obturator nodes according to stage, so check which guideline your department follows.",
+"id": "rcc05",
+"m": "rectal",
+"region": "Guidelines (clinical)",
+"label": "Elective groups (RCR 2021)",
+"set": "clinical"
+},
+{
+"key": "nodes_presacral_male",
+"stem": "No nodes are involved above the pelvis. At which level does the RCR rectal guidance (2021) place the upper border of the elective nodal volume?",
+"opts": [
+"S1/S2 junction",
+"L4/L5 disc",
+"S3/S4 junction",
+"Top of the femoral heads",
+"Aortic bifurcation"
+],
+"a": 0,
+"explain": "RCR 2021: the front of the S1/S2 junction, or 2 cm above the highest involved node if that is higher.",
+"id": "rcc06",
+"m": "rectal",
+"region": "Guidelines (clinical)",
+"label": "Upper border (RCR 2021)",
+"set": "clinical"
+},
+{
+"key": "nodes_obturator_male_right",
+"stem": "Where does the obturator nodal region end at its lower end in the RCR rectal guidance (2021)?",
+"opts": [
+"At the ischial spine",
+"At the top of the femoral heads",
+"Where the obturator artery leaves the pelvis",
+"At the lower edge of the ischial tuberosity",
+"At the anorectal junction"
+],
+"a": 2,
+"explain": "RCR 2021 follows the obturator artery down until it moves to the outer side of obturator internus and leaves the pelvis.",
+"id": "rcc07",
+"m": "rectal",
+"region": "Guidelines (clinical)",
+"label": "Lower end of the obturator region (RCR 2021)",
+"set": "clinical"
+},
+{
+"key": "space_ischioanal_mr_right",
+"stem": "In the RCR guidance on radiotherapy for anal cancer (2024), when is the ischiorectal fossa included?",
+"opts": [
+"In every patient",
+"In every node-positive patient",
+"Only after a colostomy",
+"Never",
+"Only when there is gross tumour infiltration into it"
+],
+"a": 4,
+"explain": "RCR 2024: it is not included routinely, only when tumour has clearly spread into it beyond the sphincters and levators.",
+"id": "rcc08",
+"m": "rectal",
+"region": "Guidelines (clinical)",
+"label": "Ischioanal fossa (RCR anal guidance 2024)",
+"set": "clinical"
+},
+{
+"key": "femoral_head_left",
+"stem": "How far down does the RCR rectal guidance (2021) outline the femoral head as an organ at risk?",
+"opts": [
+"To the lower edge of the femoral head only",
+"To the lower edge of the lesser trochanter",
+"To the lower edge of the greater trochanter",
+"To the mid-shaft",
+"To the top of the acetabulum"
+],
+"a": 1,
+"explain": "RCR 2021 outlines head, neck, trochanters and upper shaft as one structure, to the lower edge of the lesser trochanter. Other atlases stop at a different level, so match the outline to the dose limit you use.",
+"id": "rcc09",
+"m": "rectal",
+"region": "Guidelines (clinical)",
+"label": "Femoral head outline (RCR 2021)",
+"set": "clinical"
+},
+{
+"key": "nodes_internal_iliac_male_left",
+"stem": "In the multicentre study of low rectal cancer by Ogura (2019), lateral nodes of what short axis on the first MRI carried a higher risk of lateral local recurrence?",
+"opts": [
+"2 mm or more",
+"4 mm or more",
+"15 mm or more",
+"7 mm or more",
+"Size made no difference"
+],
+"a": 3,
+"explain": "Ogura 2019: with nodes of 7 mm or more, 17.9% had a lateral local recurrence by 5 years, against 4.1% with smaller nodes. The 4 mm figure in that study was the size after chemoradiotherapy.",
+"id": "rcc10",
+"m": "rectal",
+"region": "Guidelines (clinical)",
+"label": "Lateral node size (Ogura 2019)",
+"set": "clinical"
 }
 ]

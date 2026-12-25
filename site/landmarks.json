@@ -33,5 +33,12 @@
 "cricoid_cartilage": "Lower edge of the cricoid: level III above, level IVa below. The same plane splits level V into Va and Vb (Gr\u00e9goire 2014).",
 "sternocleidomastoid": "Levels II, III and IVa lie deep to sternocleidomastoid. Its back edge is their posterior limit and the front of level V (Gr\u00e9goire 2014).",
 "submandibular_gland": "The submandibular gland lies inside level Ib. Its back edge is the back of level Ib and the front of level II (Gr\u00e9goire 2014).",
-"internal_jugular_vein": "Back edge of the internal jugular vein: the line that splits level II into IIa (in front) and IIb (behind) (Gr\u00e9goire 2014)."
+"internal_jugular_vein": "Back edge of the internal jugular vein: the line that splits level II into IIa (in front) and IIb (behind) (Gr\u00e9goire 2014).",
+"rectum_upper": "Sigmoid take-off, where the bowel leaves the sacrum: the top of the rectum on imaging (Rutten 2019).",
+"rectum_low": "5 cm from the anal verge: usual upper limit of the lower third.",
+"levator_ani": "Insertion of levator ani into the external sphincter: lower end of the mesorectal nodal region (RCR rectal guidance 2021).",
+"mesorectal_fascia": "Mesorectal fascia: tumour 1 mm or less away counts as an involved margin (ESGAR 2018).",
+"seminal_vesicles_rmr": "Tips of the seminal vesicles: about where the peritoneum turns onto the front of the rectum in men (Gollub 2013).",
+"piriformis": "Front of piriformis: back border of the internal iliac nodal region.",
+"external_sphincter": "External sphincter: the inner wall of the lower ischioanal fossa."
 }

@@ -1,0 +1,1 @@
+{"ct": ["rmri_t2ax_part00.txt"], "seg": ["rmri_seg.b64.txt"], "phases": [{"ct": ["rmri_t2ax_part00.txt"], "seg": ["rmri_seg.b64.txt"]}, {"ct": ["rmri_t2sag_part00.txt"], "seg": ["rmri_seg.b64.txt"]}, {"ct": ["rmri_t2cor_part00.txt"], "seg": ["rmri_seg.b64.txt"]}], "labels": "rmri_labels.json", "dims": [240, 240, 213], "mm": 0.75, "fig": [2, 22], "mr": true}

@@ -3490,5 +3490,877 @@
     "pet": "fused"
    }
   ]
+ },
+ "rectal": {
+  "title": "Rectum and anal canal test",
+  "version": 1,
+  "mins": 20,
+  "intro": "Thirty questions on the rectum and anal canal: structures to find or name on MRI and CT, questions on anatomy as seen on imaging, and clinical questions on guidelines. Each sitting draws a fresh set.",
+  "wifi": "The test can load the male pelvis MRI and CT and the female pelvis MRI (up to about 50 MB), so use Wi-Fi if you can.",
+  "review": true,
+  "pool": {
+   "file": "mcq.json",
+   "m": "rectal"
+  },
+  "draw": {
+   "spot": 12,
+   "mcq": 12,
+   "clinical": 6
+  },
+  "questions": [
+   {
+    "id": "rcs01",
+    "case": "rmri",
+    "view": "sag",
+    "at": {
+     "s": 119,
+     "p": [
+      0.5854,
+      0.5329
+     ],
+     "box": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "type": "name",
+    "key": "rectum_mid",
+    "label": "Middle third of the rectum",
+    "ask": "What is arrowed?",
+    "region": "Rectum",
+    "mark": "arrow",
+    "phase": 1,
+    "opts": [
+     "Middle third of the rectum",
+     "Upper third of the rectum",
+     "Lower third of the rectum",
+     "Anal canal",
+     "Sigmoid colon"
+    ],
+    "a": 0
+   },
+   {
+    "id": "rcs02",
+    "case": "rmri",
+    "view": "sag",
+    "at": {
+     "s": 117,
+     "box": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "type": "tap",
+    "key": "rectum_upper",
+    "label": "Upper third of the rectum",
+    "ask": "Tap the upper third of the rectum.",
+    "region": "Rectum",
+    "mark": "none",
+    "phase": 1
+   },
+   {
+    "id": "rcs03",
+    "case": "rmri",
+    "view": "sag",
+    "at": {
+     "s": 118,
+     "p": [
+      0.3354,
+      0.1385
+     ],
+     "box": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "type": "name",
+    "key": "colon_sigmoid_rmr",
+    "label": "Sigmoid colon",
+    "ask": "What is the arrowed bright structure?",
+    "region": "Rectum",
+    "mark": "arrow",
+    "phase": 1,
+    "opts": [
+     "Bladder",
+     "Rectum",
+     "Sigmoid colon",
+     "Seminal vesicles",
+     "Small bowel"
+    ],
+    "a": 2
+   },
+   {
+    "id": "rcs04",
+    "case": "rmri",
+    "view": "sag",
+    "at": {
+     "s": 127,
+     "p": [
+      0.4188,
+      0.6925
+     ],
+     "box": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "type": "name",
+    "key": "prostate_rmr",
+    "label": "Prostate",
+    "ask": "What is the arrowed organ?",
+    "region": "Rectum",
+    "mark": "arrow",
+    "phase": 1,
+    "opts": [
+     "Bladder",
+     "Seminal vesicles",
+     "Pubic symphysis",
+     "Prostate",
+     "Penile bulb"
+    ],
+    "a": 3
+   },
+   {
+    "id": "rcs05",
+    "case": "rmri",
+    "view": "ax",
+    "at": {
+     "s": 117,
+     "box": [
+      0.2962,
+      0.0808,
+      0.9246,
+      0.7068
+     ]
+    },
+    "type": "tap",
+    "key": "seminal_vesicles_rmr",
+    "label": "Seminal vesicles",
+    "ask": "Tap a seminal vesicle.",
+    "region": "Rectum",
+    "mark": "none",
+    "phase": 0
+   },
+   {
+    "id": "rcs06",
+    "case": "rmri",
+    "view": "ax",
+    "at": {
+     "s": 88,
+     "p": [
+      0.4688,
+      0.5938
+     ],
+     "box": [
+      0.1007,
+      0.2286,
+      0.8369,
+      0.959
+     ]
+    },
+    "type": "name",
+    "key": "rectum_mid",
+    "label": "Rectum (thickened by tumour)",
+    "ask": "What is arrowed?",
+    "region": "Rectum",
+    "mark": "arrow",
+    "phase": 0,
+    "opts": [
+     "Rectum (thickened by tumour)",
+     "Prostate",
+     "Bladder",
+     "Anal canal",
+     "Sigmoid colon"
+    ],
+    "a": 0
+   },
+   {
+    "id": "rcs07",
+    "case": "rmri",
+    "view": "ax",
+    "at": {
+     "s": 130,
+     "box": [
+      0.1688,
+      0.2872,
+      0.902,
+      1
+     ]
+    },
+    "type": "level",
+    "key": "space_mesorectum_mr",
+    "label": "Mesorectum",
+    "ask": "The outlined area is which space?",
+    "region": "Mesorectum and fascia",
+    "mark": "outline",
+    "phase": 0,
+    "opts": [
+     "Ischioanal fossa",
+     "Mesorectum",
+     "Presacral space",
+     "Obturator region",
+     "Parametrium"
+    ],
+    "a": 1
+   },
+   {
+    "id": "rcs08",
+    "case": "rmri",
+    "view": "ax",
+    "at": {
+     "s": 127,
+     "box": [
+      0.1199,
+      0.0682,
+      0.7509,
+      0.6942
+     ]
+    },
+    "type": "tap",
+    "key": "mesorectal_fascia",
+    "label": "Mesorectal fascia",
+    "ask": "Tap the mesorectal fascia.",
+    "region": "Mesorectum and fascia",
+    "mark": "none",
+    "phase": 0
+   },
+   {
+    "id": "rcs09",
+    "case": "rmri",
+    "view": "ax",
+    "at": {
+     "s": 104,
+     "p": [
+      0.6604,
+      0.4812
+     ],
+     "box": [
+      0.3975,
+      0.2204,
+      0.9233,
+      0.742
+     ]
+    },
+    "type": "name",
+    "key": "mesorectal_fascia",
+    "label": "Mesorectal fascia",
+    "ask": "The arrow tip is on a thin dark line in the fat. What is it?",
+    "region": "Mesorectum and fascia",
+    "mark": "arrow",
+    "phase": 0,
+    "opts": [
+     "Levator ani",
+     "Muscularis propria",
+     "External sphincter",
+     "Mesorectal fascia",
+     "Peritoneum"
+    ],
+    "a": 3
+   },
+   {
+    "id": "rcs10",
+    "case": "rmri",
+    "view": "cor",
+    "at": {
+     "s": 71,
+     "box": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "type": "tap",
+    "key": "space_mesorectum_mr",
+    "label": "Mesorectum",
+    "ask": "Tap the mesorectum.",
+    "region": "Mesorectum and fascia",
+    "mark": "none",
+    "phase": 2
+   },
+   {
+    "id": "rcs11",
+    "case": "rmri",
+    "view": "cor",
+    "at": {
+     "s": 96,
+     "p": [
+      0.4062,
+      0.6549
+     ],
+     "box": [
+      0.0932,
+      0.3369,
+      0.7192,
+      0.9729
+     ]
+    },
+    "type": "name",
+    "key": "levator_ani",
+    "label": "Levator ani",
+    "ask": "What is the arrowed dark band?",
+    "region": "Anal canal and pelvic floor",
+    "mark": "arrow",
+    "phase": 2,
+    "opts": [
+     "Levator ani",
+     "Obturator internus",
+     "External sphincter",
+     "Mesorectal fascia",
+     "Piriformis"
+    ],
+    "a": 0
+   },
+   {
+    "id": "rcs12",
+    "case": "rmri",
+    "view": "cor",
+    "at": {
+     "s": 78,
+     "box": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "type": "tap",
+    "key": "external_sphincter",
+    "label": "External sphincter",
+    "ask": "Tap the external sphincter.",
+    "region": "Anal canal and pelvic floor",
+    "mark": "none",
+    "phase": 2
+   },
+   {
+    "id": "rcs13",
+    "case": "rmri",
+    "view": "ax",
+    "at": {
+     "s": 19,
+     "p": [
+      0.5354,
+      0.7104
+     ],
+     "box": [
+      0.2725,
+      0.4496,
+      0.7983,
+      0.9712
+     ]
+    },
+    "type": "name",
+    "key": "external_sphincter",
+    "label": "External sphincter",
+    "ask": "What is the arrowed ring of muscle?",
+    "region": "Anal canal and pelvic floor",
+    "mark": "arrow",
+    "phase": 0,
+    "opts": [
+     "Internal sphincter",
+     "Levator ani",
+     "External sphincter",
+     "Penile bulb",
+     "Obturator internus"
+    ],
+    "a": 2
+   },
+   {
+    "id": "rcs14",
+    "case": "rmri",
+    "view": "ax",
+    "at": {
+     "s": 30,
+     "p": [
+      0.4854,
+      0.6521
+     ],
+     "box": [
+      0.2225,
+      0.3913,
+      0.7483,
+      0.9129
+     ]
+    },
+    "type": "name",
+    "key": "anal_canal_inner",
+    "label": "Anal canal and internal sphincter",
+    "ask": "What is arrowed?",
+    "region": "Anal canal and pelvic floor",
+    "mark": "arrow",
+    "phase": 0,
+    "opts": [
+     "External sphincter",
+     "Penile bulb",
+     "Prostate apex",
+     "Anal canal and internal sphincter",
+     "Lower rectum"
+    ],
+    "a": 3
+   },
+   {
+    "id": "rcs15",
+    "case": "rmri",
+    "view": "ax",
+    "at": {
+     "s": 40,
+     "box": [
+      0,
+      0.2884,
+      0.7145,
+      1
+     ]
+    },
+    "type": "level",
+    "key": "space_ischioanal_mr_right",
+    "label": "Ischioanal fossa",
+    "ask": "The outlined area is which space?",
+    "region": "Anal canal and pelvic floor",
+    "mark": "outline",
+    "phase": 0,
+    "opts": [
+     "Mesorectum",
+     "Presacral space",
+     "Obturator region",
+     "Femoral triangle",
+     "Ischioanal fossa"
+    ],
+    "a": 4
+   },
+   {
+    "id": "rcs16",
+    "case": "rmri",
+    "view": "cor",
+    "at": {
+     "s": 86,
+     "box": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "type": "tap",
+    "key": "space_ischioanal_mr_left",
+    "label": "Left ischioanal fossa",
+    "ask": "Tap the left ischioanal fossa.",
+    "region": "Anal canal and pelvic floor",
+    "mark": "none",
+    "phase": 2
+   },
+   {
+    "id": "rcs17",
+    "case": "rmri",
+    "view": "ax",
+    "at": {
+     "s": 82,
+     "box": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "type": "tap",
+    "key": "obturator_internus_right",
+    "label": "Obturator internus",
+    "ask": "Tap an obturator internus muscle.",
+    "region": "Anal canal and pelvic floor",
+    "mark": "none",
+    "also": [
+     "obturator_internus_left"
+    ],
+    "phase": 0
+   },
+   {
+    "id": "rcs18",
+    "case": "rmri",
+    "view": "ax",
+    "at": {
+     "s": 147,
+     "p": [
+      0.7271,
+      0.7229
+     ],
+     "box": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "type": "name",
+    "key": "piriformis_left",
+    "label": "Piriformis",
+    "ask": "What is the arrowed muscle?",
+    "region": "Anal canal and pelvic floor",
+    "mark": "arrow",
+    "phase": 0,
+    "opts": [
+     "Gluteus maximus",
+     "Obturator internus",
+     "Piriformis",
+     "Levator ani",
+     "Iliopsoas"
+    ],
+    "a": 2
+   },
+   {
+    "id": "rcs19",
+    "case": "rmri",
+    "view": "ax",
+    "at": {
+     "s": 192,
+     "p": [
+      0.7062,
+      0.5146
+     ],
+     "box": [
+      0.3907,
+      0.2003,
+      1,
+      0.8288
+     ]
+    },
+    "type": "name",
+    "key": "internal_iliac_vessels_left",
+    "label": "Internal iliac vessels",
+    "ask": "What are the arrowed dark structures?",
+    "region": "Vessels and nodes",
+    "mark": "arrow",
+    "phase": 0,
+    "opts": [
+     "External iliac vein",
+     "External iliac artery",
+     "Ureter",
+     "Internal iliac vessels",
+     "Sacral nerve root"
+    ],
+    "a": 3
+   },
+   {
+    "id": "rcs20",
+    "case": "rmri",
+    "view": "ax",
+    "at": {
+     "s": 168,
+     "p": [
+      0.2688,
+      0.3229
+     ],
+     "box": [
+      0,
+      0.0099,
+      0.6093,
+      0.6359
+     ]
+    },
+    "type": "name",
+    "key": "external_iliac_vein_right",
+    "label": "External iliac vein",
+    "ask": "What is the arrowed vessel?",
+    "region": "Vessels and nodes",
+    "mark": "arrow",
+    "phase": 0,
+    "opts": [
+     "Internal iliac vein",
+     "Superior rectal vein",
+     "Obturator nerve",
+     "Femoral vein",
+     "External iliac vein"
+    ],
+    "a": 4
+   },
+   {
+    "id": "rcs21",
+    "case": "mpelvis",
+    "view": "ax",
+    "at": {
+     "s": 94,
+     "box": [
+      0.2822,
+      0.2337,
+      0.928,
+      0.9157
+     ]
+    },
+    "type": "level",
+    "key": "nodes_obturator_male_left",
+    "label": "Obturator",
+    "ask": "The outlined area is which nodal region?",
+    "region": "Vessels and nodes",
+    "mark": "outline",
+    "opts": [
+     "Obturator",
+     "Internal iliac",
+     "External iliac",
+     "Presacral",
+     "Inguinal"
+    ],
+    "a": 0
+   },
+   {
+    "id": "rcs22",
+    "case": "mpelvis",
+    "view": "ax",
+    "at": {
+     "s": 143,
+     "box": [
+      0.1828,
+      0.3144,
+      0.8172,
+      0.9846
+     ]
+    },
+    "type": "level",
+    "key": "nodes_presacral_male",
+    "label": "Presacral",
+    "ask": "The outlined area is which nodal region?",
+    "region": "Vessels and nodes",
+    "mark": "outline",
+    "opts": [
+     "Obturator",
+     "Presacral",
+     "Internal iliac",
+     "External iliac",
+     "Inguinal"
+    ],
+    "a": 1
+   },
+   {
+    "id": "rcs23",
+    "case": "mpelvis",
+    "view": "ax",
+    "at": {
+     "s": 128,
+     "box": [
+      0.096,
+      0.336,
+      0.753,
+      1
+     ]
+    },
+    "type": "level",
+    "key": "nodes_internal_iliac_male_right",
+    "label": "Internal iliac",
+    "ask": "The outlined area is which nodal region?",
+    "region": "Vessels and nodes",
+    "mark": "outline",
+    "opts": [
+     "Obturator",
+     "External iliac",
+     "Internal iliac",
+     "Presacral",
+     "Inguinal"
+    ],
+    "a": 2
+   },
+   {
+    "id": "rcs24",
+    "case": "mpelvis",
+    "view": "ax",
+    "at": {
+     "s": 58,
+     "box": [
+      0.3133,
+      0.3081,
+      0.9761,
+      1
+     ]
+    },
+    "type": "level",
+    "key": "nodes_inguinal_male_left",
+    "label": "Inguinal",
+    "ask": "The outlined area is which nodal region?",
+    "region": "Vessels and nodes",
+    "mark": "outline",
+    "opts": [
+     "Obturator",
+     "Internal iliac",
+     "External iliac",
+     "Inguinal",
+     "Presacral"
+    ],
+    "a": 3
+   },
+   {
+    "id": "rcs25",
+    "case": "mpelvis",
+    "view": "ax",
+    "at": {
+     "s": 30,
+     "p": [
+      0.5054,
+      0.7278
+     ],
+     "box": [
+      0.2141,
+      0.4146,
+      0.7967,
+      1
+     ]
+    },
+    "type": "name",
+    "key": "anal_canal",
+    "label": "Anal canal",
+    "ask": "What is arrowed?",
+    "region": "Anal canal and pelvic floor",
+    "mark": "arrow",
+    "opts": [
+     "Prostate",
+     "Lower rectum",
+     "Penile bulb",
+     "Coccyx",
+     "Anal canal"
+    ],
+    "a": 4
+   },
+   {
+    "id": "rcs26",
+    "case": "mpelvis",
+    "view": "ax",
+    "at": {
+     "s": 100,
+     "p": [
+      0.5,
+      0.831
+     ],
+     "box": [
+      0.1752,
+      0.3439,
+      0.8248,
+      1
+     ]
+    },
+    "type": "name",
+    "key": "rectum_male",
+    "label": "Rectum",
+    "ask": "What is arrowed?",
+    "region": "Rectum",
+    "mark": "arrow",
+    "opts": [
+     "Rectum",
+     "Sigmoid colon",
+     "Bladder",
+     "Seminal vesicles",
+     "Small bowel"
+    ],
+    "a": 0
+   },
+   {
+    "id": "rcs27",
+    "case": "mpelvis",
+    "view": "sag",
+    "at": {
+     "s": 180,
+     "box": [
+      0.1337,
+      0.2546,
+      1,
+      1
+     ]
+    },
+    "type": "tap",
+    "key": "urinary_bladder_male",
+    "label": "Bladder",
+    "ask": "Tap the bladder.",
+    "region": "Organs at risk",
+    "mark": "none"
+   },
+   {
+    "id": "rcs28",
+    "case": "mpelvis",
+    "view": "ax",
+    "at": {
+     "s": 190,
+     "box": [
+      0.0805,
+      0.1052,
+      0.9276,
+      0.9624
+     ]
+    },
+    "type": "tap",
+    "key": "small_bowel_male",
+    "label": "Small bowel",
+    "ask": "Tap a loop of small bowel.",
+    "region": "Organs at risk",
+    "mark": "none"
+   },
+   {
+    "id": "rcs29",
+    "case": "mpelvis",
+    "view": "cor",
+    "at": {
+     "s": 110,
+     "p": [
+      0.7237,
+      0.7058
+     ],
+     "box": [
+      0.0401,
+      0,
+      0.9815,
+      1
+     ]
+    },
+    "type": "name",
+    "key": "femoral_head_left",
+    "label": "Femoral head",
+    "ask": "What is the arrowed bone?",
+    "region": "Organs at risk",
+    "mark": "arrow",
+    "win": "bone",
+    "opts": [
+     "Greater trochanter",
+     "Ischial tuberosity",
+     "Acetabulum",
+     "Femoral head",
+     "Lesser trochanter"
+    ],
+    "a": 3
+   },
+   {
+    "id": "rcs30",
+    "case": "gmri",
+    "view": "sag",
+    "at": {
+     "s": 140,
+     "p": [
+      0.4213,
+      0.5507
+     ],
+     "box": [
+      0.1134,
+      0,
+      1,
+      1
+     ]
+    },
+    "type": "name",
+    "key": "cervix_mr",
+    "label": "Cervix",
+    "ask": "In this woman, which organ in front of the rectum is arrowed?",
+    "region": "Organs at risk",
+    "mark": "arrow",
+    "phase": 0,
+    "opts": [
+     "Prostate",
+     "Bladder",
+     "Rectum",
+     "Sigmoid colon",
+     "Cervix"
+    ],
+    "a": 4
+   }
+  ]
  }
 }

@@ -31,6 +31,7 @@ One scan per run, fully prepared (image, outlines, labels, credit, case entry, a
   - Found: the sagittal T2 (0.43 mm, 4.4 mm slices) is the best view of the uterus but was taken 14 minutes before the axial, with a different bladder filling; T1 mDIXON (3D, 1.5 mm) 6 minutes after, with a much fuller bladder. Neither matches the axial outlines, so neither is in the case. Either could be added as a phase with its own outlines (the viewer allows a seg per phase).
   - Found: probable right ovary with small follicles beside the uterus (grid slices about 128 to 140) and a possible left ovary with a large follicle: not outlined because I was not sure. Ureters, urethra, levator ani, obturator internus not outlined. Parametria and nodal regions: spaces agent.
   - Rejected: MSB-07414, MSB-09498, MSB-01262 (men), MSB-09513 (ovarian collection, obese, 4 mm), C3N-02595 (endometrial tumour).
+- [x] 2026-12-25 Large field T2 pelvis for the rectum: added as `rmri` (CMB-CRC MSB-01262). See the rectal module list below.
 - [ ] Head and neck MRI (T1, T2)
 - [ ] Brain CT (planning-style) to pair with the brain MRI
 - [ ] Upper abdomen CT for oesophagus, stomach, pancreas (portal venous)
@@ -166,3 +167,10 @@ One scan per run, fully prepared (image, outlines, labels, credit, case entry, a
 - Contouring guidance per tumour site: where the GTV and CTV (including nodal CTV) go, based on RCR and consensus guidelines
 - Before/after study features: participant codes, consent, confidence ratings, results page
 - [x] 2026-12-17 Admin mode for Omar to check and correct outlines: built (`viewer.html?admin=1`, `tools/admin/apply_corrections.py`). Any agent given a corrections file applies it, re-checks and updates REVIEW.md.
+
+## Rectum and anal canal module (agent: Rectal module)
+- [x] 2026-12-25 Module opened: scan `rmri`, six lessons, notes, 30 MCQs, 10 clinical questions, 30 spotters.
+- [ ] `rmri`: add ADC/T1 (the study has T1, no diffusion), lymph nodes, superior rectal vessels, sacral nerve roots, puborectalis apart from the rest of levator ani, peritoneal reflection as a landmark.
+- [ ] A normal rectum on MRI: every open rectal MRI found has a tumour. MSB-07059 (upper and middle rectum normal, very clear levator ani) is the best candidate for `rmri_t`.
+- [ ] `mpelvis`: presacral region stops at S3 and the internal iliac region at the femoral heads; RCR 2021 takes the presacral region down to the lower end of the mesorectum. Extend both, or keep the lesson's warning.
+- [ ] A short lesson on the female pelvis (`gmri`): vagina, cervix and the pouch of Douglas in front of the rectum. Levator ani and mesorectum are not outlined there yet.
