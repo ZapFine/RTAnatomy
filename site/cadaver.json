@@ -190,5 +190,241 @@
    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
    "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=154-4"
   }
+ ],
+ "sacral_foramina": [
+  {
+   "img": "cadaver/bassett_154-4.jpg",
+   "title": "Sacrum from the front",
+   "view": "Dry bone, pelvic (front) surface. The top of the sacrum (base) is at the top of the picture. A young specimen: the first and second sacral bodies have not yet fused.",
+   "where": "The four pairs of holes on the front of the sacrum (one is ringed). The ventral rami of the sacral nerves S1 to S4 leave through them to form the sacral plexus.",
+   "mark": [
+    0.615,
+    0.49
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 154-4, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=154-4"
+  }
+ ],
+ "sacral_promontory": [
+  {
+   "img": "cadaver/bassett_154-4.jpg",
+   "title": "Sacrum from the front",
+   "view": "Dry bone, pelvic (front) surface. The top of the sacrum (base) is at the top of the picture. A young specimen: the first and second sacral bodies have not yet fused.",
+   "where": "The front lip of the upper surface of the first sacral body, in the midline. It is the most forward point of the sacrum and marks the back of the pelvic inlet.",
+   "mark": [
+    0.5,
+    0.11
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 154-4, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=154-4"
+  }
+ ],
+ "internal_iliac_vein": [
+  {
+   "img": "cadaver/bassett_172-4.jpg",
+   "title": "Vessels of the right pelvic side wall",
+   "view": "Male pelvis: the inside of the right pelvic side wall, seen from the left and slightly in front. Front of the body is on the left of the picture, the cut sacrum at the top right. Arteries are pale or red, veins blue. Branches to the organs have been cut away.",
+   "where": "The blue trunk running down into the pelvis just behind the pale internal iliac artery. The blue veins joining it from below and behind are its tributaries.",
+   "mark": [
+    0.52,
+    0.25
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 172-4, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=172-4"
+  }
+ ],
+ "sacroiliac_joint": [
+  {
+   "img": "cadaver/bassett_153-7.jpg",
+   "title": "Female bony pelvis from above and in front",
+   "view": "Dry bones, joined together, looking down into the pelvic inlet. The sacrum is at the top of the picture, the pubic symphysis at the bottom. The right side of the body is on the left of the picture.",
+   "where": "The joint line between the wing (ala) of the sacrum and the ilium, seen here from above on the right side. There is one on each side.",
+   "mark": [
+    0.3,
+    0.355
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 153-7, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=153-7"
+  }
+ ],
+ "hip": [
+  {
+   "img": "cadaver/bassett_153-5.jpg",
+   "title": "Male bony pelvis from the left side",
+   "view": "Dry bones, joined together, seen from the left. Front of the body is on the left of the picture; the sacrum and coccyx are behind, on the right.",
+   "where": "The whole large bone in the foreground: ilium above, pubis in front and below (left), ischium behind and below (right). The three meet in the acetabulum, the socket for the femoral head.",
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 153-5, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=153-5"
+  }
+ ],
+ "ilium": [
+  {
+   "img": "cadaver/bassett_153-5.jpg",
+   "title": "Male bony pelvis from the left side",
+   "view": "Dry bones, joined together, seen from the left. Front of the body is on the left of the picture; the sacrum and coccyx are behind, on the right.",
+   "where": "The broad, fan-shaped upper part of the hip bone. This is its outer (gluteal) surface, where the gluteal muscles attach.",
+   "mark": [
+    0.5,
+    0.3
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 153-5, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=153-5"
+  }
+ ],
+ "iliac_crest": [
+  {
+   "img": "cadaver/bassett_153-5.jpg",
+   "title": "Male bony pelvis from the left side",
+   "view": "Dry bones, joined together, seen from the left. Front of the body is on the left of the picture; the sacrum and coccyx are behind, on the right.",
+   "where": "The thick curved upper rim of the ilium, running from the anterior superior iliac spine in front (left) to the posterior superior iliac spine behind.",
+   "mark": [
+    0.44,
+    0.17
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 153-5, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=153-5"
+  }
+ ],
+ "acetabulum": [
+  {
+   "img": "cadaver/bassett_153-5.jpg",
+   "title": "Male bony pelvis from the left side",
+   "view": "Dry bones, joined together, seen from the left. Front of the body is on the left of the picture; the sacrum and coccyx are behind, on the right.",
+   "where": "The deep cup on the outer side of the hip bone that holds the femoral head. The smooth horseshoe is the joint surface; the rough floor in the middle is the acetabular fossa.",
+   "mark": [
+    0.445,
+    0.63
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 153-5, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=153-5"
+  }
+ ],
+ "obturator_foramen": [
+  {
+   "img": "cadaver/bassett_153-5.jpg",
+   "title": "Male bony pelvis from the left side",
+   "view": "Dry bones, joined together, seen from the left. Front of the body is on the left of the picture; the sacrum and coccyx are behind, on the right.",
+   "where": "The large hole below the acetabulum, ringed by the pubis in front and the ischium behind. In life it is closed by a membrane, with the obturator muscles on each side.",
+   "mark": [
+    0.465,
+    0.8
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 153-5, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=153-5"
+  }
+ ],
+ "ischial_tuberosity": [
+  {
+   "img": "cadaver/bassett_153-5.jpg",
+   "title": "Male bony pelvis from the left side",
+   "view": "Dry bones, joined together, seen from the left. Front of the body is on the left of the picture; the sacrum and coccyx are behind, on the right.",
+   "where": "The thick, rough lowest part of the ischium, at the back and bottom of the hip bone. It is the bone you sit on.",
+   "mark": [
+    0.585,
+    0.87
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 153-5, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=153-5"
+  }
+ ],
+ "ischial_spine": [
+  {
+   "img": "cadaver/bassett_154-3.jpg",
+   "title": "Left hip bone, inner surface",
+   "view": "Dry bone, left hip bone seen from the midline (the side that faces the pelvic cavity). Front of the body is on the right of the picture: the pubis is at the lower right, the ischium at the lower left.",
+   "where": "The pointed spur on the back edge of the ischium, between the greater sciatic notch above and the lesser sciatic notch below.",
+   "mark": [
+    0.325,
+    0.685
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 154-3, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=154-3"
+  }
+ ],
+ "ischium": [
+  {
+   "img": "cadaver/bassett_154-3.jpg",
+   "title": "Left hip bone, inner surface",
+   "view": "Dry bone, left hip bone seen from the midline (the side that faces the pelvic cavity). Front of the body is on the right of the picture: the pubis is at the lower right, the ischium at the lower left.",
+   "where": "The lower back part of the hip bone, below the ischial spine. Its body runs down to the ischial tuberosity; its ramus curves forwards under the obturator foramen to meet the pubis.",
+   "mark": [
+    0.42,
+    0.75
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 154-3, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=154-3"
+  }
+ ],
+ "pubis": [
+  {
+   "img": "cadaver/bassett_154-3.jpg",
+   "title": "Left hip bone, inner surface",
+   "view": "Dry bone, left hip bone seen from the midline (the side that faces the pelvic cavity). Front of the body is on the right of the picture: the pubis is at the lower right, the ischium at the lower left.",
+   "where": "The front lower part of the hip bone. The ring is on its body; the rough oval edge beside it is the surface that meets the other pubis at the pubic symphysis. Its two rami run back above and below the obturator foramen.",
+   "mark": [
+    0.75,
+    0.86
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 154-3, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=154-3"
+  }
+ ],
+ "obturator_internus": [
+  {
+   "img": "cadaver/bassett_172-7.jpg",
+   "title": "Obturator internus from inside the pelvis",
+   "view": "Male pelvis: the right pelvic side wall seen from the midline, with the pelvic floor and fascia removed. Front of the body is on the left of the picture (cut pubic symphysis at the lower left); the cut sacrum is on the right.",
+   "where": "The broad fan of muscle covering the side wall of the pelvis. Its fibres converge backwards (to the right) towards the lesser sciatic foramen, where the tendon leaves the pelvis. The cord running down across it into the obturator canal is the obturator nerve.",
+   "mark": [
+    0.47,
+    0.47
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 172-7, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=172-7"
+  }
+ ],
+ "iliopsoas": [
+  {
+   "img": "cadaver/bassett_172-7.jpg",
+   "title": "Obturator internus from inside the pelvis",
+   "view": "Male pelvis: the right pelvic side wall seen from the midline, with the pelvic floor and fascia removed. Front of the body is on the left of the picture (cut pubic symphysis at the lower left); the cut sacrum is on the right.",
+   "where": "The muscle mass at the left of the picture, above the pelvic brim: iliacus lying in the iliac fossa with psoas major along its inner edge. They leave the pelvis together under the inguinal ligament.",
+   "mark": [
+    0.2,
+    0.42
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 172-7, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=172-7"
+  }
  ]
 }
