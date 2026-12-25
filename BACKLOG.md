@@ -154,7 +154,11 @@ One scan per run, fully prepared (image, outlines, labels, credit, case entry, a
 - [x] 2026-12-24 Viewer: no `mode=` in the link now always opens Free style (the remembered mode is no longer used), so unknown `find=` keys land on the scan, not the lesson list.
 - [x] 2026-12-24 Free style opens on the start structure's slice with nothing chosen; the hint reads "Tap a structure to name it".
 - [x] 2026-12-25 Free style on phones: the search box stays on show and the layers, type chips and list are folded behind one "All structures" button (typing in the search box opens the list). The page is about 1,700 px, down from about 2,800. Desktop: list always open; the search box now sits above the filters.
-- [ ] Quiz: five question types in one row (scrolls sideways on phones; "Spotter: type it" is off screen). Cut to three or four plain names.
+- [x] 2026-12-25 One screen: in Free style, lessons, every quiz type and the tests, the page never scrolls; scan and question with Next show together (scan left and panel right on a computer, scan above panel on a phone). `body.fit` in viewer.html, `body.run` in test.html; `tools/check.py` now fails if it breaks. Contouring practice keeps its own layout.
+- [x] 2026-12-25 "See on cadaver" is now a small picture in the structure card. After adding a cadaver picture run `python3 tools/make_thumbs.py`.
+- [x] 2026-12-25 Search any structure on every scan, from the top bar of the viewer (or the / key) and Home; short forms (IVC, SVC, EIV) and small typos work; hidden during quizzes and tests. After adding a scan or outlines run `python3 tools/build_search.py`.
+- [x] 2026-12-25 Quiz: question type is now one menu beside Next, so all six types are reachable on a phone.
+- [ ] Search says SMA "is not outlined on any scan yet": superior and inferior mesenteric vessels are worth outlining on the abdomen scan.
 - [x] 2026-12-25 Lesson text now says the window and phase buttons are "above the scan" (intro-ct, intro-phases, intro-mri).
 - [x] 2026-12-24 About page "How to use it" rewritten around Free style, Modules and Test.
 - [x] 2026-12-25 Lessons on phones: the window buttons now wrap onto a second row, so "Bone" and "Lung" are on screen.
