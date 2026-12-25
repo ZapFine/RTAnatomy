@@ -3490,5 +3490,888 @@
     "pet": "fused"
    }
   ]
+ },
+ "foundations": {
+  "title": "Foundations test",
+  "version": 1,
+  "mins": 20,
+  "intro": "Thirty questions on the basics: finding your way in each plane, CT numbers and windows, contrast phases, MRI sequences, PET and the planning CT. Some are on real scans and some are written. Each sitting draws a fresh set.",
+  "wifi": "The test loads several scans (up to about 105 MB in all), so use Wi-Fi if you can.",
+  "review": true,
+  "pool": {
+   "file": "mcq.json",
+   "m": "foundations"
+  },
+  "draw": {
+   "spot": 12,
+   "mcq": 18
+  },
+  "questions": [
+   {
+    "id": "fs01",
+    "case": "gyn",
+    "view": "ax",
+    "at": {
+     "s": 334,
+     "box": [
+      0.1346,
+      0.0384,
+      0.8654,
+      0.8762
+     ],
+     "span": 5
+    },
+    "type": "tap",
+    "key": "spleen",
+    "label": "Spleen (patient's left)",
+    "ask": "Tap the spleen. Think which side of the screen is the patient's left.",
+    "region": "Planes and terms",
+    "mark": "none"
+   },
+   {
+    "id": "fs02",
+    "case": "gyn",
+    "view": "cor",
+    "at": {
+     "s": 98,
+     "box": [
+      0.0997,
+      0,
+      0.9028,
+      1
+     ],
+     "span": 5
+    },
+    "type": "tap",
+    "key": "kidney_right",
+    "label": "Right kidney (coronal)",
+    "ask": "Coronal view. Tap the patient's right kidney.",
+    "region": "Planes and terms",
+    "mark": "none"
+   },
+   {
+    "id": "fs03",
+    "case": "gyn",
+    "view": "sag",
+    "at": {
+     "s": 182,
+     "box": [
+      0.0597,
+      0,
+      0.936,
+      1
+     ],
+     "span": 5
+    },
+    "type": "tap",
+    "key": "urinary_bladder",
+    "label": "Bladder (sagittal)",
+    "ask": "Sagittal view of the pelvis. Tap the bladder.",
+    "region": "Planes and terms",
+    "mark": "none"
+   },
+   {
+    "id": "fs04",
+    "case": "gyn",
+    "view": "sag",
+    "at": {
+     "s": 196,
+     "p": [
+      0.5192,
+      0.192
+     ],
+     "box": [
+      0.2285,
+      0.061,
+      0.7824,
+      0.697
+     ]
+    },
+    "type": "level",
+    "key": "vertebrae_L2",
+    "label": "L2 vertebra (counting levels)",
+    "ask": "Count up from the sacrum. Which vertebra is arrowed?",
+    "region": "Planes and terms",
+    "mark": "arrow",
+    "win": "bone",
+    "opts": [
+     "L1",
+     "L2",
+     "L3",
+     "L4",
+     "T12"
+    ],
+    "a": 1
+   },
+   {
+    "id": "fs05",
+    "case": "gyn",
+    "view": "ax",
+    "at": {
+     "s": 308,
+     "p": [
+      0.4651,
+      0.344
+     ],
+     "box": [
+      0.2488,
+      0.0475,
+      0.6814,
+      0.6405
+     ]
+    },
+    "type": "name",
+    "key": "pancreas",
+    "label": "Pancreas",
+    "ask": "What is the arrowed retroperitoneal organ?",
+    "region": "Planes and terms",
+    "mark": "arrow",
+    "opts": [
+     "Pancreas",
+     "Duodenum",
+     "Left adrenal gland",
+     "Stomach",
+     "Spleen"
+    ],
+    "a": 0
+   },
+   {
+    "id": "fs06",
+    "case": "gyn",
+    "view": "ax",
+    "at": {
+     "s": 262,
+     "box": [
+      0.162,
+      0.0683,
+      0.8604,
+      0.8377
+     ],
+     "span": 5
+    },
+    "type": "tap",
+    "key": "iliopsoas_left",
+    "label": "Psoas",
+    "ask": "Tap psoas on either side, just lateral to the vertebral body.",
+    "region": "Planes and terms",
+    "mark": "none",
+    "also": [
+     "iliopsoas_right"
+    ]
+   },
+   {
+    "id": "fs07",
+    "case": "gyn",
+    "view": "ax",
+    "at": {
+     "s": 282,
+     "p": [
+      0.3329,
+      0.2671
+     ],
+     "box": [
+      0.152,
+      0.0555,
+      0.5771,
+      0.6382
+     ]
+    },
+    "type": "name",
+    "key": "gallbladder",
+    "label": "Gallbladder",
+    "ask": "What is the arrowed structure, lying against the under surface of the liver?",
+    "region": "Planes and terms",
+    "mark": "arrow",
+    "opts": [
+     "Gallbladder",
+     "Right kidney",
+     "Portal vein",
+     "Inferior vena cava",
+     "Head of the pancreas"
+    ],
+    "a": 0
+   },
+   {
+    "id": "fs08",
+    "case": "gyn",
+    "view": "ax",
+    "at": {
+     "s": 212,
+     "p": [
+      0.4925,
+      0.4466
+     ],
+     "box": [
+      0.157,
+      0.0811,
+      0.8604,
+      0.8249
+     ]
+    },
+    "type": "name",
+    "key": "vertebrae_L4",
+    "label": "Bone window",
+    "ask": "Which window is this slice shown in? (The arrow is on a vertebra.)",
+    "region": "CT numbers and windows",
+    "mark": "arrow",
+    "win": "bone",
+    "opts": [
+     "Bone window",
+     "Soft tissue window",
+     "Lung window",
+     "Brain window",
+     "Inner ear window"
+    ],
+    "a": 0
+   },
+   {
+    "id": "fs09",
+    "case": "gyn",
+    "view": "ax",
+    "at": {
+     "s": 242,
+     "p": [
+      0.4052,
+      0.5235
+     ],
+     "box": [
+      0.1645,
+      0.0726,
+      0.8554,
+      0.8249
+     ]
+    },
+    "type": "name",
+    "key": "iliopsoas_right",
+    "label": "Soft tissue window",
+    "ask": "Which window is this slice shown in? (The arrow is on muscle.)",
+    "region": "CT numbers and windows",
+    "mark": "arrow",
+    "opts": [
+     "Bone window",
+     "Soft tissue window",
+     "Lung window",
+     "Brain window",
+     "Inner ear window"
+    ],
+    "a": 1
+   },
+   {
+    "id": "fs10",
+    "case": "gyn",
+    "view": "ax",
+    "at": {
+     "s": 74,
+     "box": [
+      0.0997,
+      0.1623,
+      0.9078,
+      0.9958
+     ],
+     "span": 5
+    },
+    "type": "tap",
+    "key": "urinary_bladder",
+    "label": "Bladder: urine near 0 HU",
+    "ask": "Tap the organ filled with fluid that measures close to 0 HU.",
+    "region": "CT numbers and windows",
+    "mark": "none"
+   },
+   {
+    "id": "fs11",
+    "case": "liver",
+    "view": "ax",
+    "at": {
+     "s": 136,
+     "p": [
+      0.5069,
+      0.4981
+     ],
+     "box": [
+      0.07,
+      0.0578,
+      0.9383,
+      0.9193
+     ]
+    },
+    "type": "name",
+    "key": "aorta",
+    "label": "Plain CT",
+    "ask": "The arrow is on the aorta. Which phase is this CT?",
+    "region": "Contrast phases",
+    "mark": "arrow",
+    "phase": 0,
+    "opts": [
+     "Plain (no contrast)",
+     "Arterial",
+     "Portal venous",
+     "Excretory",
+     "Delayed"
+    ],
+    "a": 0
+   },
+   {
+    "id": "fs12",
+    "case": "liver",
+    "view": "ax",
+    "at": {
+     "s": 168,
+     "p": [
+      0.4903,
+      0.5477
+     ],
+     "box": [
+      0.0756,
+      0.0654,
+      0.8967,
+      0.9575
+     ]
+    },
+    "type": "name",
+    "key": "aorta",
+    "label": "Arterial phase",
+    "ask": "The arrow is on the aorta. Which phase is this CT?",
+    "region": "Contrast phases",
+    "mark": "arrow",
+    "phase": 1,
+    "opts": [
+     "Plain (no contrast)",
+     "Arterial",
+     "Portal venous",
+     "Excretory",
+     "Delayed"
+    ],
+    "a": 1
+   },
+   {
+    "id": "fs13",
+    "case": "liver",
+    "view": "ax",
+    "at": {
+     "s": 126,
+     "p": [
+      0.3431,
+      0.3798
+     ],
+     "box": [
+      0.0589,
+      0.0502,
+      0.7206,
+      0.7775
+     ]
+    },
+    "type": "name",
+    "key": "portal_vein_and_splenic_vein",
+    "label": "Portal venous phase",
+    "ask": "The arrow is on the portal vein or splenic vein. Which phase is this CT?",
+    "region": "Contrast phases",
+    "mark": "arrow",
+    "phase": 2,
+    "opts": [
+     "Plain (no contrast)",
+     "Arterial",
+     "Portal venous",
+     "Excretory",
+     "Delayed"
+    ],
+    "a": 2
+   },
+   {
+    "id": "fs14",
+    "case": "liver",
+    "view": "ax",
+    "at": {
+     "s": 104,
+     "box": [
+      0.0533,
+      0.096,
+      0.9356,
+      0.9422
+     ],
+     "span": 4
+    },
+    "type": "tap",
+    "key": "aorta",
+    "label": "Aorta (arterial phase)",
+    "ask": "Arterial phase. Tap the aorta.",
+    "region": "Contrast phases",
+    "mark": "none",
+    "phase": 1
+   },
+   {
+    "id": "fs15",
+    "case": "liver",
+    "view": "ax",
+    "at": {
+     "s": 92,
+     "p": [
+      0.4375,
+      0.4523
+     ],
+     "box": [
+      0.1695,
+      0.1577,
+      0.7055,
+      0.7469
+     ]
+    },
+    "type": "name",
+    "key": "inferior_vena_cava",
+    "label": "IVC (arterial phase)",
+    "ask": "Arterial phase. What is the arrowed vessel?",
+    "region": "Contrast phases",
+    "mark": "arrow",
+    "phase": 1,
+    "opts": [
+     "Inferior vena cava",
+     "Aorta",
+     "Portal vein",
+     "Superior mesenteric artery",
+     "Right renal artery"
+    ],
+    "a": 0
+   },
+   {
+    "id": "fs16",
+    "case": "liver",
+    "view": "ax",
+    "at": {
+     "s": 176,
+     "box": [
+      0.0783,
+      0.0578,
+      0.9078,
+      0.9651
+     ],
+     "span": 5
+    },
+    "type": "tap",
+    "key": "spleen",
+    "label": "Spleen (portal venous phase)",
+    "ask": "Portal venous phase. Tap the spleen.",
+    "region": "Contrast phases",
+    "mark": "none",
+    "phase": 2
+   },
+   {
+    "id": "fs17",
+    "case": "liver",
+    "view": "ax",
+    "at": {
+     "s": 84,
+     "p": [
+      0.7542,
+      0.6851
+     ],
+     "box": [
+      0.0367,
+      0.0654,
+      0.9772,
+      0.9498
+     ]
+    },
+    "type": "name",
+    "key": "kidney_left",
+    "label": "Left kidney",
+    "ask": "Portal venous phase. What is the arrowed organ?",
+    "region": "Contrast phases",
+    "mark": "arrow",
+    "phase": 2,
+    "opts": [
+     "Left kidney",
+     "Spleen",
+     "Left adrenal gland",
+     "Descending colon",
+     "Tail of the pancreas"
+    ],
+    "a": 0
+   },
+   {
+    "id": "fs18",
+    "case": "wspine",
+    "view": "sag",
+    "at": {
+     "s": 15,
+     "p": [
+      0.5928,
+      0.748
+     ],
+     "box": [
+      0.3897,
+      0.483,
+      0.7959,
+      1
+     ]
+    },
+    "type": "name",
+    "key": "thecal_sac",
+    "label": "T2: CSF is bright",
+    "ask": "The arrow is on CSF. Which sequence is this? (Look at the fat under the skin as well.)",
+    "region": "MRI sequences",
+    "mark": "arrow",
+    "phase": 0,
+    "opts": [
+     "T2",
+     "T1",
+     "STIR",
+     "FLAIR",
+     "Diffusion"
+    ],
+    "a": 0
+   },
+   {
+    "id": "fs19",
+    "case": "wspine",
+    "view": "sag",
+    "at": {
+     "s": 19,
+     "p": [
+      0.5928,
+      0.7454
+     ],
+     "box": [
+      0.4498,
+      0.4804,
+      0.7358,
+      1
+     ]
+    },
+    "type": "name",
+    "key": "thecal_sac",
+    "label": "T1: CSF is dark, fat is bright",
+    "ask": "The arrow is on CSF. Which sequence is this?",
+    "region": "MRI sequences",
+    "mark": "arrow",
+    "phase": 1,
+    "opts": [
+     "T2",
+     "T1",
+     "STIR",
+     "FLAIR",
+     "Diffusion"
+    ],
+    "a": 1
+   },
+   {
+    "id": "fs20",
+    "case": "wspine",
+    "view": "sag",
+    "at": {
+     "s": 15,
+     "p": [
+      0.5,
+      0.7467
+     ],
+     "box": [
+      0.2883,
+      0.4817,
+      0.7117,
+      1
+     ]
+    },
+    "type": "name",
+    "key": "vertebrae_L3",
+    "label": "STIR: fatty marrow is dark",
+    "ask": "The arrow is on a vertebral body. CSF is bright, and the fat under the skin and in the marrow is dark. Which sequence is this?",
+    "region": "MRI sequences",
+    "mark": "arrow",
+    "phase": 2,
+    "opts": [
+     "T2",
+     "T1",
+     "STIR",
+     "FLAIR",
+     "Diffusion"
+    ],
+    "a": 2
+   },
+   {
+    "id": "fs21",
+    "case": "wspine",
+    "view": "sag",
+    "at": {
+     "s": 15,
+     "p": [
+      0.7646,
+      0.4612
+     ],
+     "box": [
+      0.5615,
+      0.1962,
+      0.9677,
+      0.7262
+     ]
+    },
+    "type": "name",
+    "key": "spinal_cord",
+    "label": "Spinal cord (T2)",
+    "ask": "T2. What is the arrowed grey band?",
+    "region": "MRI sequences",
+    "mark": "arrow",
+    "phase": 0,
+    "opts": [
+     "Spinal cord",
+     "CSF",
+     "Posterior longitudinal ligament",
+     "Epidural fat",
+     "Ligamentum flavum"
+    ],
+    "a": 0
+   },
+   {
+    "id": "fs22",
+    "case": "wspine",
+    "view": "sag",
+    "at": {
+     "s": 15,
+     "p": [
+      0.5137,
+      0.7993
+     ],
+     "box": [
+      0.3395,
+      0.447,
+      0.777,
+      1
+     ]
+    },
+    "type": "level",
+    "key": "vertebrae_L4",
+    "label": "L4 vertebra (T1)",
+    "ask": "T1. Count up from the sacrum. Which vertebra is arrowed?",
+    "region": "MRI sequences",
+    "mark": "arrow",
+    "phase": 1,
+    "opts": [
+     "L2",
+     "L3",
+     "L4",
+     "L5",
+     "S1"
+    ],
+    "a": 2
+   },
+   {
+    "id": "fs23",
+    "case": "wspine",
+    "view": "sag",
+    "at": {
+     "s": 16,
+     "box": [
+      0.2105,
+      0,
+      0.6082,
+      0.5
+     ],
+     "span": 3
+    },
+    "type": "tap",
+    "key": "vertebrae_C2",
+    "label": "C2 (T1)",
+    "ask": "T1. Tap C2, the starting point for counting down.",
+    "region": "MRI sequences",
+    "mark": "none",
+    "phase": 1
+   },
+   {
+    "id": "fs24",
+    "case": "wspine",
+    "view": "sag",
+    "at": {
+     "s": 19,
+     "p": [
+      0.5619,
+      0.8757
+     ],
+     "box": [
+      0.3579,
+      0.5,
+      0.7659,
+      1
+     ]
+    },
+    "type": "level",
+    "key": "disc_L5_S1",
+    "label": "L5/S1 disc",
+    "ask": "T2. Which disc is arrowed?",
+    "region": "MRI sequences",
+    "mark": "arrow",
+    "phase": 0,
+    "opts": [
+     "L2/L3",
+     "L3/L4",
+     "L4/L5",
+     "L5/S1",
+     "S1/S2"
+    ],
+    "a": 3
+   },
+   {
+    "id": "fs25",
+    "case": "wspine",
+    "view": "sag",
+    "at": {
+     "s": 19,
+     "box": [
+      0.4524,
+      0.394,
+      0.9462,
+      1
+     ],
+     "span": 3
+    },
+    "type": "tap",
+    "key": "sacrum",
+    "label": "Sacrum (STIR)",
+    "ask": "STIR. Tap the sacrum.",
+    "region": "MRI sequences",
+    "mark": "none",
+    "phase": 2
+   },
+   {
+    "id": "fs26",
+    "case": "pet",
+    "view": "ax",
+    "at": {
+     "s": 48,
+     "box": [
+      0.1028,
+      0.4444,
+      0.9128,
+      0.9232
+     ],
+     "span": 3
+    },
+    "type": "tap",
+    "key": "urinary_bladder",
+    "label": "Bladder (on PET)",
+    "ask": "PET on its own. Tap the organ that is hot because FDG leaves the body through it.",
+    "region": "PET basics",
+    "mark": "none",
+    "pet": "pet"
+   },
+   {
+    "id": "fs27",
+    "case": "pet",
+    "view": "ax",
+    "at": {
+     "s": 228,
+     "p": [
+      0.4551,
+      0.5748
+     ],
+     "box": [
+      0.0598,
+      0.329,
+      0.8816,
+      0.9702
+     ]
+    },
+    "type": "name",
+    "key": "aorta",
+    "label": "Aorta: where blood pool is measured",
+    "ask": "CT of a PET-CT. Blood pool uptake is measured in the arrowed structure. What is it?",
+    "region": "PET basics",
+    "mark": "arrow",
+    "pet": "ct",
+    "opts": [
+     "Aorta",
+     "Superior vena cava",
+     "Oesophagus",
+     "Trachea",
+     "Pulmonary trunk"
+    ],
+    "a": 0
+   },
+   {
+    "id": "fs28",
+    "case": "pet",
+    "view": "cor",
+    "at": {
+     "s": 106,
+     "p": [
+      0.3066,
+      0.6191
+     ],
+     "box": [
+      0,
+      0.1112,
+      0.9206,
+      1
+     ]
+    },
+    "type": "name",
+    "key": "liver",
+    "label": "Liver: reference organ",
+    "ask": "Fused PET-CT. What is the arrowed organ, used as a reference level for uptake?",
+    "region": "PET basics",
+    "mark": "arrow",
+    "pet": "fused",
+    "opts": [
+     "Liver",
+     "Spleen",
+     "Stomach",
+     "Heart",
+     "Right kidney"
+    ],
+    "a": 0
+   },
+   {
+    "id": "fs29",
+    "case": "pet",
+    "view": "ax",
+    "at": {
+     "s": 200,
+     "p": [
+      0.6387,
+      0.7543
+     ],
+     "box": [
+      0.0833,
+      0.3033,
+      0.8698,
+      0.9659
+     ]
+    },
+    "type": "name",
+    "key": "lung_left",
+    "label": "Lung window (PET-CT)",
+    "ask": "Which window is this slice shown in?",
+    "region": "CT numbers and windows",
+    "mark": "arrow",
+    "win": "lung",
+    "pet": "ct",
+    "opts": [
+     "Bone window",
+     "Soft tissue window",
+     "Lung window",
+     "Brain window",
+     "Inner ear window"
+    ],
+    "a": 2
+   },
+   {
+    "id": "fs30",
+    "case": "pet",
+    "view": "sag",
+    "at": {
+     "s": 132,
+     "box": [
+      0.2777,
+      0.1524,
+      0.9702,
+      0.9447
+     ],
+     "span": 4
+    },
+    "type": "tap",
+    "key": "heart",
+    "label": "Heart (sagittal PET-CT)",
+    "ask": "Fused PET-CT, sagittal view. Tap the heart.",
+    "region": "PET basics",
+    "mark": "none",
+    "pet": "fused"
+   }
+  ]
  }
 }
