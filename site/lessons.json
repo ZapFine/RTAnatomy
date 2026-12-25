@@ -3440,10 +3440,6 @@
 "text": "The **peripheral zone** is the **bright** crescent at the back and sides. It holds about **70 to 80%** of the gland tissue in a young man, and most cancers start here. A dark patch in it is suspicious, but inflammation and bleeding after a biopsy can look the same.",
 "notes": [
 {
-"arrow": "prostate_pz_mr",
-"text": "Peripheral zone"
-},
-{
 "arrow": "rectum_mr",
 "text": "Rectum"
 }
@@ -3471,10 +3467,6 @@
 {
 "arrow": "prostate_tz_mr",
 "text": "Transition zone"
-},
-{
-"arrow": "prostate_pz_mr",
-"text": "Peripheral zone"
 }
 ],
 "task": {
@@ -3508,10 +3500,6 @@
 {
 "arrow": "levator_ani_left",
 "text": "Levator ani"
-},
-{
-"arrow": "prostate_pz_mr",
-"text": "Peripheral zone"
 }
 ],
 "task": {
@@ -3670,7 +3658,7 @@
 "text": "Levator ani"
 },
 {
-"arrow": "obturator_internus_left",
+"arrow": "obturator_internus_right",
 "text": "Obturator internus"
 }
 ],
@@ -3890,7 +3878,7 @@
 "notes": [
 {
 "arrow": "prostate",
-"text": "Lowest part of the outline"
+"text": "Outline, low end"
 },
 {
 "arrow": "anal_canal",
@@ -4080,13 +4068,7 @@
 "show": [
 "seminal_vesicles_mr"
 ],
-"text": "Tumour in a seminal vesicle is stage **T3b**. On MRI look for **dark solid tissue** in the bright tubes, or loss of the angle with the prostate. They are not always bright: they shrink and darken with age and after hormone treatment. Because risk of spread is highest near the prostate, guidelines relate the **length** of vesicle treated to the risk group (ESTRO ACROP, Salembier 2018).",
-"notes": [
-{
-"arrow": "seminal_vesicles_mr",
-"text": "Seminal vesicles"
-}
-]
+"text": "Tumour in a seminal vesicle is stage **T3b**. On MRI look for **dark solid tissue** in the bright tubes, or loss of the angle with the prostate. They are not always bright: they shrink and darken with age and after hormone treatment. Because risk of spread is highest near the prostate, guidelines relate the **length** of vesicle treated to the risk group (ESTRO ACROP, Salembier 2018)."
 }
 ]
 },
@@ -4247,14 +4229,16 @@
 "text": "**Small bowel** and **sigmoid** lie above the bladder. In prostate-only treatment they are usually well away. When the **pelvic nodes** are treated they matter much more: look for loops that drop low beside the bladder.",
 "notes": [
 {
-"arrow": "small_bowel_male",
-"text": "Small bowel"
-},
-{
 "arrow": "colon_sigmoid",
 "text": "Sigmoid"
 }
-]
+],
+"task": {
+"tap": "small_bowel_male",
+"ask": "Tap a loop of small bowel.",
+"ok": "Correct.",
+"no": "Look for thin-walled loops above the bladder, with no faeces in them."
+}
 },
 {
 "h": "Penile bulb and anal canal",
@@ -4549,7 +4533,6 @@
 "nodes_presacral_male",
 "space_ischioanal_male_left",
 "colon_sigmoid",
-"small_bowel_male",
 "sacrum"
 ]
 }

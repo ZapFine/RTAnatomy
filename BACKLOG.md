@@ -119,6 +119,11 @@ One scan per run, fully prepared (image, outlines, labels, credit, case entry, a
   - Found: `tumour_2` looks right paratracheal, not hilar; small hot spots at the back of the right chest wall and the hot right ureter have no outlines (see REVIEW.md). A ureter outline would allow a "ureter or node" spotter.
   - Not done: no head and neck PET questions on the scan (the field starts at C7); no PSMA or DOTATATE pictures (FDG scan only).
 - [ ] Foundations module test
+- [x] 2026-12-25 Prostate and male pelvis module opened, with its test: 30 MCQs, 30 spotters, 12 clinical questions (`tools/test_builder/build_prostate.py`, `mcq_prostate.py`; ids prm, prs, prc). New scan `mmri` (penile bulb, membranous urethra, apex, levator ani), seven lessons.
+  - Found: no male pelvis test scan (`_t`) yet, so spotters use the teaching scans on slices the lessons do not open. MSB-04780 (CMB-PCA; tilted axials, sharp sagittal) is a candidate for a test scan.
+  - Found: a sitting can load all three scans (about 54 MB).
+  - Not done: piriformis on `mpelvis` (clear on slices 115 to 130), internal iliac veins, urethra inside the prostate, dorsal venous complex, a separate central zone and the mesorectal fascia on `pmri`.
+  - Found: `gmri` has `fig` [2, 22] in its case file, which marks the head on the body figure; `pmri` had the same and is now [84, 95].
 - [ ] Then each new module as its scan arrives
 
 ## Spaces and nodal regions (agent: Spaces and nodes)

@@ -3490,5 +3490,907 @@
     "pet": "fused"
    }
   ]
+ },
+ "prostate": {
+  "title": "Prostate and male pelvis test",
+  "version": 1,
+  "mins": 20,
+  "intro": "Thirty questions on the prostate and male pelvis: structures to find or name on CT and MRI, questions on anatomy as seen on imaging, and clinical questions on staging, organs at risk and nodal regions. Each sitting draws a fresh set.",
+  "wifi": "The test loads up to three male pelvis scans (about 50 MB in all), so use Wi-Fi if you can.",
+  "review": true,
+  "pool": {
+   "file": "mcq.json",
+   "m": "prostate"
+  },
+  "draw": {
+   "spot": 12,
+   "mcq": 12,
+   "clinical": 6
+  },
+  "questions": [
+   {
+    "id": "prs01",
+    "case": "pmri",
+    "view": "ax",
+    "at": {
+     "s": 41,
+     "box": [
+      0.318,
+      0.3248,
+      0.8422,
+      0.7572
+     ]
+    },
+    "type": "tap",
+    "key": "prostate_pz_mr",
+    "label": "Peripheral zone",
+    "ask": "Tap the peripheral zone.",
+    "region": "Prostate and seminal vesicles",
+    "mark": "none"
+   },
+   {
+    "id": "prs02",
+    "case": "pmri",
+    "view": "ax",
+    "at": {
+     "s": 57,
+     "p": [
+      0.5293,
+      0.4746
+     ],
+     "box": [
+      0.2672,
+      0.2135,
+      0.7914,
+      0.7357
+     ]
+    },
+    "type": "name",
+    "key": "prostate_tz_mr",
+    "label": "Transition zone",
+    "ask": "Which part of the prostate is arrowed?",
+    "region": "Prostate and seminal vesicles",
+    "mark": "arrow",
+    "opts": [
+     "Peripheral zone",
+     "Seminal vesicle",
+     "Transition zone",
+     "Bladder",
+     "Neurovascular bundle"
+    ],
+    "a": 2
+   },
+   {
+    "id": "prs03",
+    "case": "pmri",
+    "view": "ax",
+    "at": {
+     "s": 79,
+     "p": [
+      0.4434,
+      0.5762
+     ],
+     "box": [
+      0.1794,
+      0.3151,
+      0.7074,
+      0.8373
+     ]
+    },
+    "type": "name",
+    "key": "seminal_vesicles_mr",
+    "label": "Seminal vesicle",
+    "ask": "What is arrowed?",
+    "region": "Prostate and seminal vesicles",
+    "mark": "arrow",
+    "opts": [
+     "Peripheral zone",
+     "Seminal vesicle",
+     "Ureter",
+     "Pelvic lymph node",
+     "Small bowel"
+    ],
+    "a": 1
+   },
+   {
+    "id": "prs04",
+    "case": "pmri",
+    "view": "ax",
+    "at": {
+     "s": 49,
+     "p": [
+      0.5762,
+      0.5488
+     ],
+     "box": [
+      0.3141,
+      0.3365,
+      0.8383,
+      0.7611
+     ]
+    },
+    "type": "name",
+    "key": "prostate_pz_mr",
+    "label": "Peripheral zone",
+    "ask": "What is arrowed?",
+    "region": "Prostate and seminal vesicles",
+    "mark": "arrow",
+    "opts": [
+     "Transition zone",
+     "Anterior stroma",
+     "Neurovascular bundle",
+     "Peripheral zone",
+     "Seminal vesicle"
+    ],
+    "a": 3
+   },
+   {
+    "id": "prs05",
+    "case": "pmri",
+    "view": "sag",
+    "at": {
+     "s": 128,
+     "box": [
+      0,
+      0,
+      0.8933,
+      1
+     ]
+    },
+    "type": "tap",
+    "key": "urinary_bladder_mr",
+    "label": "Bladder",
+    "ask": "Tap the bladder.",
+    "region": "Organs at risk and pelvic floor",
+    "mark": "none"
+   },
+   {
+    "id": "prs06",
+    "case": "pmri",
+    "view": "ax",
+    "at": {
+     "s": 40,
+     "p": [
+      0.6738,
+      0.5293
+     ],
+     "box": [
+      0.4117,
+      0.3122,
+      0.9359,
+      0.7464
+     ]
+    },
+    "type": "name",
+    "key": "levator_ani_left",
+    "label": "Levator ani",
+    "ask": "What is the arrowed muscle?",
+    "region": "Organs at risk and pelvic floor",
+    "mark": "arrow",
+    "opts": [
+     "Levator ani",
+     "Obturator internus",
+     "Piriformis",
+     "Gluteus maximus",
+     "External sphincter"
+    ],
+    "a": 0
+   },
+   {
+    "id": "prs07",
+    "case": "pmri",
+    "view": "ax",
+    "at": {
+     "s": 58,
+     "p": [
+      0.3691,
+      0.584
+     ],
+     "box": [
+      0.1332,
+      0.349,
+      0.605,
+      0.819
+     ]
+    },
+    "type": "name",
+    "key": "nvb_region_right",
+    "label": "Neurovascular bundle region",
+    "ask": "What lies at the arrow, between prostate, rectum and levator ani?",
+    "region": "Prostate and seminal vesicles",
+    "mark": "arrow",
+    "opts": [
+     "Seminal vesicle",
+     "Obturator nodal region",
+     "Ischioanal fossa",
+     "Mesorectum",
+     "Neurovascular bundle region"
+    ],
+    "a": 4
+   },
+   {
+    "id": "prs08",
+    "case": "pmri",
+    "view": "ax",
+    "at": {
+     "s": 14,
+     "p": [
+      0.5176,
+      0.4824
+     ],
+     "box": [
+      0.2546,
+      0.1365,
+      0.7806,
+      0.5573
+     ]
+    },
+    "type": "name",
+    "key": "membranous_urethra",
+    "label": "Membranous urethra",
+    "ask": "What is arrowed?",
+    "region": "Apex, urethra and penile bulb",
+    "mark": "arrow",
+    "opts": [
+     "Prostate apex",
+     "Membranous urethra",
+     "Penile bulb",
+     "Anal canal",
+     "Dorsal vein"
+    ],
+    "a": 1
+   },
+   {
+    "id": "prs09",
+    "case": "pmri",
+    "view": "ax",
+    "at": {
+     "s": 70,
+     "box": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "type": "tap",
+    "key": "obturator_internus_left",
+    "label": "Left obturator internus",
+    "ask": "Tap the left obturator internus.",
+    "region": "Organs at risk and pelvic floor",
+    "mark": "none"
+   },
+   {
+    "id": "prs10",
+    "case": "mmri",
+    "view": "sag",
+    "at": {
+     "s": 124,
+     "p": [
+      0.4852,
+      0.8601
+     ],
+     "box": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "type": "name",
+    "key": "penile_bulb",
+    "label": "Penile bulb",
+    "ask": "What is arrowed?",
+    "region": "Apex, urethra and penile bulb",
+    "mark": "arrow",
+    "phase": 1,
+    "opts": [
+     "Prostate apex",
+     "Anal canal",
+     "Penile bulb",
+     "Pubic symphysis",
+     "Membranous urethra"
+    ],
+    "a": 2
+   },
+   {
+    "id": "prs11",
+    "case": "mmri",
+    "view": "sag",
+    "at": {
+     "s": 130,
+     "box": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "type": "tap",
+    "key": "prostate_mmr",
+    "label": "Prostate",
+    "ask": "Tap the prostate.",
+    "region": "Prostate and seminal vesicles",
+    "mark": "none",
+    "phase": 1
+   },
+   {
+    "id": "prs12",
+    "case": "mmri",
+    "view": "sag",
+    "at": {
+     "s": 129,
+     "p": [
+      0.5,
+      0.7173
+     ],
+     "box": [
+      0,
+      0,
+      1,
+      1
+     ],
+     "ang": 180
+    },
+    "type": "name",
+    "key": "membranous_urethra",
+    "label": "Membranous urethra",
+    "ask": "What is arrowed?",
+    "region": "Apex, urethra and penile bulb",
+    "mark": "arrow",
+    "phase": 1,
+    "opts": [
+     "Penile bulb",
+     "Ejaculatory duct",
+     "Bladder neck",
+     "Membranous urethra",
+     "Seminal vesicle"
+    ],
+    "a": 3
+   },
+   {
+    "id": "prs13",
+    "case": "mmri",
+    "view": "ax",
+    "at": {
+     "s": 26,
+     "p": [
+      0.5172,
+      0.5037
+     ],
+     "box": [
+      0.2522,
+      0.2387,
+      0.7822,
+      0.7687
+     ]
+    },
+    "type": "name",
+    "key": "penile_bulb",
+    "label": "Penile bulb",
+    "ask": "What is arrowed?",
+    "region": "Apex, urethra and penile bulb",
+    "mark": "arrow",
+    "phase": 0,
+    "opts": [
+     "Prostate",
+     "Membranous urethra",
+     "Pubic symphysis",
+     "Rectum",
+     "Penile bulb"
+    ],
+    "a": 4
+   },
+   {
+    "id": "prs14",
+    "case": "mmri",
+    "view": "ax",
+    "at": {
+     "s": 114,
+     "p": [
+      0.4332,
+      0.607
+     ],
+     "box": [
+      0.1682,
+      0.342,
+      0.6982,
+      0.872
+     ]
+    },
+    "type": "name",
+    "key": "seminal_vesicles_mmr",
+    "label": "Seminal vesicle",
+    "ask": "What is arrowed?",
+    "region": "Prostate and seminal vesicles",
+    "mark": "arrow",
+    "phase": 0,
+    "opts": [
+     "Seminal vesicle",
+     "Lymph node",
+     "Prostate",
+     "Ureter",
+     "Rectum"
+    ],
+    "a": 0
+   },
+   {
+    "id": "prs15",
+    "case": "mmri",
+    "view": "cor",
+    "at": {
+     "s": 118,
+     "p": [
+      0.4408,
+      0.6815
+     ],
+     "box": [
+      0.1228,
+      0.2365,
+      0.7588,
+      1
+     ]
+    },
+    "type": "name",
+    "key": "levator_ani_right",
+    "label": "Levator ani",
+    "ask": "What is the arrowed muscle?",
+    "region": "Organs at risk and pelvic floor",
+    "mark": "arrow",
+    "phase": 2,
+    "opts": [
+     "Obturator internus",
+     "Iliopsoas",
+     "Levator ani",
+     "Obturator externus",
+     "Gluteus maximus"
+    ],
+    "a": 2
+   },
+   {
+    "id": "prs16",
+    "case": "mmri",
+    "view": "cor",
+    "at": {
+     "s": 128,
+     "p": [
+      0.708,
+      0.5625
+     ],
+     "box": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "type": "name",
+    "key": "obturator_internus_left",
+    "label": "Obturator internus",
+    "ask": "What is the arrowed muscle?",
+    "region": "Organs at risk and pelvic floor",
+    "mark": "arrow",
+    "phase": 2,
+    "opts": [
+     "Levator ani",
+     "Obturator internus",
+     "Piriformis",
+     "Iliopsoas",
+     "Gluteus medius"
+    ],
+    "a": 1
+   },
+   {
+    "id": "prs17",
+    "case": "mmri",
+    "view": "sag",
+    "at": {
+     "s": 126,
+     "box": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "type": "tap",
+    "key": "anal_canal_mmr",
+    "label": "Anal canal",
+    "ask": "Tap the anal canal.",
+    "region": "Organs at risk and pelvic floor",
+    "mark": "none",
+    "phase": 1
+   },
+   {
+    "id": "prs18",
+    "case": "mmri",
+    "view": "sag",
+    "at": {
+     "s": 129,
+     "p": [
+      0.2565,
+      0.4851
+     ],
+     "box": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "type": "name",
+    "key": "pubic_symphysis",
+    "label": "Pubic symphysis",
+    "ask": "What is arrowed?",
+    "region": "Apex, urethra and penile bulb",
+    "mark": "arrow",
+    "phase": 1,
+    "opts": [
+     "Prostate",
+     "Penile bulb",
+     "Coccyx",
+     "Pubic symphysis",
+     "Bladder"
+    ],
+    "a": 3
+   },
+   {
+    "id": "prs19",
+    "case": "mpelvis",
+    "view": "cor",
+    "at": {
+     "s": 104,
+     "p": [
+      0.4973,
+      0.7712
+     ],
+     "box": [
+      0.2181,
+      0.3926,
+      0.7765,
+      1
+     ]
+    },
+    "type": "name",
+    "key": "prostate",
+    "label": "Prostate",
+    "ask": "What is arrowed?",
+    "region": "Prostate and seminal vesicles",
+    "mark": "arrow",
+    "opts": [
+     "Bladder",
+     "Prostate",
+     "Rectum",
+     "Seminal vesicles",
+     "Anal canal"
+    ],
+    "a": 1
+   },
+   {
+    "id": "prs20",
+    "case": "mpelvis",
+    "view": "ax",
+    "at": {
+     "s": 89,
+     "p": [
+      0.4488,
+      0.7135
+     ],
+     "box": [
+      0.2175,
+      0.4692,
+      0.6801,
+      0.9578
+     ]
+    },
+    "type": "name",
+    "key": "seminal_vesicles",
+    "label": "Seminal vesicles",
+    "ask": "What is arrowed?",
+    "region": "Prostate and seminal vesicles",
+    "mark": "arrow",
+    "opts": [
+     "Prostate",
+     "Sigmoid colon",
+     "Ureters",
+     "Bladder",
+     "Seminal vesicles"
+    ],
+    "a": 4
+   },
+   {
+    "id": "prs21",
+    "case": "mpelvis",
+    "view": "sag",
+    "at": {
+     "s": 180,
+     "p": [
+      0.831,
+      0.6519
+     ],
+     "box": [
+      0.1337,
+      0.2546,
+      1,
+      1
+     ]
+    },
+    "type": "name",
+    "key": "rectum_male",
+    "label": "Rectum",
+    "ask": "What is arrowed?",
+    "region": "Organs at risk and pelvic floor",
+    "mark": "arrow",
+    "opts": [
+     "Sigmoid colon",
+     "Bladder",
+     "Rectum",
+     "Small bowel",
+     "Seminal vesicles"
+    ],
+    "a": 2
+   },
+   {
+    "id": "prs22",
+    "case": "mpelvis",
+    "view": "ax",
+    "at": {
+     "s": 54,
+     "p": [
+      0.4111,
+      0.6388
+     ],
+     "box": [
+      0.1254,
+      0.3371,
+      0.6968,
+      0.9405
+     ]
+    },
+    "type": "name",
+    "key": "obturator_internus_right",
+    "label": "Obturator internus",
+    "ask": "What is the arrowed muscle?",
+    "region": "Organs at risk and pelvic floor",
+    "mark": "arrow",
+    "opts": [
+     "Obturator internus",
+     "Levator ani",
+     "Obturator externus",
+     "Iliopsoas",
+     "Gluteus maximus"
+    ],
+    "a": 0
+   },
+   {
+    "id": "prs23",
+    "case": "mpelvis",
+    "view": "cor",
+    "at": {
+     "s": 113,
+     "p": [
+      0.7237,
+      0.7058
+     ],
+     "box": [
+      0.032,
+      0,
+      0.9842,
+      1
+     ]
+    },
+    "type": "name",
+    "key": "femoral_head_left",
+    "label": "Femoral head",
+    "ask": "What is arrowed?",
+    "region": "Organs at risk and pelvic floor",
+    "mark": "arrow",
+    "win": "bone",
+    "opts": [
+     "Greater trochanter",
+     "Ischial tuberosity",
+     "Pubic body",
+     "Femoral head",
+     "Lesser trochanter"
+    ],
+    "a": 3
+   },
+   {
+    "id": "prs24",
+    "case": "mpelvis",
+    "view": "ax",
+    "at": {
+     "s": 112,
+     "p": [
+      0.6267,
+      0.5249
+     ],
+     "box": [
+      0.3927,
+      0.2777,
+      0.8607,
+      0.7721
+     ]
+    },
+    "type": "name",
+    "key": "external_iliac_vein_left",
+    "label": "External iliac vein",
+    "ask": "What is the arrowed vessel?",
+    "region": "Vessels",
+    "mark": "arrow",
+    "opts": [
+     "External iliac artery",
+     "Internal iliac artery",
+     "External iliac vein",
+     "Obturator artery",
+     "Femoral nerve"
+    ],
+    "a": 2
+   },
+   {
+    "id": "prs25",
+    "case": "mpelvis",
+    "view": "ax",
+    "at": {
+     "s": 186,
+     "box": [
+      0.3022,
+      0.2413,
+      0.8056,
+      0.7729
+     ]
+    },
+    "type": "tap",
+    "key": "common_iliac_artery_left",
+    "label": "Left common iliac artery",
+    "ask": "Tap the left common iliac artery.",
+    "region": "Vessels",
+    "mark": "none"
+   },
+   {
+    "id": "prs26",
+    "case": "mpelvis",
+    "view": "ax",
+    "at": {
+     "s": 142,
+     "p": [
+      0.4164,
+      0.6637
+     ],
+     "box": [
+      0.1885,
+      0.4229,
+      0.6443,
+      0.9045
+     ]
+    },
+    "type": "name",
+    "key": "internal_iliac_artery_right",
+    "label": "Internal iliac artery",
+    "ask": "What is the arrowed vessel?",
+    "region": "Vessels",
+    "mark": "arrow",
+    "opts": [
+     "Common iliac vein",
+     "Internal iliac artery",
+     "External iliac artery",
+     "Ureter",
+     "External iliac vein"
+    ],
+    "a": 1
+   },
+   {
+    "id": "prs27",
+    "case": "mpelvis",
+    "view": "ax",
+    "at": {
+     "s": 96,
+     "box": [
+      0.3275,
+      0.2709,
+      0.8827,
+      0.8573
+     ]
+    },
+    "type": "level",
+    "key": "nodes_obturator_male_left",
+    "label": "Obturator nodal region",
+    "ask": "The outlined area is which nodal region?",
+    "region": "Nodal regions and spaces",
+    "mark": "outline",
+    "opts": [
+     "Internal iliac",
+     "External iliac",
+     "Common iliac",
+     "Obturator",
+     "Presacral"
+    ],
+    "a": 3
+   },
+   {
+    "id": "prs28",
+    "case": "mpelvis",
+    "view": "ax",
+    "at": {
+     "s": 126,
+     "box": [
+      0.1456,
+      0.2631,
+      0.7088,
+      0.8579
+     ]
+    },
+    "type": "level",
+    "key": "nodes_external_iliac_male_right",
+    "label": "External iliac nodal region",
+    "ask": "The outlined area is which nodal region?",
+    "region": "Nodal regions and spaces",
+    "mark": "outline",
+    "opts": [
+     "External iliac",
+     "Obturator",
+     "Internal iliac",
+     "Common iliac",
+     "Presacral"
+    ],
+    "a": 0
+   },
+   {
+    "id": "prs29",
+    "case": "mpelvis",
+    "view": "ax",
+    "at": {
+     "s": 135,
+     "box": [
+      0.2162,
+      0.4419,
+      0.773,
+      1
+     ]
+    },
+    "type": "level",
+    "key": "nodes_presacral_male",
+    "label": "Presacral nodal region",
+    "ask": "The outlined area is which nodal region?",
+    "region": "Nodal regions and spaces",
+    "mark": "outline",
+    "opts": [
+     "Obturator",
+     "Internal iliac",
+     "External iliac",
+     "Common iliac",
+     "Presacral"
+    ],
+    "a": 4
+   },
+   {
+    "id": "prs30",
+    "case": "mpelvis",
+    "view": "ax",
+    "at": {
+     "s": 28,
+     "box": [
+      0.1467,
+      0.4146,
+      0.7293,
+      1
+     ]
+    },
+    "type": "level",
+    "key": "space_ischioanal_male_right",
+    "label": "Ischioanal fossa",
+    "ask": "The outlined area is which space?",
+    "region": "Nodal regions and spaces",
+    "mark": "outline",
+    "opts": [
+     "Mesorectum",
+     "Retropubic space",
+     "Ischioanal (ischiorectal) fossa",
+     "Presacral space",
+     "Femoral triangle"
+    ],
+    "a": 2
+   }
+  ]
  }
 }
