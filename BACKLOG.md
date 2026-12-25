@@ -125,6 +125,12 @@ One scan per run, fully prepared (image, outlines, labels, credit, case entry, a
 - [x] 2026-12-25 MCQs for regions without an open module, in Quiz > MCQs on each scan: head and neck 29, thorax 25, breast 18, brain 23, liver 17, thoracic spine 11 (these also join the spine test). Files: `mcq_regions.py`, `mcqtools.py`; run `mcqcheck.py` after any change to `mcq.json`.
   - Next: spotters and a `tests.json` entry for each of these modules when it opens (the questions are already tagged). `liver` has no module: its questions are tagged `"m": "liver"`.
   - Found: in the older sets the right answer is often the longest option (gynae clinical 68%, PET 71%), and sits mostly in the first three places in the file. The pages shuffle the options, so only the length matters: worth evening out.
+- [ ] Foundations module test
+- [x] 2026-12-25 Prostate and male pelvis module opened, with its test: 30 MCQs, 30 spotters, 12 clinical questions (`tools/test_builder/build_prostate.py`, `mcq_prostate.py`; ids prm, prs, prc). New scan `mmri` (penile bulb, membranous urethra, apex, levator ani), seven lessons.
+  - Found: no male pelvis test scan (`_t`) yet, so spotters use the teaching scans on slices the lessons do not open. MSB-04780 (CMB-PCA; tilted axials, sharp sagittal) is a candidate for a test scan.
+  - Found: a sitting can load all three scans (about 54 MB).
+  - Not done: piriformis on `mpelvis` (clear on slices 115 to 130), internal iliac veins, urethra inside the prostate, dorsal venous complex, a separate central zone and the mesorectal fascia on `pmri`.
+  - Found: `gmri` has `fig` [2, 22] in its case file, which marks the head on the body figure; `pmri` had the same and is now [84, 95].
 - [ ] Then each new module as its scan arrives
 
 ## Spaces and nodal regions (agent: Spaces and nodes)

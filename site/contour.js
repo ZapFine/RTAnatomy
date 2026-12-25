@@ -2,7 +2,7 @@
    Positions are in millimetres on the axial picture (radiological: the patient's right is on the left). */
 {
   const G = CG, $ = (s) => document.querySelector(s), QP = new URLSearchParams(location.search);
-  const PHASES = { pmri: ['T2', 'ADC', 'DWI (b 1400)'], gmri: ['T2', 'ADC', 'DWI (b 800)'], brain: ['T1', 'T1 + contrast', 'T2', 'FLAIR'], liver: ['Plain', 'Arterial', 'Portal venous'], lmri: ['Sag T2', 'Sag T1', 'Sag T2 fat-sat', 'Axial T2'], cmri2: ['Sag T2', 'Sag T1', 'Sag STIR', 'T1 + contrast', 'Axial T2', '3D T2'], lmri2: ['T2 (3D)', 'T1', 'STIR', 'T1 + contrast', 'Axial T2', 'Axial T1'] };   // names as in viewer.html
+  const PHASES = { rmri: ['Axial T2', 'Sagittal T2', 'Coronal T2'], mmri: ['Axial T2', 'Sagittal T2', 'Coronal T2'], pmri: ['T2', 'ADC', 'DWI (b 1400)'], gmri: ['T2', 'ADC', 'DWI (b 800)'], brain: ['T1', 'T1 + contrast', 'T2', 'FLAIR'], liver: ['Plain', 'Arterial', 'Portal venous'], lmri: ['Sag T2', 'Sag T1', 'Sag T2 fat-sat', 'Axial T2'], cmri2: ['Sag T2', 'Sag T1', 'Sag STIR', 'T1 + contrast', 'Axial T2', '3D T2'], lmri2: ['T2 (3D)', 'T1', 'STIR', 'T1 + contrast', 'Axial T2', 'Axial T1'] };   // names as in viewer.html
   const PHASE0 = { brain: 1, liver: 1, lmri: 3, cmri2: 4, lmri2: 0 };   // the sequence that is sharpest on axial slices
   const SAG_ONLY = ['wspine'];
   const WINS = { ct: [['Soft tissue', -160, 240], ['Bone', -450, 1050], ['Lung', -1350, 150]], mr: [['Standard', 0, 255], ['High contrast', 25, 190], ['Bright', 0, 150]] };

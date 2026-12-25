@@ -794,5 +794,29 @@
 0.1577
 ],
 "tier": "core"
+},
+{
+"id": 68,
+"key": "obturator_internus_right",
+"name": "Right obturator internus (draft)",
+"cat": "Muscles",
+"f": [
+0.6051,
+0.3256,
+0.2327
+],
+"tier": "core"
+},
+{
+"id": 69,
+"key": "obturator_internus_left",
+"name": "Left obturator internus (draft)",
+"cat": "Muscles",
+"f": [
+0.3976,
+0.3327,
+0.2365
+],
+"tier": "core"
 }
 ]
