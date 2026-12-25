@@ -57,7 +57,10 @@ One scan per run, fully prepared (image, outlines, labels, credit, case entry, a
   - Found: its discs are dark and the canal looks a little narrow at L4/5 (wear and tear). No open lumbar MRI I could reach was both high resolution and free of degenerative change; MSB-05714 (3D T2 Cube) and MSB-04415 were the runners-up.
   - Found: axial T1 and coronal T2 of the same visit are ready (20 MB more) if wanted. Not outlined on any lumbar MRI yet: facet joints, foramina, exiting roots, quadratus lumborum, iliac vessels.
   - Baseline test: questions b16 to b18 moved to new slices of the new scan; test version raised to 2.
-- [ ] Thoracic spine CT or MRI (currently missing).
+- [x] 2026-12-25 Thoracic spine CT: added `tspine` (new id, in the spine module, before `lspine`) from FDG-PET-CT-Lesions patient PETCT_ea6c621616 (man aged 30, diagnostic contrast CT, 1 mm slices every 0.7 mm, resampled to 0.84 mm cubes, C7 to L1, 19 cm wide, 21.6 MB). 245 outlines: every T1 to T12 part, facet joints, foramina and discs C7/T1 to T12/L1, costovertebral and costotransverse joints, all 24 ribs, cord and thecal sac, aorta, oesophagus, trachea, heart, lungs, back muscles. New lesson `tspine-detail` (7 steps); notes `costovertebral`, `costotransverse`.
+  - Found: PETCT_a7b323b3fd (the `lspine` patient) has a 6 cm round mass in the right lower chest beside T6: not used for the chest. Myel_007 (`cspine`, sharp kernel) has mottled myeloma bodies in the thoracic spine. The "GK p.v.2" series in autoPET are 2 mm slices.
+  - Found: the label map is nearly full (245 of 255 ids), so no room for azygos, scapulae, liver or kidneys on `tspine`.
+  - Found for test scans: PETCT_ea6c621616 is now taught, so `lspine_t` needs another patient: PETCT_15f4b7254f (man aged 31, "GK p.v.1 WF", 1214 slices) and PETCT_1fe6e48293 (man aged 33, 1393 slices) are 1 mm series not yet looked at.
 - [ ] Then a SECOND, different scan for each body region already on the site (pelvis, abdomen, spine, thorax, head and neck...), ids ending `_t` (e.g. `gyn_t`), for the baseline and end-of-module tests so trainees are tested on scans they have not been taught on. Not listed in Free style.
 
 ## Cadaver pictures (agent: Cadaver linker)

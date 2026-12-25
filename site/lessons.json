@@ -1679,6 +1679,225 @@
 ]
 },
 {
+"id": "tspine-detail",
+"group": "Spine in detail",
+"title": "Thoracic spine in detail",
+"mins": 9,
+"case": "tspine",
+"intro": "The parts of a thoracic vertebra, the rib joints that give the level, facet joints, foramina and the neighbours of the cord, on CT.",
+"steps": [
+{
+"h": "A typical thoracic vertebra",
+"text": "This is **T6** on the **bone window**. The **body** is heart-shaped and the **canal** is small and round. The **pedicles** are short, the **transverse processes** point backwards and outwards, and the **spinous process** is long and slopes down.",
+"view": "ax",
+"at": {
+"key": "body_T6"
+},
+"win": "bone",
+"show": [
+"body_T6",
+"pedicle_T6_right",
+"pedicle_T6_left",
+"lamina_T6",
+"spinous_T6",
+"transverse_T6_right",
+"transverse_T6_left",
+"canal"
+],
+"notes": [
+{
+"arrow": "body_T6",
+"text": "Body"
+},
+{
+"arrow": "pedicle_T6_left",
+"text": "Pedicle"
+},
+{
+"arrow": "transverse_T6_right",
+"text": "Transverse process"
+},
+{
+"arrow": "spinous_T6",
+"text": "Spinous process"
+}
+]
+},
+{
+"h": "Ribs give the level",
+"text": "Every thoracic vertebra carries a pair of ribs. **Rib 1** joins **T1** and **rib 12** joins **T12**, so you can number a thoracic vertebra by following its rib. Count from both ends if the level matters: a cervical rib or a short twelfth rib throws the count out.",
+"view": "cor",
+"at": {
+"key": "costovertebral_T6_right"
+},
+"win": "bone",
+"show": [
+"rib_right_6",
+"rib_left_6",
+"body_T6",
+"rib_right_1",
+"rib_left_1"
+],
+"notes": [
+{
+"arrow": "rib_right_6",
+"text": "Rib 6"
+},
+{
+"arrow": "body_T6",
+"text": "T6"
+}
+],
+"task": {
+"tap": "rib_left_6",
+"ask": "Tap the left sixth rib.",
+"ok": "Yes: it runs to T6.",
+"no": "Patient's left is on the right of the screen."
+}
+},
+{
+"h": "Two joints for each rib",
+"text": "The **head** of the rib meets the side of the bodies at the **costovertebral joint**: ribs 2 to 9 sit across the disc and touch the vertebra above as well. Further out, the **tubercle** rests on the **transverse process** at the **costotransverse joint** (ribs 1 to 10 only).",
+"view": "ax",
+"at": {
+"key": "costovertebral_T7_right"
+},
+"win": "bone",
+"show": [
+"costovertebral_T7_right",
+"costovertebral_T7_left",
+"costotransverse_T7_right",
+"costotransverse_T7_left",
+"rib_right_7",
+"rib_left_7",
+"transverse_T7_right",
+"transverse_T7_left"
+],
+"notes": [
+{
+"arrow": "costovertebral_T7_right",
+"text": "Costovertebral joint"
+},
+{
+"arrow": "costotransverse_T7_left",
+"text": "Costotransverse joint"
+}
+],
+"task": {
+"tap": "costotransverse_T7_left",
+"ask": "Tap the left costotransverse joint.",
+"ok": "Correct: rib tubercle on the transverse process.",
+"no": "Look further back and out, where the rib meets the transverse process."
+}
+},
+{
+"h": "Spinous processes slope down",
+"text": "On the **sagittal** view the mid-thoracic spinous processes overlap like roof tiles. The tip of each one lies at about the level of the **body below**, so a skin mark on a spinous process sits lower than its own vertebral body.",
+"view": "sag",
+"at": {
+"key": "spinous_T7"
+},
+"win": "bone",
+"show": [
+"spinous_T6",
+"spinous_T7",
+"body_T6",
+"body_T7",
+"body_T8"
+],
+"notes": [
+{
+"arrow": "spinous_T7",
+"text": "T7 spinous process"
+},
+{
+"arrow": "body_T8",
+"text": "T8 body"
+}
+]
+},
+{
+"h": "Facet joints face backwards",
+"text": "Thoracic facet joints lie close to the **coronal plane**: the superior articular facets face backwards. This allows rotation but limits bending forwards and backwards, helped by the rib cage. **T12** is a transitional vertebra: its lower facets are lumbar-type.",
+"view": "ax",
+"at": {
+"key": "facet_T6_T7_right"
+},
+"win": "bone",
+"show": [
+"facet_T6_T7_right",
+"facet_T6_T7_left",
+"articular_T6_right",
+"articular_T7_right",
+"articular_T6_left",
+"articular_T7_left"
+],
+"notes": [
+{
+"arrow": "facet_T6_T7_right",
+"text": "T6/7 facet joint"
+}
+]
+},
+{
+"h": "Foramina and roots",
+"text": "On a **sagittal** slice through the pedicles each foramen lies **below a pedicle**. A thoracic root exits below the pedicle of the vertebra with the same number: the **T6 root** leaves through the **T6/T7 foramen** and runs on under rib 6 as the intercostal nerve. The rib head lies just in front of the foramen.",
+"view": "sag",
+"at": {
+"key": "foramen_T6_T7_right"
+},
+"win": "bone",
+"show": [
+"pedicle_T6_right",
+"pedicle_T7_right",
+"foramen_T6_T7_right",
+"foramen_T5_T6_right",
+"foramen_T7_T8_right"
+],
+"notes": [
+{
+"arrow": "foramen_T6_T7_right",
+"text": "T6/7 foramen"
+},
+{
+"arrow": "pedicle_T6_right",
+"text": "T6 pedicle"
+}
+]
+},
+{
+"h": "Cord and neighbours",
+"text": "The thoracic canal is the **narrowest** part of the canal, so there is little room around the cord: most metastatic cord compression happens here. The **oesophagus** and **aorta** lie just in front of the bodies and the **deep back muscles** behind. On CT the cord and the CSF look the same, so the outline is the whole thecal sac.",
+"view": "ax",
+"at": {
+"key": "body_T8"
+},
+"win": "soft",
+"show": [
+"spinal_cord",
+"esophagus",
+"aorta",
+"autochthon_right",
+"autochthon_left"
+],
+"notes": [
+{
+"arrow": "spinal_cord",
+"text": "Thecal sac"
+},
+{
+"arrow": "esophagus",
+"text": "Oesophagus"
+},
+{
+"arrow": "aorta",
+"text": "Aorta"
+}
+]
+}
+]
+},
+{
 "id": "lspine-detail",
 "group": "Spine in detail",
 "title": "Lumbosacral spine in detail",

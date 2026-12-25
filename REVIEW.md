@@ -11,6 +11,10 @@ Agents add items here; Omar ticks them off.
   - Rectum and sigmoid: TotalSegmentator, cut at a level (my rectosigmoid). The rectum outline includes the tumour.
   - CMB data hide age and give sex as 'O'; I judged female from the anatomy.
   - New notes need a clinical read: the seven `_mr`/`_fmr` gynae notes and `hip_right`/`hip_left`. Quoted from memory, not re-read tonight: FIGO 2018 allows imaging; GEC-ESTRO recommendations 2005 and 2006 and EMBRACE II for MRI-based brachytherapy and D2cc; Lim 2011 consensus for the upper vagina in the CTV; ureters 1.5 to 2 cm lateral to the cervix; 1 mm threatened mesorectal margin.
+- [ ] Thoracic spine CT (`tspine`), added 2026-12-25 (PETCT_ea6c621616, man aged 30). Please look at:
+  - Costovertebral and costotransverse joints are drawn by geometry as the thin layer where rib and vertebra meet. The ribs were grown towards the spine by density because the software stopped them short: check that each rib head is given to the right rib, mainly at T1/T2 and T10 to T12.
+  - Lamina versus articular process split and the thoracic foramina are rough (thin pedicles); the vertebral numbering is automatic: please confirm the count with ribs 1 and 12.
+  - Lesson `tspine-detail` facts to confirm: ribs 2 to 9 meet two vertebrae and the disc; costotransverse joints on ribs 1 to 10; thoracic root exits below its own pedicle; thoracic canal the narrowest; most metastatic cord compression is thoracic.
 - [ ] Prostate MRI (`pmri`), added 2026-12-21 (Prostate-MRI-US-Biopsy-0486, man aged 50, pre-biopsy 3 T MRI). Please look at:
   - Prostate outline is the collection radiologist's (UCLA), not ours. Our split into peripheral zone and "transition and central zones, anterior stroma" is by T2 signal: check the boundary at the apex (all called peripheral zone there) and the base (central zone lumped with the transition zone).
   - Seminal vesicles (5 ml) traced by bright fluid: thin dark walls added by 1 to 2 voxels; small side veins excluded. Check the lowest parts next to the prostate base.

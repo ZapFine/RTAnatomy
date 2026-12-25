@@ -1665,5 +1665,19 @@
 "confuse": "Normal red marrow can be patchy and darker; a focal dark area on T1 needs a closer look for metastasis.",
 "relations": "Obturator internus inside the pelvic wall; gluteal muscles outside; external iliac vessels along the brim.",
 "rt": "Forms the pelvic side wall used to define nodal and field borders. Insufficiency fractures can follow pelvic radiotherapy."
+},
+"costovertebral": {
+"what": "The costovertebral joint: the synovial joint between the head of a rib and the side of the vertebral bodies.",
+"identify": "On an axial slice at the level of a disc, the rib head sits against the back of the side of the bodies, just in front of the neural foramen and the transverse process. Ribs 2 to 9 meet two vertebrae (the vertebra of the same number and the one above) and the disc between them; ribs 1, 10, 11 and 12 usually meet one vertebra only.",
+"confuse": "The costotransverse joint, further back and out, where the tubercle of the rib meets the transverse process; and the facet joint, which is behind the foramen.",
+"relations": "Behind and above it: the neural foramen and the exiting intercostal nerve. In front: the sympathetic trunk runs down over the rib heads. The azygos vein (right), hemiazygos vein and aorta (left) lie in front and to the side.",
+"rt": "Metastases in the back of a vertebral body or a rib head can grow through the foramen into the epidural space (a paraspinal mass). When you treat a thoracic vertebra, check the rib heads and foramina on both sides so the target covers any spread there."
+},
+"costotransverse": {
+"what": "The costotransverse joint: the synovial joint between the tubercle of a rib and the transverse process of the vertebra of the same number (ribs 1 to 10).",
+"identify": "Follow the rib back from the costovertebral joint along its neck: the tubercle rests on the front of the tip of the transverse process.",
+"confuse": "The costovertebral joint (further forward, against the body) and the facet joint (closer to the midline, between the articular processes).",
+"relations": "The deep back muscles lie behind it; the neck of the rib joins it to the rib head; the intercostal nerve and vessels run below the rib.",
+"rt": "Ribs 11 and 12 have no costotransverse joint. With the rib count (rib 1 on T1, rib 12 on T12), this helps you be sure of the vertebral level before you set a field edge."
 }
 }
