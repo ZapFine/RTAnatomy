@@ -106,6 +106,10 @@ Agents add items here; Omar ticks them off.
 - [ ] `lspine`: the "Spinal cord and thecal sac" and canal outlines stop at about S1; the sacral canal below is not outlined. The sacrum outline includes S1 and the coccyx.
 - [ ] `lspine`: this is a cancer patient's PET-CT (the dataset marks disease in the chest only). I saw nothing abnormal in the lumbar spine, but I cannot judge it: is it fair to teach as normal?
 - [ ] `lspine`: the scan shows the upper part of the male pelvis (no face, no identifiers).
+- [ ] Cadaver pictures, Bassett (added 2026-12-25): 12 structures now have a "See on cadaver" picture from the Stanford Bassett Collection (CC BY-SA 4.0). Please open each and check the ring is on the right structure and the "where" line is right: uterus, bladder, rectum, pubic symphysis (female pelvis); bladder, prostate, seminal vesicle (male pelvis); common, internal and external iliac arteries, external iliac vein (male pelvis); sacrum.
+  - Least sure: the prostate and seminal vesicle (the specimen is pulled forwards, so they sit higher than in life; placed from the key drawing), and the common iliac artery (only its last 2 cm is in the picture).
+  - The pubic symphysis picture is a female pelvis; it also shows on the male pelvis scan.
+  - Are you happy with the credit wording, and with pictures being resized (the licence allows it if we say so)?
 - [x] Cadaver pictures (2026-12-17 to 19): withdrawn at Omar's request on 2026-12-19; nothing to check until the Bassett pictures arrive. The old notes are in git history.
 - [ ] Baseline test (added 2026-12-17, `test.html?t=baseline`): please take it once and say if any question is unfair, unclear or wrongly keyed. The answer key rests on the automatic outlines, which are unchecked. Please look hardest at:
   - Q5 "The outlined area is which pelvic nodal region?" (presacral): the outline is the geometric teaching approximation, not a checked contour.

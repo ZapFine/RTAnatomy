@@ -1,1 +1,194 @@
-{}
+{
+ "uterus": [
+  {
+   "img": "cadaver/bassett_161-3.jpg",
+   "title": "Female pelvis cut in the midline",
+   "view": "Female pelvis cut in the midline and seen from the right. Front of the body (pubic symphysis) is on the right of the picture, the sacrum and rectum on the left. Bladder, uterus and vagina are cut open; the rectum is not.",
+   "where": "The thick, pale wall cut along its length, tilted forwards over the bladder. The thin dark slit inside it is the uterine cavity. The fundus is the free upper end (right); the cervix is the lower end (left), opening into the vagina.",
+   "mark": [
+    0.45,
+    0.37
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 161-3, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=161-3"
+  }
+ ],
+ "urinary_bladder": [
+  {
+   "img": "cadaver/bassett_161-3.jpg",
+   "title": "Female pelvis cut in the midline",
+   "view": "Female pelvis cut in the midline and seen from the right. Front of the body (pubic symphysis) is on the right of the picture, the sacrum and rectum on the left. Bladder, uterus and vagina are cut open; the rectum is not.",
+   "where": "The opened, empty sac under the uterus and behind the pubic symphysis. Its neck leads down into the urethra.",
+   "mark": [
+    0.53,
+    0.53
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 161-3, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=161-3"
+  }
+ ],
+ "rectum": [
+  {
+   "img": "cadaver/bassett_161-3.jpg",
+   "title": "Female pelvis cut in the midline",
+   "view": "Female pelvis cut in the midline and seen from the right. Front of the body (pubic symphysis) is on the right of the picture, the sacrum and rectum on the left. Bladder, uterus and vagina are cut open; the rectum is not.",
+   "where": "The tube with lengthwise muscle fibres running down the back of the pelvis, in front of the sacrum and behind the uterus and vagina. It has not been opened. It ends below as the anal canal.",
+   "mark": [
+    0.28,
+    0.33
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 161-3, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=161-3"
+  }
+ ],
+ "pubic_symphysis": [
+  {
+   "img": "cadaver/bassett_161-3.jpg",
+   "title": "Female pelvis cut in the midline",
+   "view": "Female pelvis cut in the midline and seen from the right. Front of the body (pubic symphysis) is on the right of the picture, the sacrum and rectum on the left. Bladder, uterus and vagina are cut open; the rectum is not.",
+   "where": "The oval cut surface at the front of the pelvis, just in front of and below the bladder: the midline joint between the two pubic bones, cut through its disc.",
+   "mark": [
+    0.675,
+    0.62
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 161-3, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=161-3"
+  }
+ ],
+ "urinary_bladder_male": [
+  {
+   "img": "cadaver/bassett_170-3.jpg",
+   "title": "Male pelvis from the left side",
+   "view": "Male pelvis seen from the left with the left hip bone removed. Front of the body is on the left of the picture, the sacrum at the top right. The bladder, prostate and seminal vesicle have been pulled forwards and a little upwards.",
+   "where": "The large rounded muscular sac filling the front of the pelvis, behind the pubic symphysis. It is seen from outside and has not been opened.",
+   "mark": [
+    0.22,
+    0.52
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 170-3, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=170-3"
+  }
+ ],
+ "prostate": [
+  {
+   "img": "cadaver/bassett_170-3.jpg",
+   "title": "Male pelvis from the left side",
+   "view": "Male pelvis seen from the left with the left hip bone removed. Front of the body is on the left of the picture, the sacrum at the top right. The bladder, prostate and seminal vesicle have been pulled forwards and a little upwards.",
+   "where": "The rounded, glistening mass directly below the bladder neck. The smooth yellow sheet behind it is the rectovesical septum, which separates the prostate from the rectum.",
+   "mark": [
+    0.48,
+    0.7
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 170-3, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=170-3"
+  }
+ ],
+ "seminal_vesicles": [
+  {
+   "img": "cadaver/bassett_170-3.jpg",
+   "title": "Male pelvis from the left side",
+   "view": "Male pelvis seen from the left with the left hip bone removed. Front of the body is on the left of the picture, the sacrum at the top right. The bladder, prostate and seminal vesicle have been pulled forwards and a little upwards.",
+   "where": "The grey, lobulated, sausage-shaped body standing up behind the bladder base and above the prostate (the left one). The cord running into it from above is the ductus deferens. The rectum is the large smooth bulge behind.",
+   "mark": [
+    0.53,
+    0.51
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 170-3, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=170-3"
+  }
+ ],
+ "common_iliac_artery": [
+  {
+   "img": "cadaver/bassett_172-4.jpg",
+   "title": "Vessels of the right pelvic side wall",
+   "view": "Male pelvis: the inside of the right pelvic side wall, seen from the left and slightly in front. Front of the body is on the left of the picture, the cut sacrum at the top right. Arteries are pale or red, veins blue. Branches to the organs have been cut away.",
+   "where": "The short pale tube at the very top of the picture, just before it divides into the external iliac artery (running forwards) and the internal iliac artery (running down into the pelvis).",
+   "mark": [
+    0.37,
+    0.05
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 172-4, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=172-4"
+  }
+ ],
+ "internal_iliac_artery": [
+  {
+   "img": "cadaver/bassett_172-4.jpg",
+   "title": "Vessels of the right pelvic side wall",
+   "view": "Male pelvis: the inside of the right pelvic side wall, seen from the left and slightly in front. Front of the body is on the left of the picture, the cut sacrum at the top right. Arteries are pale or red, veins blue. Branches to the organs have been cut away.",
+   "where": "The pale branch that turns down and back into the pelvis from the common iliac artery, with the blue internal iliac vein behind it. It soon breaks up into its branches (red); the pale cord continuing forwards from it is the obliterated umbilical artery.",
+   "mark": [
+    0.455,
+    0.2
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 172-4, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=172-4"
+  }
+ ],
+ "external_iliac_artery": [
+  {
+   "img": "cadaver/bassett_172-4.jpg",
+   "title": "Vessels of the right pelvic side wall",
+   "view": "Male pelvis: the inside of the right pelvic side wall, seen from the left and slightly in front. Front of the body is on the left of the picture, the cut sacrum at the top right. Arteries are pale or red, veins blue. Branches to the organs have been cut away.",
+   "where": "The long, unbranched pale tube running forwards and down along the pelvic brim on the psoas muscle, towards the groin. The blue external iliac vein lies just behind and below it.",
+   "mark": [
+    0.31,
+    0.3
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 172-4, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=172-4"
+  }
+ ],
+ "external_iliac_vein": [
+  {
+   "img": "cadaver/bassett_172-4.jpg",
+   "title": "Vessels of the right pelvic side wall",
+   "view": "Male pelvis: the inside of the right pelvic side wall, seen from the left and slightly in front. Front of the body is on the left of the picture, the cut sacrum at the top right. Arteries are pale or red, veins blue. Branches to the organs have been cut away.",
+   "where": "The wide blue vessel running along the pelvic brim, just behind and below the pale external iliac artery.",
+   "mark": [
+    0.4,
+    0.32
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 172-4, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=172-4"
+  }
+ ],
+ "sacrum": [
+  {
+   "img": "cadaver/bassett_154-4.jpg",
+   "title": "Sacrum from the front",
+   "view": "Dry bone, pelvic (front) surface. The top of the sacrum (base) is at the top of the picture. A young specimen: the first and second sacral bodies have not yet fused.",
+   "where": "The whole bone. The paired holes are the anterior sacral foramina, where the ventral rami of the sacral nerves leave. The front lip of the upper surface is the sacral promontory. The rough wings at the sides (alae) meet the iliac bones at the sacroiliac joints.",
+   "mark": [
+    0.5,
+    0.42
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 154-4, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=154-4"
+  }
+ ]
+}
