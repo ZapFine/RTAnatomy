@@ -2,7 +2,7 @@
 
 Agents add items here; Omar ticks them off.
 
-- [ ] SECURITY (added 2026-12-25): the GitHub repository `ZapFine/rtanatomy` is public, so anyone can read the scans, lessons, questions and the access code's hash on GitHub without the code. Decide: make it private (then change to a new long code), or accept that the code is only a curtain. Steps are at the top of `SECURITY.md`.
+- [ ] SECURITY (added 2026-12-25): the GitHub repository `ZapFine/rtanatomy` is public, so anyone can read the scans, lessons, questions and the access code's hash on GitHub without the code. Decide: make it private (then change to a new long code), or accept that the code is only a curtain. Steps are at the top of `SECURITY.md`. The worker is ready for a new long code: add a secret called `ACCESS_CODE` in Cloudflare (two minutes; steps in `SECURITY.md`).
 - [ ] Security review 2026-12-20 (see `SECURITY.md`): the 8-character access code can be worked out offline from the public hash. Decide whether that is acceptable for a pre-launch curtain or apply Fix 11 (long code kept as a Cloudflare secret, hash removed from `site.js`, rate limit). Fix 12 adds HSTS and CSP headers to the worker. Both touch `cloudflare/worker.js`, so only with your say-so.
 - [ ] All outlines on every current scan were made automatically (TotalSegmentator) or by geometry and have not been checked by a consultant or radiologist.
 - [ ] Female pelvis MRI (`gmri`), added 2026-12-25 (CMB-CRC MSB-06236, woman with rectal cancer, staging 1.5 T MRI). Please look at:

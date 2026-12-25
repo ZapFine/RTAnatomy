@@ -16,6 +16,15 @@ Not done, and why:
 - anyone can read or download the whole site, scans, lessons and questions from GitHub without the access code, so the gate only protects the Cloudflare address;
 - `CODE_HASH` is readable in `cloudflare/worker.js`, and the old hash stays in the git history even if removed, so the present code can still be worked out offline.
 
+Added later the same day (Omar said to go on): the worker is ready for a long code held as a Cloudflare secret. Nothing changes until the secret exists. Tested in Node with and without the secret (15 checks, all passed).
+
+To switch to a new code (about two minutes, no code change needed):
+1. Choose four or five random words joined by hyphens. Do not put the code in the repo, in a chat with an agent, or in any file here.
+2. Cloudflare dashboard > Workers & Pages > `rtanatomy` > Settings > Variables and Secrets > Add. Type: Secret. Name: `ACCESS_CODE`. Value: the new code. Save and deploy.
+3. From then on only the new code works, in capitals or small letters. Everyone signs in once more. The browser keeps a signed token, not the code. `CODE_HASH` is ignored.
+4. To go back, delete the secret.
+5. Optional: add a rate-limiting rule for `/__login` in Cloudflare (Security > WAF > Rate limiting rules), for example 10 requests a minute per IP address.
+
 Needs Omar (in this order):
 1. Decide whether the repository should be private. If yes: GitHub > the repository > Settings > General > Danger Zone > Change visibility > Private. Check afterwards that the Cloudflare deploy still runs.
 2. Then change the access code to a long one held as a Cloudflare secret (Fix 11, steps 2 to 4). The present code must be treated as known. Ask Claude to prepare the worker change; you add the secret in Cloudflare.

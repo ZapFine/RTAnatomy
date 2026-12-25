@@ -5,6 +5,11 @@
 //   The code itself is not stored here, only its SHA-256 hash. The hash is no longer in site/site.js:
 //   the sign-in page asks this worker (/__login) and never checks the code itself.
 //   To change the code: put the new hash in CODE_HASH below.
+//
+//   Stronger option (recommended): add a secret called ACCESS_CODE to this Worker in Cloudflare
+//   (Workers & Pages > rtanatomy > Settings > Variables and Secrets > Add > type Secret).
+//   From then on only that code works (capitals or small letters, both accepted), CODE_HASH is ignored,
+//   and the browser is given a signed token, not the code. Nothing in the repo holds the code.
 //   To open the site to everyone: set GATE to false here and NO_CODE to true in site/site.js.
 // A visitor enters the code once per browser; it is remembered for 30 days.
 
@@ -48,8 +53,27 @@ function out(res, extra) {
 
 const json = (obj, status, extra) => out(new Response(JSON.stringify(obj), { status, headers: { "content-type": "application/json" } }), { "Cache-Control": "no-store", ...(extra || {}) });
 
-async function codeOk(code) {
-  return typeof code === "string" && code.length > 0 && code.length <= 64 && (await sha(code.trim().toUpperCase())) === CODE_HASH;
+const norm = (s) => s.trim().toUpperCase();
+const secretOf = (env) => (env && typeof env.ACCESS_CODE === "string" && env.ACCESS_CODE.trim() ? norm(env.ACCESS_CODE) : null);
+
+// is this the right access code? (the Cloudflare secret if there is one, otherwise CODE_HASH)
+async function codeOk(code, env) {
+  if (typeof code !== "string" || code.length === 0 || code.length > 64) return false;
+  const s = secretOf(env);
+  if (s) return (await sha("rtv-code|" + norm(code))) === (await sha("rtv-code|" + s));
+  return (await sha(norm(code))) === CODE_HASH;
+}
+
+// what the browser keeps after signing in: with a secret, a token signed with it; without, the code (as before)
+async function token(env) {
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secretOf(env)), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode("rtv-gate-v2"));
+  return Array.from(new Uint8Array(sig)).map((x) => x.toString(16).padStart(2, "0")).join("");
+}
+async function cookieOk(value, env) {
+  if (typeof value !== "string" || !value) return false;
+  if (secretOf(env)) return value === (await token(env));
+  return codeOk(value, env);
 }
 
 export default {
@@ -61,14 +85,15 @@ export default {
       if (req.method !== "POST") return json({ ok: false }, 405);
       let code = "";
       try { code = (await req.json()).code; } catch (e) {}
-      if (!(await codeOk(code))) return json({ ok: false }, 401);
-      return json({ ok: true }, 200, { "Set-Cookie": `${COOKIE}=${encodeURIComponent(code.trim().toUpperCase())}; Path=/; Max-Age=${MAX_AGE}; HttpOnly; Secure; SameSite=Lax` });
+      if (!(await codeOk(code, env))) return json({ ok: false }, 401);
+      const keep = secretOf(env) ? await token(env) : norm(code);
+      return json({ ok: true }, 200, { "Set-Cookie": `${COOKIE}=${encodeURIComponent(keep)}; Path=/; Max-Age=${MAX_AGE}; HttpOnly; Secure; SameSite=Lax` });
     }
     if (path === "/__logout") {
       return json({ ok: true }, 200, { "Set-Cookie": `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax` });
     }
 
-    if (GATE && !OPEN.has(path) && !(await codeOk(cookie(req, COOKIE)))) {
+    if (GATE && !OPEN.has(path) && !(await cookieOk(cookie(req, COOKIE), env))) {
       const wantsPage = req.method === "GET" && (req.headers.get("accept") || "").includes("text/html");
       if (wantsPage) return out(new Response(null, { status: 302, headers: { Location: "/" } }), { "Cache-Control": "no-store" });
       return json({ error: "sign in first" }, 401);
