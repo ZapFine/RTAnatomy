@@ -134,13 +134,15 @@ One scan per run, fully prepared (image, outlines, labels, credit, case entry, a
 - [x] 2026-12-17 Top bar the same on every page: Home, Free style, Modules, Test, Sign out (site.js and viewer.html). About is in the footer and under the scan. Inside a module, Modules goes back to that module's page.
 - [x] 2026-12-17 Viewer, first pass: Window and Outlines moved under More (windows stay beside the views during lessons, because lessons teach them); on phones the scan title no longer repeats above the Scan menu, More is always on screen, and the quiz question and answers fit on one screen with the scan.
 - [x] 2026-12-17 First-visit guide: four tips over the scan the first time Free style opens ("Got it" hides it for good; localStorage `rtv-guide`).
-- [ ] Viewer: the four mode buttons (Learn, Explore, Quiz, Contour) still sit above every scan. In Free style show only the scan menu; reach Quiz from Test and Contour from More or its own entry. "Explore" and "Free style" are two words for one thing: settle on one.
-- [ ] Viewer: `viewer.html` with no `mode=` opens on the lesson list (old default "learn"). Search results whose key is not found (e.g. `find=bladder`) land there too. Default to explore.
-- [ ] Free style opens with a structure already chosen, so the hint reads "Tap it again to clear it" before the user has tapped anything. Open with nothing chosen, or reword.
+- [x] 2026-12-24 Viewer: the four mode buttons are gone from view (kept in the code). Free style shows the scan menu and "?" only. Quiz is reached from Test; Contouring practice from More and from Test > Quick practice; Guided lessons from Modules and from More. In a quiz or contouring, one "← Stop the quiz" / "← Stop contouring" button goes back to the scan, and the top bar lights Test. "Explore" no longer appears as a mode name (help text and About rewritten around Free style, Modules, Test).
+- [x] 2026-12-24 Viewer: no `mode=` in the link now always opens Free style (the remembered mode is no longer used), so unknown `find=` keys land on the scan, not the lesson list.
+- [x] 2026-12-24 Free style opens on the start structure's slice with nothing chosen; the hint reads "Tap a structure to name it".
 - [ ] Free style on phones: the structure list, layers and type chips are a long scroll below the scan (page is about 2,800 px). Fold the list behind one "All structures" control.
 - [ ] Quiz: five question types in one row (scrolls sideways on phones; "Spotter: type it" is off screen). Cut to three or four plain names.
 - [ ] Lesson text says the window and phase buttons are "under the scan"; they are above it. Small wording fix in lessons.json (lessons intro-ct, intro-phases, intro-mri).
-- [ ] About page "How to use it" still describes Learn / Explore / Quiz / Contour; rewrite around the three routes.
+- [x] 2026-12-24 About page "How to use it" rewritten around Free style, Modules and Test.
+- [ ] Lessons on phones: the window buttons beside the views run off the right edge ("Bone", "Lung" cut off). Wrap them or move them under the views.
+- [ ] Guided lessons opened from More in Free style have no "back to the scan" button (top bar Free style works). Consider one.
 - [ ] Modules page and module page: check tap sizes and whether "Quiz this module" / "Explore the scans" compete with "Start the module".
 - [ ] Test page: no footer (About link) and the result screen's way back; walk the whole 30-question test as a first-time user.
 

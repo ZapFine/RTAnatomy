@@ -255,7 +255,8 @@
       mods.filter((m) => !m.soon).map((m) => TESTS[m.id] && TESTS[m.id].questions && TESTS[m.id].questions.length ? card(m.id, TESTS[m.id]) : '<div class="tcard off"><h3>' + esc(m.title) + '</h3><p>Test coming soon.</p></div>').join('') +
       '<h2 style="margin:22px 0 10px;font-size:18px">Quick practice</h2>' +
       '<a class="tcard" style="text-decoration:none" href="viewer.html?mode=quiz"><h3>Quiz on a scan</h3><p>Name it, find it or MCQs on any scan, with the answer shown after each question.</p></a>' +
-      '<a class="tcard" style="text-decoration:none" href="viewer.html?mode=quiz&qt=spott"><h3>Spotter exam</h3><p>20 structures in 10 minutes. Type each answer.</p></a>';
+      '<a class="tcard" style="text-decoration:none" href="viewer.html?mode=quiz&qt=spott"><h3>Spotter exam</h3><p>20 structures in 10 minutes. Type each answer.</p></a>' +
+      '<a class="tcard" style="text-decoration:none" href="viewer.html?mode=contour"><h3>Contouring practice</h3><p>Draw a structure slice by slice, then see how close you were to the outline.</p></a>';
   }
   function intro() {
     const paused = read(RUN, null), mid = paused && paused.test === tid && paused.v === (T.version || 1);

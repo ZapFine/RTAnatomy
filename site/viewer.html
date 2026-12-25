@@ -113,6 +113,8 @@ aside{display:flex;flex-direction:column;gap:12px}
 .modes button small{display:block;font-weight:500;font-size:12px}
 .modes button[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#1a1300}
 .modes button:focus-visible{outline:2px solid var(--ink)}
+.modes[hidden]{display:none!important}
+.modeback{font-weight:700;min-height:40px;box-sizing:border-box}
 .lesson h2{margin:6px 0 6px;font-size:19px;font-weight:800;letter-spacing:-.01em}
 .ltext{font-size:14.5px;line-height:1.55}.ltext b{color:var(--amber);font-weight:700}
 .lhead{display:flex;justify-content:space-between;align-items:center;color:var(--mut);font-size:13px}
@@ -211,7 +213,9 @@ header.vh h1 span{font-size:.62em}
 @media(max-width:700px){
   header.vh h1{display:none}   /* the Scan menu already shows the title */
   header.vh{gap:8px 6px}
-  .scansel{flex:1 1 100%}.scansel select{flex:1;max-width:none;min-height:40px}
+  .scansel{flex:1 1 0;min-width:0}.scansel select{flex:1;min-width:0;max-width:none;min-height:40px;text-overflow:ellipsis}
+  .helpbtn{width:40px;height:40px;box-sizing:border-box}   /* sits beside the Scan menu */
+  .modeback{order:5;flex:1 1 100%;justify-content:center}
   .modes{gap:5px;flex:1}.modes button{padding:9px 11px;flex:1 1 auto}
   body:not(.sheet) .bar{flex-wrap:wrap;overflow:visible}
   .bar .seg button,.bar .btn{min-height:36px}
@@ -226,12 +230,13 @@ header.vh h1 span{font-size:.62em}
   <header class="vh">
     <h1 id="ctitle">Scans <span></span></h1>
     <label class="scansel"><span>Scan</span><select id="caseSel" aria-label="Choose a scan"></select></label>
-    <div class="modes" role="group" aria-label="Mode" id="modes">
+    <div class="modes" role="group" aria-label="Mode" id="modes" hidden>
       <button type="button" data-m="learn" aria-pressed="false">Learn</button>
       <button type="button" data-m="explore" aria-pressed="true">Explore</button>
       <button type="button" data-m="quiz" aria-pressed="false">Quiz</button>
       <button type="button" data-m="contour" aria-pressed="false">Contour</button>
     </div>
+    <button type="button" class="btn modeback" id="modeBack" hidden></button>
     <button type="button" class="helpbtn" id="helpBtn" aria-expanded="false" aria-label="How to use the viewer">?</button>
     <div class="cases" id="cases" hidden></div>
   </header>
@@ -239,8 +244,8 @@ header.vh h1 span{font-size:.62em}
     <p><b>Move through the slices:</b> scroll, drag up and down on the scan, or use the slider under it.</p>
     <p><b>Identify a structure:</b> tap it on the scan, tap its name, or pick it from the list. It is named on the scan and its card explains how to recognise it and why it matters for radiotherapy. Tap it again to clear it.</p>
     <p><b>Compare several structures:</b> hold <kbd>Ctrl</kbd> (<kbd>Cmd</kbd> on a Mac) as you click, or turn on <b>Pick several</b> under the scan, then tap each one.</p>
-    <p><b>More</b> (above the scan) holds the bone and lung windows, which outlines are shown, names, colour fill and drawing on the scan.</p>
-    <p><b>Learn</b> is guided lessons with tasks, <b>Explore</b> is free browsing, <b>Quiz</b> tests you (name it, find it, MCQs, spotter exam), and <b>Contour</b> lets you practise contouring organs at risk, nodal regions and other structures with planning-style tools, then scores you against the outline.</p>
+    <p><b>More</b> (above the scan) holds the bone and lung windows, which outlines are shown, names, colour fill, contouring practice and drawing on the scan.</p>
+    <p><b>Guided lessons</b> are under Modules in the top bar. <b>Quizzes</b> and the spotter exam are under Test. <b>Contouring practice</b> (draw a structure with planning-style tools, then compare with the outline) is under More.</p>
     <p class="keys">Keys: <kbd>↑</kbd> <kbd>↓</kbd> slices · <kbd>←</kbd> <kbd>→</kbd> previous or next structure · <kbd>A</kbd> <kbd>C</kbd> <kbd>S</kbd> views · <kbd>O</kbd> all outlines</p>
   </div>
   <div class="grid">
@@ -311,6 +316,8 @@ header.vh h1 span{font-size:.62em}
         <button type="button" class="btn on" id="lblBtn" aria-pressed="true" title="Show names beside the outlined structures">Names</button>
         <button type="button" class="btn on" id="fillBtn" aria-pressed="true" title="Tint each structure with its colour">Colour fill</button>
         <button type="button" class="btn" id="lmBtn" aria-pressed="false" title="Highlight structures used as borders in contouring guidelines">Contouring borders</button>
+        <button type="button" class="btn" id="ctrGo" title="Practise contouring structures with planning-style tools, then compare with the outline">Contouring practice</button>
+        <button type="button" class="btn" id="lesGo" hidden title="Step-by-step lessons on the scans">Guided lessons</button>
         <button type="button" class="btn" id="penBtn" aria-pressed="false" title="Draw your own outline on the scan">Draw on scan</button>
         <input id="inkName" placeholder="Name what you draw (optional)" aria-label="Name what you draw" hidden style="font:inherit;font-size:13px;color:var(--ink);background:#0f1115;border:1px solid var(--line);border-radius:8px;padding:5px 8px;min-width:180px">
         <div class="seg" role="group" aria-label="How to draw" id="penHow" hidden><button type="button" data-ph2="click" aria-pressed="true">Click points</button><button type="button" data-ph2="free" aria-pressed="false">Freehand</button></div>
@@ -1079,7 +1086,7 @@ header.vh h1 span{font-size:.62em}
       document.querySelectorAll('[data-v=ax],[data-v=cor]').forEach((b) => (b.hidden = !!meta.sagOnly));
       if (meta.view) setView(meta.view, true);
       if (meta.win && !CASE.mr) setWin(meta.win);
-      select((L.find((o) => o.key === meta.start) || L[0]).id, true);
+      { const s0 = L.find((o) => o.key === meta.start) || L[0]; if (s0) jumpTo(s0); select(null); }   // land on a useful slice with nothing picked yet
       if (appMode === 'quiz') toggleQuiz(true);
       if (appMode === 'learn' && !LS) drawLessonList();
       if (appMode === 'contour') { if (!meta.sagOnly) setView('ax', true); ctrList(); }
@@ -1204,6 +1211,9 @@ header.vh h1 span{font-size:.62em}
     if (m === 'learn') $('#moreBtn').before($('#winSeg')); else $('#winLab').after($('#winSeg'));
     $('#winLab').hidden = m === 'learn';
     document.body.classList.toggle('quizmode', m === 'quiz');
+    { const bk = $('#modeBack'), lab = { quiz: '← Stop the quiz', contour: '← Stop contouring' }[m]; bk.hidden = !lab; if (lab) bk.textContent = lab; }
+    $('#ctrGo').hidden = m !== 'explore'; $('#lesGo').hidden = m !== 'explore' || !LESSONS.length;
+    navMark();
     pickBar();
     if (m === 'learn') { drawLessonList(); sel = null; picks.clear(); showInfo(null); }
     if (m === 'quiz' && !quiz) toggleQuiz(true);
@@ -1213,6 +1223,11 @@ header.vh h1 span{font-size:.62em}
     syncSheet();
     try { localStorage.setItem('rtv-mode', m); } catch (e) {}
   }
+  let inMod = false;   // top bar: Test is lit for quizzes and contouring practice outside a module
+  function navMark() { const t = document.querySelector('.stop nav a[href="test.html"]'), cur = inMod ? $('#smods') : (appMode === 'quiz' || appMode === 'contour') && t ? t : $('#sfree'); document.querySelectorAll('.stop nav a').forEach((x) => (x === cur ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'))); }
+  $('#modeBack').addEventListener('click', () => { if (CT) setMode('explore'); });
+  $('#ctrGo').addEventListener('click', () => { if (CT) { $('#moreBtn').click(); setMode('contour'); } });
+  $('#lesGo').addEventListener('click', () => { if (CT) { $('#moreBtn').click(); setMode('learn'); } });
   $('#modes').addEventListener('click', (e) => { const b = e.target.closest('[data-m]'); if (b && CT) setMode(b.dataset.m); });
 
   // ---------- contouring practice: draw a structure on key axial slices with planning-system style tools, then compare with the site's outline ----------
@@ -1666,7 +1681,7 @@ header.vh h1 span{font-size:.62em}
       MOD = mods.find((x) => x.id === QP.get('m') && !x.soon) || null;
       if (MOD) { CASES = MOD.cases.map((id) => CASES.find((c) => c.id === id)).filter(Boolean); const a = $('#smod'); a.href = 'module.html?m=' + MOD.id; a.textContent = '← ' + MOD.title; $('#smods').href = a.href; }   // inside a module, Modules goes back to that module's page
     }
-    (MOD ? $('#smods') : $('#sfree')).setAttribute('aria-current', 'page');
+    inMod = !!MOD; navMark();
     NOTES = await fetch('notes.json').then((r) => r.json()).catch(() => ({}));
     CAD = await fetch('cadaver.json').then((r) => r.json()).catch(() => ({}));
     LM = await fetch('landmarks.json').then((r) => r.json()).catch(() => ({}));
@@ -1674,7 +1689,7 @@ header.vh h1 span{font-size:.62em}
     LESSONS = await fetch('lessons.json').then((r) => r.json()).catch(() => []);
     if (MOD) { const byL = Object.fromEntries(LESSONS.map((l) => [l.id, l])); LESSONS = MOD.lessons.map((id) => byL[id]).filter(Boolean).map((l) => Object.assign({}, l, { group: MOD.title })); }
     const lesson = QP.get('lesson') && LESSONS.find((l) => l.id === QP.get('lesson'));
-    drawCases(); let first = CASES[0].id, m = 'learn'; try { first = localStorage.getItem('rtv-case') || first; m = localStorage.getItem('rtv-mode') || m; } catch (e) {}
+    drawCases(); let first = CASES[0].id, m = 'explore'; try { first = localStorage.getItem('rtv-case') || first; } catch (e) {}   // no mode in the link: Free style
     if (QP.get('case')) first = QP.get('case'); if (lesson) first = lesson.case; if (QP.get('mode')) m = QP.get('mode');
     await openCase(CASES.some((c) => c.id === first) ? first : CASES[0].id);
     setMode(lesson ? 'learn' : m);
