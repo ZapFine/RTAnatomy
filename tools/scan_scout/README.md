@@ -86,7 +86,7 @@ If torch is newer than timm expects (`torch.jit has no attribute interface`), ru
 
 ## Head and neck CT, second version (`headneck2/`, 2026-12-25)
 `headneck` from CPTAC-CM patient C3L-06113, series 1.3.6.1.4.1.14519.5.2.1.2099.3159.274480269778397244400706671478 ("Neck 0.75 B20s"). Scratch paths are `/root/wi`: adjust before reuse. Order:
-- `../d2n.py`, then `grid.py` (crop to the body, blank the couch, resample to 0.68 mm cubes).
+- `../d2n.py`; crop to columns 66 to 456, rows 56 to 400, slices 66 to 537 and blank everything outside the body (as in `headneck/crop.py`), saved as `nii/hn.nii.gz`; then `grid.py` (resample to 0.68 mm cubes).
 - `run2.sh` + `crop_run.py`: TotalSegmentator tasks on blocks, pasted back on the full grid. On this 8 GB machine the neck tasks on the whole grid run out of memory, and a killed run leaves a child holding memory and the lock: `crop_run.py` ends its own process group.
 - `build.py` (+ `fixes.py`, `track.py`): merges tasks, splits the mandible by watershed, traces the carotids by brightness, writes the site files with `--write`. Needs the previous labels file as `labels_old.json`.
 - `../../spaces/build_headneck.py --write` (nodal levels), `site_text.py` (credit, notes, search), `../../test_builder/build_baseline.py`.
