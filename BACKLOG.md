@@ -5,6 +5,7 @@ Each agent works down its own list, one item per run, and ticks items off ([x]) 
 One scan per run, fully prepared (image, outlines, labels, credit, case entry, added to its module in modules.json).
 - [x] 2026-12-16 Male pelvis CT, contrast, thin slice, slim patient (for Rectum and anal canal, and Prostate): added as `mpelvis`
 - [x] 2026-12-17 Head and neck CT, contrast (skull base to clavicles): added as `headneck` (VAREPOP-APOLLO AP-RMFZ). A compromise scan: 2 mm source images, face removed, a tongue base cyst and dental streaks.
+  - [x] 2026-12-25 SWAPPED for CPTAC-CM C3L-06113 (0.75 mm slices, normal posture, clear fat planes, bright vessels, no dental streaks).
   - Found: IDC has no head and neck CT with the face intact (the head and neck collections are not public there; other neck CTs have the head blanked or are 3 mm). Swap this scan if a better one turns up from another open source.
 - [x] 2026-12-18 Thorax CT, contrast (lung, mediastinum, supraclavicular fossa): added as `thorax` (CPTAC-STAD C3L-06707, the same patient as `mpelvis`; cricoid to lung bases, 1 mm). Arms are down, so there are streaks at the shoulders.
   - Found: the azygos vein could not be traced (4 mm wide and faint in this contrast phase). It matters for stations 4R and 10R: draw it by hand in admin mode or with the nodal stations.

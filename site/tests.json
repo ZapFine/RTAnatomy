@@ -1,10 +1,10 @@
 {
  "baseline": {
   "title": "Baseline test",
-  "version": 2,
+  "version": 3,
   "mins": 15,
   "intro": "Thirty questions on real scans, to take before any teaching. It shows what you already know and gives you a score to beat later.",
-  "wifi": "The test loads seven scans (about 125 MB in all), so use Wi-Fi if you can.",
+  "wifi": "The test loads seven scans (about 135 MB in all), so use Wi-Fi if you can.",
   "questions": [
    {
     "id": "b01",
@@ -590,12 +590,12 @@
     "case": "headneck",
     "view": "ax",
     "at": {
-     "s": 83,
+     "s": 92,
      "box": [
-      0.1698,
-      0.2852,
-      0.8058,
-      0.7631
+      0.1565,
+      0.3072,
+      0.7925,
+      0.884
      ]
     },
     "type": "tap",
@@ -610,16 +610,16 @@
     "case": "headneck",
     "view": "ax",
     "at": {
-     "s": 181,
+     "s": 172,
      "p": [
-      0.6371,
-      0.2955
+      0.5859,
+      0.3939
      ],
      "box": [
-      0.3812,
-      0.0422,
-      0.7913,
-      0.5488
+      0.3588,
+      0.2084,
+      0.7454,
+      0.6777
      ]
     },
     "type": "name",
@@ -642,16 +642,16 @@
     "case": "headneck",
     "view": "ax",
     "at": {
-     "s": 100,
+     "s": 120,
      "p": [
-      0.3242,
-      0.4167
+      0.3346,
+      0.4666
      ],
      "box": [
-      0.0062,
-      0.2488,
-      0.6422,
-      0.7268
+      0.0581,
+      0.2956,
+      0.6111,
+      0.7971
      ]
     },
     "type": "name",
@@ -674,12 +674,12 @@
     "case": "headneck",
     "view": "ax",
     "at": {
-     "s": 136,
+     "s": 146,
      "box": [
-      0.0506,
-      0.1852,
-      0.8558,
-      0.8179
+      0.1572,
+      0.2869,
+      0.7941,
+      0.966
      ]
     },
     "type": "tap",
@@ -697,15 +697,15 @@
     "case": "headneck",
     "view": "sag",
     "at": {
-     "s": 142,
+     "s": 205,
      "p": [
-      0.2924,
-      0.4757
+      0.4288,
+      0.435
      ],
      "box": [
+      0.0805,
       0,
-      0,
-      0.9603,
+      1,
       1
      ]
     },
@@ -729,16 +729,16 @@
     "case": "headneck",
     "view": "ax",
     "at": {
-     "s": 118,
+     "s": 130,
      "p": [
-      0.421,
-      0.3409
+      0.5346,
+      0.4172
      ],
      "box": [
-      0.1721,
-      0.1973,
-      0.6699,
-      0.5713
+      0.3606,
+      0.2869,
+      0.7086,
+      0.6024
      ],
      "ang": 180
     },

@@ -6,6 +6,7 @@ Working scripts used to prepare `cspine` from Spinal-Multiple-Myeloma-SEG patien
 Memory: TotalSegmentator neck tasks need the volume cropped to about 250 mm wide on an 8 GB machine.
 
 # Head and neck CT (`headneck/`, 2026-12-17)
+(Replaced on 2026-12-25: see `headneck2/` at the end of this file.)
 Working scripts used to prepare `headneck` from VAREPOP-APOLLO patient AP-RMFZ (three series of one scan: axial, coronal and sagittal, each 2 mm). Paths inside are the agent's scratch paths (`/root/w`): adjust before reuse.
 - `fetch_series.py`: downloads candidate series with idc-index. Do not name a script `dl.py`: the `gdcm` package imports a module called `dl`.
 - `fuse.py`: resamples the three stacks onto one 0.8 mm grid and combines them in the Fourier domain, weighting each stack down along its own slice direction. Where a stack is missing (the axial stack stops at the hard palate; the de-face box) the others fill in.
@@ -82,3 +83,10 @@ If torch is newer than timm expects (`torch.jit has no attribute interface`), ru
 `tspine` from FDG-PET-CT-Lesions patient PETCT_ea6c621616 ("GK p.v.1 WF s", 1 mm every 0.7 mm). Paths inside are the agent's scratch paths (`/root/w`): adjust before reuse. Order:
 - `../d2n.py`, then TotalSegmentator `total` on series slices 590 to 1131, columns 40 to 471, rows 60 to 454 (`nii/t_ts.nii.gz`, 28 minutes on 2 CPUs).
 - `grid.py 105 335 150 395 8 513`: crop and resample to 0.84 mm cubes. `build.py`: grows ribs to the spine (watershed through bone > 150 HU), splits T1 to T12 by geometry, facets, foramina, discs, costovertebral and costotransverse joints; 8-bit map is nearly full (245 ids), so only a few non-spine outlines. `export.py 24 58` (fig range), `site_add.py` (files, case row, viewer entry, search, module, notes, lesson). `ov.py`: overlay pictures (`zoom=` and key patterns). Screenshots with `../lmri/shots.py tspine tspine-detail`.
+
+## Head and neck CT, second version (`headneck2/`, 2026-12-25)
+`headneck` from CPTAC-CM patient C3L-06113, series 1.3.6.1.4.1.14519.5.2.1.2099.3159.274480269778397244400706671478 ("Neck 0.75 B20s"). Scratch paths are `/root/wi`: adjust before reuse. Order:
+- `../d2n.py`, then `grid.py` (crop to the body, blank the couch, resample to 0.68 mm cubes).
+- `run2.sh` + `crop_run.py`: TotalSegmentator tasks on blocks, pasted back on the full grid. On this 8 GB machine the neck tasks on the whole grid run out of memory, and a killed run leaves a child holding memory and the lock: `crop_run.py` ends its own process group.
+- `build.py` (+ `fixes.py`, `track.py`): merges tasks, splits the mandible by watershed, traces the carotids by brightness, writes the site files with `--write`. Needs the previous labels file as `labels_old.json`.
+- `../../spaces/build_headneck.py --write` (nodal levels), `site_text.py` (credit, notes, search), `../../test_builder/build_baseline.py`.

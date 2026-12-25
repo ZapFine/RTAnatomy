@@ -2,6 +2,15 @@
 
 Agents add items here; Omar ticks them off.
 
+- [ ] Head and neck CT (`headneck`) REPLACED 2026-12-25 (CPTAC-CM C3L-06113, woman aged 70 with skin melanoma, 0.75 mm slices). The older `headneck` items below were about the previous scan: its cyst, streaks and thin nodal levels are gone. Every outline is automatic, traced or geometric and unchecked. Please look at:
+  - Is it fair to say no mass is seen in the neck? She has melanoma and the scan has no radiologist's report. Please scroll the levels and both parotids for nodes.
+  - Carotids: common, internal and external trunks traced by brightness. The split (bifurcation) is at slice 163 on the right and 151 on the left (count from the feet). The external carotid stops at about slice 194, where the trunk gets thin.
+  - Nasopharynx and oropharynx air spaces meet at slice 255, near the top of the soft palate, as the software set it. Confirm this is where you want the line.
+  - Mandible split from the skull by a watershed at the jaw joints: check the condyles.
+  - Nodal levels redrawn by the same geometry as before. Level V is drawn only above the cricoid (Va). Level VIIa is thicker than the true fat plane. Level IVa is small on the right.
+  - Eyes and lenses are new outlines; part of each lens may be cut off by the blanked face.
+  - Privacy: the provider blanked the middle of the face, but the skin beside the eyes, cheeks and chin remains. The top was cropped so that no slice shows an unblanked face. Confirm you are happy with this.
+  - New note `external_carotid_artery`, and small wording changes in 11 notes that described the old scan. Baseline test questions b22 to b27 moved to new slices (test version 3).
 - [ ] SECURITY (added 2026-12-25): the GitHub repository `ZapFine/rtanatomy` is public, so anyone can read the scans, lessons, questions and the access code's hash on GitHub without the code. Decide: make it private (then change to a new long code), or accept that the code is only a curtain. Steps are at the top of `SECURITY.md`. The worker is ready for a new long code: add a secret called `ACCESS_CODE` in Cloudflare (two minutes; steps in `SECURITY.md`).
 - [ ] Security review 2026-12-20 (see `SECURITY.md`): the 8-character access code can be worked out offline from the public hash. Decide whether that is acceptable for a pre-launch curtain or apply Fix 11 (long code kept as a Cloudflare secret, hash removed from `site.js`, rate limit). Fix 12 adds HSTS and CSP headers to the worker. Both touch `cloudflare/worker.js`, so only with your say-so.
 - [ ] All outlines on every current scan were made automatically (TotalSegmentator) or by geometry and have not been checked by a consultant or radiologist.
