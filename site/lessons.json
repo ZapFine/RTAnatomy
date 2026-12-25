@@ -393,7 +393,7 @@
 },
 "win": "bone",
 "show": [],
-"text": "The **bone window** (level about 300, width 1500) shows cortex and marrow. Use it to judge vertebral levels and bony landmarks, and to contour bone metastases or the sacrum. Tap the window buttons under the scan to switch.",
+"text": "The **bone window** (level about 300, width 1500) shows cortex and marrow. Use it to judge vertebral levels and bony landmarks, and to contour bone metastases or the sacrum. Tap the window buttons above the scan to switch.",
 "task": {
 "window": "bone",
 "ask": "Make sure the bone window is on.",
@@ -506,7 +506,7 @@
 "task": {
 "tap": "liver",
 "ask": "Tap the liver.",
-"ok": "Now flip between the three phase buttons under the scan and watch it change."
+"ok": "Now flip between the three phase buttons above the scan and watch it change."
 }
 },
 {
@@ -558,7 +558,7 @@
 },
 {
 "h": "T1: fat is bright",
-"text": "Switch to **T1** (buttons under the scan). **CSF is dark** and **fat is bright**: the fat under the skin and fatty bone marrow. T1 is the sequence for **marrow**: normal adult marrow should be **brighter than the discs**. Tumour replaces the fat and looks dark.",
+"text": "Switch to **T1** (buttons above the scan). **CSF is dark** and **fat is bright**: the fat under the skin and fatty bone marrow. T1 is the sequence for **marrow**: normal adult marrow should be **brighter than the discs**. Tumour replaces the fat and looks dark.",
 "phase": 1,
 "view": "sag",
 "at": {

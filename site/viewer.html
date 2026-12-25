@@ -96,6 +96,9 @@ aside{display:flex;flex-direction:column;gap:12px}
 .links span{font-size:12.5px;border:1px dashed var(--line);border-radius:8px;padding:5px 8px;color:var(--mut)}
 #q{width:100%;background:#0f1115;border:1px solid var(--line);border-radius:10px;color:var(--ink);font:inherit;font-size:16px;padding:9px 12px}
 .list{overflow:auto;max-height:min(52vh,520px);display:flex;flex-direction:column;gap:2px;margin-top:8px}
+#findCard #tiers{margin-top:8px}
+.findT{display:none}
+@media(max-width:960px){.findT{display:block;width:100%;margin-top:8px}#findCard:not(.open) #tiers,#findCard:not(.open) #chips,#findCard:not(.open) #list{display:none}}
 .list h3{margin:10px 4px 4px;font-size:12.5px;color:var(--mut);font-weight:700}
 .list button{all:unset;cursor:pointer;display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:8px;font-size:14px;box-sizing:border-box}
 .list button i{width:10px;height:10px;border-radius:3px;flex:none}
@@ -217,7 +220,7 @@ header.vh h1 span{font-size:.62em}
   .helpbtn{width:40px;height:40px;box-sizing:border-box}   /* sits beside the Scan menu */
   .modeback{order:5;flex:1 1 100%;justify-content:center}
   .modes{gap:5px;flex:1}.modes button{padding:9px 11px;flex:1 1 auto}
-  body:not(.sheet) .bar{flex-wrap:wrap;overflow:visible}
+  .bar{flex-wrap:wrap;overflow:visible}
   .bar .seg button,.bar .btn{min-height:36px}
   #moreBtn{margin-left:auto}
   body.quizmode .stage{height:min(44vh,100vw)}
@@ -413,15 +416,16 @@ header.vh h1 span{font-size:.62em}
       </div>
       <div class="card info" id="info">
         <h2 id="iname">Pick a structure</h2>
-        <div class="k" id="icat">Tap the scan or choose from the list below.</div>
+        <div class="k" id="icat">Tap the scan, or find a structure below.</div>
         <dl id="idl"></dl>
         <div class="step"><button type="button" id="prevS">‹ Previous structure</button><button type="button" id="nextS">Next structure ›</button></div>
         <div class="links" id="ilinks" hidden><button type="button" class="btn" id="followBtn" hidden>▶ Run through this vessel</button><button type="button" class="btn" id="cadBtn" hidden>See on cadaver</button></div>
       </div>
       <div class="card" id="findCard">
+        <input id="q" type="search" placeholder="Find a structure, e.g. pancreas" aria-label="Find a structure">
+        <button type="button" class="btn findT" id="findT" aria-expanded="false" aria-controls="list">All structures ▾</button>
         <div class="chips" id="tiers" role="group" aria-label="Layers"></div>
         <div class="chips" id="chips" role="group" aria-label="Which structures to show"></div>
-        <input id="q" type="search" placeholder="Find a structure, e.g. pancreas" aria-label="Find a structure">
         <div class="list" id="list"></div>
       </div>
     </aside>
@@ -852,7 +856,7 @@ header.vh h1 span{font-size:.62em}
     if (o && !quiz) { $('#tname').textContent = o.name; $('#tcat').textContent = groupOf(o); $('#tag').style.setProperty('--sc', colourOf(o)); $('#info').style.setProperty('--sc', colourOf(o)); }
     document.querySelectorAll('.list button').forEach((b) => b.setAttribute('aria-current', String(!!o && +b.dataset.id === o.id)));
     $('#info .step').hidden = !!quiz;
-    if (!o || quiz) { $('#info').style.removeProperty('--sc'); $('#iname').textContent = quiz ? 'Quiz mode' : 'Pick a structure'; $('#icat').textContent = quiz ? ({ name: 'Name the structure outlined in amber.', find: 'Tap the structure named in the question.', mcq: 'Answer the question; the related structure is shown afterwards.', nodes: 'How each nodal region is contoured. After you answer, the region and its landmarks are shown.', spot: 'Name the structure at the arrow. Results come at the end.', spott: 'Type the name of the structure at the arrow, as in the FRCR spotters. Small typos are accepted. Results come at the end.' }[quiz.type] || '') : 'Tap the scan or choose from the list below.'; $('#idl').innerHTML = ''; $('#ilinks').hidden = true; return; }
+    if (!o || quiz) { $('#info').style.removeProperty('--sc'); $('#iname').textContent = quiz ? 'Quiz mode' : 'Pick a structure'; $('#icat').textContent = quiz ? ({ name: 'Name the structure outlined in amber.', find: 'Tap the structure named in the question.', mcq: 'Answer the question; the related structure is shown afterwards.', nodes: 'How each nodal region is contoured. After you answer, the region and its landmarks are shown.', spot: 'Name the structure at the arrow. Results come at the end.', spott: 'Type the name of the structure at the arrow, as in the FRCR spotters. Small typos are accepted. Results come at the end.' }[quiz.type] || '') : 'Tap the scan, or find a structure below.'; $('#idl').innerHTML = ''; $('#ilinks').hidden = true; return; }
     $('#iname').textContent = o.name; $('#icat').textContent = groupOf(o);
     const n = noteOf(o);
     const lmt = lmOf(o);
@@ -1000,7 +1004,10 @@ header.vh h1 span{font-size:.62em}
   $('#lblBtn').addEventListener('click', () => { names = !names; $('#lblBtn').classList.toggle('on', names); $('#lblBtn').setAttribute('aria-pressed', String(names)); draw(); });
   $('#z').addEventListener('input', (e) => setSlice(+e.target.value * axisMax()));
   $('#list').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (!b || quiz) return; if (multiOn || e.ctrlKey || e.metaKey || e.shiftKey) tapPick(+b.dataset.id, true); else select(+b.dataset.id, true); });
-  $('#q').addEventListener('input', (e) => drawList(e.target.value));
+  // phones: the long structure list is folded behind one button; typing in the search box opens it
+  const findOpen = (on) => { $('#findCard').classList.toggle('open', on); $('#findT').setAttribute('aria-expanded', on); $('#findT').textContent = on ? 'Hide the list ▴' : 'All structures ▾'; };
+  $('#findT').addEventListener('click', () => findOpen(!$('#findCard').classList.contains('open')));
+  $('#q').addEventListener('input', (e) => { drawList(e.target.value); if (e.target.value) findOpen(true); });
   $('#tiers').addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); if (!b) return; const t = b.dataset.t; tierOn.has(t) ? tierOn.delete(t) : tierOn.add(t); drawTiers(); drawList($('#q').value); draw(); });
   $('#fillBtn').addEventListener('click', () => { fillOn = !fillOn; $('#fillBtn').classList.toggle('on', fillOn); $('#fillBtn').setAttribute('aria-pressed', String(fillOn)); draw(); });
   $('#lmBtn').addEventListener('click', () => { lmOn = !lmOn; $('#lmBtn').classList.toggle('on', lmOn); $('#lmBtn').setAttribute('aria-pressed', String(lmOn)); draw(); });

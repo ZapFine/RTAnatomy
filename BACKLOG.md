@@ -149,11 +149,11 @@ One scan per run, fully prepared (image, outlines, labels, credit, case entry, a
 - [x] 2026-12-24 Viewer: the four mode buttons are gone from view (kept in the code). Free style shows the scan menu and "?" only. Quiz is reached from Test; Contouring practice from More and from Test > Quick practice; Guided lessons from Modules and from More. In a quiz or contouring, one "← Stop the quiz" / "← Stop contouring" button goes back to the scan, and the top bar lights Test. "Explore" no longer appears as a mode name (help text and About rewritten around Free style, Modules, Test).
 - [x] 2026-12-24 Viewer: no `mode=` in the link now always opens Free style (the remembered mode is no longer used), so unknown `find=` keys land on the scan, not the lesson list.
 - [x] 2026-12-24 Free style opens on the start structure's slice with nothing chosen; the hint reads "Tap a structure to name it".
-- [ ] Free style on phones: the structure list, layers and type chips are a long scroll below the scan (page is about 2,800 px). Fold the list behind one "All structures" control.
+- [x] 2026-12-25 Free style on phones: the search box stays on show and the layers, type chips and list are folded behind one "All structures" button (typing in the search box opens the list). The page is about 1,700 px, down from about 2,800. Desktop: list always open; the search box now sits above the filters.
 - [ ] Quiz: five question types in one row (scrolls sideways on phones; "Spotter: type it" is off screen). Cut to three or four plain names.
-- [ ] Lesson text says the window and phase buttons are "under the scan"; they are above it. Small wording fix in lessons.json (lessons intro-ct, intro-phases, intro-mri).
+- [x] 2026-12-25 Lesson text now says the window and phase buttons are "above the scan" (intro-ct, intro-phases, intro-mri).
 - [x] 2026-12-24 About page "How to use it" rewritten around Free style, Modules and Test.
-- [ ] Lessons on phones: the window buttons beside the views run off the right edge ("Bone", "Lung" cut off). Wrap them or move them under the views.
+- [x] 2026-12-25 Lessons on phones: the window buttons now wrap onto a second row, so "Bone" and "Lung" are on screen.
 - [ ] Guided lessons opened from More in Free style have no "back to the scan" button (top bar Free style works). Consider one.
 - [ ] Modules page and module page: check tap sizes and whether "Quiz this module" / "Explore the scans" compete with "Start the module".
 - [ ] Test page: no footer (About link) and the result screen's way back; walk the whole 30-question test as a first-time user.
