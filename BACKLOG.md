@@ -26,7 +26,11 @@ One scan per run, fully prepared (image, outlines, labels, credit, case entry, a
   - Found: every T2 in Prostate-MRI-US-Biopsy (CC BY 4.0, 842 men) is a prostate-only field of view (17 x 17 x 9 cm): no upper rectum, mesorectum above the seminal vesicles, nodes or penile bulb. For rectal teaching a large field T2 pelvis is still needed: look at CMB-CRC (rectal cancer, CC BY 4.0: AX T2 and COR T2 BLADE) or CMB-PCA MSB-06178 (AX, SAG, COR T2, about 30 slices each).
   - Found: the lowest 6 slices of these 3D T2 blocks are blurred (slab edge); I cut them off, which also cut off the penile bulb. Obturator internus by signal leaked into box shapes: not used. Levator ani, neurovascular bundles, urethra, mesorectal fascia not outlined.
   - Rejected: 0374 (fine, softer image), 0835 and 0596 (large glands), 0283, 0523, 0598, 0788 (interpolated 0.33 mm, no sharper), 0348.
-- [ ] Pelvis MRI, T2 (female) for cervix and uterus
+- [x] 2026-12-25 Pelvis MRI, T2 (female) for cervix and uterus: added as `gmri` (CMB-CRC MSB-06236, woman, staging MRI for rectal cancer, 1.5 T Philips: high resolution axial T2 + ADC + DWI b 800, 18.8 MB). Uterus, endometrium, cervix and vagina drawn by us (drafts).
+  - Found: no open female pelvis MRI with a 3D T2 and normal uterus. EAY131-3981365 (3D T2, 1 mm) has no uterus; EAY131-2433670 (3D T2) has a pelvic mass; CPTAC-UCEC and TCGA-CESC have tumours in the uterus or cervix. CMB collections give sex as 'O': look at the pictures.
+  - Found: the sagittal T2 (0.43 mm, 4.4 mm slices) is the best view of the uterus but was taken 14 minutes before the axial, with a different bladder filling; T1 mDIXON (3D, 1.5 mm) 6 minutes after, with a much fuller bladder. Neither matches the axial outlines, so neither is in the case. Either could be added as a phase with its own outlines (the viewer allows a seg per phase).
+  - Found: probable right ovary with small follicles beside the uterus (grid slices about 128 to 140) and a possible left ovary with a large follicle: not outlined because I was not sure. Ureters, urethra, levator ani, obturator internus not outlined. Parametria and nodal regions: spaces agent.
+  - Rejected: MSB-07414, MSB-09498, MSB-01262 (men), MSB-09513 (ovarian collection, obese, 4 mm), C3N-02595 (endometrial tumour).
 - [ ] Head and neck MRI (T1, T2)
 - [ ] Brain CT (planning-style) to pair with the brain MRI
 - [ ] Upper abdomen CT for oesophagus, stomach, pancreas (portal venous)
@@ -131,6 +135,7 @@ One scan per run, fully prepared (image, outlines, labels, credit, case entry, a
 - [ ] Liver in three phases (`liver`): porta hepatis, coeliac axis region, para-aortic and aortocaval regions
 - [ ] Thorax (`thorax`): not outlined yet and needed for the module: azygos vein, subclavian and axillary veins, brachial plexus, pectoralis major and minor, mediastinal nodal stations (IASLC), hila, supraclavicular fossae, axillary levels
 - [ ] Breast and axilla (`breast`): not outlined yet and needed for the module: axillary and subclavian veins and axillary artery, brachial plexus, coracoid process, top of pectoralis minor, axillary levels I to IV, interpectoral nodes, internal mammary nodal volume, supraclavicular fossa
+- [ ] Female pelvis MRI (`gmri`): parametria, mesorectum and mesorectal fascia (clearly seen on this T2), ischioanal fossae, pelvic nodal regions (the field reaches only about S2, so no common iliac or para-aortic). Uterus, cervix and vagina outlines are drafts: see REVIEW.md
 - [ ] PET-CT (`pet`): mediastinal nodal stations, hila, supraclavicular fossae, axillary levels (if the outlines allow)
 - [ ] Each new case as it arrives (male pelvis; head and neck nodal levels and spaces; mediastinal stations; axillary levels and supraclavicular fossa)
 

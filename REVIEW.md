@@ -4,6 +4,13 @@ Agents add items here; Omar ticks them off.
 
 - [ ] Security review 2026-12-20 (see `SECURITY.md`): the 8-character access code can be worked out offline from the public hash. Decide whether that is acceptable for a pre-launch curtain or apply Fix 11 (long code kept as a Cloudflare secret, hash removed from `site.js`, rate limit). Fix 12 adds HSTS and CSP headers to the worker. Both touch `cloudflare/worker.js`, so only with your say-so.
 - [ ] All outlines on every current scan were made automatically (TotalSegmentator) or by geometry and have not been checked by a consultant or radiologist.
+- [ ] Female pelvis MRI (`gmri`), added 2026-12-25 (CMB-CRC MSB-06236, woman with rectal cancer, staging 1.5 T MRI). Please look at:
+  - Uterine body, endometrium, cervix and vagina: drawn by me from rough polygons on axial slices and trimmed to non-fat tissue. Least sure of the front edge of the body where it lies on the bladder dome (3 mm slices blur them) and the sides of the cervix at the level of the internal os, where some paracervical tissue may be included.
+  - The cervix is cut from the body by a flat level at the top of the bright canal and by a slanted line in front; the fornices are counted as cervix; the lowest vagina near the opening is not outlined. Check on the sagittal view.
+  - The credit calls the uterus, cervix, vagina and bladder normal and says the uterus is anteverted and sharply anteflexed, and places the tumour in the upper and middle rectum. Not reported by a radiologist.
+  - Rectum and sigmoid: TotalSegmentator, cut at a level (my rectosigmoid). The rectum outline includes the tumour.
+  - CMB data hide age and give sex as 'O'; I judged female from the anatomy.
+  - New notes need a clinical read: the seven `_mr`/`_fmr` gynae notes and `hip_right`/`hip_left`. Quoted from memory, not re-read tonight: FIGO 2018 allows imaging; GEC-ESTRO recommendations 2005 and 2006 and EMBRACE II for MRI-based brachytherapy and D2cc; Lim 2011 consensus for the upper vagina in the CTV; ureters 1.5 to 2 cm lateral to the cervix; 1 mm threatened mesorectal margin.
 - [ ] Prostate MRI (`pmri`), added 2026-12-21 (Prostate-MRI-US-Biopsy-0486, man aged 50, pre-biopsy 3 T MRI). Please look at:
   - Prostate outline is the collection radiologist's (UCLA), not ours. Our split into peripheral zone and "transition and central zones, anterior stroma" is by T2 signal: check the boundary at the apex (all called peripheral zone there) and the base (central zone lumped with the transition zone).
   - Seminal vesicles (5 ml) traced by bright fluid: thin dark walls added by 1 to 2 voxels; small side veins excluded. Check the lowest parts next to the prostate base.

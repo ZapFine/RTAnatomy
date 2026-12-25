@@ -1,0 +1,1 @@
+{"ct": ["gmri_t2_part00.txt"], "seg": ["gmri_seg.b64.txt"], "phases": [{"ct": ["gmri_t2_part00.txt"], "seg": ["gmri_seg.b64.txt"]}, {"ct": ["gmri_adc_part00.txt"], "seg": ["gmri_seg.b64.txt"]}, {"ct": ["gmri_dwi_part00.txt"], "seg": ["gmri_seg.b64.txt"]}], "labels": "gmri_labels.json", "dims": [267, 286, 148], "mm": 0.75, "fig": [2, 22], "mr": true}

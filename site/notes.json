@@ -1602,5 +1602,68 @@
 "confuse": "At the top, puborectalis slings round the back of the anorectal junction and blends with the external sphincter. In front the perineal body separates it from the prostate apex and urethra.",
 "relations": "Ischioanal fossae at the sides; levator ani at its top; perineal body and prostate apex in front; anococcygeal ligament behind.",
 "rt": "Target in anal cancer and an organ at risk in prostate radiotherapy (dose to the anal canal is linked to bowel urgency and incontinence)."
+},
+"uterus_body_mr": {
+"what": "The body (corpus) and fundus of the uterus above the internal os: thick muscle (myometrium) around the endometrial cavity (draft outline). Here it is anteverted and sharply anteflexed, lying forward over the bladder.",
+"identify": "On T2 three layers: bright endometrium in the middle, a dark inner band of myometrium (the junctional zone) and a thicker outer myometrium of intermediate signal. Follow the bright cervical canal up: where it turns forward and widens into the endometrial cavity is the body.",
+"confuse": "Small bowel and sigmoid loops lie on the fundus and look similar on one slice: scroll to see bowel continue as a tube with gas or fluid inside. A fibroid is a round, well-defined dark mass in the myometrium. Partial volume with the bladder dome blurs its front edge on these 3 mm slices.",
+"relations": "Bladder below and in front; pouch of Douglas, sigmoid and rectum behind; broad ligaments, uterine tubes and ovaries at the sides; small bowel above.",
+"rt": "In endometrial cancer, MRI shows how deep the tumour invades the myometrium (less than half or half or more) and whether it reaches the cervix. In cervix cancer the whole uterus is in the external beam target, and its position changes with bladder and rectal filling, so a filling protocol and an internal target volume are used."
+},
+"endometrium_mr": {
+"what": "The lining of the uterine cavity (draft outline drawn by its bright signal). Its thickness changes with the menstrual cycle and after the menopause.",
+"identify": "The bright central stripe of the uterine body on T2, framed by the dark junctional zone. Here it is a thin curved stripe running forward from the top of the cervical canal into the fundus.",
+"confuse": "Fluid in the cavity is as bright, and a polyp or cancer is darker than normal endometrium but brighter than the junctional zone. Do not confuse it with the bright cervical canal below the internal os.",
+"relations": "Junctional zone and myometrium all round; continuous with the cervical canal at the internal os.",
+"rt": "Endometrial cancer starts here. On MRI an intact junctional zone suggests no deep invasion; diffusion (bright on high b value, dark on ADC) shows the tumour best. In brachytherapy the uterine cavity carries the intrauterine tube (tandem)."
+},
+"cervix_mr": {
+"what": "The cervix: the lower, narrow part of the uterus from the internal os down to the external os, where it projects into the top of the vagina (draft outline).",
+"identify": "On axial T2 a round dark ring of fibrous stroma around a bright central canal (mucus and lining): a target appearance. The portio sits in the vaginal vault with the fornices round it. Here the canal points down and back.",
+"confuse": "The fornices and paracervical veins make the edge look wider than it is. The dark stromal ring is the key landmark: in cervix cancer an intact ring makes spread into the parametrium unlikely, and tumour breaking through it suggests it.",
+"relations": "Bladder in front; rectum and pouch of Douglas behind; parametria at the sides, with the ureters passing about 1.5 to 2 cm lateral to it under the uterine arteries; vagina below.",
+"rt": "The primary site in cervix cancer. MRI shows tumour size, spread into the parametria, vagina, bladder or rectum, and is allowed for FIGO 2018 staging. At brachytherapy the high-risk CTV is drawn on T2 MRI with the applicator in place (GEC-ESTRO recommendations 2005 and 2006, used in EMBRACE II)."
+},
+"vagina_mr": {
+"what": "The vagina: a muscular tube from the vestibule up to the cervix (draft outline; the lowest part near the opening is not included).",
+"identify": "On T2 a dark muscular wall around a thin bright line of mucus. Low down it is flattened into an H shape between the urethra in front and the anal canal behind; at the top it widens round the cervix into the fornices.",
+"confuse": "The urethra lies just in front of the lower vagina and the anorectum just behind: scroll up and down to separate the three tubes. Paravaginal veins at the sides are bright on T2.",
+"relations": "Bladder base and urethra in front; rectum behind (rectovaginal septum), with the pouch of Douglas above the posterior fornix; levator ani at the sides low down.",
+"rt": "In cervix cancer the upper vagina is in the target, more if the vagina is involved (consensus guidelines for intact cervix, Lim 2011). In endometrial cancer after hysterectomy the vaginal vault is treated with brachytherapy. The lower vagina drains to the inguinal nodes."
+},
+"urinary_bladder_fmr": {
+"what": "The bladder (fairly empty on this scan).",
+"identify": "Urine is very bright on T2 and the wall is a thin dark band. On ADC urine is bright and on the high b value image it is dark.",
+"confuse": "Contour the outer wall, not only the urine. Here the uterus presses on the dome, and on these 3 mm slices the two blur together.",
+"relations": "Pubic symphysis in front; uterine body on top; cervix and upper vagina behind its base, with the ureters entering at the trigone.",
+"rt": "Organ at risk in cervix and endometrial radiotherapy. Its filling moves the uterus a lot, so planning and treatment follow a bladder-filling protocol. In brachytherapy the dose to the hottest 2 cm3 of the bladder wall (D2cc) is recorded."
+},
+"rectum_fmr": {
+"what": "The rectum, from the anorectal junction up to the rectosigmoid (the upper end is drawn at a level). This woman had a rectal cancer: the wall is thickened by tumour in the upper and middle rectum.",
+"identify": "A tube in front of the sacrum and coccyx. On T2 the normal wall shows bright mucosa and submucosa, then the dark muscle layer, with bright mesorectal fat round it bounded by the thin dark mesorectal fascia. Tumour is intermediate signal, thicker than the wall, and bright on the b 800 image.",
+"confuse": "Do not include the mesorectal fat. The posterior vaginal wall and cervix lie right in front of it and can look like rectal wall on a single slice.",
+"relations": "Vagina and cervix in front, with the rectovaginal septum and the pouch of Douglas; sacrum and coccyx behind; levator ani below.",
+"rt": "In cervix radiotherapy the rectum is an organ at risk (D2cc in brachytherapy). In rectal cancer MRI stages the tumour: spread through the muscle and its distance to the mesorectal fascia (1 mm or less is a threatened margin) guide treatment; in women the vagina and uterus are the structures at risk in front."
+},
+"sigmoid_colon_fmr": {
+"what": "The sigmoid colon above the rectosigmoid (only part is in this field of view).",
+"identify": "Loops of bowel with a dark wall and gas or fluid inside, lying on and behind the uterus.",
+"confuse": "Easily confused with the uterine fundus or an ovary on one slice: scroll and follow the tube.",
+"relations": "Uterus and bladder in front and below; rectum below; small bowel above.",
+"rt": "An organ at risk in cervix brachytherapy because it often lies right on the uterus near the tandem: its D2cc is recorded with the bladder, rectum and bowel."
+},
+"hip_right": {
+"what": "The right hip bone (ilium, ischium and pubis, fused at the acetabulum).",
+"identify": "On MRI the cortex is dark and the marrow is bright on T1 and intermediate on T2, like fat. The acetabulum cups the femoral head.",
+"confuse": "Normal red marrow can be patchy and darker; a focal dark area on T1 needs a closer look for metastasis.",
+"relations": "Obturator internus inside the pelvic wall; gluteal muscles outside; external iliac vessels along the brim.",
+"rt": "Forms the pelvic side wall used to define nodal and field borders. Insufficiency fractures can follow pelvic radiotherapy."
+},
+"hip_left": {
+"what": "The left hip bone (ilium, ischium and pubis, fused at the acetabulum).",
+"identify": "On MRI the cortex is dark and the marrow is bright on T1 and intermediate on T2, like fat. The acetabulum cups the femoral head.",
+"confuse": "Normal red marrow can be patchy and darker; a focal dark area on T1 needs a closer look for metastasis.",
+"relations": "Obturator internus inside the pelvic wall; gluteal muscles outside; external iliac vessels along the brim.",
+"rt": "Forms the pelvic side wall used to define nodal and field borders. Insufficiency fractures can follow pelvic radiotherapy."
 }
 }
