@@ -2915,5 +2915,2855 @@
 "m": "pet",
 "region": "Staging and planning (clinical)",
 "label": "Deauville score 3 (Barrington 2014)"
+},
+{
+"key": "liver",
+"stem": "On an axial CT shown the usual way, the liver is on the left of the screen. Why?",
+"opts": [
+"The patient went into the scanner feet first",
+"The slice is viewed from the head, looking down",
+"The patient was scanned lying prone",
+"The slice is viewed from the feet, looking up",
+"The planning system has flipped the picture"
+],
+"a": 3,
+"explain": "By convention axial slices are seen from below, as if you stand at the feet. The patient's right is then on the left of the screen, whichever way they went into the scanner.",
+"case": "gyn",
+"id": "fm01",
+"m": "foundations",
+"region": "Planes and terms",
+"label": "Which way round an axial slice is"
+},
+{
+"key": "vertebrae_L4",
+"stem": "Which plane divides the body into front and back parts?",
+"opts": [
+"Axial",
+"Parasagittal",
+"Sagittal",
+"Transverse",
+"Coronal"
+],
+"a": 4,
+"explain": "A coronal slice looks at the patient face on, with the head at the top and the feet at the bottom. Sagittal divides left from right, and axial (transverse) divides upper from lower.",
+"case": "gyn",
+"id": "fm02",
+"m": "foundations",
+"region": "Planes and terms",
+"label": "Naming the planes"
+},
+{
+"key": "iliopsoas_left",
+"stem": "In standard terms, where does psoas lie in relation to the lumbar vertebral bodies?",
+"opts": [
+"Caudal",
+"Cranial",
+"Lateral",
+"Superficial",
+"Medial"
+],
+"a": 2,
+"explain": "Lateral means further from the midline. The vertebral bodies are in the midline and psoas runs down on each side of them.",
+"case": "gyn",
+"id": "fm03",
+"m": "foundations",
+"region": "Planes and terms",
+"label": "Medial and lateral"
+},
+{
+"key": "pancreas",
+"stem": "Which of these organs is retroperitoneal?",
+"opts": [
+"Transverse colon",
+"Head of the pancreas",
+"Jejunum",
+"Stomach",
+"Spleen"
+],
+"a": 1,
+"explain": "The pancreas (except the tip of its tail) lies behind the peritoneum with the kidneys, aorta and IVC. The other four sit inside the peritoneal cavity or hang on a mesentery, so they move more.",
+"case": "gyn",
+"id": "fm04",
+"m": "foundations",
+"region": "Planes and terms",
+"label": "Retroperitoneal organs"
+},
+{
+"key": "vertebrae_L1",
+"stem": "The transpyloric plane is a useful landmark for the pancreas and the renal hila. Which vertebra does it cross?",
+"opts": [
+"L1",
+"T8",
+"L3",
+"L5",
+"T10"
+],
+"a": 0,
+"explain": "It lies halfway between the top of the manubrium and the top of the pubic symphysis, at about L1. The neck of the pancreas, the origin of the superior mesenteric artery and the renal hila are all close to it.",
+"case": "gyn",
+"id": "fm05",
+"m": "foundations",
+"region": "Planes and terms",
+"label": "Transpyloric plane"
+},
+{
+"key": "external_iliac_artery_left",
+"stem": "Which measurement of a lymph node is normally used to judge whether it is enlarged on CT?",
+"opts": [
+"Height on the coronal view",
+"Long axis on the axial slice",
+"Short axis on the axial slice",
+"Volume of the whole node",
+"Distance from the nearest vessel"
+],
+"a": 2,
+"explain": "Normal nodes are often long and thin, so length misleads. The short axis changes least with the angle of the slice, and 10 mm is the usual cut-off for most sites.",
+"case": "gyn",
+"id": "fm06",
+"m": "foundations",
+"region": "Planes and terms",
+"label": "How nodes are measured"
+},
+{
+"key": "urinary_bladder",
+"stem": "What is the CT number of water?",
+"opts": [
+"1000 HU",
+"−100 HU",
+"50 HU",
+"−1000 HU",
+"0 HU"
+],
+"a": 4,
+"explain": "The Hounsfield scale is set by two fixed points: water is 0 and air is −1000. Everything else is measured against them.",
+"case": "gyn",
+"id": "fm07",
+"m": "foundations",
+"region": "CT numbers and windows",
+"label": "CT number of water"
+},
+{
+"key": "external_iliac_vein_right",
+"stem": "A rounded lump in the groin measures −95 HU throughout. What is it made of?",
+"opts": [
+"Clotted blood",
+"Fat",
+"Water",
+"Muscle",
+"Gas"
+],
+"a": 1,
+"explain": "Fat measures about −50 to −150 HU. Gas is far lower (near −1000), water is 0, and muscle and clot are both above water.",
+"case": "gyn",
+"id": "fm08",
+"m": "foundations",
+"region": "CT numbers and windows",
+"label": "A lump of fat"
+},
+{
+"key": "gluteus_maximus_left",
+"stem": "What is the usual CT number of normal muscle without contrast?",
+"opts": [
+"About 500 HU",
+"About 0 HU",
+"About 200 HU",
+"About 50 HU",
+"About −50 HU"
+],
+"a": 3,
+"explain": "Soft tissues without contrast sit close together, at roughly 30 to 70 HU. That is why a fairly narrow window is needed to tell them apart.",
+"case": "gyn",
+"id": "fm09",
+"m": "foundations",
+"region": "CT numbers and windows",
+"label": "CT number of muscle"
+},
+{
+"key": "kidney_left",
+"stem": "A round, thin-walled renal lesion measures 6 HU before contrast and 8 HU after it. What is it most likely to be?",
+"opts": [
+"A simple cyst",
+"A metastasis",
+"An angiomyolipoma",
+"A renal cell carcinoma",
+"A renal calculus"
+],
+"a": 0,
+"explain": "It has the density of water and does not enhance, so there is no blood supply inside it. Solid tumours start higher and rise after contrast, fat in an angiomyolipoma is negative, and stones are very dense.",
+"case": "gyn",
+"id": "fm10",
+"m": "foundations",
+"region": "CT numbers and windows",
+"label": "Simple cyst on CT"
+},
+{
+"key": "liver",
+"stem": "On a CT display, what does the window width control?",
+"opts": [
+"The size of the area scanned",
+"The thickness of each slice",
+"The range of HU spread from black to white",
+"The HU shown as mid grey",
+"The size of each pixel"
+],
+"a": 2,
+"explain": "Width is the span of HU shared out over the grey scale. The level is the HU in the middle of that span.",
+"case": "gyn",
+"id": "fm11",
+"m": "foundations",
+"region": "CT numbers and windows",
+"label": "What window width does"
+},
+{
+"key": "uterus",
+"stem": "A soft tissue window has a level of 40 HU and a width of 400 HU. Below which value is everything shown as black?",
+"opts": [
+"−360 HU",
+"40 HU",
+"−400 HU",
+"−160 HU",
+"0 HU"
+],
+"a": 3,
+"explain": "Half the width lies on each side of the level: 40 minus 200 is −160, and 40 plus 200 is 240. Anything below −160 is black and anything above 240 is white.",
+"case": "gyn",
+"id": "fm12",
+"m": "foundations",
+"region": "CT numbers and windows",
+"label": "Working out a window"
+},
+{
+"key": "spleen",
+"stem": "What happens to the picture when the window width is made narrower?",
+"opts": [
+"The slices become thinner",
+"The CT numbers of the tissues change",
+"More of the body fits on the screen",
+"The picture becomes less noisy",
+"Tissues of similar density become easier to tell apart"
+],
+"a": 4,
+"explain": "The same greys now cover fewer HU, so small differences look bigger. This is why the brain and liver are read on narrow windows. Noise is also easier to see, and the stored CT numbers do not change.",
+"case": "gyn",
+"id": "fm13",
+"m": "foundations",
+"region": "CT numbers and windows",
+"label": "Narrowing the window"
+},
+{
+"key": "vertebrae_L5",
+"stem": "Which window setting is best for judging the cortex of a vertebra?",
+"opts": [
+"Level 400, width 1500",
+"Level 40, width 400",
+"Level −600, width 1500",
+"Level 35, width 80",
+"Level 60, width 150"
+],
+"a": 0,
+"explain": "Bone runs from about 200 to over 1000 HU, so it needs a high level and a wide window. On a soft tissue window all of it is plain white.",
+"case": "gyn",
+"id": "fm14",
+"m": "foundations",
+"region": "CT numbers and windows",
+"label": "Choosing the bone window"
+},
+{
+"key": "femoral_head_right",
+"stem": "What causes the partial volume effect?",
+"opts": [
+"Metal blocks the X-ray beam",
+"One voxel contains more than one tissue",
+"Contrast arrives after the scan",
+"The patient moves during the scan",
+"One detector is out of calibration"
+],
+"a": 1,
+"explain": "A voxel can only have one CT number, so it shows the average of what is inside it. Edges that slope through a slice look blurred, and thinner slices make this better.",
+"case": "gyn",
+"id": "fm15",
+"m": "foundations",
+"region": "CT numbers and windows",
+"label": "Partial volume effect"
+},
+{
+"key": "acetabulum_left",
+"stem": "A patient has metal hip replacements on both sides. What is the main cause of the dark band between them on CT?",
+"opts": [
+"Partial volume averaging",
+"Beam hardening and too few photons",
+"Contrast in the bladder",
+"A fault in one detector",
+"Movement of the pelvis"
+],
+"a": 1,
+"explain": "Metal absorbs most of the beam, so very few photons get through along the line joining the hips. The CT numbers there are wrong, which matters for outlining and for dose calculation.",
+"case": "gyn",
+"id": "fm16",
+"m": "foundations",
+"region": "CT numbers and windows",
+"label": "Streaks from metal"
+},
+{
+"key": "liver",
+"stem": "In which CT phase is the aorta very bright while the liver and hepatic veins have hardly enhanced?",
+"opts": [
+"Excretory",
+"Delayed",
+"Unenhanced",
+"Arterial",
+"Portal venous"
+],
+"a": 3,
+"explain": "Contrast reaches the arteries first. The liver gets most of its blood from the portal vein, so it brightens later.",
+"case": "gyn",
+"id": "fm17",
+"m": "foundations",
+"region": "Contrast phases",
+"label": "Recognising the arterial phase"
+},
+{
+"key": "portal_vein_and_splenic_vein",
+"stem": "About how long after the start of the injection is a portal venous phase CT acquired?",
+"opts": [
+"60 to 80 seconds",
+"10 to 15 minutes",
+"5 to 10 seconds",
+"3 to 4 minutes",
+"20 to 30 seconds"
+],
+"a": 0,
+"explain": "Contrast has to pass through the bowel and spleen before it fills the portal vein, which takes a little over a minute. This is the routine phase for staging scans.",
+"case": "liver",
+"id": "fm18",
+"m": "foundations",
+"region": "Contrast phases",
+"label": "Timing of the portal venous phase"
+},
+{
+"key": "kidney_right",
+"stem": "Dense contrast fills the renal pelvis and both ureters. When was the CT most likely taken?",
+"opts": [
+"About 15 seconds after the injection",
+"Just before the injection",
+"Several minutes after the injection",
+"About 30 seconds after the injection",
+"About 70 seconds after the injection"
+],
+"a": 2,
+"explain": "The kidneys need a few minutes to filter contrast into the urine. A late picture is helpful when you need to tell a ureter from a node.",
+"case": "liver",
+"id": "fm19",
+"m": "foundations",
+"region": "Contrast phases",
+"label": "Excretory phase"
+},
+{
+"key": "inferior_vena_cava",
+"stem": "On a portal venous CT the IVC at the level of the renal veins looks patchy, with bright and grey streams. What is the usual reason?",
+"opts": [
+"Gas from the injection",
+"Tumour growing into the vein",
+"Clot filling part of the vein",
+"Calcium in the wall of the vein",
+"Bright renal vein blood mixing with grey blood from the legs"
+],
+"a": 4,
+"explain": "Blood returns from the kidneys sooner than from the legs, so enhanced and unenhanced blood meet there. It evens out higher up or on a later picture; a true clot stays as a fixed defect.",
+"case": "liver",
+"id": "fm20",
+"m": "foundations",
+"region": "Contrast phases",
+"label": "Mixing in the IVC"
+},
+{
+"key": "vertebrae_L3",
+"stem": "Which tissue is dark on every routine MRI sequence?",
+"opts": [
+"Fat",
+"Cortical bone",
+"Grey matter",
+"Fatty bone marrow",
+"CSF"
+],
+"a": 1,
+"explain": "Cortical bone has very few mobile protons, so it gives almost no signal. MRI shows disease in the marrow well, but CT is better for the cortex.",
+"case": "wspine",
+"id": "fm21",
+"m": "foundations",
+"region": "MRI sequences",
+"label": "Dark on every sequence"
+},
+{
+"key": "pituitary",
+"stem": "Which type of MRI sequence is normally used to show enhancement after gadolinium?",
+"opts": [
+"T1-weighted",
+"Diffusion-weighted",
+"Proton density",
+"T2-weighted",
+"STIR"
+],
+"a": 0,
+"explain": "Gadolinium shortens T1, so tissue that takes it up becomes bright on T1. Fat suppression is often added so that bright fat does not hide the enhancement.",
+"case": "brain",
+"id": "fm22",
+"m": "foundations",
+"region": "MRI sequences",
+"label": "Sequence after gadolinium"
+},
+{
+"key": "vertebrae_T10",
+"stem": "Why should STIR not be used to look for enhancement after gadolinium?",
+"opts": [
+"Gadolinium makes fat bright on it",
+"Gadolinium has no effect on any tissue in the spine",
+"It can only be done in the axial plane",
+"It makes the CSF dark",
+"It can switch off the signal of enhancing tissue as well as fat"
+],
+"a": 4,
+"explain": "STIR removes the signal of anything with a short T1. Fat has a short T1, and so does tissue full of gadolinium, so both can disappear.",
+"case": "wspine",
+"id": "fm23",
+"m": "foundations",
+"region": "MRI sequences",
+"label": "STIR and gadolinium"
+},
+{
+"key": "cervix_mr",
+"stem": "A mass is bright on high b-value diffusion images and dark on the ADC map. What does this show?",
+"opts": [
+"T2 shine-through",
+"A simple cyst",
+"Restricted diffusion",
+"Failed fat suppression",
+"Free movement of water"
+],
+"a": 2,
+"explain": "Tightly packed cells stop water moving freely, which gives bright diffusion images and a low ADC. Many tumours do this, and so does pus.",
+"case": "gmri",
+"id": "fm24",
+"m": "foundations",
+"region": "MRI sequences",
+"label": "Restricted diffusion"
+},
+{
+"key": "urinary_bladder_fmr",
+"stem": "A lesion is bright on the diffusion images and also bright on the ADC map. What is the best explanation?",
+"opts": [
+"Fresh infarction",
+"Dense tumour cells",
+"Fibrous scar",
+"T2 shine-through",
+"Restricted diffusion"
+],
+"a": 3,
+"explain": "Diffusion images carry some T2 weighting, so tissue with a very long T2 can look bright without true restriction. The ADC map settles it: true restriction is dark.",
+"case": "gmri",
+"id": "fm25",
+"m": "foundations",
+"region": "MRI sequences",
+"label": "T2 shine-through"
+},
+{
+"key": "lateral_ventricle_right",
+"stem": "How does FLAIR differ from an ordinary T2 image of the brain?",
+"opts": [
+"Only the skull is shown",
+"The fat signal is suppressed",
+"Gadolinium has been given",
+"The CSF signal is suppressed",
+"The grey matter is suppressed"
+],
+"a": 3,
+"explain": "FLAIR is T2-weighted with CSF turned dark. Oedema next to the ventricles or the brain surface stands out, because it is no longer lost beside bright CSF.",
+"case": "brain",
+"id": "fm26",
+"m": "foundations",
+"region": "MRI sequences",
+"label": "What FLAIR does"
+},
+{
+"key": "hip_left",
+"stem": "Where is the geometric distortion of an MRI scan usually greatest?",
+"opts": [
+"At the edges of the field of view",
+"In the middle slice",
+"At the centre of the magnet",
+"Inside the bladder",
+"In the vertebral bodies"
+],
+"a": 0,
+"explain": "The magnetic field and its gradients are most even at the centre and less so towards the edges. Metal and gas also distort the picture close to them. Check the fusion there before you trust it.",
+"case": "gmri",
+"id": "fm27",
+"m": "foundations",
+"region": "MRI sequences",
+"label": "Where MRI distorts"
+},
+{
+"key": "liver",
+"stem": "What is the physical half-life of fluorine-18, the label in FDG?",
+"opts": [
+"About 6 hours",
+"About 68 minutes",
+"About 110 minutes",
+"About 20 minutes",
+"About 2 minutes"
+],
+"a": 2,
+"explain": "Just under two hours is long enough to make FDG at a central site and send it to the scanner. Oxygen-15 is about 2 minutes, carbon-11 about 20, gallium-68 about 68, and technetium-99m about 6 hours.",
+"case": "pet",
+"id": "fm28",
+"m": "foundations",
+"region": "PET basics",
+"label": "Half-life of fluorine-18"
+},
+{
+"key": "heart",
+"stem": "About how long does a patient rest between the FDG injection and the PET scan?",
+"opts": [
+"20 minutes",
+"4 hours",
+"5 minutes",
+"12 hours",
+"60 minutes"
+],
+"a": 4,
+"explain": "The wait lets tissues trap FDG and lets it clear from the blood. SUV keeps changing with time, so scans that are to be compared should use the same delay.",
+"case": "pet",
+"id": "fm29",
+"m": "foundations",
+"region": "PET basics",
+"label": "Wait after the FDG injection"
+},
+{
+"key": "lung_left",
+"stem": "Besides showing anatomy, what is the CT part of a PET-CT used for?",
+"opts": [
+"Measuring blood glucose",
+"Attenuation correction of the PET",
+"Setting the uptake time",
+"Correction for radioactive decay",
+"Working out the injected dose"
+],
+"a": 1,
+"explain": "Photons from deep in the body are absorbed on the way out. The CT gives a map of tissue density, which is used to correct for this. Metal or movement can therefore create false uptake.",
+"case": "pet",
+"id": "fm30",
+"m": "foundations",
+"region": "PET basics",
+"label": "What the CT does for the PET"
+},
+{
+"key": "femur_left",
+"stem": "What does the planning system convert CT numbers into so that it can calculate dose?",
+"opts": [
+"Relative electron density",
+"T1 relaxation time",
+"Glucose uptake",
+"Radioactivity",
+"Water content"
+],
+"a": 0,
+"explain": "At treatment energies most interactions depend on how many electrons are in the path. A calibration curve for each scanner turns HU into electron (or mass) density.",
+"case": "gyn",
+"id": "fm31",
+"m": "foundations",
+"region": "Planning CT and fusion",
+"label": "From HU to dose"
+},
+{
+"key": "sacrum",
+"stem": "Why is a planning CT done on a flat couch top?",
+"opts": [
+"It keeps the bladder full",
+"It lets the scan be done without contrast",
+"It matches the treatment couch, so the body lies the same way",
+"It removes streaks from metal",
+"It lowers the radiation dose of the scan"
+],
+"a": 2,
+"explain": "Diagnostic scanners often have a curved couch, which changes the shape of the back and the position of the organs. The plan is only right if the patient lies on treatment as they did on the scan.",
+"case": "gyn",
+"id": "fm32",
+"m": "foundations",
+"region": "Planning CT and fusion",
+"label": "Flat couch top"
+},
+{
+"key": "aorta",
+"stem": "A planning CT is done with IV contrast. If nothing is done about it, how does the dose calculation see the bright vessels?",
+"opts": [
+"As fat",
+"As less dense than they will be during treatment",
+"As outside the body",
+"As air",
+"As denser than they will be during treatment"
+],
+"a": 4,
+"explain": "Contrast raises the HU, so the system reads the vessels as denser tissue, but there is no contrast in them at treatment. The effect is usually small for photons. Many departments set a standard density or calculate on a scan without contrast.",
+"case": "gyn",
+"id": "fm33",
+"m": "foundations",
+"region": "Planning CT and fusion",
+"label": "Contrast and dose calculation"
+},
+{
+"key": "rectum",
+"stem": "A diagnostic MRI is fused to the planning CT. Where does the match matter most?",
+"opts": [
+"In the highest slice of the scan",
+"At the skin of the back",
+"At the edge of the couch",
+"In the soft tissue around the target",
+"At the arms"
+],
+"a": 3,
+"explain": "A rigid match cannot be right everywhere, because organs fill and the patient lies differently. Check the area you are going to outline, using landmarks close to it.",
+"case": "gyn",
+"id": "fm34",
+"m": "foundations",
+"region": "Planning CT and fusion",
+"label": "Checking a fusion"
+},
+{
+"key": "common_carotid_artery_right",
+"stem": "At about which vertebral level does the common carotid artery usually divide?",
+"opts": [
+"C1",
+"C4",
+"C6",
+"T1",
+"T3"
+],
+"a": 1,
+"explain": "It divides near the upper border of the thyroid cartilage, at about C3/C4 to C4. The level varies, so follow the vessel on the scan and look for two round vessels where there was one.",
+"case": "headneck",
+"id": "hm01",
+"m": "headneck",
+"region": "Relations and spaces",
+"label": "Level of the carotid bifurcation"
+},
+{
+"key": "parotid_gland_left",
+"stem": "Which vessel runs down through the parotid gland and is used on CT to mark the line between its superficial and deep lobes?",
+"opts": [
+"Retromandibular vein",
+"Internal carotid artery",
+"Facial artery",
+"Anterior jugular vein",
+"Internal jugular vein"
+],
+"a": 0,
+"explain": "The facial nerve is what divides the lobes, but it cannot be seen on CT. It lies just lateral to the retromandibular vein, so the vein is used as the marker.",
+"case": "headneck",
+"id": "hm02",
+"m": "headneck",
+"region": "Relations and spaces",
+"label": "Vein through the parotid"
+},
+{
+"key": "submandibular_gland_right",
+"stem": "The submandibular gland folds round the back edge of which muscle?",
+"opts": [
+"Sternohyoid",
+"Masseter",
+"Mylohyoid",
+"Medial pterygoid",
+"Hyoglossus"
+],
+"a": 2,
+"explain": "The larger superficial part lies below mylohyoid and the smaller deep part lies above it, in the floor of the mouth. The duct runs forward from the deep part.",
+"case": "headneck",
+"id": "hm03",
+"m": "headneck",
+"region": "Relations and spaces",
+"label": "Submandibular gland and mylohyoid"
+},
+{
+"key": "parotid_gland_right",
+"stem": "A mass arises in the deep lobe of the parotid. Which way does it push the parapharyngeal fat?",
+"opts": [
+"Laterally",
+"Straight backwards",
+"Towards the skin",
+"Medially",
+"Straight upwards"
+],
+"a": 3,
+"explain": "The parotid lies lateral to the parapharyngeal fat, so a mass growing inwards pushes the fat towards the pharynx. The way the fat moves tells you where a deep mass started.",
+"case": "headneck",
+"id": "hm04",
+"m": "headneck",
+"region": "Relations and spaces",
+"label": "Deep parotid mass and the fat"
+},
+{
+"key": "internal_carotid_artery_left",
+"stem": "A schwannoma grows in the carotid space above the hyoid. Which way does it push the parapharyngeal fat?",
+"opts": [
+"Laterally only",
+"Backwards",
+"Downwards",
+"It does not move the fat",
+"Forwards"
+],
+"a": 4,
+"explain": "The carotid space lies behind the parapharyngeal fat, so a mass there pushes the fat forwards. It often pushes the internal carotid artery forwards as well.",
+"case": "headneck",
+"id": "hm05",
+"m": "headneck",
+"region": "Relations and spaces",
+"label": "Carotid space mass and the fat"
+},
+{
+"key": "anterior_scalene_right",
+"stem": "At the root of the neck, which vessel passes in front of anterior scalene?",
+"opts": [
+"Thyrocervical trunk",
+"Common carotid artery",
+"Subclavian vein",
+"Subclavian artery",
+"Vertebral artery"
+],
+"a": 2,
+"explain": "Anterior scalene separates the two: the vein passes in front and the artery behind. The brachial plexus is behind it too, with the artery.",
+"case": "headneck",
+"id": "hm06",
+"m": "headneck",
+"region": "Relations and spaces",
+"label": "Vein in front of anterior scalene"
+},
+{
+"key": "anterior_scalene_left",
+"stem": "Which nerve runs down the front surface of anterior scalene?",
+"opts": [
+"Recurrent laryngeal nerve",
+"Long thoracic nerve",
+"Accessory nerve",
+"Phrenic nerve",
+"Vagus nerve"
+],
+"a": 3,
+"explain": "The phrenic nerve (C3 to C5) crosses the muscle from lateral to medial on its way to the chest. The vagus is in the carotid sheath, between the artery and the jugular vein.",
+"case": "headneck",
+"id": "hm07",
+"m": "headneck",
+"region": "Relations and spaces",
+"label": "Nerve on anterior scalene"
+},
+{
+"key": "lateral_pterygoid_right",
+"stem": "On an axial slice through the infratemporal fossa, which chewing muscle runs almost horizontally back to the neck of the mandible?",
+"opts": [
+"Lateral pterygoid",
+"Masseter",
+"Buccinator",
+"Temporalis",
+"Medial pterygoid"
+],
+"a": 0,
+"explain": "Lateral pterygoid runs backwards from the skull base and lateral pterygoid plate to the condylar neck. The other three chewing muscles run mostly up and down. Buccinator is a cheek muscle and does not close the jaw.",
+"case": "headneck",
+"id": "hm08",
+"m": "headneck",
+"region": "Relations and spaces",
+"label": "Lateral pterygoid"
+},
+{
+"key": "medial_pterygoid_left",
+"stem": "Tumour in the masticator space spreads up the mandibular nerve (V3). Through which opening does it reach the skull?",
+"opts": [
+"Jugular foramen",
+"Foramen rotundum",
+"Superior orbital fissure",
+"Stylomastoid foramen",
+"Foramen ovale"
+],
+"a": 4,
+"explain": "V3 leaves the skull through foramen ovale; V2 uses foramen rotundum and V1 the superior orbital fissure. Look for a widened foramen and loss of the fat just below it.",
+"case": "headneck",
+"id": "hm09",
+"m": "headneck",
+"region": "Relations and spaces",
+"label": "V3 at the skull base"
+},
+{
+"key": "styloid_right",
+"stem": "Through which opening does the facial nerve leave the skull before it enters the parotid?",
+"opts": [
+"Foramen ovale",
+"Stylomastoid foramen",
+"Foramen spinosum",
+"Hypoglossal canal",
+"Jugular foramen"
+],
+"a": 1,
+"explain": "The foramen lies between the styloid and mastoid processes, just above the parotid. Parotid cancers can track up the nerve, so the fat below the foramen should look clean.",
+"case": "headneck",
+"id": "hm10",
+"m": "headneck",
+"region": "Relations and spaces",
+"label": "Facial nerve at the skull base"
+},
+{
+"key": "nasopharynx",
+"stem": "The lateral pharyngeal recess (fossa of Rosenmüller) is where many nasopharyngeal cancers start. What does it lie behind?",
+"opts": [
+"Longus capitis",
+"The palatine tonsil",
+"The lower turbinate",
+"The cartilage end of the Eustachian tube",
+"The soft palate"
+],
+"a": 3,
+"explain": "The end of the tube makes a bump (torus tubarius) in the side wall, and the recess is the cleft behind it. A filled-in recess on one side needs a closer look.",
+"case": "headneck",
+"id": "hm11",
+"m": "headneck",
+"region": "Pharynx and oral cavity",
+"label": "Fossa of Rosenmüller"
+},
+{
+"key": "tongue",
+"stem": "The valleculae are the two hollows between the epiglottis and which structure?",
+"opts": [
+"Base of the tongue",
+"Soft palate",
+"Posterior pharyngeal wall",
+"False vocal cords",
+"Arytenoid cartilages"
+],
+"a": 0,
+"explain": "They lie in front of the epiglottis, behind the tongue base, and count as oropharynx. On axial CT they are two air pockets with a thin midline fold between them.",
+"case": "headneck",
+"id": "hm12",
+"m": "headneck",
+"region": "Pharynx and oral cavity",
+"label": "Vallecula"
+},
+{
+"key": "larynx_air",
+"stem": "Which landmark on axial CT best shows that the slice is at the level of the true vocal cords?",
+"opts": [
+"The aryepiglottic folds",
+"The vocal processes of the arytenoids",
+"The lower edge of the cricoid",
+"The body of the hyoid",
+"The tip of the epiglottis"
+],
+"a": 1,
+"explain": "The cords run from the vocal processes to the front of the thyroid cartilage. At this level the paraglottic fat gives way to muscle; fat beside the airway means you are at the false cords, higher up.",
+"case": "headneck",
+"id": "hm13",
+"m": "headneck",
+"region": "Larynx and hypopharynx",
+"label": "CT level of the vocal cords"
+},
+{
+"key": "cricoid_cartilage",
+"stem": "Which cartilage forms a complete ring round the airway?",
+"opts": [
+"First tracheal",
+"Arytenoid",
+"Cricoid",
+"Epiglottic",
+"Thyroid"
+],
+"a": 2,
+"explain": "The cricoid is tall at the back and narrow in front, like a signet ring. The thyroid cartilage and the tracheal rings are open at the back.",
+"case": "headneck",
+"id": "hm14",
+"m": "headneck",
+"region": "Larynx and hypopharynx",
+"label": "The complete ring"
+},
+{
+"key": "hypopharynx",
+"stem": "Which fold separates the piriform sinus from the inlet of the larynx?",
+"opts": [
+"Vocal fold",
+"Vestibular fold",
+"Salpingopharyngeal fold",
+"Glossoepiglottic fold",
+"Aryepiglottic fold"
+],
+"a": 4,
+"explain": "The aryepiglottic fold runs from the side of the epiglottis to the arytenoid. Air lateral to it is in the piriform sinus (hypopharynx), and air medial to it is in the larynx.",
+"case": "headneck",
+"id": "hm15",
+"m": "headneck",
+"region": "Larynx and hypopharynx",
+"label": "Piriform sinus and larynx"
+},
+{
+"key": "esophagus",
+"stem": "The pharynx becomes the oesophagus at the lower edge of which structure?",
+"opts": [
+"Hyoid bone",
+"Thyroid cartilage",
+"Thyroid isthmus",
+"Cricoid cartilage",
+"Manubrium"
+],
+"a": 3,
+"explain": "The larynx also becomes the trachea here, at about C6. On axial CT the change is from a flat, wide soft tissue band behind the cricoid to a small round tube behind the trachea.",
+"case": "headneck",
+"id": "hm16",
+"m": "headneck",
+"region": "Larynx and hypopharynx",
+"label": "Where the oesophagus starts"
+},
+{
+"key": "nodes_level7a_left",
+"stem": "Which nodes are often involved in nasopharyngeal cancer but cannot be felt on examination?",
+"opts": [
+"Prelaryngeal",
+"Submandibular",
+"Retropharyngeal",
+"Occipital",
+"Submental"
+],
+"a": 2,
+"explain": "They lie behind the pharynx, medial to the internal carotid artery, and can only be found on imaging. MRI shows them better than CT.",
+"case": "headneck",
+"id": "hm17",
+"m": "headneck",
+"region": "Lymph drainage",
+"label": "Hidden nodes of the nasopharynx"
+},
+{
+"key": "tongue",
+"stem": "Lymph from the tip of the tongue drains first to which nodes?",
+"opts": [
+"Parotid",
+"Submental",
+"Occipital",
+"Posterior triangle",
+"Retropharyngeal"
+],
+"a": 1,
+"explain": "The tip drains to level Ia, between the two anterior bellies of digastric. The sides drain to levels Ib and II, and the base drains to level II on both sides.",
+"case": "headneck",
+"id": "hm18",
+"m": "headneck",
+"region": "Lymph drainage",
+"label": "Drainage of the tongue tip"
+},
+{
+"key": "thyroid_cartilage",
+"stem": "Why is spread to neck nodes uncommon in a cancer confined to the true vocal cord?",
+"opts": [
+"The cord has very few lymphatics",
+"It drains only to the chest",
+"Its nodes are too small to see",
+"The cord has no blood supply",
+"The thyroid cartilage filters lymph"
+],
+"a": 0,
+"explain": "The free edge of the cord has almost no lymph vessels. The areas above and below have many more, so spread to nodes becomes likelier once a tumour extends there.",
+"case": "headneck",
+"id": "hm19",
+"m": "headneck",
+"region": "Lymph drainage",
+"label": "Why early glottic cancer rarely spreads"
+},
+{
+"key": "thyroid_gland",
+"stem": "Papillary thyroid cancer usually spreads first to which nodal level?",
+"opts": [
+"Level Ia",
+"Level IIb",
+"Level Va",
+"Level Ib",
+"Level VI"
+],
+"a": 4,
+"explain": "Level VI is the central compartment: the nodes in front of the larynx and trachea and beside the trachea. The lateral levels (II to V) are usually involved after it.",
+"case": "headneck",
+"id": "hm20",
+"m": "headneck",
+"region": "Lymph drainage",
+"label": "First nodes for the thyroid"
+},
+{
+"key": "nodes_level2_right",
+"stem": "In the 2013 consensus on neck node levels (Grégoire 2014), where does level II start superiorly?",
+"opts": [
+"Angle of the mandible",
+"Jugular foramen at the skull base",
+"Tip of the mastoid process",
+"Lower edge of the body of C2",
+"Lower edge of the transverse process of C1"
+],
+"a": 4,
+"explain": "Grégoire 2014 sets the top of level II at the lower edge of the lateral (transverse) process of C1. The space above it, up to the skull base, is the retrostyloid level, VIIb. Needs consultant check.",
+"case": "headneck",
+"set": "clinical",
+"id": "hc01",
+"m": "headneck",
+"region": "Contouring (clinical)",
+"label": "Top of level II (Grégoire 2014)"
+},
+{
+"key": "nodes_level3_right",
+"stem": "In the 2013 consensus on neck node levels (Grégoire 2014), which landmark separates level II from level III?",
+"opts": [
+"Lower edge of the mandible",
+"Upper edge of the thyroid cartilage",
+"Lower edge of the body of the hyoid",
+"Lower edge of the cricoid",
+"Carotid bifurcation"
+],
+"a": 2,
+"explain": "Grégoire 2014 uses the lower edge of the hyoid body, which is easy to find on axial CT. The carotid bifurcation was a surgical landmark, but its height varies between people. Needs consultant check.",
+"case": "headneck",
+"set": "clinical",
+"id": "hc02",
+"m": "headneck",
+"region": "Contouring (clinical)",
+"label": "Border between levels II and III (Grégoire 2014)"
+},
+{
+"key": "nodes_level4_left",
+"stem": "In the 2013 consensus on neck node levels (Grégoire 2014), which landmark separates level III from level IVa?",
+"opts": [
+"Lower edge of the body of the hyoid",
+"Lower edge of the cricoid cartilage",
+"Upper edge of the thyroid cartilage",
+"Thyroid isthmus",
+"Upper edge of the manubrium"
+],
+"a": 1,
+"explain": "Grégoire 2014 divides the jugular chain with two landmarks: the hyoid between II and III, and the lower edge of the cricoid between III and IVa. Needs consultant check.",
+"case": "headneck",
+"set": "clinical",
+"id": "hc03",
+"m": "headneck",
+"region": "Contouring (clinical)",
+"label": "Border between levels III and IVa (Grégoire 2014)"
+},
+{
+"key": "nodes_level5_right",
+"stem": "In the 2013 consensus on neck node levels (Grégoire 2014), which structure marks the posterior border of level V?",
+"opts": [
+"Front edge of trapezius",
+"Transverse processes",
+"Splenius capitis",
+"Back edge of sternocleidomastoid",
+"Front edge of levator scapulae"
+],
+"a": 0,
+"explain": "Grégoire 2014 places level V between the back edge of sternocleidomastoid in front and the front edge of trapezius behind. Levator scapulae and the scalenes form its floor. Needs consultant check.",
+"case": "headneck",
+"set": "clinical",
+"id": "hc04",
+"m": "headneck",
+"region": "Contouring (clinical)",
+"label": "Back edge of level V (Grégoire 2014)"
+},
+{
+"key": "internal_jugular_vein_left",
+"stem": "In the 2013 consensus on neck node levels (Grégoire 2014), which line divides level IIa from level IIb?",
+"opts": [
+"Back edge of sternocleidomastoid",
+"Back edge of the submandibular gland",
+"Front edge of the internal carotid artery",
+"Back edge of the internal jugular vein",
+"Lateral edge of anterior scalene"
+],
+"a": 3,
+"explain": "In Grégoire 2014, IIa is in front of the back edge of the vein, around the vessels, and IIb is behind it, still deep to sternocleidomastoid. Behind that muscle you are in level V. Needs consultant check.",
+"case": "headneck",
+"set": "clinical",
+"id": "hc05",
+"m": "headneck",
+"region": "Contouring (clinical)",
+"label": "Dividing IIa from IIb (Grégoire 2014)"
+},
+{
+"key": "nodes_level7a_right",
+"stem": "In the 2013 consensus on neck node levels (Grégoire 2014), which structure marks the lateral border of the retropharyngeal level (VIIa)?",
+"opts": [
+"Styloid process",
+"Lateral edge of the parotid gland",
+"Medial edge of the internal carotid artery",
+"Lateral edge of the internal jugular vein",
+"Medial edge of the mandible"
+],
+"a": 2,
+"explain": "Grégoire 2014 keeps VIIa between the pharyngeal constrictor and the prevertebral muscles, medial to the internal carotid. Lateral to that edge, above C1, is the retrostyloid level (VIIb). Needs consultant check.",
+"case": "headneck",
+"set": "clinical",
+"id": "hc06",
+"m": "headneck",
+"region": "Contouring (clinical)",
+"label": "Lateral border of level VIIa (Grégoire 2014)"
+},
+{
+"key": "submandibular_gland_left",
+"stem": "In the 2013 consensus on neck node levels (Grégoire 2014), which structure separates level Ib from level II on slices through the submandibular region?",
+"opts": [
+"Back edge of the submandibular gland",
+"Front edge of the masseter",
+"Front belly of digastric",
+"Lateral edge of the hyoid",
+"Back edge of the internal jugular vein"
+],
+"a": 0,
+"explain": "In Grégoire 2014 the back edge of the gland is the posterior limit of Ib and the front limit of II. Higher up, the posterior belly of digastric takes over. Needs consultant check.",
+"case": "headneck",
+"set": "clinical",
+"id": "hc07",
+"m": "headneck",
+"region": "Contouring (clinical)",
+"label": "Border between Ib and II (Grégoire 2014)"
+},
+{
+"key": "pharyngeal_constrictors",
+"stem": "In the head and neck organ at risk consensus (Brouwer 2015), between which landmarks are the pharyngeal constrictor muscles outlined?",
+"opts": [
+"Tip of the epiglottis to the lower edge of C7",
+"Soft palate to the thyroid isthmus",
+"Hard palate to the upper edge of the thyroid cartilage",
+"Skull base to the upper edge of the hyoid",
+"Lower tips of the pterygoid plates to the lower edge of the cricoid"
+],
+"a": 4,
+"explain": "Brouwer 2015 outlines the three constrictors as one thin structure, about 3 mm thick, down to where the pharynx becomes the oesophagus. Dose to it is linked with swallowing problems. Needs consultant check.",
+"case": "headneck",
+"set": "clinical",
+"id": "hc08",
+"m": "headneck",
+"region": "Contouring (clinical)",
+"label": "Extent of the pharyngeal constrictors (Brouwer 2015)"
+},
+{
+"key": "parotid_gland_right",
+"stem": "When the parotid is outlined on CT, what does the head and neck organ at risk consensus (Brouwer 2015) do with the retromandibular vein?",
+"opts": [
+"Outlines it as an organ at risk",
+"Includes it in the parotid",
+"Leaves it out of the parotid",
+"Includes it with a 5 mm margin",
+"Uses it as the lateral border"
+],
+"a": 1,
+"explain": "Brouwer 2015 keeps the vein in the outline because it is hard to tell from gland on a scan without contrast. Everyone in a department should do the same, so that doses can be compared. Needs consultant check.",
+"case": "headneck",
+"set": "clinical",
+"id": "hc09",
+"m": "headneck",
+"region": "Contouring (clinical)",
+"label": "Retromandibular vein and the parotid (Brouwer 2015)"
+},
+{
+"key": "trachea_thorax",
+"stem": "At about which vertebral level does the trachea divide?",
+"opts": [
+"T4 to T5",
+"T9 to T10",
+"T7 to T8",
+"C7 to T1",
+"T1 to T2"
+],
+"a": 0,
+"explain": "The carina is close to the sternal angle, at about T4 to T5. It moves down on a deep breath in, so its level on the planning scan depends on the breathing instructions.",
+"case": "thorax",
+"id": "tm01",
+"m": "thorax",
+"region": "Airways and lobes",
+"label": "Level of the carina"
+},
+{
+"key": "main_bronchus_right",
+"stem": "Compared with the left main bronchus, the right main bronchus is:",
+"opts": [
+"The same width but longer",
+"Narrower, longer and flatter",
+"Wider, shorter and steeper",
+"Narrower, shorter and steeper",
+"Wider, longer and flatter"
+],
+"a": 2,
+"explain": "The left one has to pass under the aortic arch, so it is longer and flatter. The steep right side is why inhaled objects usually go to the right.",
+"case": "thorax",
+"id": "tm02",
+"m": "thorax",
+"region": "Airways and lobes",
+"label": "Right and left main bronchi"
+},
+{
+"key": "superior_vena_cava_thorax",
+"stem": "Which vein arches forward over the right main bronchus to join the back of the SVC?",
+"opts": [
+"Internal thoracic vein",
+"Azygos vein",
+"Right brachiocephalic vein",
+"Hemiazygos vein",
+"Right superior pulmonary vein"
+],
+"a": 1,
+"explain": "The arch of the azygos is seen on axial CT just above the right main bronchus. It is a key landmark between nodal stations on the right.",
+"case": "thorax",
+"id": "tm03",
+"m": "thorax",
+"region": "Mediastinum and vessels",
+"label": "Arch of the azygos"
+},
+{
+"key": "esophagus_thorax",
+"stem": "Which part of the heart lies directly in front of the oesophagus below the carina?",
+"opts": [
+"Right atrial appendage",
+"Right atrium",
+"Left ventricle",
+"Left atrium",
+"Right ventricle"
+],
+"a": 3,
+"explain": "The left atrium is the most posterior chamber. Only the pericardium lies between it and the oesophagus, so it is hard to spare when a mid or lower oesophageal cancer is treated.",
+"case": "thorax",
+"id": "tm04",
+"m": "thorax",
+"region": "Mediastinum and vessels",
+"label": "In front of the lower oesophagus"
+},
+{
+"key": "aortic_arch",
+"stem": "A left upper lobe cancer with nodes in the aortopulmonary window causes a hoarse voice. Which nerve is involved?",
+"opts": [
+"Left sympathetic trunk",
+"Left superior laryngeal nerve",
+"Left phrenic nerve",
+"Left long thoracic nerve",
+"Left recurrent laryngeal nerve"
+],
+"a": 4,
+"explain": "The left recurrent laryngeal nerve hooks under the aortic arch beside the ligamentum arteriosum, right through this space. The phrenic nerve is also nearby, but it supplies the diaphragm.",
+"case": "thorax",
+"id": "tm05",
+"m": "thorax",
+"region": "Mediastinum and vessels",
+"label": "Hoarse voice and the aortopulmonary window"
+},
+{
+"key": "subclavian_artery_right",
+"stem": "Round which vessel does the right recurrent laryngeal nerve hook?",
+"opts": [
+"Right subclavian artery",
+"Arch of the azygos vein",
+"Aortic arch",
+"Right pulmonary artery",
+"Right common carotid artery"
+],
+"a": 0,
+"explain": "It turns back up at the root of the neck, so on the right a tumour at the lung apex or low neck can cause a cord palsy. On the left the nerve goes down as far as the aortic arch.",
+"case": "thorax",
+"id": "tm06",
+"m": "thorax",
+"region": "Mediastinum and vessels",
+"label": "Right recurrent laryngeal nerve"
+},
+{
+"key": "pulmonary_vein",
+"stem": "How do the phrenic and vagus nerves pass the root of the lung?",
+"opts": [
+"Both behind",
+"Both in front",
+"Phrenic above, vagus below",
+"Phrenic behind, vagus in front",
+"Phrenic in front, vagus behind"
+],
+"a": 4,
+"explain": "The phrenic nerve runs down over the pericardium, in front of the hilum. The vagus passes behind the hilum to reach the oesophagus.",
+"case": "thorax",
+"id": "tm07",
+"m": "thorax",
+"region": "Mediastinum and vessels",
+"label": "Phrenic nerve and the hilum"
+},
+{
+"key": "brachiocephalic_vein_left",
+"stem": "On axial CT just above the aortic arch, which vein crosses the midline in front of the three arch branches?",
+"opts": [
+"Right brachiocephalic vein",
+"Left internal jugular vein",
+"Left brachiocephalic vein",
+"Azygos vein",
+"Left superior intercostal vein"
+],
+"a": 2,
+"explain": "It has to cross from the left side to reach the SVC on the right, behind the manubrium. On a single slice it can look like a band of soft tissue or nodes, so scroll.",
+"case": "thorax",
+"id": "tm08",
+"m": "thorax",
+"region": "Mediastinum and vessels",
+"label": "Vein crossing in front of the arch branches"
+},
+{
+"key": "subclavian_artery_left",
+"stem": "On axial CT just above the aortic arch, which of these arteries lies furthest back and to the left?",
+"opts": [
+"Brachiocephalic trunk",
+"Left common carotid artery",
+"Right subclavian artery",
+"Left subclavian artery",
+"Right common carotid artery"
+],
+"a": 3,
+"explain": "The arch runs backwards and to the left, so its branches come off in that order: brachiocephalic trunk, left common carotid, left subclavian.",
+"case": "thorax",
+"id": "tm09",
+"m": "thorax",
+"region": "Mediastinum and vessels",
+"label": "Order of the arch branches"
+},
+{
+"key": "pulmonary_artery",
+"stem": "On its way to the right hilum, the right pulmonary artery passes behind which two vessels?",
+"opts": [
+"Descending aorta and azygos vein",
+"Ascending aorta and SVC",
+"Both brachiocephalic veins",
+"Pulmonary trunk and SVC",
+"Descending aorta and SVC"
+],
+"a": 1,
+"explain": "It crosses from left to right just below the carina, in front of the bronchi. On axial CT it is the long bright band behind the ascending aorta and the SVC.",
+"case": "thorax",
+"id": "tm10",
+"m": "thorax",
+"region": "Mediastinum and vessels",
+"label": "Course of the right pulmonary artery"
+},
+{
+"key": "lung_middle_lobe_right",
+"stem": "Which lobe lies directly against the right border of the heart?",
+"opts": [
+"Right middle lobe",
+"Azygos lobe",
+"Lingula",
+"Right lower lobe",
+"Right upper lobe"
+],
+"a": 0,
+"explain": "The middle lobe is in front, between the horizontal and oblique fissures. Collapse or tumour there blurs the right heart border on a chest X-ray.",
+"case": "thorax",
+"id": "tm11",
+"m": "thorax",
+"region": "Airways and lobes",
+"label": "Lobe beside the right heart border"
+},
+{
+"key": "lung_upper_lobe_left",
+"stem": "The lingula is part of which lobe?",
+"opts": [
+"Right upper lobe",
+"Left lower lobe",
+"Left upper lobe",
+"Right middle lobe",
+"Right lower lobe"
+],
+"a": 2,
+"explain": "The left lung has two lobes. The lingula is the lower front part of the upper lobe and matches the middle lobe on the right.",
+"case": "thorax",
+"id": "tm12",
+"m": "thorax",
+"region": "Airways and lobes",
+"label": "Lingula"
+},
+{
+"key": "lung_lower_lobe_right",
+"stem": "On an axial CT slice at the level of the carina, lung lies behind the right oblique fissure. Which lobe is it?",
+"opts": [
+"Right upper lobe",
+"Right lower lobe",
+"Right middle lobe",
+"Azygos lobe",
+"Lingula"
+],
+"a": 1,
+"explain": "The top of the lower lobe reaches up to about T4 at the back, higher than many people expect. Everything behind the oblique fissure is lower lobe.",
+"case": "thorax",
+"id": "tm13",
+"m": "thorax",
+"region": "Airways and lobes",
+"label": "Lung behind the oblique fissure"
+},
+{
+"key": "esophagus_thorax",
+"stem": "At about which vertebral level does the oesophagus pass through the diaphragm?",
+"opts": [
+"L2",
+"T8",
+"T6",
+"T10",
+"T4"
+],
+"a": 3,
+"explain": "The three main openings are T8 for the IVC, T10 for the oesophagus and T12 for the aorta. They shift with breathing.",
+"case": "thorax",
+"id": "tm14",
+"m": "thorax",
+"region": "Mediastinum and vessels",
+"label": "Oesophageal opening of the diaphragm"
+},
+{
+"key": "internal_jugular_vein_left",
+"stem": "Where does the thoracic duct usually empty?",
+"opts": [
+"Arch of the azygos vein",
+"Left superior pulmonary vein",
+"Junction of the right subclavian and internal jugular veins",
+"Back of the superior vena cava",
+"Junction of the left subclavian and internal jugular veins"
+],
+"a": 4,
+"explain": "The duct drains the abdomen, pelvis and most of the chest into the veins at the left side of the root of the neck. That is why an abdominal or pelvic cancer can appear first as a left supraclavicular node.",
+"case": "thorax",
+"id": "tm15",
+"m": "thorax",
+"region": "Mediastinum and vessels",
+"label": "End of the thoracic duct"
+},
+{
+"key": "rib_right_1",
+"stem": "A cancer at the very top of the lung grows up through the apex. Which nerve roots of the brachial plexus are affected first?",
+"opts": [
+"C3 and C4",
+"T3 and T4",
+"C5 and C6",
+"C6 and C7",
+"C8 and T1"
+],
+"a": 4,
+"explain": "The lowest roots and the lower trunk lie on the first rib, just above the lung apex. Pain runs down the inner arm, with weakness of the small muscles of the hand. MRI shows the plexus best.",
+"case": "thorax",
+"id": "tm16",
+"m": "thorax",
+"region": "Lung cancer anatomy",
+"label": "Roots at risk in an apical tumour"
+},
+{
+"key": "lung_lower_lobe_left",
+"stem": "A maximum intensity projection (MIP) from a 4D-CT is used to outline a moving lung tumour. Next to which structure is the edge of the tumour most likely to be lost?",
+"opts": [
+"The diaphragm",
+"An air-filled bulla",
+"A small vessel",
+"Aerated lung",
+"A fissure"
+],
+"a": 0,
+"explain": "A MIP shows the highest density each voxel reached during the breathing cycle. In lung that is the tumour, but near the diaphragm it is the liver or spleen moving up, which hides the edge. Check every phase there.",
+"case": "thorax",
+"id": "tm17",
+"m": "thorax",
+"region": "Lung cancer anatomy",
+"label": "When a MIP misleads"
+},
+{
+"key": "atrial_appendage_left",
+"stem": "On axial CT, the left atrial appendage points forwards. Which vessel does its tip lie beside?",
+"opts": [
+"Inferior vena cava",
+"Azygos vein",
+"Superior vena cava",
+"Pulmonary trunk",
+"Descending aorta"
+],
+"a": 3,
+"explain": "It curls forwards round the left side of the pulmonary trunk. Without good contrast it can look like a node at the left hilum.",
+"case": "thorax",
+"id": "tm18",
+"m": "thorax",
+"region": "Mediastinum and vessels",
+"label": "Left atrial appendage"
+},
+{
+"key": "trachea_thorax",
+"stem": "In the IASLC lymph node map (Rusch 2009), which line separates station 4R from station 4L?",
+"opts": [
+"Midline of the vertebral bodies",
+"Left lateral border of the trachea",
+"Right lateral border of the trachea",
+"Midline of the trachea",
+"Left edge of the oesophagus"
+],
+"a": 1,
+"explain": "The IASLC map (2009) moved the line to the left side of the trachea, so nodes in front of the trachea count as right-sided. This can change N2 to N3, or the reverse. Station 1 still uses the midline. Needs consultant check.",
+"case": "thorax",
+"set": "clinical",
+"id": "tc01",
+"m": "thorax",
+"region": "Nodal stations (clinical)",
+"label": "Dividing 4R from 4L (IASLC 2009)"
+},
+{
+"key": "aortic_arch",
+"stem": "In the IASLC lymph node map (Rusch 2009), which structure separates station 5 from station 4L?",
+"opts": [
+"Oesophagus",
+"Left superior pulmonary vein",
+"Left phrenic nerve",
+"Left main bronchus",
+"Ligamentum arteriosum"
+],
+"a": 4,
+"explain": "In the IASLC map (2009), station 5 (aortopulmonary window) is lateral to the ligament and 4L is medial to it, beside the trachea. The ligament is often invisible on CT unless calcified, so picture a line from the arch to the left pulmonary artery. Needs consultant check.",
+"case": "thorax",
+"set": "clinical",
+"id": "tc02",
+"m": "thorax",
+"region": "Nodal stations (clinical)",
+"label": "Dividing station 5 from 4L (IASLC 2009)"
+},
+{
+"key": "superior_vena_cava_thorax",
+"stem": "In the IASLC lymph node map (Rusch 2009), what marks the lower border of station 4R?",
+"opts": [
+"Lower border of the right main bronchus",
+"Upper border of the right pulmonary artery",
+"Lower border of the azygos vein",
+"Upper border of the aortic arch",
+"Tracheal carina"
+],
+"a": 2,
+"explain": "Nodes below the lower border of the azygos vein on the right are hilar (10R) in the IASLC map (2009). That is the difference between N2 and N1 for a right-sided cancer. Needs consultant check.",
+"case": "thorax",
+"set": "clinical",
+"id": "tc03",
+"m": "thorax",
+"region": "Nodal stations (clinical)",
+"label": "Lower border of 4R (IASLC 2009)"
+},
+{
+"key": "main_bronchus_left",
+"stem": "In the IASLC lymph node map (Rusch 2009), a node lies just below the carina, between the two main bronchi. Which station is it?",
+"opts": [
+"Station 7",
+"Station 3p",
+"Station 8",
+"Station 5",
+"Station 10"
+],
+"a": 0,
+"explain": "Station 7 is subcarinal. In the IASLC map (2009) it runs from the carina to the lower border of the bronchus intermedius on the right and the upper border of the lower lobe bronchus on the left. Beside the oesophagus below that is station 8. Needs consultant check.",
+"case": "thorax",
+"set": "clinical",
+"id": "tc04",
+"m": "thorax",
+"region": "Nodal stations (clinical)",
+"label": "Station 7 (IASLC 2009)"
+},
+{
+"key": "ascending_aorta",
+"stem": "In the IASLC lymph node map (Rusch 2009), a node lies in the fat in front of and lateral to the aortic arch. Which station is it?",
+"opts": [
+"Station 9",
+"Station 2L",
+"Station 4L",
+"Station 6",
+"Station 5"
+],
+"a": 3,
+"explain": "Station 6 is the para-aortic group, in front of and lateral to the ascending aorta and arch, from the top to the bottom of the arch (IASLC, 2009). Station 5 is lower, under the arch. Needs consultant check.",
+"case": "thorax",
+"set": "clinical",
+"id": "tc05",
+"m": "thorax",
+"region": "Nodal stations (clinical)",
+"label": "Station 6 (IASLC 2009)"
+},
+{
+"key": "cricoid_cartilage",
+"stem": "In the IASLC lymph node map (Rusch 2009), where is the upper border of station 1 (low cervical, supraclavicular and sternal notch nodes)?",
+"opts": [
+"Upper border of the clavicle",
+"Apex of the lung",
+"Upper border of the manubrium",
+"Lower edge of the hyoid",
+"Lower margin of the cricoid cartilage"
+],
+"a": 4,
+"explain": "In the IASLC map (2009), station 1 runs from the lower margin of the cricoid down to the clavicles, and in the midline to the top of the manubrium. Nodes here are N3 in lung cancer. Needs consultant check.",
+"case": "thorax",
+"set": "clinical",
+"id": "tc06",
+"m": "thorax",
+"region": "Nodal stations (clinical)",
+"label": "Top of station 1 (IASLC 2009)"
+},
+{
+"key": "brachiocephalic_vein_right",
+"stem": "In the IASLC lymph node map (Rusch 2009), which landmark separates station 2R from station 4R?",
+"opts": [
+"The tracheal carina",
+"Where the upper margin of the aortic arch crosses the trachea",
+"The lower border of the azygos vein",
+"Where the lower margin of the left brachiocephalic vein crosses the trachea",
+"The upper border of the manubrium"
+],
+"a": 3,
+"explain": "The IASLC map (2009) calls this vein the innominate vein. On the left the border is different: the top of the aortic arch separates 2L from 4L. Needs consultant check.",
+"case": "thorax",
+"set": "clinical",
+"id": "tc07",
+"m": "thorax",
+"region": "Nodal stations (clinical)",
+"label": "Border between 2R and 4R (IASLC 2009)"
+},
+{
+"key": "pectoralis_minor_right",
+"stem": "Axillary levels I, II and III are named by their position in relation to which muscle?",
+"opts": [
+"Serratus anterior",
+"Pectoralis major",
+"Subscapularis",
+"Pectoralis minor",
+"Latissimus dorsi"
+],
+"a": 3,
+"explain": "Level I is lateral to pectoralis minor, level II is behind it and level III is medial to it. Find this muscle first when you outline the axilla.",
+"case": "breast",
+"id": "bm01",
+"m": "breast",
+"region": "Axilla",
+"label": "What defines the axillary levels"
+},
+{
+"key": "pectoralis_minor_left",
+"stem": "Pectoralis minor runs up from the third to fifth ribs to which bony point?",
+"opts": [
+"Coracoid process",
+"Acromion",
+"Lateral end of the clavicle",
+"Spine of the scapula",
+"Greater tubercle of the humerus"
+],
+"a": 0,
+"explain": "The coracoid is easy to find on axial CT, and the muscle can be followed down from it. Pectoralis major passes in front, to the humerus.",
+"case": "breast",
+"id": "bm02",
+"m": "breast",
+"region": "Axilla",
+"label": "Where pectoralis minor attaches"
+},
+{
+"key": "pectoralis_major_right",
+"stem": "Where do the interpectoral (Rotter) nodes lie?",
+"opts": [
+"Behind pectoralis minor",
+"Between pectoralis major and minor",
+"Between serratus anterior and the ribs",
+"In front of pectoralis major",
+"Lateral to latissimus dorsi"
+],
+"a": 1,
+"explain": "They lie in the thin fat layer between the two muscles, along the pectoral branches of the thoracoacromial vessels. Any nodule in that fat plane is worth a second look.",
+"case": "breast",
+"id": "bm03",
+"m": "breast",
+"region": "Axilla",
+"label": "Rotter nodes"
+},
+{
+"key": "subclavian_artery_right",
+"stem": "The subclavian artery becomes the axillary artery at which landmark?",
+"opts": [
+"Medial border of pectoralis minor",
+"Medial border of anterior scalene",
+"Lower border of teres major",
+"Coracoid process",
+"Lateral border of the first rib"
+],
+"a": 4,
+"explain": "The name changes as the vessel leaves the first rib. It becomes the brachial artery at the lower border of teres major. The vein changes its name at the same rib.",
+"case": "breast",
+"id": "bm04",
+"m": "breast",
+"region": "Axilla",
+"label": "Where the axillary artery starts"
+},
+{
+"key": "pectoralis_minor_right",
+"stem": "Behind pectoralis minor, which part of the brachial plexus is arranged round the axillary artery?",
+"opts": [
+"Trunks",
+"Divisions",
+"Cords",
+"Dorsal rami",
+"Roots"
+],
+"a": 2,
+"explain": "The cords are named lateral, medial and posterior from their position round the artery here. Roots and trunks are in the neck, and divisions are behind the clavicle.",
+"case": "breast",
+"id": "bm05",
+"m": "breast",
+"region": "Axilla",
+"label": "Plexus behind pectoralis minor"
+},
+{
+"key": "serratus_anterior_left",
+"stem": "Which muscle covers the ribs and forms the medial wall of the axilla?",
+"opts": [
+"Serratus anterior",
+"Subscapularis",
+"Latissimus dorsi",
+"Teres major",
+"Pectoralis major"
+],
+"a": 0,
+"explain": "Serratus anterior wraps round the chest wall from the upper ribs to the scapula. The long thoracic nerve runs down its surface, and damage to it causes a winged scapula.",
+"case": "breast",
+"id": "bm06",
+"m": "breast",
+"region": "Axilla",
+"label": "Medial wall of the axilla"
+},
+{
+"key": "latissimus_dorsi_right",
+"stem": "Which muscle, together with teres major, forms the posterior fold of the axilla?",
+"opts": [
+"Trapezius",
+"Infraspinatus",
+"Pectoralis minor",
+"Latissimus dorsi",
+"Serratus anterior"
+],
+"a": 3,
+"explain": "It winds round from the back to the front of the humerus. On axial CT its front edge is a useful guide to the back and side of axillary level I.",
+"case": "breast",
+"id": "bm07",
+"m": "breast",
+"region": "Axilla",
+"label": "Posterior axillary fold"
+},
+{
+"key": "brachiocephalic_vein_left",
+"stem": "Which two veins join behind the medial end of the clavicle to form the brachiocephalic vein?",
+"opts": [
+"Internal thoracic and azygos",
+"Axillary and cephalic",
+"Vertebral and internal jugular",
+"Subclavian and external jugular",
+"Subclavian and internal jugular"
+],
+"a": 4,
+"explain": "This junction is a key landmark in the supraclavicular fossa, because the lowest neck nodes lie in the fat just lateral to it.",
+"case": "breast",
+"id": "bm08",
+"m": "breast",
+"region": "Axilla",
+"label": "How the brachiocephalic vein forms"
+},
+{
+"key": "internal_mammary_vessels_left",
+"stem": "Where do the internal mammary vessels run?",
+"opts": [
+"On the front of the pericardium",
+"Behind the costal cartilages, just lateral to the sternum",
+"Behind the sternum, in the midline",
+"In front of the costal cartilages, beside the sternum",
+"In the groove under each rib"
+],
+"a": 1,
+"explain": "They lie between the cartilages in front and the pleura behind, about 1 cm from the edge of the sternum. On axial CT look for two small dots on each side.",
+"case": "breast",
+"id": "bm09",
+"m": "breast",
+"region": "Breast and chest wall",
+"label": "Position of the internal mammary vessels"
+},
+{
+"key": "internal_mammary_vessels_right",
+"stem": "From which artery does the internal mammary (internal thoracic) artery arise?",
+"opts": [
+"Axillary artery",
+"Common carotid artery",
+"Subclavian artery",
+"Aortic arch",
+"Descending thoracic aorta"
+],
+"a": 2,
+"explain": "It leaves the first part of the subclavian artery and runs down behind the costal cartilages. Following it from the top is a good way to find the internal mammary nodes.",
+"case": "breast",
+"id": "bm10",
+"m": "breast",
+"region": "Breast and chest wall",
+"label": "Origin of the internal mammary artery"
+},
+{
+"key": "costal_cartilages",
+"stem": "In which intercostal spaces are most internal mammary nodes found?",
+"opts": [
+"Fourth to sixth",
+"Fifth to seventh",
+"First to third",
+"Sixth to eighth",
+"Second to fifth"
+],
+"a": 2,
+"explain": "The nodes sit beside the vessels and most are in the upper three spaces. That is why most guidelines stop the internal mammary volume at about the fourth rib.",
+"case": "breast",
+"id": "bm11",
+"m": "breast",
+"region": "Breast and chest wall",
+"label": "Where internal mammary nodes are found"
+},
+{
+"key": "heart_thorax",
+"stem": "Which coronary artery usually lies closest to the chest wall, and so nearest to a left breast tangential field?",
+"opts": [
+"Left main stem",
+"Right coronary",
+"Posterior descending",
+"Circumflex",
+"Left anterior descending"
+],
+"a": 4,
+"explain": "It runs down the front of the heart in the groove between the ventricles. A deep breath in moves the heart back and down, away from the field.",
+"case": "breast",
+"id": "bm12",
+"m": "breast",
+"region": "Breast and chest wall",
+"label": "Coronary artery nearest a left tangent"
+},
+{
+"key": "sternum",
+"stem": "A thin, flat strip of muscle runs beside the sternum, in front of the medial part of pectoralis major, on one side only. What is it most likely to be?",
+"opts": [
+"A torn costal cartilage",
+"Sternalis, a normal variant",
+"Recurrence in the chest wall",
+"The medial end of pectoralis minor",
+"An internal mammary node"
+],
+"a": 1,
+"explain": "Sternalis is present in a small number of people. It can be followed up and down over many slices as a flat band, while a node or recurrence is a focal lump.",
+"case": "breast",
+"id": "bm13",
+"m": "breast",
+"region": "Breast and chest wall",
+"label": "Sternalis muscle"
+},
+{
+"key": "breast_left",
+"stem": "Most lymph from the breast drains to the axilla. Which other nodes receive an important share, most of all from its medial and deep parts?",
+"opts": [
+"Internal mammary",
+"Submental",
+"Posterior intercostal",
+"Inguinal",
+"Subcarinal"
+],
+"a": 0,
+"explain": "Lymph vessels pass through the chest wall beside the sternum to reach these nodes. This is why medial tumours with involved axillary nodes raise the question of treating the internal mammary chain.",
+"case": "breast",
+"id": "bm14",
+"m": "breast",
+"region": "Breast and chest wall",
+"label": "Second drainage route of the breast"
+},
+{
+"key": "pectoralis_minor_left",
+"stem": "In the PROCAB vessel-based guideline for breast nodal volumes (Verhoeven 2015), what separates axillary level II from level III?",
+"opts": [
+"Medial edge of pectoralis minor",
+"Lateral edge of anterior scalene",
+"Lateral edge of pectoralis minor",
+"Lateral border of the first rib",
+"Medial edge of pectoralis major"
+],
+"a": 0,
+"explain": "Verhoeven 2015 keeps level II within the borders of pectoralis minor and level III medial to it, as far as the clavicle and level IV. Needs consultant check.",
+"case": "breast",
+"set": "clinical",
+"id": "bc01",
+"m": "breast",
+"region": "Nodal contouring (clinical)",
+"label": "Border between levels II and III (Verhoeven 2015)"
+},
+{
+"key": "internal_mammary_vessels_left",
+"stem": "In the PROCAB vessel-based guideline for breast nodal volumes (Verhoeven 2015), where does the internal mammary nodal volume end inferiorly?",
+"opts": [
+"Upper edge of the sixth rib",
+"Upper edge of the second rib",
+"Lower edge of the sternum",
+"Lower edge of the first rib",
+"Upper edge of the fourth rib"
+],
+"a": 4,
+"explain": "Verhoeven 2015 stops at the upper (cranial) edge of the fourth rib, which covers the first three intercostal spaces. Some centres go lower for a tumour in the lower inner breast. Needs consultant check.",
+"case": "breast",
+"set": "clinical",
+"id": "bc02",
+"m": "breast",
+"region": "Nodal contouring (clinical)",
+"label": "Lower end of the internal mammary volume (Verhoeven 2015)"
+},
+{
+"key": "internal_jugular_vein_right",
+"stem": "In the PROCAB vessel-based guideline for breast nodal volumes (Verhoeven 2015), which vessel marks the medial border of level IV (supraclavicular nodes)?",
+"opts": [
+"Brachiocephalic trunk",
+"Vertebral artery",
+"Internal jugular vein",
+"Common carotid artery",
+"External jugular vein"
+],
+"a": 2,
+"explain": "Verhoeven 2015 keeps the volume lateral to the carotid, thyroid and trachea, with the internal jugular vein as the medial limit and anterior scalene laterally. Needs consultant check.",
+"case": "breast",
+"set": "clinical",
+"id": "bc03",
+"m": "breast",
+"region": "Nodal contouring (clinical)",
+"label": "Medial border of level IV (Verhoeven 2015)"
+},
+{
+"key": "subclavian_artery_left",
+"stem": "In the PROCAB vessel-based guideline for breast nodal volumes (Verhoeven 2015), how far below the axillary vein do levels II and III extend?",
+"opts": [
+"30 mm",
+"20 mm",
+"1 mm",
+"5 mm",
+"10 mm"
+],
+"a": 3,
+"explain": "Verhoeven 2015 draws the volumes from the veins, because the nodes lie close to them. The ESTRO consensus (Offersen 2015) uses the same 5 mm idea. Needs consultant check.",
+"case": "breast",
+"set": "clinical",
+"id": "bc04",
+"m": "breast",
+"region": "Nodal contouring (clinical)",
+"label": "Margin below the axillary vein (Verhoeven 2015)"
+},
+{
+"key": "optic_chiasm",
+"stem": "Which structure lies directly below the optic chiasm?",
+"opts": [
+"Pineal gland",
+"Third ventricle",
+"Pituitary gland",
+"Mammillary bodies",
+"Pons"
+],
+"a": 2,
+"explain": "The chiasm sits in the CSF about 1 cm above the pituitary. A coronal slice shows it as a thin flat band over the gland. The third ventricle is above it.",
+"case": "brain",
+"id": "nm01",
+"m": "brain",
+"region": "Sella and optic pathway",
+"label": "What lies below the chiasm"
+},
+{
+"key": "pituitary_stalk",
+"stem": "How does the pituitary stalk lie in relation to the optic chiasm?",
+"opts": [
+"Just behind it",
+"Just in front of it",
+"It passes through it",
+"On its left side",
+"Directly above it"
+],
+"a": 0,
+"explain": "The stalk runs down from the hypothalamus to the gland, behind the chiasm. On T1 with contrast it is a bright dot on axial slices, and the chiasm is the dark band just in front of it.",
+"case": "brain",
+"id": "nm02",
+"m": "brain",
+"region": "Sella and optic pathway",
+"label": "Chiasm and pituitary stalk"
+},
+{
+"key": "optic_chiasm",
+"stem": "A pituitary tumour grows upwards and presses on the middle of the optic chiasm. Which visual field defect is typical?",
+"opts": [
+"Loss of central vision in both eyes",
+"Loss of the same side in both eyes",
+"Blindness in one eye",
+"Loss of both nasal fields",
+"Loss of both temporal fields"
+],
+"a": 4,
+"explain": "Fibres from the nasal half of each retina, which see the temporal fields, cross in the middle of the chiasm. Damage behind the chiasm, in the optic tract, affects the same side of the field in both eyes.",
+"case": "brain",
+"id": "nm03",
+"m": "brain",
+"region": "Sella and optic pathway",
+"label": "Field loss from the chiasm"
+},
+{
+"key": "optic_nerve_brain_left",
+"stem": "Through which opening does the optic nerve pass from the orbit into the skull?",
+"opts": [
+"Superior orbital fissure",
+"Foramen rotundum",
+"Cribriform plate",
+"Optic canal",
+"Inferior orbital fissure"
+],
+"a": 3,
+"explain": "The nerve shares the canal with the ophthalmic artery. The nerves that move the eye go through the superior orbital fissure, beside it.",
+"case": "brain",
+"id": "nm04",
+"m": "brain",
+"region": "Sella and optic pathway",
+"label": "Opening for the optic nerve"
+},
+{
+"key": "pituitary",
+"stem": "Which cranial nerve runs through the middle of the cavernous sinus, beside the internal carotid artery?",
+"opts": [
+"Oculomotor (III)",
+"Abducens (VI)",
+"Facial (VII)",
+"Optic (II)",
+"Trochlear (IV)"
+],
+"a": 1,
+"explain": "Nerves III, IV, V1 and V2 lie in the lateral wall, but VI runs through the sinus itself. A sixth nerve palsy may be the first sign of disease there.",
+"case": "brain",
+"id": "nm05",
+"m": "brain",
+"region": "Sella and optic pathway",
+"label": "Nerve inside the cavernous sinus"
+},
+{
+"key": "pituitary",
+"stem": "On a T1 image without contrast, the back of the pituitary is normally bright. What is this?",
+"opts": [
+"A metastasis",
+"A Rathke cleft cyst",
+"Haemorrhage into a tumour",
+"The normal posterior lobe",
+"Slow flow in the carotid artery"
+],
+"a": 3,
+"explain": "The posterior lobe stores hormone granules that are bright on T1. The spot can be missing in diabetes insipidus and in some healthy people.",
+"case": "brain",
+"id": "nm06",
+"m": "brain",
+"region": "Sella and optic pathway",
+"label": "Pituitary bright spot"
+},
+{
+"key": "pituitary",
+"stem": "Which of these normally enhances brightly after gadolinium?",
+"opts": [
+"Thalamus",
+"Pons",
+"Pituitary gland",
+"Hippocampus",
+"Corpus callosum"
+],
+"a": 2,
+"explain": "The pituitary has no blood-brain barrier, so gadolinium leaks into it. The pineal gland and choroid plexus do the same. Normal brain tissue does not enhance.",
+"case": "brain",
+"id": "nm07",
+"m": "brain",
+"region": "Sella and optic pathway",
+"label": "Normal enhancement"
+},
+{
+"key": "hippocampus_right",
+"stem": "Which CSF space lies along the lateral side of the hippocampus?",
+"opts": [
+"Temporal horn of the lateral ventricle",
+"Fourth ventricle",
+"Third ventricle",
+"Ambient cistern",
+"Frontal horn of the lateral ventricle"
+],
+"a": 0,
+"explain": "The hippocampus bulges into the floor and medial side of the temporal horn. Find the horn first on axial or coronal T1, then the grey matter medial to it.",
+"case": "brain",
+"id": "nm08",
+"m": "brain",
+"region": "Deep structures and ventricles",
+"label": "CSF space beside the hippocampus"
+},
+{
+"key": "amygdala_left",
+"stem": "Which grey matter structure lies just in front of the head of the hippocampus?",
+"opts": [
+"Thalamus",
+"Caudate head",
+"Putamen",
+"Globus pallidus",
+"Amygdala"
+],
+"a": 4,
+"explain": "The two look alike and touch each other. The front tip of the temporal horn often lies between them, and the sagittal view shows the join best.",
+"case": "brain",
+"id": "nm09",
+"m": "brain",
+"region": "Deep structures and ventricles",
+"label": "In front of the hippocampus"
+},
+{
+"key": "thalamus_left",
+"stem": "Which ventricle lies in the midline between the two thalami?",
+"opts": [
+"Lateral ventricle",
+"Third ventricle",
+"Cisterna magna",
+"Cerebral aqueduct",
+"Fourth ventricle"
+],
+"a": 1,
+"explain": "It is a narrow slit with a thalamus on each side and the hypothalamus lower down. It drains backwards into the cerebral aqueduct.",
+"case": "brain",
+"id": "nm10",
+"m": "brain",
+"region": "Deep structures and ventricles",
+"label": "Between the two thalami"
+},
+{
+"key": "fourth_ventricle",
+"stem": "Which channel joins the third ventricle to the fourth?",
+"opts": [
+"Central canal",
+"Foramen of Magendie",
+"Cerebral aqueduct",
+"Foramen of Monro",
+"Foramen of Luschka"
+],
+"a": 2,
+"explain": "The aqueduct runs through the midbrain and is the narrowest part of the system. A tumour of the pineal region or midbrain can block it, and the lateral and third ventricles then enlarge.",
+"case": "brain",
+"id": "nm11",
+"m": "brain",
+"region": "Deep structures and ventricles",
+"label": "Third to fourth ventricle"
+},
+{
+"key": "caudate_right",
+"stem": "Which structure bulges into the side of the frontal horn of the lateral ventricle?",
+"opts": [
+"Hippocampus",
+"Putamen",
+"Amygdala",
+"Thalamus",
+"Head of the caudate nucleus"
+],
+"a": 4,
+"explain": "The caudate head forms the lateral wall of the frontal horn. The thalamus lies further back, beside the body of the ventricle.",
+"case": "brain",
+"id": "nm12",
+"m": "brain",
+"region": "Deep structures and ventricles",
+"label": "Head of the caudate"
+},
+{
+"key": "globus_pallidus_right",
+"stem": "On an axial slice through the basal ganglia, the posterior limb of the internal capsule lies between the lentiform nucleus and which structure?",
+"opts": [
+"Hippocampus",
+"Corpus callosum",
+"Insula",
+"Thalamus",
+"Head of the caudate"
+],
+"a": 3,
+"explain": "The capsule is V-shaped. The front limb lies between the caudate head and the lentiform nucleus, and the back limb between the thalamus and the lentiform nucleus. The back limb carries the motor fibres to the body.",
+"case": "brain",
+"id": "nm13",
+"m": "brain",
+"region": "Deep structures and ventricles",
+"label": "Posterior limb of the internal capsule"
+},
+{
+"key": "corpus_callosum",
+"stem": "A glioblastoma has spread from one frontal lobe to the other. Through which structure has it most likely crossed?",
+"opts": [
+"Corpus callosum",
+"Septum pellucidum",
+"Optic chiasm",
+"Fornix",
+"Falx cerebri"
+],
+"a": 0,
+"explain": "Gliomas spread along white matter, and this is the largest bundle joining the two sides. The falx is a tough fold of dura that tumour rarely crosses.",
+"case": "brain",
+"id": "nm14",
+"m": "brain",
+"region": "Deep structures and ventricles",
+"label": "Route across the midline"
+},
+{
+"key": "lateral_ventricle_left",
+"stem": "Bright signal on FLAIR surrounds a brain metastasis. Which pattern is typical of vasogenic oedema?",
+"opts": [
+"It fills the sulci",
+"It spreads through white matter and spares the cortex",
+"It forms a thin rim round the ventricles only",
+"It follows the territory of one artery",
+"It affects cortex and spares white matter"
+],
+"a": 1,
+"explain": "Fluid leaks from the tumour vessels and tracks along white matter in finger-like shapes. An infarct involves cortex as well and keeps to the territory of one artery.",
+"case": "brain",
+"id": "nm15",
+"m": "brain",
+"region": "Deep structures and ventricles",
+"label": "Pattern of vasogenic oedema"
+},
+{
+"key": "brainstem",
+"stem": "Which artery runs up the front of the pons in the midline?",
+"opts": [
+"Basilar",
+"Anterior cerebral",
+"Posterior cerebral",
+"Middle cerebral",
+"Internal carotid"
+],
+"a": 0,
+"explain": "The two vertebral arteries join to form it at the lower edge of the pons. It divides into the posterior cerebral arteries near the top of the brainstem.",
+"case": "brain",
+"id": "nm16",
+"m": "brain",
+"region": "Posterior fossa and nerves",
+"label": "Artery on the front of the pons"
+},
+{
+"key": "fourth_ventricle",
+"stem": "Which structures form the front wall (floor) of the fourth ventricle?",
+"opts": [
+"Cerebellar hemispheres",
+"Vermis and tentorium",
+"Clivus and dens",
+"Midbrain and thalamus",
+"Pons and upper medulla"
+],
+"a": 4,
+"explain": "The ventricle lies between the brainstem in front and the cerebellum behind. A midline cerebellar tumour therefore pushes it forwards, and a pontine tumour pushes it backwards.",
+"case": "brain",
+"id": "nm17",
+"m": "brain",
+"region": "Posterior fossa and nerves",
+"label": "In front of the fourth ventricle"
+},
+{
+"key": "cerebellum_left",
+"stem": "Which fold of dura separates the cerebellum from the occipital lobes?",
+"opts": [
+"Falx cerebri",
+"Diaphragma sellae",
+"Falx cerebelli",
+"Tentorium cerebelli",
+"Dura of the clivus"
+],
+"a": 3,
+"explain": "Disease above it is supratentorial and below it is infratentorial. On axial slices the sloping fold can make it hard to tell which side you are on, so use the coronal view.",
+"case": "brain",
+"id": "nm18",
+"m": "brain",
+"region": "Posterior fossa and nerves",
+"label": "Tentorium"
+},
+{
+"key": "brainstem",
+"stem": "Which two cranial nerves run through the internal auditory canal?",
+"opts": [
+"Trigeminal (V) and abducens (VI)",
+"Facial (VII) and vestibulocochlear (VIII)",
+"Glossopharyngeal (IX) and vagus (X)",
+"Vestibulocochlear (VIII) and glossopharyngeal (IX)",
+"Accessory (XI) and hypoglossal (XII)"
+],
+"a": 1,
+"explain": "They cross the cerebellopontine angle together. A vestibular schwannoma grows in this canal, and the cochlea lies at its lateral end.",
+"case": "brain",
+"id": "nm19",
+"m": "brain",
+"region": "Posterior fossa and nerves",
+"label": "Nerves in the internal auditory canal"
+},
+{
+"key": "brainstem",
+"stem": "In the EPTN neuro-oncology atlas (Eekers 2018), how is the cochlea outlined?",
+"opts": [
+"On FLAIR, with the internal auditory canal",
+"On CT with a brain window, with the semicircular canals",
+"On CT with a bone window, leaving out the semicircular canals",
+"On CT with a lung window, with the mastoid air cells",
+"On T1 without contrast, with the whole petrous bone"
+],
+"a": 2,
+"explain": "Eekers 2018 places it in the petrous bone, lateral to the end of the internal auditory canal and below the semicircular canals. It is tiny, so a small error in the outline changes its dose a lot. Needs consultant check.",
+"case": "brain",
+"set": "clinical",
+"id": "nc01",
+"m": "brain",
+"region": "Contouring (clinical)",
+"label": "Finding the cochlea (Eekers 2018)"
+},
+{
+"key": "pituitary",
+"stem": "In the EPTN neuro-oncology atlas (Eekers 2018), what can stand in for the pituitary gland if it can only be outlined on CT?",
+"opts": [
+"The inside of the sella turcica",
+"The anterior clinoid processes",
+"The whole sphenoid sinus",
+"The suprasellar cistern",
+"Both cavernous sinuses"
+],
+"a": 0,
+"explain": "Eekers 2018 accepts the inner part of the sella as a substitute, because the gland fills it and the bony edges are clear on CT. The cavernous sinuses are its lateral borders. Needs consultant check.",
+"case": "brain",
+"set": "clinical",
+"id": "nc02",
+"m": "brain",
+"region": "Contouring (clinical)",
+"label": "Pituitary on CT (Eekers 2018)"
+},
+{
+"key": "optic_nerve_brain_right",
+"stem": "In the EPTN neuro-oncology atlas (Eekers 2018), how should the optic nerve outline relate to the optic chiasm outline?",
+"opts": [
+"The nerve should stop at the back of the eye",
+"They should join with no gap",
+"They should be 5 mm apart",
+"The two should overlap by 1 cm",
+"The nerve should stop at the start of the optic canal"
+],
+"a": 1,
+"explain": "Eekers 2018 outlines the nerve from the eyeball, through the bony canal, to the chiasm as one continuous path. A gap would hide a high dose to a structure that can be damaged at any point along it. Needs consultant check.",
+"case": "brain",
+"set": "clinical",
+"id": "nc03",
+"m": "brain",
+"region": "Contouring (clinical)",
+"label": "Joining the optic outlines (Eekers 2018)"
+},
+{
+"key": "hypothalamus",
+"stem": "In the EPTN neuro-oncology atlas (Eekers 2018), which small structures are included in the hypothalamus outline?",
+"opts": [
+"Pituitary gland",
+"Pineal gland",
+"Optic nerves",
+"Amygdalae",
+"Mammillary bodies"
+],
+"a": 4,
+"explain": "Eekers 2018 outlines the hypothalamus on each side of the third ventricle and includes the mammillary bodies, at its lower back end. Its lateral edge cannot be seen on MRI and is set by distance from the ventricle. Needs consultant check.",
+"case": "brain",
+"set": "clinical",
+"id": "nc04",
+"m": "brain",
+"region": "Contouring (clinical)",
+"label": "What the hypothalamus includes (Eekers 2018)"
+},
+{
+"key": "liver",
+"stem": "Which vein marks the plane between the right and left halves of the liver?",
+"opts": [
+"Right portal vein",
+"Right hepatic vein",
+"Left hepatic vein",
+"Left portal vein",
+"Middle hepatic vein"
+],
+"a": 4,
+"explain": "The plane (Cantlie line) runs from the IVC to the gallbladder fossa and contains the middle hepatic vein. It is not the falciform ligament, which lies further to the left.",
+"case": "liver",
+"id": "lm01",
+"m": "liver",
+"region": "Liver segments",
+"label": "Plane between right and left liver"
+},
+{
+"key": "liver",
+"stem": "Which segments lie behind the plane of the right hepatic vein?",
+"opts": [
+"I and II",
+"VI and VII",
+"IVa and IVb",
+"V and VIII",
+"II and III"
+],
+"a": 1,
+"explain": "The right hepatic vein divides the right liver into front (V and VIII) and back (VI and VII). In each pair, the higher segments are VII and VIII and the lower ones are V and VI.",
+"case": "liver",
+"id": "lm02",
+"m": "liver",
+"region": "Liver segments",
+"label": "Right hepatic vein and segments"
+},
+{
+"key": "liver",
+"stem": "Segment IV lies between the plane of the middle hepatic vein and which other landmark?",
+"opts": [
+"Inferior vena cava",
+"Right portal vein",
+"Falciform ligament",
+"Right hepatic vein",
+"Gallbladder fossa"
+],
+"a": 2,
+"explain": "Segment IV is the medial part of the left liver. The falciform ligament and umbilical fissure separate it from segments II and III.",
+"case": "liver",
+"id": "lm03",
+"m": "liver",
+"region": "Liver segments",
+"label": "Position of segment IV"
+},
+{
+"key": "inferior_vena_cava",
+"stem": "How does blood from the caudate lobe (segment I) usually reach the IVC?",
+"opts": [
+"By the middle hepatic vein",
+"By the right hepatic vein",
+"By the portal vein",
+"By its own small veins, straight into the IVC",
+"By the right renal vein"
+],
+"a": 3,
+"explain": "The caudate lies right against the front of the IVC. Because its drainage is separate, it can stay healthy and enlarge when the main hepatic veins are blocked (Budd-Chiari syndrome).",
+"case": "liver",
+"id": "lm04",
+"m": "liver",
+"region": "Liver segments",
+"label": "Drainage of the caudate lobe"
+},
+{
+"key": "gallbladder",
+"stem": "The gallbladder fossa lies between which two liver segments?",
+"opts": [
+"IV and V",
+"VII and VIII",
+"VI and VII",
+"I and II",
+"II and III"
+],
+"a": 0,
+"explain": "The fossa marks the lower end of the plane between left and right liver, so segment IV is on its left and segment V on its right.",
+"case": "liver",
+"id": "lm05",
+"m": "liver",
+"region": "Liver segments",
+"label": "Segments beside the gallbladder"
+},
+{
+"key": "portal_vein_and_splenic_vein",
+"stem": "The portal vein forms where the splenic and superior mesenteric veins join. Where is this?",
+"opts": [
+"In front of the head of the pancreas",
+"At the splenic hilum",
+"Behind the third part of the duodenum",
+"Behind the neck of the pancreas",
+"Behind the inferior vena cava"
+],
+"a": 3,
+"explain": "On axial CT look for the bright bulge behind the pancreatic neck at about L1 to L2. A tumour touching this junction affects whether pancreatic cancer can be removed.",
+"case": "liver",
+"id": "lm06",
+"m": "liver",
+"region": "Vessels and ducts",
+"label": "Where the portal vein forms"
+},
+{
+"key": "portal_vein_and_splenic_vein",
+"stem": "In the free edge of the lesser omentum, how do the bile duct, hepatic artery and portal vein lie?",
+"opts": [
+"Duct in front on the right, artery in front on the left, vein behind",
+"Duct behind, artery and vein in front",
+"Artery in front on the right, duct in front on the left, vein behind",
+"Artery behind, duct and vein in front",
+"Vein in front, duct and artery behind"
+],
+"a": 0,
+"explain": "On axial CT the portal vein is the large vessel at the back, with the duct and artery like two ears in front of it. The duct is on the patient's right, nearer the gallbladder.",
+"case": "liver",
+"id": "lm07",
+"m": "liver",
+"region": "Vessels and ducts",
+"label": "Order in the hepatoduodenal ligament"
+},
+{
+"key": "liver",
+"stem": "On a slice near the dome of the liver, three bright vessels run towards the IVC. What are they?",
+"opts": [
+"Hepatic arteries",
+"Phrenic veins",
+"Hepatic veins",
+"Bile ducts",
+"Portal vein branches"
+],
+"a": 2,
+"explain": "Hepatic veins meet at the IVC just below the diaphragm. Portal branches spread out from the hilum, lower down.",
+"case": "liver",
+"id": "lm08",
+"m": "liver",
+"region": "Vessels and ducts",
+"label": "Hepatic or portal vein"
+},
+{
+"key": "aorta",
+"stem": "On axial CT below the pancreatic neck, where does the superior mesenteric vein normally lie in relation to the artery?",
+"opts": [
+"To its left",
+"To its right",
+"Behind the aorta",
+"Lateral to the left kidney",
+"Directly behind it"
+],
+"a": 1,
+"explain": "The vein is larger, thinner walled and on the patient's right (left of the screen). The artery comes off the front of the aorta and has a ring of fat round it. The reverse order suggests malrotation of the gut.",
+"case": "liver",
+"id": "lm09",
+"m": "liver",
+"region": "Vessels and ducts",
+"label": "SMA and SMV"
+},
+{
+"key": "liver",
+"stem": "Why does normal liver enhance most in the portal venous phase?",
+"opts": [
+"Contrast stays in the liver cells",
+"The hepatic veins fill first",
+"Most of its blood comes from the hepatic artery",
+"Contrast is made into bile",
+"Most of its blood comes from the portal vein"
+],
+"a": 4,
+"explain": "About three quarters of the blood to the liver comes through the portal vein. Primary liver cancers are fed mainly by the hepatic artery, so they stand out earlier.",
+"case": "liver",
+"id": "lm10",
+"m": "liver",
+"region": "Phases and lesions",
+"label": "Main blood supply of the liver"
+},
+{
+"key": "liver",
+"stem": "In a cirrhotic liver, which enhancement pattern is typical of hepatocellular carcinoma?",
+"opts": [
+"Dark in the arterial phase, brighter than liver later",
+"The same as liver in every phase",
+"Bright nodules at the edge that slowly fill in",
+"Bright in the arterial phase, darker than liver later",
+"No enhancement in any phase"
+],
+"a": 3,
+"explain": "The tumour is fed by the hepatic artery and drains early, which gives arterial enhancement and then washout. This is why a liver protocol CT has more than one phase.",
+"case": "liver",
+"id": "lm11",
+"m": "liver",
+"region": "Phases and lesions",
+"label": "Typical hepatocellular carcinoma"
+},
+{
+"key": "liver",
+"stem": "A liver lesion shows bright nodules round its edge in the arterial phase, which slowly fill in towards the centre. What is it most likely to be?",
+"opts": [
+"Simple cyst",
+"Haemangioma",
+"Colorectal metastasis",
+"Abscess",
+"Hepatocellular carcinoma"
+],
+"a": 1,
+"explain": "Contrast pools in large blood spaces and spreads inwards slowly, matching the brightness of the vessels. It is common and benign. A cyst does not enhance at all.",
+"case": "liver",
+"id": "lm12",
+"m": "liver",
+"region": "Phases and lesions",
+"label": "Typical haemangioma"
+},
+{
+"key": "liver",
+"stem": "In which CT phase are liver metastases from colorectal cancer usually easiest to see?",
+"opts": [
+"Any phase equally",
+"Unenhanced",
+"Portal venous",
+"Early arterial",
+"Late excretory"
+],
+"a": 2,
+"explain": "These metastases take up little contrast, so they look dark once normal liver is at its brightest. Metastases with a rich arterial supply, such as neuroendocrine, may show better in the arterial phase.",
+"case": "liver",
+"id": "lm13",
+"m": "liver",
+"region": "Phases and lesions",
+"label": "Phase for bowel cancer metastases"
+},
+{
+"key": "adrenal_gland_right",
+"stem": "On axial CT, which vessel is the right adrenal gland found directly behind?",
+"opts": [
+"Portal vein",
+"Superior mesenteric vein",
+"Aorta",
+"Right renal artery",
+"Inferior vena cava"
+],
+"a": 4,
+"explain": "It is a thin line in the fat between the IVC, the right lobe of the liver and the crus of the diaphragm. The left adrenal lies beside the aorta, behind the pancreas and stomach.",
+"case": "liver",
+"id": "lm14",
+"m": "liver",
+"region": "Other upper abdominal organs",
+"label": "Finding the right adrenal"
+},
+{
+"key": "duodenum",
+"stem": "Which part of the duodenum runs down the right side of the head of the pancreas?",
+"opts": [
+"Second part",
+"First part",
+"Fourth part",
+"Duodenojejunal flexure",
+"Third part"
+],
+"a": 0,
+"explain": "The bile duct and pancreatic duct open into this part. It limits the dose when tumours of the pancreatic head or right kidney region are treated.",
+"case": "liver",
+"id": "lm15",
+"m": "liver",
+"region": "Other upper abdominal organs",
+"label": "Duodenum beside the pancreas"
+},
+{
+"key": "pancreas",
+"stem": "Towards which organ does the tail of the pancreas point?",
+"opts": [
+"Caecum",
+"Caudate lobe",
+"Gallbladder",
+"Spleen",
+"Right kidney"
+],
+"a": 3,
+"explain": "The tail runs up and to the left to the splenic hilum, with the splenic vein along its back. The whole gland is rarely on one axial slice, so scroll upwards to follow it.",
+"case": "liver",
+"id": "lm16",
+"m": "liver",
+"region": "Other upper abdominal organs",
+"label": "Tail of the pancreas"
+},
+{
+"key": "aorta",
+"stem": "At about which vertebral level does the coeliac axis leave the aorta?",
+"opts": [
+"T12",
+"T10",
+"T8",
+"L3",
+"L4"
+],
+"a": 0,
+"explain": "It arises just below the opening of the diaphragm, at about T12 to L1. The superior mesenteric artery comes off about 1 cm lower, at about L1.",
+"case": "liver",
+"id": "lm17",
+"m": "liver",
+"region": "Vessels and ducts",
+"label": "Level of the coeliac axis"
+},
+{
+"key": "costovertebral_T6_right",
+"stem": "The head of the sixth rib forms joints with the bodies of which vertebrae?",
+"opts": [
+"T5 and T6",
+"T6 and T7",
+"T4 and T5",
+"T7 only",
+"T6 only"
+],
+"a": 0,
+"explain": "A typical rib touches its own vertebra and the one above, across the disc between them. This lets you number a vertebra from its rib on axial CT.",
+"case": "tspine",
+"id": "sm38",
+"m": "spine",
+"region": "Thoracic vertebrae and ribs",
+"label": "What the head of a rib touches"
+},
+{
+"key": "costotransverse_T7_left",
+"stem": "Which part of a rib forms a joint with the transverse process of its own vertebra?",
+"opts": [
+"Angle",
+"Costal groove",
+"Head",
+"Tubercle",
+"Cartilage"
+],
+"a": 3,
+"explain": "The head meets the vertebral bodies and the tubercle meets the transverse process. The gap between the two joints is where the neck of the rib crosses behind the neural foramen.",
+"case": "tspine",
+"id": "sm39",
+"m": "spine",
+"region": "Thoracic vertebrae and ribs",
+"label": "Costotransverse joint"
+},
+{
+"key": "spinous_T7",
+"stem": "In the mid thoracic spine, the tip of a spinous process lies at the level of which vertebral body?",
+"opts": [
+"The one above its own",
+"Three below its own",
+"Its own",
+"Three above its own",
+"The one below its own"
+],
+"a": 4,
+"explain": "Mid thoracic spinous processes slope steeply downwards, so the tip of T7 is level with the body of T8. Remember this when you check a level by touch.",
+"case": "tspine",
+"id": "sm40",
+"m": "spine",
+"region": "Thoracic vertebrae and ribs",
+"label": "Slope of the spinous processes"
+},
+{
+"key": "facet_T6_T7_right",
+"stem": "In which plane do the facet joints of the thoracic spine mainly lie?",
+"opts": [
+"Midsagittal",
+"Axial",
+"Coronal",
+"Sagittal",
+"They have no fixed plane"
+],
+"a": 2,
+"explain": "Thoracic facets face backwards and forwards, so they show as short lines running from side to side on axial CT. Lumbar facets are mainly sagittal.",
+"case": "tspine",
+"id": "sm41",
+"m": "spine",
+"region": "Thoracic vertebrae and ribs",
+"label": "Direction of thoracic facets"
+},
+{
+"key": "foramen_T8_T9_left",
+"stem": "Which nerve root leaves through the T8/T9 neural foramen?",
+"opts": [
+"T10",
+"T8",
+"C8",
+"T7",
+"T9"
+],
+"a": 1,
+"explain": "Below C7 each root leaves under the pedicle of the vertebra with the same number. In the neck the roots leave above, because there are eight cervical roots and only seven vertebrae.",
+"case": "tspine",
+"id": "sm42",
+"m": "spine",
+"region": "Thoracic vertebrae and ribs",
+"label": "Root at a thoracic foramen"
+},
+{
+"key": "pedicle_T9_right",
+"stem": "On a front view X-ray of the spine, one of the two round pedicle outlines is missing at a single level. What should you suspect first in a patient with cancer?",
+"opts": [
+"Disc degeneration",
+"Normal rib overlap",
+"Facet joint arthritis",
+"Osteoporosis",
+"Bone metastasis"
+],
+"a": 4,
+"explain": "The pedicles look like two eyes, and destruction of one gives the \"winking owl\" sign. By then much of the bone has gone, so MRI finds disease far earlier.",
+"case": "tspine",
+"id": "sm43",
+"m": "spine",
+"region": "Thoracic vertebrae and ribs",
+"label": "Missing pedicle on an X-ray"
+},
+{
+"key": "body_T10",
+"stem": "The artery of Adamkiewicz is the largest feeder of the anterior spinal artery in the lower cord. Where does it most often arise?",
+"opts": [
+"On the right, between L3 and L5",
+"On the left, between T1 and T4",
+"In the midline, at S1",
+"On the left, between T8 and L1",
+"On the right, between T8 and L1"
+],
+"a": 3,
+"explain": "About three quarters arise on the left and most come off between T8 and L1. The position varies, which matters for spinal and aortic surgery and for embolisation.",
+"case": "tspine",
+"id": "sm44",
+"m": "spine",
+"region": "Cord and canal",
+"label": "Main artery to the lower cord"
+},
+{
+"key": "foramen_T5_T6_right",
+"stem": "In which part of the spine does the cord have the least spare room in the canal?",
+"opts": [
+"Mid thoracic",
+"Thoracolumbar junction",
+"Upper cervical",
+"Craniocervical junction",
+"Lower cervical"
+],
+"a": 0,
+"explain": "The thoracic canal is narrow and round, so there is little CSF or fat round the cord. A small amount of epidural disease can compress it.",
+"case": "tspine",
+"id": "sm45",
+"m": "spine",
+"region": "Cord and canal",
+"label": "Where the canal is tightest"
+},
+{
+"key": "body_T7",
+"stem": "In which part of the spine is metastatic spinal cord compression most common?",
+"opts": [
+"Craniocervical junction",
+"Cervical",
+"Thoracic",
+"Lumbar",
+"Sacral"
+],
+"a": 2,
+"explain": "The thoracic spine has the most vertebrae and the narrowest canal, and about 60 to 70 per cent of cases are there. More than one level can be involved, so the whole spine is scanned.",
+"case": "tspine",
+"id": "sm46",
+"m": "spine",
+"region": "Cord and canal",
+"label": "Commonest site of cord compression"
+},
+{
+"key": "body_T9",
+"stem": "Which feature of the vertebral venous plexus helps pelvic cancers to reach the spine without passing through the lungs?",
+"opts": [
+"It carries arterial blood",
+"Its veins have no effective valves",
+"It drains only into the azygos vein",
+"It lies inside the thecal sac",
+"It ends at T12"
+],
+"a": 1,
+"explain": "Blood can flow either way in these veins and they join with the pelvic veins. Coughing or straining can push blood from the pelvis up into the spine. Spread by the arteries is also common.",
+"case": "tspine",
+"id": "sm47",
+"m": "spine",
+"region": "Cord and canal",
+"label": "Venous route to the spine"
+},
+{
+"key": "transverse_T1_right",
+"stem": "On CT, which feature best shows that a vertebra is T1 and not C7?",
+"opts": [
+"It has no transverse process",
+"It has the longest spinous process",
+"It has a hole in its transverse process",
+"It carries the first rib",
+"It has a split spinous process"
+],
+"a": 3,
+"explain": "Follow the first rib back to the vertebra it joins. The spinous process of C7 may be longer or shorter than that of T1, so it is not reliable. A small extra rib on C7 is a known trap, so check the count from C2 as well.",
+"case": "tspine",
+"id": "sm48",
+"m": "spine",
+"region": "Thoracic vertebrae and ribs",
+"label": "Telling T1 from C7"
 }
 ]

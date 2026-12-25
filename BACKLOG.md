@@ -118,7 +118,12 @@ One scan per run, fully prepared (image, outlines, labels, credit, case entry, a
   - Not asked, because the source could not be opened tonight: anything from the ESTRO ACROP lung guideline (Nestle 2018; abstract only). The later sections of the EANM guideline (uptake time, gaps after chemotherapy and surgery) and of Barrington 2014 were not read word for word, so nothing is asked from them.
   - Found: `tumour_2` looks right paratracheal, not hilar; small hot spots at the back of the right chest wall and the hot right ureter have no outlines (see REVIEW.md). A ureter outline would allow a "ureter or node" spotter.
   - Not done: no head and neck PET questions on the scan (the field starts at C7); no PSMA or DOTATATE pictures (FDG scan only).
-- [ ] Foundations module test
+- [x] 2026-12-25 Foundations module test: built. 34 MCQs and 30 spotters; no clinical set, because no guideline applies. Each sitting draws 12 spotters and 18 MCQs. Files: `mcq_foundations.py`, `build_foundations.py`.
+  - Found: no test scans (`_t`) yet, so the spotters use the module's four teaching scans on other slices. A sitting can load up to about 105 MB (three liver phases are 47 MB of it).
+  - Found: the gallbladder on `gyn` measures about 40 HU, not water, so it cannot be used to teach fluid density.
+- [x] 2026-12-25 MCQs for regions without an open module, in Quiz > MCQs on each scan: head and neck 29, thorax 25, breast 18, brain 23, liver 17, thoracic spine 11 (these also join the spine test). Files: `mcq_regions.py`, `mcqtools.py`; run `mcqcheck.py` after any change to `mcq.json`.
+  - Next: spotters and a `tests.json` entry for each of these modules when it opens (the questions are already tagged). `liver` has no module: its questions are tagged `"m": "liver"`.
+  - Found: in the older sets the right answer is often the longest option (gynae clinical 68%, PET 71%), and sits mostly in the first three places in the file. The pages shuffle the options, so only the length matters: worth evening out.
 - [ ] Then each new module as its scan arrives
 
 ## Spaces and nodal regions (agent: Spaces and nodes)
