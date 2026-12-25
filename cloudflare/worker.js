@@ -2,8 +2,9 @@
 //
 // Access code gate
 //   The site is private for now. Visitors enter the access code on the sign-in page.
-//   The code itself is not stored here, only its SHA-256 hash (the same one as in site/site.js).
-//   To change the code: put the new hash in CODE_HASH below and in SITE.hash in site/site.js.
+//   The code itself is not stored here, only its SHA-256 hash. The hash is no longer in site/site.js:
+//   the sign-in page asks this worker (/__login) and never checks the code itself.
+//   To change the code: put the new hash in CODE_HASH below.
 //   To open the site to everyone: set GATE to false here and NO_CODE to true in site/site.js.
 // A visitor enters the code once per browser; it is remembered for 30 days.
 
@@ -20,6 +21,9 @@ const HEADERS = {
   "Referrer-Policy": "strict-origin-when-cross-origin",
   "X-Content-Type-Options": "nosniff",
   "X-Robots-Tag": "noindex, nofollow",
+  "Strict-Transport-Security": "max-age=31536000",
+  "Content-Security-Policy": "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'",
+  "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
 };
 
 async function sha(s) {

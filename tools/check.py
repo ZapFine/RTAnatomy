@@ -100,7 +100,7 @@ for tid, t in (tests or {}).items():
             vox = (nx - 1 - c) + (ny - 1 - r) * nx + s0 * nx * ny if v == 'ax' else (nx - 1 - c) + s0 * nx + (nz - 1 - r) * nx * ny if v == 'cor' else s0 + (ny - 1 - c) * nx + (nz - 1 - r) * nx * ny
             if sg[vox] not in want: fail(w + f': the arrow tip is not on {q["key"]}')
 # 2. browser
-H = re.search(r"hash: '([0-9a-f]{64})'", open(os.path.join(SITE, 'site.js')).read()).group(1)
+H = '1'  # any value marks this browser as signed in (the server checks the real code)
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 srv = http.server.ThreadingHTTPServer(('127.0.0.1', 8765), functools.partial(Q, directory=SITE))

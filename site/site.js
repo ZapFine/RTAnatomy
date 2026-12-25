@@ -1,9 +1,10 @@
 // Shared site settings and helpers
-const SITE = { name: 'Anatomy for Radiotherapy', short: 'RT Anatomy', hash: '19ce7dd000ff34d21f3246b3b4e6e639491751bb1e1fc3f7ea657703d98be9d7' };
+const SITE = { name: 'Anatomy for Radiotherapy', short: 'RT Anatomy' };
 const MARK = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#ffb703"/><circle cx="16" cy="16" r="8.5" fill="none" stroke="#16120a" stroke-width="2.4"/><circle cx="16" cy="16" r="3.2" fill="#16120a"/><path d="M16 3.5v5M16 23.5v5M3.5 16h5M23.5 16h5" stroke="#16120a" stroke-width="2.4" stroke-linecap="round"/></svg>';
 // access code: set NO_CODE to true to switch it off (the Cloudflare worker has its own GATE switch too)
 const NO_CODE = false;
-function authed() { if (NO_CODE) return true; try { return localStorage.getItem('rtv-auth') === SITE.hash; } catch (e) { return false; } }
+// 'rtv-auth' only remembers that this browser has signed in, so pages can skip the sign-in screen; the server checks the real code on every request
+function authed() { if (NO_CODE) return true; try { return !!localStorage.getItem('rtv-auth'); } catch (e) { return false; } }
 function guard() { if (!authed()) location.replace('index.html'); }
 function signOut() { try { localStorage.removeItem('rtv-auth'); } catch (e) {} fetch('/__logout', { method: 'POST' }).catch(() => {}).finally(() => location.replace('index.html')); }
 function topbar(current) {

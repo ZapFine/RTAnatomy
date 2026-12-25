@@ -1,6 +1,6 @@
 import asyncio, re, os, sys, threading, functools, http.server
 SITE='/home/claude/rtanatomy/site'; OUT='/root/w/shots/'
-H=re.search(r"hash: '([0-9a-f]{64})'", open(SITE+'/site.js').read()).group(1)
+H = '1'  # any value marks this browser as signed in (the server checks the real code)
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',8766),functools.partial(http.server.SimpleHTTPRequestHandler,directory=SITE)); srv.RequestHandlerClass.log_message=lambda *a,**k:None
 threading.Thread(target=srv.serve_forever,daemon=True).start()
 async def ready(pg): await pg.wait_for_function("document.querySelector('canvas') && (!document.querySelector('#load') || document.querySelector('#load').hidden || !document.querySelector('#load').offsetParent)", timeout=120000); await pg.wait_for_timeout(700)

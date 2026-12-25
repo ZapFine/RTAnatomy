@@ -10,7 +10,7 @@ import vol
 tid, out, how = sys.argv[1], sys.argv[2], (sys.argv[3] if len(sys.argv) > 3 else 'right')
 os.makedirs(out, exist_ok=True)
 T = json.load(open(os.path.join(vol.SITE, 'tests.json')))[tid]
-H = re.search(r"hash: '([0-9a-f]{64})'", open(os.path.join(vol.SITE, 'site.js')).read()).group(1)
+H = '1'  # any value marks this browser as signed in (the server checks the real code)
 class Qh(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 srv = http.server.ThreadingHTTPServer(('127.0.0.1', 8766), functools.partial(Qh, directory=vol.SITE))

@@ -1,6 +1,6 @@
 import asyncio, re, sys, os, threading, functools, http.server
 SITE='/home/claude/rtanatomy/site'
-Hh=re.search(r"hash: '([0-9a-f]{64})'",open(SITE+'/site.js').read()).group(1)
+Hh = '1'  # any value marks this browser as signed in (the server checks the real code)
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',8766),functools.partial(http.server.SimpleHTTPRequestHandler,directory=SITE)); srv.RequestHandlerClass.log_message=lambda *a:None
 threading.Thread(target=srv.serve_forever,daemon=True).start()
 async def go():

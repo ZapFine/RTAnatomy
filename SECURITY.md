@@ -2,6 +2,25 @@
 
 Weekly review by Claude (security reviewer). Newest review first. This file is not part of the website (only `site/` is served).
 
+## Changes of 25 December 2026 (Omar asked, live, for the gate to be hardened with the same code)
+
+Done:
+1. Fix 12: `Strict-Transport-Security`, a basic `Content-Security-Policy` (no framing, no plugins, forms and base URL to this site only) and `Permissions-Policy` added to the worker's headers. Scripts are not restricted, so the viewer is unchanged.
+2. Fix 11, step 1: the code's hash is no longer in `site/site.js`. The sign-in page relies only on the worker's answer from `/__login`; if the worker cannot be reached it says so and does not sign in. `rtv-auth` in the browser is now just a "signed in here" marker (`1`); the worker still checks the real code on every request. People already signed in stay signed in. Tools that read the hash (`tools/check.py` and six others) now set the marker instead.
+3. Tested: worker logic run in Node (sign-in page, wrong code, page and data without a cookie, bad cookie: all as before, all with the new headers); sign-in page tried with the server answering yes, no and not at all; `tools/check.py` passed.
+
+Not done, and why:
+- The cookie still holds the code. Replacing it with a token needs either the code or a server secret, and I have neither. It comes with the new-code step below.
+
+**New finding, more important than R1: the GitHub repository `ZapFine/rtanatomy` is public** (GitHub reports `visibility: public`). That means:
+- anyone can read or download the whole site, scans, lessons and questions from GitHub without the access code, so the gate only protects the Cloudflare address;
+- `CODE_HASH` is readable in `cloudflare/worker.js`, and the old hash stays in the git history even if removed, so the present code can still be worked out offline.
+
+Needs Omar (in this order):
+1. Decide whether the repository should be private. If yes: GitHub > the repository > Settings > General > Danger Zone > Change visibility > Private. Check afterwards that the Cloudflare deploy still runs.
+2. Then change the access code to a long one held as a Cloudflare secret (Fix 11, steps 2 to 4). The present code must be treated as known. Ask Claude to prepare the worker change; you add the secret in Cloudflare.
+3. If the site is meant to be open anyway (it is free, openly licensed teaching material), the simpler honest choice is to leave the repository public and accept that the code is a "not yet launched" curtain only.
+
 ## Review of 20 December 2026 (first review)
 
 ### Summary
