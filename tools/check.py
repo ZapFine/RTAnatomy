@@ -113,12 +113,12 @@ async def browse():
         for w, h in ((390, 780), (1280, 800)):
             ctx = await b.new_context(viewport={'width': w, 'height': h})
             await ctx.add_init_script("try{localStorage.setItem('rtv-auth','%s')}catch(e){}" % H)
-            pages = ['home.html', 'modules.html', 'about.html', 'test.html', 'test.html?t=baseline', 'test.html?t=gynae', 'module.html?m=gynae', 'test.html?t=spine', 'module.html?m=spine', 'test.html?t=pet', 'module.html?m=pet'] + (['viewer.html?case=%s&mode=explore' % c for c in ids] if w == 390 else ['viewer.html?mode=explore', 'viewer.html?mode=quiz'])
+            pages = ['home.html', 'modules.html', 'about.html', 'test.html', 'test.html?t=baseline', 'test.html?t=gynae', 'module.html?m=gynae', 'test.html?t=spine', 'module.html?m=spine', 'test.html?t=pet', 'module.html?m=pet', 'contour.html?case=mpelvis&find=prostate', 'contour.html?case=wspine'] + (['viewer.html?case=%s&mode=explore' % c for c in ids] if w == 390 else ['viewer.html?mode=explore', 'viewer.html?mode=quiz'])
             for u in pages:
                 pg = await ctx.new_page(); errs = []
                 pg.on('pageerror', lambda e: errs.append(str(e)[:160]))
                 await pg.goto('http://127.0.0.1:8765/' + u)
-                if 'viewer' in u:
+                if 'viewer' in u or 'contour.html?case=mpelvis' in u:
                     try: await pg.wait_for_function("document.querySelector('canvas') && (!document.querySelector('#load') || document.querySelector('#load').hidden || !document.querySelector('#load').offsetParent)", timeout=90000)
                     except Exception: fail(f'{u} ({w}px): scan did not finish loading: ' + ((await pg.locator('#load').inner_text())[:80] if await pg.locator('#load').count() else ''))
                 else: await pg.wait_for_timeout(800)
