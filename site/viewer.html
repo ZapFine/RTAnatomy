@@ -25,7 +25,7 @@ h1 span{color:var(--mut);font-weight:600}
 .view{background:#000;border:1px solid var(--line);border-radius:16px;overflow:hidden}
 @media(min-width:961px){.view{position:sticky;top:62px}}
 .view{scroll-margin-top:58px}
-.view{display:flex;flex-direction:column}.bar{order:-1}.stage{order:0}.nav{order:1}.quizbox{order:2}
+.view{display:flex;flex-direction:column}.bar{order:-1}.stage{order:0}.nav{order:1}
 .nav{border-bottom:1px solid var(--line)}.bar{border-top:0}
 .legend{position:absolute;left:12px;bottom:30px;display:flex;flex-wrap:wrap;gap:4px 10px;max-width:calc(100% - 24px);background:rgba(12,13,16,.84);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:12.5px;color:var(--mut);pointer-events:none}
 .legend span{display:flex;align-items:center;gap:5px}.legend i{width:14px;height:3px;border-radius:2px}
@@ -50,7 +50,6 @@ h1 span{color:var(--mut);font-weight:600}
 .tag.tr small{color:#fff;font-weight:800;font-size:15px;margin-top:2px;display:block}
 .hu{position:absolute;right:12px;top:12px;z-index:2;min-width:9.5em;text-align:right;white-space:nowrap;background:rgba(12,13,16,.84);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums;pointer-events:none}
 .hu b{color:var(--ink)}
-.quizbox{background:var(--panel);border-top:1px solid var(--line);padding:12px}
 .quizbox p{margin:0 0 8px;font-weight:700}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.opts.one{grid-template-columns:minmax(0,1fr)}.opts.one button{text-align:left}#qexp{margin:8px 0 0;font-weight:400;font-size:14px;line-height:1.5;background:#1d1a10;border-radius:8px;padding:8px 10px}.res{display:flex;gap:8px;align-items:baseline;font-size:14px;padding:4px 2px;border-bottom:1px solid var(--line)}.res b{color:var(--ok)}.res i{color:var(--bad);font-style:normal}
 .opts button{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:14px;box-sizing:border-box;text-align:center}
@@ -183,23 +182,12 @@ header.vh h1 span{font-size:.62em}
 .list em{cursor:help}
 @media(max-width:960px){
   .keys{display:none}
-  body.sheet #lesson,body.sheet #traceCard{position:fixed;left:0;right:0;bottom:0;z-index:40;max-height:44vh;overflow:auto;border-radius:16px 16px 0 0;margin:0;box-shadow:0 -10px 30px rgba(0,0,0,.65);border-bottom:0}
-  body.sheet .stage{height:calc(56vh - 120px);min-height:250px}
-  body.sheet .wrap{padding-bottom:47vh}
-  body.sheet .loc{display:none}
-  body.sheet .trhint,body.sheet #trace p.sub{display:none}
-  body.sheet #lesson .step,body.sheet #traceCard .step{margin-top:6px}
 }
 @media(max-width:700px){
   .tag{padding:5px 9px;border-radius:9px}.tag b{font-size:14px}.tag small,.tag.tr small{font-size:12.5px}
   .hu{padding:4px 8px;min-width:7.5em;font-size:12px}
   .lvlbar{bottom:22px;padding:4px 10px;font-size:12.5px}.lvlbar small{font-size:11px}
-  body.sheet .tag{display:none!important}
-  body.sheet #traceCard{max-height:38vh}
-  body.sheet #traceCard h2{font-size:17px;margin:4px 0}
-  body.sheet #trTxt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
-  body.sheet #trTxt.open{display:block}
-  body.sheet #trDiv .btn{min-height:30px;padding:5px 9px;font-size:13px}
+  body.sheet .tag,body.tracing .tag{display:none!important}
   .stop nav a{white-space:nowrap}
   body:has(#smod:not([hidden])) .stop nav a[href="modules.html"]{display:none}
   header.vh h1{flex-basis:100%}
@@ -223,12 +211,130 @@ header.vh h1 span{font-size:.62em}
   .bar{flex-wrap:wrap;overflow:visible}
   .bar .seg button,.bar .btn{min-height:36px}
   #moreBtn{margin-left:auto}
-  body.quizmode .stage{height:min(44vh,100vw)}
-  .qtype{flex-wrap:nowrap;overflow-x:auto}.qtype button{flex:none}
 }
 </style>
-<script src="site.js"></script><script>guard()</script>
-<div class="stop"><div class="stopin"><a class="sbrand" href="home.html" id="sbrand"></a><nav><a href="home.html">Home</a><a href="viewer.html?mode=explore" id="sfree">Free style</a><a href="modules.html" id="smods">Modules</a><a id="smod" hidden></a><a href="test.html">Test</a><a href="#" onclick="signOut();return false">Sign out</a></nav></div></div>
+<style>
+/* ONE SCREEN (body.fit, every mode except contouring practice): the page itself never scrolls. The scan takes the space that is left;
+   the panel (question, lesson, structure card) sits beside it, or under it on an upright phone or tablet, and scrolls inside itself if it must. */
+html:has(body.fit){height:100vh;height:100dvh;overflow:hidden}
+body.fit{height:100%;overflow:hidden;display:flex;flex-direction:column}
+.fit .stop{position:relative;flex:none}
+.fit .wrap{flex:1 1 0;min-height:0;width:100%;display:flex;flex-direction:column;padding-block:10px 12px}
+.fit header.vh{flex:none;margin-bottom:8px}
+.fit .helpbox{position:fixed;inset:112px 12px auto;z-index:30;max-width:720px;max-height:calc(100dvh - 124px);overflow:auto;margin:0 auto;box-shadow:0 14px 34px rgba(0,0,0,.6)}
+.fit .guide{position:fixed;z-index:60}
+.fit .grid{flex:1 1 0;min-height:0;align-items:stretch;grid-template-rows:minmax(0,1fr)}
+.fit .view{position:relative;top:0;min-height:0}
+.fit .view>*{flex:none}
+.fit .view .stage{flex:1 1 0;height:auto;min-height:0}
+.fit .more{max-height:34dvh;overflow:auto}
+.fit aside{min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.fit aside>*{flex:none}
+.fit .note{margin:2px 4px 8px;font-size:12px}
+/* the running lesson, the quiz and the vessel run-through: text scrolls, buttons stay on screen */
+.pscroll{background:linear-gradient(var(--panel) 45%,transparent) top/100% 26px no-repeat local,linear-gradient(transparent,var(--panel) 55%) bottom/100% 26px no-repeat local,linear-gradient(rgba(255,183,3,.4),transparent) top/100% 7px no-repeat scroll,linear-gradient(transparent,rgba(255,183,3,.4)) bottom/100% 7px no-repeat scroll;   /* an amber edge shows while there is more to scroll to */
+  min-height:0;overflow-y:auto;overscroll-behavior:contain;flex:0 1 auto}
+.quizbox{display:flex;flex-direction:column}
+.fit.quizmode aside,.fit.sheet aside{overflow:hidden}
+.fit.quizmode #info,.fit.quizmode .note,.fit.sheet .note{display:none}
+.fit .quizbox,.fit.sheet #lesson,.fit #traceCard{flex:0 1 auto;min-height:0}
+.fit.sheet #lesson,.fit.sheet #lessonRun{display:flex;flex-direction:column}
+.fit.sheet #lesson{overflow:hidden}.fit.sheet #lessonRun{min-height:0}.fit.sheet #lessonRun>*{flex:none}.fit.sheet #lessonRun>.pscroll{flex:0 1 auto}
+.fit.sheet .loc{order:3}
+.fit #traceCard{overflow-y:auto}.fit #traceCard .step{position:sticky;bottom:-12px;margin:8px -12px 0;padding:8px 12px 12px;background:var(--panel)}
+.fit.tracing #info,.fit.tracing #findCard,.fit.tracing .note{display:none}
+.lesson h2{line-height:1.2}.lhead{gap:10px}.lhead .linkbtn{flex:none}.lhead span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qrow{gap:8px;flex:none}.qrow span{flex:1;text-align:center;line-height:1.25;font-variant-numeric:tabular-nums}
+.qrow select{font:inherit;font-weight:600;color:var(--ink);background:#0f1115;border:1px solid var(--line);border-radius:9px;min-height:40px;padding:4px 6px;max-width:44%}
+.qrow .btn{min-height:40px;min-width:72px;justify-content:center;font-size:14.5px;background:#2a2410;border-color:#5a4610;color:var(--amber)}
+@media(min-width:961px) and (max-height:820px){.fit.quizmode .loc,.fit.sheet .loc{display:none}}
+[data-v] .sm{display:none}
+/* structure card: name, cadaver picture, pick several */
+.ihead{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}.ihead>div{flex:1}
+.cadthumb{all:unset;cursor:pointer;flex:none;position:relative;width:124px;height:88px;border-radius:10px;overflow:hidden;border:1.5px solid #5a4610;background:#000;box-sizing:border-box}
+.cadthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.cadthumb span{position:absolute;left:0;right:0;bottom:0;padding:3px 4px;background:rgba(12,13,16,.86);color:var(--amber);font-size:12.5px;font-weight:700;line-height:1.3;text-align:center}
+.cadthumb::after{content:'⤢';position:absolute;right:5px;top:5px;width:22px;height:22px;border-radius:6px;background:rgba(12,13,16,.8);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:700}
+.cadthumb:hover{border-color:var(--amber)}.cadthumb:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.info .pickbar{padding:0;margin:6px 0 10px;border:0;background:none}.info .pickbar span{flex:1 1 110px;font-size:12.5px;line-height:1.35}
+/* search any structure */
+.ssbtn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;flex:0 1 250px;min-height:38px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--mut);font-size:13.5px;font-weight:600;white-space:nowrap}
+.ssbtn svg{width:18px;height:18px;flex:none}.ssbtn:hover{color:var(--ink);border-color:#3a404c}.ssbtn:focus-visible{outline:2px solid var(--amber)}
+.ssp{position:fixed;inset:0;z-index:90;background:rgba(6,7,9,.72);padding:max(10px,env(safe-area-inset-top)) 10px 10px}
+.ssp>div{max-width:560px;max-height:100%;margin:0 auto;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.6)}
+.ssin{display:flex;gap:8px;padding:10px;border-bottom:1px solid var(--line)}
+.ssin input{flex:1;font:inherit;font-size:16px;color:var(--ink);background:#0f1115;border:1px solid var(--line);border-radius:10px;padding:9px 12px}.ssin input:focus{outline:2px solid var(--amber)}.ssin .btn{min-height:44px}
+.ssres{overflow-y:auto;overscroll-behavior:contain;padding-bottom:6px;max-height:min(70dvh,640px)}
+.ssres h3{margin:0;padding:10px 14px 3px;font-size:12.5px;color:var(--mut);font-weight:700}.ssres h3 em{font-style:normal;color:var(--amber)}
+.ssres a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:4px 14px;box-sizing:border-box;color:var(--ink);text-decoration:none;font-size:15px}.ssres a b{font-weight:600}
+.ssres a:hover,.ssres a[aria-selected=true]{background:#2a2410}.ssres small,.ssres p{color:var(--mut);font-size:12.5px}.ssres p{margin:10px 14px}
+@media(max-width:700px){.ssbtn{order:3;flex:none;width:40px;padding:0;justify-content:center;color:var(--ink)}.ssbtn span{display:none}.stopin{gap:6px;padding:0 10px}.stop nav{overflow-x:auto;scrollbar-width:none}}
+@media(max-width:480px){.sbrand{display:none}.stop nav{margin-left:0;flex:1;justify-content:space-between}.stop nav a{padding:8px 5px}}
+/* small screens: edge to edge */
+@media(max-width:960px){
+  .fit .stopin{height:44px}
+  .fit .wrap{padding:0}
+  .fit header.vh{margin:0;padding:5px 10px;flex-wrap:nowrap}
+  .fit .scansel{flex:1}.fit .scansel select{flex:1;max-width:none;min-height:36px;padding-block:4px}
+  .fit .scansel>span,.fit header.vh h1{display:none}
+  .fit .helpbtn{width:36px;height:36px;box-sizing:border-box;flex:none}
+  .fit .helpbox{top:94px;max-height:calc(100dvh - 104px)}
+  .fit .modeback{order:0;flex:none;min-height:36px}.fit.quizmode .helpbtn{display:none}
+  .fit .view{border-width:1px 0;border-radius:0}
+  .fit .bar{padding:4px 8px}.fit .nav{padding:3px 8px}.fit .nav .btn{min-width:42px;min-height:36px}
+  .fit .bar .seg button,.fit .bar .btn{min-height:34px}
+  .fit aside{gap:0;background:var(--panel)}
+  .fit aside>.card{border-width:0 0 1px;border-radius:0;padding:10px 12px}
+  .fit .loc{display:none}
+  .fit .note{margin:10px 12px}
+  .fit #findCard:not(.open) #q{display:none}.fit #findCard:not(.open) .findT{margin-top:0}.fit .findT{min-height:44px;text-align:center}
+  .fit .info .pickbar span{display:none}
+  .fit .list{max-height:none}
+  .fit.sheet header.vh{display:none}
+  .fit .lesson h2{font-size:17px;margin:4px 0}.fit .ltext{font-size:14px;line-height:1.45}.fit .task{margin-top:8px;padding:6px 10px}
+  .fit .lesson .step{margin-top:6px}.fit .lesson .step button{min-height:40px;padding:4px 8px;display:grid;place-items:center}
+  .fit .lesson .step #lNext{background:#2a2410;border-color:#5a4610;color:var(--amber)}
+  .fit .trhint{display:none}.fit #trDiv .btn{min-height:36px;padding:4px 9px;font-size:13px}
+  .fit .quizbox p{line-height:1.35;margin-bottom:6px}.fit .opts{gap:5px}.fit .opts button{padding:7px 9px;line-height:1.25}.fit .opts:not(.one) button{min-height:44px;display:grid;place-items:center}.fit #qexp{font-size:13.5px;line-height:1.42;margin:6px 0 0;padding:6px 9px}
+  .fit #quiz:has(#qexp:not([hidden])) .opts button:not(.right,.wrong,.res){display:none}   /* once answered, room for the explanation */
+}
+/* upright phone or tablet: scan on top (at least 40% of the height), panel beneath */
+@media(max-width:960px) and (orientation:portrait){
+  .fit .grid{display:flex;flex-direction:column;gap:0}
+  .fit .view{flex:1 1 0;min-height:auto;overflow:visible}
+  .fit .view .stage{min-height:40dvh}.fit.quizmode .view .stage,.fit.sheet .view .stage{min-height:0}   /* those two set it in their grid rows */
+  .fit:not(.quizmode,.sheet) .view:has(#moreBox:not([hidden])) .stage{min-height:32dvh}
+  .fit aside{flex:0 1 36dvh}
+  .fit.quizmode aside{flex-basis:auto}
+  .fit.quizmode .quizbox{flex-grow:1}.fit.quizmode .pscroll{flex-grow:1}
+  .fit.quizmode:is([data-qt=name],[data-qt=find],[data-qt=spot],[data-qt=spott]) aside{flex-basis:max(34dvh,210px)}
+  .fit.sheet #lesson,.fit.sheet #lessonRun,.fit.sheet #lScroll{flex-grow:1}
+  .fit[data-qt=spot] .opts.one:not(:has(.res)){grid-template-columns:repeat(2,minmax(0,1fr))}.fit[data-qt=spot] .opts.one:not(:has(.res)) button{min-height:44px;display:grid;place-items:center;text-align:center}
+  /* lesson: views and windows share one row, More sits beside the slider */
+  .fit.sheet .view{display:grid;grid-template:"v w w" auto "p p p" auto "e e e" auto "s s s" minmax(40dvh,1fr) "o o o" auto "n n m" auto / auto minmax(0,1fr) auto;background:var(--panel)}
+  .fit.sheet .bar{display:contents}.fit.sheet .bar .seg{margin:4px 0 4px 6px;justify-self:start}.fit.sheet .bar .seg button{padding:5px 6px}
+  .fit.sheet .bar .seg:first-child{grid-area:v}.fit.sheet #winSeg{grid-area:w}.fit.sheet #phases{grid-area:p}.fit.sheet #petmode{grid-area:e}.fit.sheet #moreBtn{grid-area:m;align-self:center;margin-right:8px}
+  .fit.sheet .stage{grid-area:s}.fit.sheet .more{grid-area:o}.fit.sheet .nav{grid-area:n;border:0}
+  /* quiz: views and slider share one row */
+  .fit.quizmode .view{display:grid;grid-template:"stage stage" minmax(40dvh,1fr) "more more" auto "bar nav" auto / auto minmax(0,1fr)}
+  .fit.quizmode .view:has(#phases:not([hidden]),#petmode:not([hidden])){grid-template:"stage stage" minmax(40dvh,1fr) "more more" auto "bar bar" auto "nav nav" auto / minmax(0,1fr)}
+  .fit.quizmode .stage{grid-area:stage}.fit.quizmode .more{grid-area:more}.fit.quizmode .bar{grid-area:bar;border:0}.fit.quizmode .nav{grid-area:nav;padding-left:0;border:0}
+}
+@media(max-width:700px) and (orientation:portrait){
+  .fit.quizmode .bar{flex-wrap:nowrap;padding-right:6px}.fit.quizmode [data-v] .lg{display:none}.fit.quizmode [data-v] .sm{display:inline}.fit.quizmode .bar .seg button{padding:5px 7px}
+  .fit.quizmode .bar .btn{padding:5px 8px}.fit.quizmode .nav{gap:4px}.fit.quizmode .nav .btn{min-width:36px;padding:4px}.fit.quizmode .nav output{display:none}
+  .fit.quizmode aside>.card{padding:7px 10px 8px}
+  .fit.quizmode .opts.one{gap:4px}.fit.quizmode .opts.one button{padding:5px 9px;font-size:13.5px}.fit.quizmode .qrow{margin-top:5px}.fit.quizmode .quizbox p{font-size:14px}
+  .fit.sheet.mr [data-v] .lg{display:none}.fit.sheet.mr [data-v] .sm{display:inline}
+}
+@media(min-width:701px) and (max-width:960px) and (orientation:portrait){.fit aside{flex-basis:30dvh}.fit .ltext,.fit #qexp{font-size:15px}}
+/* short phone screens in a quiz: the top bar gives way to the question (Stop the quiz brings it back) */
+@media(max-width:700px) and (max-height:740px) and (orientation:portrait){.fit.quizmode .stop{display:none}.fit.quizmode:is([data-qt=mcq],[data-qt=nodes]) .view{grid-template-rows:minmax(34dvh,1fr)}}   /* the longest MCQs: every option on screen, scan a little under 40% */
+/* phone on its side: scan left, panel right */
+@media(max-width:960px) and (orientation:landscape){.fit .grid{grid-template-columns:minmax(0,1fr) minmax(260px,40%);gap:0}.fit aside{border-left:1px solid var(--line)}}
+</style>
+<script src="site.js"></script><script>guard(); if (!/[?&]mode=contour/.test(location.search)) document.body.classList.add('fit');</script>
+<div class="stop"><div class="stopin"><a class="sbrand" href="home.html" id="sbrand"></a><button type="button" class="ssbtn" id="ssBtn" aria-haspopup="dialog" aria-label="Search any structure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>Search any structure</span></button><nav><a href="home.html">Home</a><a href="viewer.html?mode=explore" id="sfree">Free style</a><a href="modules.html" id="smods">Modules</a><a id="smod" hidden></a><a href="test.html">Test</a><a href="#" onclick="signOut();return false">Sign out</a></nav></div></div>
 <div class="wrap">
   <header class="vh">
     <h1 id="ctitle">Scans <span></span></h1>
@@ -246,10 +352,11 @@ header.vh h1 span{font-size:.62em}
   <div class="helpbox" id="helpBox" hidden>
     <p><b>Move through the slices:</b> scroll, drag up and down on the scan, or use the slider under it.</p>
     <p><b>Identify a structure:</b> tap it on the scan, tap its name, or pick it from the list. It is named on the scan and its card explains how to recognise it and why it matters for radiotherapy. Tap it again to clear it.</p>
-    <p><b>Compare several structures:</b> hold <kbd>Ctrl</kbd> (<kbd>Cmd</kbd> on a Mac) as you click, or turn on <b>Pick several</b> under the scan, then tap each one.</p>
+    <p><b>Search any structure:</b> the magnifying glass at the top searches every scan by name or short form (IVC, EIV).</p>
+    <p><b>Compare several structures:</b> hold <kbd>Ctrl</kbd> (<kbd>Cmd</kbd> on a Mac) as you click, or turn on <b>Pick several</b> in the structure card, then tap each one.</p>
     <p><b>More</b> (above the scan) holds the bone and lung windows, which outlines are shown, names, colour fill, contouring practice and drawing on the scan.</p>
     <p><b>Guided lessons</b> are under Modules in the top bar. <b>Quizzes</b> and the spotter exam are under Test. <b>Contouring practice</b> (draw a structure with planning-style tools, then compare with the outline) is under More.</p>
-    <p class="keys">Keys: <kbd>↑</kbd> <kbd>↓</kbd> slices · <kbd>←</kbd> <kbd>→</kbd> previous or next structure · <kbd>A</kbd> <kbd>C</kbd> <kbd>S</kbd> views · <kbd>O</kbd> all outlines</p>
+    <p class="keys">Keys: <kbd>↑</kbd> <kbd>↓</kbd> slices · <kbd>←</kbd> <kbd>→</kbd> previous or next structure · <kbd>A</kbd> <kbd>C</kbd> <kbd>S</kbd> views · <kbd>O</kbd> all outlines · <kbd>/</kbd> search</p>
   </div>
   <div class="grid">
     <div class="view">
@@ -271,18 +378,11 @@ header.vh h1 span{font-size:.62em}
           <button type="button" class="btn" id="guideX">Got it</button>
         </div></div>
       </div>
-      <div class="quizbox" id="quiz" hidden>
-        <div class="seg qtype" role="group" aria-label="Question type" id="qtype"><button type="button" data-qt="name" aria-pressed="true">Name it</button><button type="button" data-qt="find" aria-pressed="false">Find it</button><button type="button" data-qt="mcq" aria-pressed="false">MCQs</button><button type="button" data-qt="nodes" aria-pressed="false">Nodal contours</button><button type="button" data-qt="spot" aria-pressed="false">Spotter exam</button><button type="button" data-qt="spott" aria-pressed="false">Spotter: type it</button></div>
-        <p id="qq">What is the outlined structure?</p>
-        <div class="opts" id="qopts"></div>
-        <p id="qexp" hidden></p>
-        <div class="qrow"><span id="qscore">Score 0 of 0</span><button type="button" class="btn" id="qnext">Next</button></div>
-      </div>
       <div class="bar">
         <div class="seg" role="group" aria-label="View">
-          <button type="button" data-v="ax" aria-pressed="true">Axial</button>
-          <button type="button" data-v="cor" aria-pressed="false">Coronal</button>
-          <button type="button" data-v="sag" aria-pressed="false">Sagittal</button>
+          <button type="button" data-v="ax" aria-pressed="true" aria-label="Axial"><span class="lg">Axial</span><span class="sm">Ax</span></button>
+          <button type="button" data-v="cor" aria-pressed="false" aria-label="Coronal"><span class="lg">Coronal</span><span class="sm">Cor</span></button>
+          <button type="button" data-v="sag" aria-pressed="false" aria-label="Sagittal"><span class="lg">Sagittal</span><span class="sm">Sag</span></button>
           
         </div>
         <div class="seg" role="group" aria-label="Window" id="winSeg">
@@ -336,9 +436,17 @@ header.vh h1 span{font-size:.62em}
         <button type="button" class="btn" id="zup" aria-label="Next slice">›</button>
         <output id="zn">–</output>
       </div>
-      <div class="pickbar" id="pickBar"><span id="pickTxt">Tap a structure to name it. Tap it again to clear it.</span><button type="button" class="btn" id="multiBtn" aria-pressed="false" title="Pick more than one structure (or hold Ctrl, or Cmd on a Mac, as you click)">Pick several</button><button type="button" class="btn" id="pickClr" hidden>Clear</button></div>
     </div>
-    <aside>
+    <aside id="side">
+      <div class="card quizbox" id="quiz" hidden>
+        <div class="seg qtype" role="group" aria-label="Question type" id="qtype" hidden><button type="button" data-qt="name" aria-pressed="true">Name it</button><button type="button" data-qt="find" aria-pressed="false">Find it</button><button type="button" data-qt="mcq" aria-pressed="false">MCQs</button><button type="button" data-qt="nodes" aria-pressed="false">Nodal contours</button><button type="button" data-qt="spot" aria-pressed="false">Spotter exam</button><button type="button" data-qt="spott" aria-pressed="false">Spotter: type it</button></div>
+        <div class="pscroll" id="qMain">
+          <p id="qq">What is the outlined structure?</p>
+          <div class="opts" id="qopts"></div>
+          <p id="qexp" hidden></p>
+        </div>
+        <div class="qrow"><select id="qtSel" aria-label="Question type"></select><span id="qscore">Score 0 of 0</span><button type="button" class="btn" id="qnext">Next</button></div>
+      </div>
       <div class="card lesson" id="traceCard" hidden>
         <div class="lhead"><span id="trT"></span><button type="button" class="linkbtn" id="trX">Close ✕</button></div>
         <div class="prog"><i id="trP"></i></div>
@@ -367,8 +475,10 @@ header.vh h1 span{font-size:.62em}
           <div class="lhead"><button type="button" class="linkbtn" id="lBack">‹ All lessons</button><span id="lCount"></span></div>
           <div class="prog"><i id="lProg"></i></div>
           <h2 id="lH"></h2>
+          <div class="pscroll" id="lScroll">
           <div class="ltext" id="lText"></div>
           <div class="task" id="lTask" hidden><b id="lTaskH">Try it</b><span id="lAsk"></span><span id="lFb" aria-live="polite"></span><button type="button" class="btn" id="lReveal" hidden style="justify-self:start;margin-top:4px">Reveal the answer</button></div>
+          </div>
           <div class="step"><button type="button" id="lPrev">‹ Back</button><button type="button" id="lNext">Next ›</button></div>
         </div>
       </div>
@@ -415,11 +525,13 @@ header.vh h1 span{font-size:.62em}
         <p class="sub">Changes are kept on this device only. Trainees do not see them until the corrections file is sent to Claude and applied to the site.</p>
       </div>
       <div class="card info" id="info">
-        <h2 id="iname">Pick a structure</h2>
-        <div class="k" id="icat">Tap the scan, or find a structure below.</div>
+        <div class="ihead"><div><h2 id="iname">Pick a structure</h2>
+        <div class="k" id="icat">Tap the scan, or find a structure below.</div></div>
+        <button type="button" class="cadthumb" id="cadBtn" hidden><img id="cadImg" alt="" loading="lazy" decoding="async"><span>See on cadaver</span></button></div>
+        <div class="pickbar" id="pickBar"><span id="pickTxt">Tap a structure to name it. Tap it again to clear it.</span><button type="button" class="btn" id="multiBtn" aria-pressed="false" title="Pick more than one structure (or hold Ctrl, or Cmd on a Mac, as you click)">Pick several</button><button type="button" class="btn" id="pickClr" hidden>Clear</button></div>
         <dl id="idl"></dl>
         <div class="step"><button type="button" id="prevS">‹ Previous structure</button><button type="button" id="nextS">Next structure ›</button></div>
-        <div class="links" id="ilinks" hidden><button type="button" class="btn" id="followBtn" hidden>▶ Run through this vessel</button><button type="button" class="btn" id="cadBtn" hidden>See on cadaver</button></div>
+        <div class="links" id="ilinks" hidden><button type="button" class="btn" id="followBtn" hidden>▶ Run through this vessel</button></div>
       </div>
       <div class="card" id="findCard">
         <input id="q" type="search" placeholder="Find a structure, e.g. pancreas" aria-label="Find a structure">
@@ -428,11 +540,15 @@ header.vh h1 span{font-size:.62em}
         <div class="chips" id="chips" role="group" aria-label="Which structures to show"></div>
         <div class="list" id="list"></div>
       </div>
+      <p class="note"><span id="credit"></span> <span id="outl"></span>  Educational prototype, not for clinical use. The patient's right is on the left of the screen, as in radiology. <a href="about.html" style="color:inherit">About and credits</a></p>
     </aside>
   </div>
-  <p class="note"><span id="credit"></span> <span id="outl"></span>  Educational prototype, not for clinical use. The patient's right is on the left of the screen, as in radiology. <a href="about.html" style="color:inherit">About and credits</a></p>
 </div>
 
+<div class="ssp" id="ssp" hidden role="dialog" aria-modal="true" aria-label="Search any structure"><div>
+  <div class="ssin"><input id="ssQ" type="search" placeholder="e.g. obturator, IVC, C2 pedicle" aria-label="Search any structure on any scan" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" class="btn" id="ssX">Close</button></div>
+  <div class="ssres" id="ssRes"></div>
+</div></div>
 <div class="cad" id="cad" hidden role="dialog" aria-modal="true" aria-labelledby="cadH"><h2 id="cadH"></h2><div id="cadBody"></div><button type="button" class="btn cadX" id="cadX">Close</button></div>
 <script>
 {
@@ -846,12 +962,20 @@ header.vh h1 span{font-size:.62em}
     return bestS || here || bestA || null;
   }
   window.addEventListener('resize', () => draw());
+  // the scan takes whatever space the question or lesson leaves, so redraw (and re-map taps) whenever its box changes size
+  { let bw = 0, bh = 0; new ResizeObserver(() => { const w = cv.clientWidth, h = cv.clientHeight; if (w === bw && h === bh) return; bw = w; bh = h; draw(); }).observe(cv); }
   cv.addEventListener('pointerleave', () => { if (CTR && CTR.hover) { CTR.hover = null; draw(); } });
 
   function pickBar() {
     const n = (sel ? 1 : 0) + picks.size; $('#pickBar').hidden = !!quiz || appMode === 'contour';
     $('#pickTxt').textContent = n > 1 ? n + ' structures picked. Tap one again to remove it.' : multiOn ? 'Tap each structure you want to compare.' : n ? 'Tap it again to clear it. Hold Ctrl (Cmd on a Mac) to add more.' : 'Tap a structure to name it. Tap it again to clear it.';
-    $('#pickClr').hidden = !n;
+    $('#pickClr').hidden = !n; $('#pickTxt').hidden = !n && !multiOn;
+  }
+  // small cadaver picture in the structure card: opens the full-screen panel (thumbs are made by tools/make_thumbs.py)
+  function cadThumb(o) {
+    const p = (cadOf(o) || [])[0], im = $('#cadImg'); $('#cadBtn').hidden = !p; if (!p) return;
+    const src = p.img.replace(/^cadaver\//, 'cadaver/thumbs/'); if (im.getAttribute('src') !== src) im.src = src; im.onerror = () => { im.onerror = null; im.src = p.img; };
+    const nm = o.name.replace(/ \(.*\)/, ''); im.alt = 'Cadaver photograph: ' + p.title; $('#cadBtn').setAttribute('aria-label', 'See ' + nm + ' on a cadaver photograph'); im.style.objectPosition = p.mark ? p.mark.map((v) => v * 100 + '%').join(' ') : '';
   }
   function showInfo(o) {
     pickBar(); admUI(o); if (!TR) $('#tag').classList.remove('tr');
@@ -859,12 +983,12 @@ header.vh h1 span{font-size:.62em}
     if (o && !quiz) { $('#tname').textContent = o.name; $('#tcat').textContent = groupOf(o); $('#tag').style.setProperty('--sc', colourOf(o)); $('#info').style.setProperty('--sc', colourOf(o)); }
     document.querySelectorAll('.list button').forEach((b) => b.setAttribute('aria-current', String(!!o && +b.dataset.id === o.id)));
     $('#info .step').hidden = !!quiz;
-    if (!o || quiz) { $('#info').style.removeProperty('--sc'); $('#iname').textContent = quiz ? 'Quiz mode' : 'Pick a structure'; $('#icat').textContent = quiz ? ({ name: 'Name the structure outlined in amber.', find: 'Tap the structure named in the question.', mcq: 'Answer the question; the related structure is shown afterwards.', nodes: 'How each nodal region is contoured. After you answer, the region and its landmarks are shown.', spot: 'Name the structure at the arrow. Results come at the end.', spott: 'Type the name of the structure at the arrow, as in the FRCR spotters. Small typos are accepted. Results come at the end.' }[quiz.type] || '') : 'Tap the scan, or find a structure below.'; $('#idl').innerHTML = ''; $('#ilinks').hidden = true; return; }
+    if (!o || quiz) { $('#info').style.removeProperty('--sc'); $('#iname').textContent = quiz ? 'Quiz mode' : 'Pick a structure'; $('#icat').textContent = quiz ? ({ name: 'Name the structure outlined in amber.', find: 'Tap the structure named in the question.', mcq: 'Answer the question; the related structure is shown afterwards.', nodes: 'How each nodal region is contoured. After you answer, the region and its landmarks are shown.', spot: 'Name the structure at the arrow. Results come at the end.', spott: 'Type the name of the structure at the arrow, as in the FRCR spotters. Small typos are accepted. Results come at the end.' }[quiz.type] || '') : 'Tap the scan, or find a structure below.'; $('#idl').innerHTML = ''; $('#ilinks').hidden = true; $('#cadBtn').hidden = true; return; }
     $('#iname').textContent = o.name; $('#icat').textContent = groupOf(o);
     const n = noteOf(o);
     const lmt = lmOf(o);
     const rows = n ? [['What it is', n.what], ['How you know it is this', n.identify, 'tip'], ['On PET: normal or not?', PETV ? n.pet : null, 'tip'], ['On MRI', isMR() ? n.mri : null, 'tip'], ['Do not confuse with', n.confuse], ['Key relations', n.relations], ['Why it matters in radiotherapy', n.rt], ['Used as a boundary', lmt, 'tip']].filter((r) => r[1]) : [['Notes', 'Teaching notes for this structure are coming soon.']];
-    $('#ilinks').hidden = false; $('#followBtn').hidden = !traceFor(o.key); $('#cadBtn').hidden = !cadOf(o);
+    $('#ilinks').hidden = false; $('#followBtn').hidden = !traceFor(o.key); cadThumb(o); $('#ilinks').hidden = $('#followBtn').hidden;
     $('#idl').innerHTML = rows.map((r) => '<dt>' + esc(r[0]) + '</dt><dd' + (r[2] ? ' class="' + r[2] + '"' : '') + '>' + esc(r[1]) + '</dd>').join('');
     
   }
@@ -895,7 +1019,7 @@ header.vh h1 span{font-size:.62em}
   }
   const visible = () => [...document.querySelectorAll('#list [data-id]')].map((b) => +b.dataset.id);
   function step(d) { const v = visible(); if (!v.length || quiz) return; const i = v.indexOf(sel); select(v[(i + d + v.length) % v.length] ?? v[0], true);
-    const b = document.querySelector('#list [aria-current=true]'); if (b) b.scrollIntoView({ block: 'nearest' }); }
+    const b = document.querySelector('#list [aria-current=true]'); if (b) { const l = $('#list'), d = b.getBoundingClientRect().top - l.getBoundingClientRect().top; if (d < 0 || d > l.clientHeight - 36) l.scrollTop += d - l.clientHeight / 2; } }
   function drawList(q) {
     q = (q || '').trim().toLowerCase();
     const groups = ORDER.filter((c) => grp === 'all' || c === grp).map((c) => [c, L.filter((o) => groupOf(o) === c && (q || tierOn.has(o.tier || 'core')) && (!q || o.name.toLowerCase().includes(q)))]).filter((g) => g[1].length);
@@ -922,6 +1046,7 @@ header.vh h1 span{font-size:.62em}
   function nextQ() {
     const type = (quiz && quiz.type) || 'name';
     const spotT = type === 'spot' || type === 'spott';
+    document.body.dataset.qt = $('#qtSel').value = type; $('#qMain').scrollTop = 0;
     $('#qexp').hidden = true; $('#qopts').classList.toggle('one', type === 'mcq' || type === 'nodes' || spotT); $('#qnext').textContent = spotT ? 'Skip' : 'Next';
     if (type === 'mcq' || type === 'nodes') {
       if (!quiz.mq || quiz.mqc !== CASE.id || quiz.mi >= quiz.mq.length - 1) { quiz.mq = shuffle(MCQ.filter((q) => (q.set === 'nodes') === (type === 'nodes') && (q.case ? q.case === CASE.id : !q.case && CASE.id === 'gyn' && L.some((x) => x.key === q.key)))); quiz.mqc = CASE.id; quiz.mi = -1; }
@@ -961,7 +1086,8 @@ header.vh h1 span{font-size:.62em}
   }
   // one-line reason shown with every quiz answer: how you recognise the structure
   const whyOf = (o) => { const n = noteOf(o) || {}; return n.identify ? '<b>How you know: </b>' + esc(n.identify) : ''; };
-  function showWhy(o) { const t = whyOf(o); $('#qexp').innerHTML = t; $('#qexp').hidden = !t; }
+  function showWhy(o) { const t = whyOf(o); $('#qexp').innerHTML = t; $('#qexp').hidden = !t; seeExp(); }
+  const seeExp = () => { const m = $('#qMain'), x = $('#qexp'); if (!x.hidden) m.scrollTop = x.offsetTop - m.offsetTop - 8; };   // only scrolls the panel, and only if the explanation does not fit
   const lower = (n) => /^[A-Z][a-z]/.test(n) ? n[0].toLowerCase() + n.slice(1) : n;
   // "Find it": the structure is hidden until you tap; then it is outlined
   function findAnswer(h) {
@@ -976,6 +1102,8 @@ header.vh h1 span{font-size:.62em}
   }
   $('#qtype').addEventListener('click', (e) => { const b = e.target.closest('[data-qt]'); if (!b || !quiz) return;
     document.querySelectorAll('[data-qt]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); clearInterval(spotTimer); spotTimer = null; teach = null; score = [0, 0]; quiz = { type: b.dataset.qt }; nextQ(); });
+  $('#qtSel').innerHTML = [...document.querySelectorAll('[data-qt]')].map((b) => '<option value="' + b.dataset.qt + '">' + b.textContent + '</option>').join('');
+  $('#qtSel').addEventListener('change', (e) => document.querySelector('[data-qt="' + e.target.value + '"]').click());
 
   // ---------- controls ----------
   const LOC = { ax: 'Axial slice: looking up from the feet. The amber line shows where you are.', cor: 'Coronal view: looking at the body from the front.', sag: 'Sagittal view: looking at the body from the side.' };
@@ -989,7 +1117,7 @@ header.vh h1 span{font-size:.62em}
     wkey = k; win = WINS[isMR() ? 'mr' : 'ct'][k];
     document.querySelectorAll('[data-w]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.w === k)));
   }
-  function labelWins() { const t = WLAB[isMR() ? 'mr' : 'ct']; document.querySelectorAll('[data-w]').forEach((b, i) => (b.textContent = t[i])); }
+  function labelWins() { document.body.classList.toggle('mr', isMR()); const t = WLAB[isMR() ? 'mr' : 'ct']; document.querySelectorAll('[data-w]').forEach((b, i) => (b.textContent = t[i])); }
   document.querySelectorAll('[data-v]').forEach((b) => b.addEventListener('click', () => { setView(b.dataset.v, !!teach); draw(); }));
   document.querySelectorAll('[data-w]').forEach((b) => b.addEventListener('click', () => { setWin(b.dataset.w); draw(); }));
   $('#penBtn').addEventListener('click', () => { pen = !pen; if (!pen) finishPoly(); $('#penBtn').classList.toggle('on', pen); $('#penBtn').setAttribute('aria-pressed', String(pen)); penUI(); cv.style.cursor = pen ? 'crosshair' : ''; });
@@ -1046,7 +1174,7 @@ header.vh h1 span{font-size:.62em}
     quiz.spot.ans[quiz.spot.i] = { o: quiz.ans, text: v, ok: typedOK(v, quiz.ans) }; quiz.spot.i++; nextQ();
   });
   $('#qopts').addEventListener('click', (e) => {
-    const rv = e.target.closest('[data-rev]'); if (rv) { const o = byId[+rv.dataset.rev]; sel = o.id; jumpTo(o); $('#tname').textContent = o.name; $('#tcat').textContent = groupOf(o); $('#tag').style.setProperty('--sc', colourOf(o)); $('#tag').hidden = false; $('#qq').textContent = o.name.replace(/ \(.*\)/, ''); showWhy(o); $('#qexp').scrollIntoView({ block: 'nearest' }); draw(); return; }
+    const rv = e.target.closest('[data-rev]'); if (rv) { const o = byId[+rv.dataset.rev]; sel = o.id; jumpTo(o); $('#tname').textContent = o.name; $('#tcat').textContent = groupOf(o); $('#tag').style.setProperty('--sc', colourOf(o)); $('#tag').hidden = false; $('#qq').textContent = o.name.replace(/ \(.*\)/, ''); showWhy(o); draw(); return; }
     if (quiz && (quiz.type === 'spot' || quiz.type === 'spott')) { const b = e.target.closest('[data-a]'); if (!b || !quiz.spot || quiz.spot.over) return;
       quiz.spot.ans[quiz.spot.i] = { o: quiz.ans, pick: +b.dataset.a, ok: +b.dataset.a === quiz.ans.id }; quiz.spot.i++; nextQ(); return; }
     if (quiz && (quiz.type === 'mcq' || quiz.type === 'nodes')) { const b = e.target.closest('[data-mi]'); if (!b || quiz.done) return;
@@ -1054,7 +1182,7 @@ header.vh h1 span{font-size:.62em}
       quiz.done = true; score[1]++; const ok = +b.dataset.mi === quiz.q.a; if (ok) score[0]++;
       document.querySelectorAll('#qopts [data-mi]').forEach((x) => { if (+x.dataset.mi === quiz.q.a) x.classList.add('right'); else if (x === b) x.classList.add('wrong'); });
       $('#qexp').innerHTML = '<b style="color:' + (ok ? 'var(--ok)' : 'var(--bad)') + '">' + (ok ? 'Correct. ' : 'Not quite. ') + '</b>' + esc(quiz.q.explain) + (quiz.q.show ? ' <span style="color:var(--mut)">The region and the landmarks that border it are now shown on the scan. Scroll to follow them.</span>' : sel ? ' <span style="color:var(--mut)">The related structure is now outlined on the scan.</span>' : '');
-      $('#qexp').hidden = false; $('#qscore').textContent = 'Score ' + score[0] + ' of ' + score[1]; draw(); return; }
+      $('#qexp').hidden = false; seeExp(); $('#qscore').textContent = 'Score ' + score[0] + ' of ' + score[1]; draw(); return; }
     const b = e.target.closest('[data-a]'); if (!b || !quiz || quiz.done) return;
     quiz.done = true; score[1]++; const ok = +b.dataset.a === quiz.ans.id; if (ok) score[0]++;
     document.querySelectorAll('#qopts button').forEach((x) => { if (+x.dataset.a === quiz.ans.id) x.classList.add('right'); else if (x === b) x.classList.add('wrong'); });
@@ -1224,13 +1352,14 @@ header.vh h1 span{font-size:.62em}
     if (m === 'learn') $('#moreBtn').before($('#winSeg')); else $('#winLab').after($('#winSeg'));
     $('#winLab').hidden = m === 'learn';
     document.body.classList.toggle('quizmode', m === 'quiz');
+    document.body.classList.toggle('fit', m !== 'contour');   // one-screen layout (contouring practice has its own)
+    $('#ssBtn').hidden = m === 'quiz'; $('#side').scrollTop = 0;   // no structure search during a quiz: it would give answers away
     { const bk = $('#modeBack'), lab = { quiz: '← Stop the quiz', contour: '← Stop contouring' }[m]; bk.hidden = !lab; if (lab) bk.textContent = lab; }
     $('#ctrGo').hidden = m !== 'explore'; $('#lesGo').hidden = m !== 'explore' || !LESSONS.length;
     navMark();
     pickBar();
     if (m === 'learn') { drawLessonList(); sel = null; picks.clear(); showInfo(null); }
     if (m === 'quiz' && !quiz) toggleQuiz(true);
-    if (m === 'quiz' && innerWidth <= 960 && CT) requestAnimationFrame(() => $('.view').scrollIntoView());   // phones: scan and question on one screen
     if (m === 'explore') { showInfo(byId[sel] || null); }
     draw();
     syncSheet();
@@ -1457,8 +1586,8 @@ header.vh h1 span{font-size:.62em}
   const TRACES = { vessels: { title: 'Run through the arteries and veins', tracks: ['arteries', 'veins'] } };
   const traceFor = (key) => Object.values(TRACKS).some((t) => t.chain.some((c) => c.keys.includes(key))) ? 'vessels' : undefined;
   let TR = null, trTimer = null;
-  function syncSheet() { document.body.classList.toggle('sheet', appMode === 'learn' && (!!LS || !!TR)); }
-  function stopTrace() { $('#trLvl').hidden = true; $('#tag').classList.remove('tr'); if (TR) { TR = null; teach = null; $('#traceCard').hidden = true; $('#tag').hidden = true; if (appMode === 'learn') $('#lesson').hidden = false; } }
+  function syncSheet() { document.body.classList.toggle('sheet', appMode === 'learn' && (!!LS || !!TR)); document.body.classList.toggle('tracing', !!TR); }
+  function stopTrace() { $('#trLvl').hidden = true; $('#tag').classList.remove('tr'); if (TR) { TR = null; syncSheet(); teach = null; $('#traceCard').hidden = true; $('#tag').hidden = true; if (appMode === 'learn') $('#lesson').hidden = false; } }
   function pauseTrace() {}
   function levelAt(z) {
     const counts = {}, base = z * nx * ny;
@@ -1486,7 +1615,7 @@ header.vh h1 span{font-size:.62em}
     $('#lesson').hidden = true; $('#traceCard').hidden = false; $('#trT').textContent = T.title;
     sel = null; picks.clear(); showInfo(null); setView('ax', true); setWin('soft');
     teach = { show: new Set(all), notes: [], task: null, done: true };
-    setSlice(top); syncSheet(); if (window.innerWidth <= 960) document.querySelector('.view').scrollIntoView({ block: 'start' });
+    setSlice(top); syncSheet(); $('#side').scrollTop = 0; $('#lScroll').scrollTop = 0;
   }
   // the levels where the vessels divide are listed in the card; tapping one marks that level on the scan until it is tapped again
   const divPair = (d) => { const ch = TR.tk[d.ti].t.chain; return [ch[d.s - 1].keys[0], ch[d.s].keys[0]]; };
@@ -1551,6 +1680,22 @@ header.vh h1 span{font-size:.62em}
   document.addEventListener('keydown', (e) => { if ($('#cad').hidden) return; e.stopPropagation(); if (e.key === 'Escape') history.back(); }, true);
   $('#followBtn').addEventListener('click', () => { const o = byId[sel]; const t = o && traceFor(o.key); if (t) startTrace(t); });
 
+  // ---------- search any structure on any scan (matching is in site.js); hidden during quizzes ----------
+  async function ssGo(c, k) {
+    if (LS) { LS = null; teach = null; } if (TR) stopTrace(); setMode('explore'); $('#guide').hidden = true;
+    if (!CASE || CASE.id !== c) await openCase(c);
+    const id = CASE && CASE.id === c && keyId(k); if (id) { select(id, true); $('#side').scrollTop = 0; }
+  }
+  function ssOpen(on) { if (on && (quiz || !CT)) return; $('#ssp').hidden = !on; if (on) { $('#ssQ').value = ''; $('#ssQ').focus(); } else $('#ssBtn').focus({ preventScroll: true }); }
+  bindFind($('#ssQ'), $('#ssRes'), { cur: () => CASE && CASE.id, min: '<p>Type a name or a short form (IVC, SVC, EIV). Every scan is searched; the one on screen comes first.</p>',
+    pick: (c, k) => { if (!CASES.some((x) => x.id === c)) return false; ssOpen(false); ssGo(c, k); return true; } });   // a scan outside this module opens as a new page
+  $('#ssBtn').addEventListener('click', () => ssOpen(true)); $('#ssX').addEventListener('click', () => ssOpen(false));
+  $('#ssp').addEventListener('click', (e) => { if (e.target.id === 'ssp') ssOpen(false); });
+  document.addEventListener('keydown', (e) => {
+    if (!$('#ssp').hidden) { if (e.key === 'Escape') { e.preventDefault(); ssOpen(false); } return; }
+    if ((e.key === '/' && !e.target.closest('input,select,textarea')) || (e.key.toLowerCase() === 'k' && (e.metaKey || e.ctrlKey))) { if (quiz || !$('#cad').hidden) return; e.preventDefault(); ssOpen(true); }
+  });
+
   // ---------- lessons ----------
   const md = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
   let doneL = {}; try { doneL = JSON.parse(localStorage.getItem('rtv-done') || '{}'); } catch (e) {}
@@ -1600,7 +1745,7 @@ header.vh h1 span{font-size:.62em}
       $('#lText').innerHTML = o ? 'The arrow points at one structure, outlined on the scan. Scroll a few slices either way to see its shape. Name it, then reveal the answer.' : 'This structure is not outlined on this scan. Press Next.';
       $('#lAsk').textContent = 'What is it? What are its key relations?'; $('#lFb').textContent = ''; $('#lFb').className = '';
     }
-    syncSheet(); if (window.innerWidth <= 960) document.querySelector('.view').scrollIntoView({ block: 'start' });
+    syncSheet(); $('#side').scrollTop = 0; $('#lScroll').scrollTop = 0;
     $('#lPrev').disabled = LS.i === 0; $('#lPrev').style.visibility = LS.i === 0 ? 'hidden' : '';
     $('#lNext').textContent = LS.i === les.steps.length - 1 ? 'Finish ✓' : 'Next ›';
     document.querySelectorAll('[data-ph]').forEach((x) => x.setAttribute('aria-pressed', String(+x.dataset.ph === CASE.cur)));
@@ -1662,7 +1807,7 @@ header.vh h1 span{font-size:.62em}
       (next ? '<button type="button" class="pri" data-les="' + esc(next.id) + '">Next: ' + esc(next.title) + '</button>' : '<p class="sub">You have finished every lesson here.</p>') +
       '<button type="button" id="dQuiz">Quiz yourself on this scan</button>' + (mod ? '<a href="module.html?m=' + esc(mod) + '">Back to the module</a>' : '<button type="button" id="dList">All lessons</button>') + '</div></div>';
     const q = $('#dQuiz'); if (q) q.onclick = () => setMode('quiz'); const dl = $('#dList'); if (dl) dl.onclick = () => drawLessonList();
-    syncSheet(); if (window.innerWidth <= 960) $('#lesson').scrollIntoView({ behavior: 'smooth', block: 'start' }); else window.scrollTo({ top: 0, behavior: 'smooth' });
+    syncSheet(); $('#side').scrollTop = 0;
   }
   $('#lReveal').addEventListener('click', () => {
     if (!teach || !teach.tour) return; const o = L.find((x) => x.key === teach.tour); if (!o) return;
@@ -1679,6 +1824,7 @@ header.vh h1 span{font-size:.62em}
   function guide() { let seen = 1; try { seen = localStorage.getItem('rtv-guide'); } catch (e) {} if (seen || appMode !== 'explore') return; $('#guide').hidden = false; $('#guideX').focus({ preventScroll: true }); }
   $('#guideX').addEventListener('click', () => { $('#guide').hidden = true; try { localStorage.setItem('rtv-guide', '1'); } catch (e) {} });
   $('#helpBtn').addEventListener('click', () => { const b = $('#helpBox'); b.hidden = !b.hidden; $('#helpBtn').setAttribute('aria-expanded', String(!b.hidden)); });
+  document.addEventListener('click', (e) => { if (!$('#helpBox').hidden && !e.target.closest('#helpBox,#helpBtn')) $('#helpBtn').click(); });   // a tap outside closes the help
   $('#moreBtn').addEventListener('click', () => { const b = $('#moreBox'); b.hidden = !b.hidden; $('#moreBtn').setAttribute('aria-expanded', String(!b.hidden)); $('#moreBtn').textContent = b.hidden ? 'More ▾' : 'Less ▴'; });
   $('#penExp').addEventListener('click', () => {
     const blob = new Blob([JSON.stringify({ made: new Date().toISOString(), note: 'Drawings from the anatomy viewer. Coordinates are image pixels in each slice.', drawings: INK }, null, 1)], { type: 'application/json' });
