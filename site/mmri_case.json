@@ -1,0 +1,1 @@
+{"ct": ["mmri_ax_part00.txt"], "seg": ["mmri_seg.b64.txt"], "phases": [{"ct": ["mmri_ax_part00.txt"], "seg": ["mmri_seg.b64.txt"]}, {"ct": ["mmri_sag_part00.txt"], "seg": ["mmri_seg.b64.txt"]}, {"ct": ["mmri_cor_part00.txt"], "seg": ["mmri_seg.b64.txt"]}], "labels": "mmri_labels.json", "dims": [262, 271, 168], "mm": 0.7, "fig": [82, 99], "mr": true}

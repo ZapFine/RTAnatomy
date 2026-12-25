@@ -3382,5 +3382,1175 @@
 "internal_iliac_artery_right",
 "internal_iliac_vein_left"
 ]
+},
+{
+"id": "pro-zones",
+"group": "Prostate and male pelvis",
+"title": "Prostate zones and capsule on T2",
+"mins": 6,
+"case": "pmri",
+"intro": "The zones on T2 MRI, the capsule, the neurovascular bundles, and what diffusion adds.",
+"steps": [
+{
+"h": "Where you are",
+"view": "sag",
+"at": {
+"key": "prostate_tz_mr"
+},
+"phase": 0,
+"win": "soft",
+"show": [
+"prostate_pz_mr",
+"prostate_tz_mr",
+"urinary_bladder_mr",
+"rectum_mr",
+"pubic_symphysis"
+],
+"text": "A 3 T prostate MRI, cut through the **midline**. **Bladder** (bright urine) above, **prostate** below it, **rectum** behind. T2 is the scan for anatomy: fluid is bright, muscle is dark. The field is small on purpose, to give fine detail.",
+"notes": [
+{
+"arrow": "urinary_bladder_mr",
+"text": "Bladder"
+},
+{
+"arrow": "prostate_tz_mr",
+"text": "Prostate"
+},
+{
+"arrow": "rectum_mr",
+"text": "Rectum"
+},
+{
+"arrow": "pubic_symphysis",
+"text": "Symphysis"
+}
+]
+},
+{
+"h": "Peripheral zone",
+"view": "ax",
+"at": {
+"key": "prostate_pz_mr"
+},
+"atz": 46,
+"show": [
+"prostate_pz_mr",
+"rectum_mr"
+],
+"text": "The **peripheral zone** is the **bright** crescent at the back and sides. It holds about **70 to 80%** of the gland tissue in a young man, and most cancers start here. A dark patch in it is suspicious, but inflammation and bleeding after a biopsy can look the same.",
+"notes": [
+{
+"arrow": "prostate_pz_mr",
+"text": "Peripheral zone"
+},
+{
+"arrow": "rectum_mr",
+"text": "Rectum"
+}
+],
+"task": {
+"tap": "prostate_pz_mr",
+"ask": "Tap the peripheral zone.",
+"ok": "Yes: the bright crescent, right against the rectum.",
+"no": "Look for the brighter tissue at the back and sides."
+}
+},
+{
+"h": "Transition zone, central zone and stroma",
+"view": "ax",
+"at": {
+"key": "prostate_tz_mr"
+},
+"atz": 52,
+"show": [
+"prostate_pz_mr",
+"prostate_tz_mr"
+],
+"text": "The **transition zone** wraps round the urethra. It is only about 5% of the gland in a young man, but it is the part that **enlarges with age**, with rounded nodules. The **central zone** surrounds the ejaculatory ducts at the base and is normally dark and **symmetrical**. The **anterior stroma** is a dark band at the front with no gland tissue. All three share one draft outline here.",
+"notes": [
+{
+"arrow": "prostate_tz_mr",
+"text": "Transition zone"
+},
+{
+"arrow": "prostate_pz_mr",
+"text": "Peripheral zone"
+}
+],
+"task": {
+"tap": "prostate_tz_mr",
+"ask": "Tap the transition zone.",
+"ok": "Correct: darker and patchy, in the middle and front.",
+"no": "It is the darker part in the middle and front of the gland."
+}
+},
+{
+"h": "Capsule and neurovascular bundles",
+"view": "ax",
+"at": {
+"key": "nvb_region_right"
+},
+"atz": 52,
+"show": [
+"prostate_pz_mr",
+"prostate_tz_mr",
+"nvb_region_right",
+"nvb_region_left",
+"levator_ani_right",
+"levator_ani_left"
+],
+"text": "The **capsule** is a thin dark line round the peripheral zone. It is a band of fibromuscular tissue, and it is **missing at the apex and in front**. The **neurovascular bundles** run at the back outer corners, at about **5 and 7 o'clock**, in the fat between prostate, rectum and levator ani. Loss of that fat, a bulge or an irregular edge suggests spread outside the gland (**T3a**).",
+"notes": [
+{
+"arrow": "nvb_region_right",
+"text": "Bundle region, right"
+},
+{
+"arrow": "levator_ani_left",
+"text": "Levator ani"
+},
+{
+"arrow": "prostate_pz_mr",
+"text": "Peripheral zone"
+}
+],
+"task": {
+"tap": "nvb_region_left",
+"ask": "Tap the left neurovascular bundle region.",
+"ok": "Yes: the triangle at the back outer corner.",
+"no": "It is the small fatty triangle between prostate, rectum and levator ani."
+}
+},
+{
+"h": "Compare the two sides lower down",
+"view": "ax",
+"at": {
+"key": "prostate_pz_mr"
+},
+"phase": 0,
+"atz": 30,
+"show": [
+"prostate_pz_mr",
+"rectum_mr"
+],
+"text": "Now nearer the apex. The left peripheral zone is bright; the **right is darker**. A radiologist marked a biopsy target in the right peripheral zone towards the apex. T2 alone cannot say what it is, so look at diffusion next.",
+"notes": [
+{
+"arrow": "rectum_mr",
+"text": "Rectum"
+}
+]
+},
+{
+"h": "ADC",
+"view": "ax",
+"at": {
+"key": "prostate_pz_mr"
+},
+"phase": 1,
+"atz": 30,
+"show": [
+"prostate_pz_mr"
+],
+"text": "The **ADC map**: tissue where water moves less is **dark**. The right side of the gland is darker than the left. The picture is blocky because diffusion scans have low resolution: use it to find disease, not to draw edges."
+},
+{
+"h": "High b value",
+"view": "ax",
+"at": {
+"key": "prostate_pz_mr"
+},
+"phase": 2,
+"atz": 30,
+"show": [
+"prostate_pz_mr"
+],
+"text": "The **high b value** image (b 1400): restricted tissue stays **bright**, and here the right side is brighter. Dark on ADC **and** bright on high b is the suspicious pair. In PI-RADS v2.1 (2019) **diffusion leads in the peripheral zone** and **T2 leads in the transition zone**."
+}
+]
+},
+{
+"id": "pro-levels",
+"group": "Prostate and male pelvis",
+"title": "Base, mid-gland, apex and penile bulb on MRI",
+"mins": 7,
+"case": "mmri",
+"intro": "Read the prostate from top to bottom, then find the apex by counting up from the penile bulb.",
+"steps": [
+{
+"h": "Side view first",
+"view": "sag",
+"at": {
+"key": "prostate_mmr"
+},
+"phase": 1,
+"win": "soft",
+"show": [
+"prostate_mmr",
+"membranous_urethra",
+"penile_bulb",
+"urinary_bladder_mmr",
+"rectum_mmr",
+"pubic_symphysis"
+],
+"text": "Start on the **sagittal**. The **base** (upper third) sits against the bladder. The **apex** (lower third) points down and forwards. Below it come the **membranous urethra** and then the bright **penile bulb**. This gland is small and dark throughout, so look at shape here and not at zones.",
+"notes": [
+{
+"arrow": "urinary_bladder_mmr",
+"text": "Bladder"
+},
+{
+"arrow": "prostate_mmr",
+"text": "Prostate"
+},
+{
+"arrow": "membranous_urethra",
+"text": "Membranous urethra"
+},
+{
+"arrow": "penile_bulb",
+"text": "Penile bulb"
+},
+{
+"arrow": "rectum_mmr",
+"text": "Rectum"
+}
+]
+},
+{
+"h": "Base",
+"view": "ax",
+"at": {
+"key": "prostate_mmr"
+},
+"phase": 0,
+"atz": 95,
+"show": [
+"prostate_mmr",
+"rectum_mmr",
+"nvb_region_right",
+"nvb_region_left"
+],
+"text": "The **base**. The dark ring in front is **bladder neck** muscle, and it runs into the gland with no clear line. The bundles and veins lie at the back corners. Use the sagittal view to decide where bladder ends and prostate starts.",
+"notes": [
+{
+"arrow": "prostate_mmr",
+"text": "Prostate base"
+},
+{
+"arrow": "rectum_mmr",
+"text": "Rectum"
+}
+]
+},
+{
+"h": "Mid-gland",
+"view": "ax",
+"at": {
+"key": "prostate_mmr"
+},
+"phase": 0,
+"atz": 74,
+"show": [
+"prostate_mmr",
+"rectum_mmr",
+"levator_ani_right",
+"levator_ani_left",
+"obturator_internus_right",
+"obturator_internus_left"
+],
+"text": "The **mid-gland** is the widest part and the easiest to outline. The bright dot is the **urethra**, near the verumontanum. **Levator ani** is a thin dark band on each side, and **obturator internus** is the thick muscle outside it, against the bone.",
+"notes": [
+{
+"arrow": "prostate_mmr",
+"text": "Mid-gland"
+},
+{
+"arrow": "levator_ani_right",
+"text": "Levator ani"
+},
+{
+"arrow": "obturator_internus_left",
+"text": "Obturator internus"
+}
+],
+"task": {
+"tap": "levator_ani_left",
+"ask": "Tap the left levator ani.",
+"ok": "Yes: the thin band beside the gland.",
+"no": "It is the thin dark band. The thick muscle against the bone is obturator internus."
+}
+},
+{
+"h": "Start again from below: the penile bulb",
+"view": "ax",
+"at": {
+"key": "penile_bulb"
+},
+"phase": 0,
+"atz": 22,
+"show": [
+"penile_bulb",
+"anal_canal_mmr",
+"hip_right",
+"hip_left"
+],
+"text": "To find the apex, come up **from below**. The **penile bulb** is the bright oval in the midline between the ischiopubic rami, in front of the anal canal. It is easy on T2.",
+"notes": [
+{
+"arrow": "penile_bulb",
+"text": "Penile bulb"
+},
+{
+"arrow": "anal_canal_mmr",
+"text": "Anal canal"
+}
+],
+"task": {
+"tap": "penile_bulb",
+"ask": "Tap the penile bulb.",
+"ok": "Correct.",
+"no": "Bright, oval and in the midline, in front of the anal canal."
+}
+},
+{
+"h": "Membranous urethra",
+"view": "ax",
+"at": {
+"key": "membranous_urethra"
+},
+"phase": 0,
+"atz": 52,
+"show": [
+"membranous_urethra",
+"anal_canal_mmr",
+"levator_ani_right",
+"levator_ani_left"
+],
+"text": "Higher up, the bulb is gone. A small round **target** is left: the **membranous urethra** inside the dark ring of the external sphincter, with levator ani (puborectalis) beside it. There is **no prostate at this level**.",
+"notes": [
+{
+"arrow": "membranous_urethra",
+"text": "Urethra and sphincter"
+},
+{
+"arrow": "anal_canal_mmr",
+"text": "Anal canal"
+}
+],
+"task": {
+"tap": "membranous_urethra",
+"ask": "Tap the membranous urethra.",
+"ok": "Yes: a small ring in the midline.",
+"no": "Look in the midline behind the symphysis, in front of the anal canal."
+}
+},
+{
+"h": "Apex",
+"view": "ax",
+"at": {
+"key": "prostate_mmr"
+},
+"phase": 0,
+"atz": 60,
+"show": [
+"prostate_mmr",
+"anal_canal_mmr",
+"levator_ani_right",
+"levator_ani_left"
+],
+"text": "A few millimetres higher, tissue appears on both sides of the ring: this is the **apex**. Observers disagree here more than anywhere else, even with MRI (ESTRO ACROP, Salembier 2018).",
+"notes": [
+{
+"arrow": "prostate_mmr",
+"text": "Apex"
+},
+{
+"arrow": "anal_canal_mmr",
+"text": "Anal canal"
+}
+]
+},
+{
+"h": "Check on the coronal",
+"view": "cor",
+"at": {
+"key": "prostate_mmr"
+},
+"phase": 2,
+"show": [
+"prostate_mmr",
+"membranous_urethra",
+"penile_bulb",
+"urinary_bladder_mmr",
+"levator_ani_right",
+"levator_ani_left",
+"obturator_internus_right",
+"obturator_internus_left"
+],
+"text": "The **coronal** shows the stack in one picture: bladder, prostate, urethra, bulb. The two sides of levator ani slope in like a **funnel**, and the apex sits in the bottom of it. Check every apex on sagittal and coronal views.",
+"notes": [
+{
+"arrow": "prostate_mmr",
+"text": "Prostate"
+},
+{
+"arrow": "penile_bulb",
+"text": "Penile bulb"
+},
+{
+"arrow": "obturator_internus_right",
+"text": "Obturator internus"
+}
+]
+}
+]
+},
+{
+"id": "pro-apex-ct",
+"group": "Prostate and male pelvis",
+"title": "The same levels on CT: apex and base",
+"mins": 5,
+"case": "mpelvis",
+"intro": "Why CT makes the prostate look bigger, and how to judge its two ends.",
+"steps": [
+{
+"h": "What CT shows",
+"view": "sag",
+"at": {
+"key": "prostate"
+},
+"win": "soft",
+"show": [
+"prostate",
+"urinary_bladder_male",
+"seminal_vesicles",
+"rectum_male",
+"anal_canal",
+"pubic_symphysis"
+],
+"text": "The same anatomy on CT. Bladder, prostate, sphincter and pelvic floor are all **nearly the same grey**. In one study with both scans, the CT prostate was on average **1.4 times larger** than the MRI one, with most of the difference at the **apex** and the **base** (Rasch 1999). This is why T2 MRI is fused for planning.",
+"notes": [
+{
+"arrow": "urinary_bladder_male",
+"text": "Bladder"
+},
+{
+"arrow": "prostate",
+"text": "Prostate"
+},
+{
+"arrow": "rectum_male",
+"text": "Rectum"
+},
+{
+"arrow": "pubic_symphysis",
+"text": "Symphysis"
+}
+]
+},
+{
+"h": "Below the prostate",
+"view": "ax",
+"at": {
+"key": "anal_canal"
+},
+"atz": 22,
+"show": [
+"anal_canal",
+"ischial_tuberosity_right",
+"ischial_tuberosity_left"
+],
+"text": "Level of the **penile bulb**: the midline tissue between the two bony rami, in front of the anal canal. On this CT the bulb cannot be separated from the crura and muscle beside it, so it is **not outlined**. Compare it with the bright oval on the MRI in the last lesson.",
+"notes": [
+{
+"arrow": "anal_canal",
+"text": "Anal canal"
+},
+{
+"arrow": "ischial_tuberosity_right",
+"text": "Ischial tuberosity"
+}
+]
+},
+{
+"h": "The doubtful zone",
+"view": "ax",
+"at": {
+"key": "prostate"
+},
+"atz": 45,
+"show": [
+"prostate",
+"anal_canal",
+"obturator_internus_right",
+"obturator_internus_left"
+],
+"text": "Near the bottom of the automatic prostate outline. Prostate, sphincter and levator ani make **one grey shape**, and no one can choose the exact apex slice from this picture alone. Two aids on CT: the levator ani closes to a **slit or hourglass** just below the apex (RTOG atlas, Gay 2012), and the outline should look like a **smooth globe** from the side (McLaughlin 2010). Better: use the MRI.",
+"notes": [
+{
+"arrow": "prostate",
+"text": "Lowest part of the outline"
+},
+{
+"arrow": "anal_canal",
+"text": "Anal canal"
+},
+{
+"arrow": "obturator_internus_left",
+"text": "Obturator internus"
+}
+]
+},
+{
+"h": "Mid-gland",
+"view": "ax",
+"at": {
+"key": "prostate"
+},
+"atz": 58,
+"show": [
+"prostate",
+"rectum_male",
+"pubic_symphysis",
+"obturator_internus_right",
+"obturator_internus_left"
+],
+"text": "The mid-gland is clearer. Fat separates it from **obturator internus** on each side. Behind, the **front wall of the rectum** touches it. The dark fat in front is the retropubic space.",
+"notes": [
+{
+"arrow": "prostate",
+"text": "Prostate"
+},
+{
+"arrow": "rectum_male",
+"text": "Rectum"
+},
+{
+"arrow": "obturator_internus_right",
+"text": "Obturator internus"
+}
+],
+"task": {
+"tap": "prostate",
+"ask": "Tap the prostate.",
+"ok": "Correct.",
+"no": "It lies between the symphysis and the rectum."
+}
+},
+{
+"h": "Base",
+"view": "ax",
+"at": {
+"key": "prostate"
+},
+"atz": 68,
+"show": [
+"prostate",
+"urinary_bladder_male",
+"rectum_male"
+],
+"text": "At the **base** the bladder is in front and the prostate behind, with very little between them. Urine is a shade darker than gland (about 0 to 20 HU). Bladder contrast or the MRI settles it.",
+"notes": [
+{
+"arrow": "urinary_bladder_male",
+"text": "Bladder"
+},
+{
+"arrow": "prostate",
+"text": "Prostate base"
+},
+{
+"arrow": "rectum_male",
+"text": "Rectum"
+}
+],
+"task": {
+"tap": "urinary_bladder_male",
+"ask": "Tap the bladder.",
+"ok": "Yes: in front, and slightly darker.",
+"no": "The bladder is in front, just behind the pubic bones."
+}
+}
+]
+},
+{
+"id": "pro-sv",
+"group": "Prostate and male pelvis",
+"title": "Seminal vesicles and their relations",
+"mins": 4,
+"case": "pmri",
+"intro": "Find the seminal vesicles, what lies around them, and why they matter in staging.",
+"steps": [
+{
+"h": "Bright tubes behind the bladder",
+"view": "ax",
+"at": {
+"key": "seminal_vesicles_mr"
+},
+"phase": 0,
+"win": "soft",
+"atz": 84,
+"show": [
+"seminal_vesicles_mr",
+"urinary_bladder_mr",
+"rectum_mr"
+],
+"text": "The **seminal vesicles** are clusters of bright, fluid-filled tubes behind the **bladder** and in front of the **rectum**, just above the prostate base.",
+"notes": [
+{
+"arrow": "seminal_vesicles_mr",
+"text": "Seminal vesicles"
+},
+{
+"arrow": "urinary_bladder_mr",
+"text": "Bladder"
+},
+{
+"arrow": "rectum_mr",
+"text": "Rectum"
+}
+],
+"task": {
+"tap": "seminal_vesicles_mr",
+"ask": "Tap a seminal vesicle.",
+"ok": "Correct.",
+"no": "Look for small bright tubes between the bladder and the rectum."
+}
+},
+{
+"h": "Follow them down",
+"view": "ax",
+"at": {
+"key": "seminal_vesicles_mr"
+},
+"phase": 0,
+"atz": 74,
+"show": [
+"seminal_vesicles_mr",
+"rectum_mr",
+"urinary_bladder_mr"
+],
+"text": "Lower down they move to the **midline**. Each joins the **vas deferens** on its inner side to form an **ejaculatory duct**, which enters the central zone at the base. Tumour can climb this way from the prostate into the vesicles.",
+"notes": [
+{
+"arrow": "seminal_vesicles_mr",
+"text": "Near the prostate base"
+}
+]
+},
+{
+"h": "Side view",
+"view": "sag",
+"at": {
+"key": "seminal_vesicles_mr"
+},
+"phase": 0,
+"show": [
+"seminal_vesicles_mr",
+"prostate_pz_mr",
+"prostate_tz_mr",
+"urinary_bladder_mr",
+"rectum_mr"
+],
+"text": "On the sagittal they sit on the back of the prostate base like a cap, between bladder and rectum. **Denonvilliers fascia**, a thin layer too fine to outline here, separates them from the rectum.",
+"notes": [
+{
+"arrow": "seminal_vesicles_mr",
+"text": "Seminal vesicle"
+},
+{
+"arrow": "urinary_bladder_mr",
+"text": "Bladder"
+},
+{
+"arrow": "rectum_mr",
+"text": "Rectum"
+}
+]
+},
+{
+"h": "Why they matter",
+"view": "ax",
+"at": {
+"key": "seminal_vesicles_mr"
+},
+"phase": 0,
+"atz": 88,
+"show": [
+"seminal_vesicles_mr"
+],
+"text": "Tumour in a seminal vesicle is stage **T3b**. On MRI look for **dark solid tissue** in the bright tubes, or loss of the angle with the prostate. They are not always bright: they shrink and darken with age and after hormone treatment. Because risk of spread is highest near the prostate, guidelines relate the **length** of vesicle treated to the risk group (ESTRO ACROP, Salembier 2018).",
+"notes": [
+{
+"arrow": "seminal_vesicles_mr",
+"text": "Seminal vesicles"
+}
+]
+}
+]
+},
+{
+"id": "pro-oar",
+"group": "Prostate and male pelvis",
+"title": "Organs at risk around the prostate",
+"mins": 6,
+"case": "mpelvis",
+"intro": "Rectum, anal canal, bladder, femoral heads, bowel and penile bulb: where each starts and stops.",
+"steps": [
+{
+"h": "Rectum",
+"view": "ax",
+"at": {
+"key": "rectum_male"
+},
+"win": "soft",
+"atz": 68,
+"show": [
+"rectum_male",
+"prostate",
+"urinary_bladder_male",
+"seminal_vesicles"
+],
+"text": "The **rectum** lies directly behind the prostate and seminal vesicles, and its **front wall** gets the most dose. Gas or faeces push the prostate forwards, which is why an empty rectum is wanted for planning and treatment.",
+"notes": [
+{
+"arrow": "rectum_male",
+"text": "Rectum"
+},
+{
+"arrow": "prostate",
+"text": "Prostate"
+},
+{
+"arrow": "urinary_bladder_male",
+"text": "Bladder"
+}
+],
+"task": {
+"tap": "rectum_male",
+"ask": "Tap the rectum.",
+"ok": "Correct: just behind the prostate.",
+"no": "It holds gas and lies in front of the coccyx."
+}
+},
+{
+"h": "Where the rectum starts and stops",
+"view": "sag",
+"at": {
+"key": "rectum_male"
+},
+"show": [
+"rectum_male",
+"anal_canal",
+"colon_sigmoid",
+"sacrum",
+"prostate"
+],
+"text": "Guidelines use different lower limits. The RTOG atlas (Gay 2012) starts the **rectum** at the lowest level of the ischial tuberosities, or the **anorectum** at the anal verge. Both stop where the bowel loses its round shape and turns forwards into the **sigmoid**. Know which one your department uses, because dose limits depend on it.",
+"notes": [
+{
+"arrow": "rectum_male",
+"text": "Rectum"
+},
+{
+"arrow": "anal_canal",
+"text": "Anal canal"
+},
+{
+"arrow": "prostate",
+"text": "Prostate"
+},
+{
+"arrow": "sacrum",
+"text": "Sacrum"
+}
+]
+},
+{
+"h": "Bladder and bladder neck",
+"view": "sag",
+"at": {
+"key": "urinary_bladder_male"
+},
+"show": [
+"urinary_bladder_male",
+"prostate",
+"pubic_symphysis",
+"small_bowel_male",
+"colon_sigmoid"
+],
+"text": "The **bladder** sits on the prostate base. Its neck funnels into the prostatic urethra, so this part is always close to the target. A comfortably full bladder lifts the dome and pushes **bowel** up and away. Outline the outer wall.",
+"notes": [
+{
+"arrow": "urinary_bladder_male",
+"text": "Bladder"
+},
+{
+"arrow": "prostate",
+"text": "Prostate"
+},
+{
+"arrow": "pubic_symphysis",
+"text": "Symphysis"
+}
+],
+"task": {
+"tap": "urinary_bladder_male",
+"ask": "Tap the bladder.",
+"ok": "Yes.",
+"no": "It sits above the prostate, behind the symphysis."
+}
+},
+{
+"h": "Femoral heads",
+"view": "ax",
+"at": {
+"key": "femoral_head_right"
+},
+"atz": 76,
+"show": [
+"femoral_head_right",
+"femoral_head_left",
+"urinary_bladder_male",
+"rectum_male"
+],
+"text": "The **femoral heads** sit at the level of the bladder and seminal vesicles, in line with beams from the side. The RTOG atlas (Gay 2012) outlines the whole **upper femur**, from the top of the ball to the lowest level of the ischial tuberosities. The outline here is the ball only.",
+"notes": [
+{
+"arrow": "femoral_head_right",
+"text": "Right femoral head"
+},
+{
+"arrow": "urinary_bladder_male",
+"text": "Bladder"
+}
+],
+"task": {
+"tap": "femoral_head_left",
+"ask": "Tap the left femoral head.",
+"ok": "Correct.",
+"no": "The patient's left is on the right of the screen."
+}
+},
+{
+"h": "Bowel",
+"view": "cor",
+"at": {
+"key": "small_bowel_male"
+},
+"show": [
+"small_bowel_male",
+"colon_sigmoid",
+"urinary_bladder_male"
+],
+"text": "**Small bowel** and **sigmoid** lie above the bladder. In prostate-only treatment they are usually well away. When the **pelvic nodes** are treated they matter much more: look for loops that drop low beside the bladder.",
+"notes": [
+{
+"arrow": "small_bowel_male",
+"text": "Small bowel"
+},
+{
+"arrow": "colon_sigmoid",
+"text": "Sigmoid"
+}
+]
+},
+{
+"h": "Penile bulb and anal canal",
+"view": "ax",
+"at": {
+"key": "anal_canal"
+},
+"atz": 34,
+"show": [
+"anal_canal",
+"space_ischioanal_male_right",
+"space_ischioanal_male_left"
+],
+"text": "Below the prostate. The **anal canal** is the round tube with ischioanal fat on both sides. The **penile bulb** is in the midline in front of it, but CT shows it poorly: outline it on the T2 MRI. A plan that stretches the target too low, past the true apex, raises the dose to both.",
+"notes": [
+{
+"arrow": "anal_canal",
+"text": "Anal canal"
+},
+{
+"arrow": "space_ischioanal_male_left",
+"text": "Ischioanal fossa"
+}
+],
+"task": {
+"tap": "anal_canal",
+"ask": "Tap the anal canal.",
+"ok": "Correct.",
+"no": "It is the round soft tissue between the two dark fatty spaces."
+}
+}
+]
+},
+{
+"id": "pro-nodes",
+"group": "Prostate and male pelvis",
+"title": "Pelvic vessels and nodal regions",
+"mins": 8,
+"case": "mpelvis",
+"intro": "Follow the vessels down from the aorta and place each nodal region that drains the prostate.",
+"steps": [
+{
+"h": "The whole chain",
+"view": "cor",
+"at": {
+"key": "nodes_external_iliac_male_right"
+},
+"win": "soft",
+"show": [
+"nodes_common_iliac_male_right",
+"nodes_common_iliac_male_left",
+"nodes_external_iliac_male_right",
+"nodes_external_iliac_male_left",
+"nodes_internal_iliac_male_right",
+"nodes_internal_iliac_male_left",
+"nodes_obturator_male_right",
+"nodes_obturator_male_left",
+"nodes_presacral_male"
+],
+"text": "Nodes lie in the fat **along the vessels**, so the regions are built round the vessels. The prostate drains mainly to the **obturator, internal iliac and external iliac** nodes, and then up to the **common iliac**; some drainage goes back to the **presacral** nodes. These outlines are a teaching guide, not contours."
+},
+{
+"h": "Common iliac",
+"view": "ax",
+"at": {
+"key": "nodes_common_iliac_male_right"
+},
+"atz": 196,
+"show": [
+"nodes_common_iliac_male_right",
+"nodes_common_iliac_male_left",
+"common_iliac_artery_right",
+"common_iliac_artery_left",
+"common_iliac_vein_right",
+"common_iliac_vein_left",
+"iliopsoas_right",
+"iliopsoas_left"
+],
+"text": "The **common iliac** vessels run from the aortic bifurcation, usually **L4 to L5**, to the front of the sacroiliac joint. The bifurcation is higher than usual on this patient (L3/L4): go by the vessels, not the bone. The NRG atlas (Hall 2021) starts the prostate nodal volume at the bifurcation.",
+"notes": [
+{
+"arrow": "common_iliac_artery_right",
+"text": "Artery (bright)"
+},
+{
+"arrow": "common_iliac_vein_left",
+"text": "Vein (darker)"
+},
+{
+"arrow": "iliopsoas_left",
+"text": "Psoas"
+}
+],
+"task": {
+"tap": "nodes_common_iliac_male_left",
+"ask": "Tap the left common iliac nodal region.",
+"ok": "Correct.",
+"no": "The patient's left is on the right of the screen."
+}
+},
+{
+"h": "External iliac",
+"view": "ax",
+"at": {
+"key": "nodes_external_iliac_male_right"
+},
+"atz": 118,
+"show": [
+"nodes_external_iliac_male_right",
+"nodes_external_iliac_male_left",
+"external_iliac_artery_right",
+"external_iliac_vein_right",
+"external_iliac_artery_left",
+"external_iliac_vein_left",
+"iliopsoas_right",
+"iliopsoas_left"
+],
+"text": "The **external iliac** artery and vein run along the inner edge of **iliopsoas**. The **vein lies behind and medial** to the artery. The region ends where the vessels leave the pelvis under the inguinal ligament, usually at about the level of the femoral head.",
+"notes": [
+{
+"arrow": "external_iliac_artery_right",
+"text": "Artery"
+},
+{
+"arrow": "external_iliac_vein_right",
+"text": "Vein"
+},
+{
+"arrow": "iliopsoas_right",
+"text": "Iliopsoas"
+}
+],
+"task": {
+"tap": "external_iliac_vein_left",
+"ask": "Tap the left external iliac vein.",
+"ok": "Yes: behind and medial to the artery.",
+"no": "It is the darker of the two vessels, behind the bright artery."
+}
+},
+{
+"h": "Internal iliac",
+"view": "ax",
+"at": {
+"key": "nodes_internal_iliac_male_left"
+},
+"atz": 134,
+"show": [
+"nodes_internal_iliac_male_right",
+"nodes_internal_iliac_male_left",
+"internal_iliac_artery_right",
+"internal_iliac_artery_left",
+"sacrum"
+],
+"text": "The **internal iliac** vessels run **back and down** towards the greater sciatic notch. The back limit of the region is the front of **piriformis** (Hall 2021). The outlined artery is short and the veins are not outlined, so this region is drawn too small here.",
+"notes": [
+{
+"arrow": "internal_iliac_artery_left",
+"text": "Internal iliac artery"
+},
+{
+"arrow": "nodes_internal_iliac_male_left",
+"text": "Internal iliac region"
+}
+]
+},
+{
+"h": "Obturator",
+"view": "ax",
+"at": {
+"key": "nodes_obturator_male_right"
+},
+"atz": 86,
+"show": [
+"nodes_obturator_male_right",
+"nodes_obturator_male_left",
+"urinary_bladder_male",
+"external_iliac_vein_right",
+"external_iliac_vein_left",
+"obturator_internus_right",
+"obturator_internus_left"
+],
+"text": "The **obturator** region is the strip of fat on the inner side of **obturator internus**, behind the external iliac vein, with the bladder on its inner side. The obturator nerve and vessels run in it. It tapers below the top of the seminal vesicles and ends about where they join the prostate (Hall 2021).",
+"notes": [
+{
+"arrow": "nodes_obturator_male_right",
+"text": "Obturator region"
+},
+{
+"arrow": "obturator_internus_left",
+"text": "Obturator internus"
+},
+{
+"arrow": "urinary_bladder_male",
+"text": "Bladder"
+}
+],
+"task": {
+"tap": "nodes_obturator_male_left",
+"ask": "Tap the left obturator nodal region.",
+"ok": "Correct: the strip of side wall fat.",
+"no": "It is the fat between the bladder and the side wall."
+}
+},
+{
+"h": "Presacral",
+"view": "sag",
+"at": {
+"key": "nodes_presacral_male"
+},
+"show": [
+"nodes_presacral_male",
+"sacrum",
+"rectum_male",
+"space_mesorectum_male"
+],
+"text": "The **presacral** region is a band of fat in front of the sacrum, followed down to the bottom of **S3** in the NRG atlas (Hall 2021). The **mesorectum** is in front of it. Mesorectal nodes are not a routine part of the prostate volume.",
+"notes": [
+{
+"arrow": "nodes_presacral_male",
+"text": "Presacral region"
+},
+{
+"arrow": "sacrum",
+"text": "Sacrum"
+},
+{
+"arrow": "rectum_male",
+"text": "Rectum"
+}
+]
+},
+{
+"h": "Not a prostate group: inguinal",
+"view": "ax",
+"at": {
+"key": "nodes_inguinal_male_right"
+},
+"atz": 66,
+"show": [
+"nodes_inguinal_male_right",
+"nodes_inguinal_male_left",
+"femoral_artery_right",
+"femoral_vein_right",
+"femoral_artery_left",
+"femoral_vein_left"
+],
+"text": "Below the inguinal ligament the vessels are **femoral** and the nodes are **inguinal**, in the femoral triangle. Vein medial, artery lateral. They drain the skin of the perineum, the penis and the lower anal canal. The prostate does not normally drain here.",
+"notes": [
+{
+"arrow": "femoral_artery_right",
+"text": "Femoral artery"
+},
+{
+"arrow": "femoral_vein_right",
+"text": "Femoral vein"
+}
+],
+"task": {
+"tap": "femoral_vein_left",
+"ask": "Tap the left femoral vein.",
+"ok": "Correct: medial to the artery.",
+"no": "The vein is the darker vessel, nearer the midline."
+}
+}
+]
+},
+{
+"id": "tour-prostate",
+"group": "Prostate and male pelvis",
+"title": "Name these: prostate and male pelvis",
+"mins": 5,
+"case": "mpelvis",
+"intro": "Viva-style: an arrow points at a structure, you name it and its relations.",
+"tour": [
+"prostate",
+"seminal_vesicles",
+"urinary_bladder_male",
+"rectum_male",
+"anal_canal",
+"obturator_internus_right",
+"pubic_symphysis",
+"femoral_head_left",
+"ischial_tuberosity_right",
+"common_iliac_artery_right",
+"common_iliac_vein_left",
+"external_iliac_artery_left",
+"external_iliac_vein_right",
+"internal_iliac_artery_left",
+"femoral_vein_right",
+"iliopsoas_left",
+"nodes_obturator_male_right",
+"nodes_presacral_male",
+"space_ischioanal_male_left",
+"colon_sigmoid",
+"small_bowel_male",
+"sacrum"
+]
 }
 ]
