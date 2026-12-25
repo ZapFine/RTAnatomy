@@ -14,6 +14,19 @@ Agents add items here; Omar ticks them off.
 - [ ] SECURITY (added 2026-12-25): the GitHub repository `ZapFine/rtanatomy` is public, so anyone can read the scans, lessons, questions and the access code's hash on GitHub without the code. Decide: make it private (then change to a new long code), or accept that the code is only a curtain. Steps are at the top of `SECURITY.md`. The worker is ready for a new long code: add a secret called `ACCESS_CODE` in Cloudflare (two minutes; steps in `SECURITY.md`).
 - [ ] Security review 2026-12-20 (see `SECURITY.md`): the 8-character access code can be worked out offline from the public hash. Decide whether that is acceptable for a pre-launch curtain or apply Fix 11 (long code kept as a Cloudflare secret, hash removed from `site.js`, rate limit). Fix 12 adds HSTS and CSP headers to the worker. Both touch `cloudflare/worker.js`, so only with your say-so.
 - [ ] All outlines on every current scan were made automatically (TotalSegmentator) or by geometry and have not been checked by a consultant or radiologist.
+- [ ] Rectal MRI (`rmri`), added 2026-12-25 (CMB-CRC MSB-01262, a man with rectal cancer, 3 T T2 in three planes). Please look at:
+  - Mesorectal fascia: a 2 mm band round our mesorectum outline. On the dark line at the sides at the level of the seminal vesicles; a guess in front, at the back near S3 to S4, and above the tumour. Two or more dark lines can be seen on the right side: is it on the right one?
+  - Levator ani: drawn on coronal slices. Least sure at the back near the coccyx and at its side wall attachment on the left.
+  - Anal canal: "lining and internal sphincter" as one ellipse, external sphincter as the ring round it. The top (anorectal junction) is a flat cut.
+  - Thirds of the rectum: cut flat at 5 and 10 cm, estimated along the bowel from the anal verge, which is at the very bottom of the field. Top of the rectum (sigmoid take-off) set by eye.
+  - Is the grey tissue in the wall all tumour, and is it fair to say it reaches the lower and upper thirds? Lesson `rc-rectum` step 4 points at it. No T stage or margin status is given anywhere.
+  - Seminal vesicles look thin and dark: the notes say so and give no reason.
+  - The lowest slices show the external genitalia (no face, no identifiers). Say if you want them cropped.
+- [ ] Rectal module text and questions, added 2026-12-25: 16 notes, six lessons, 40 questions. Please check:
+  - RCR rectal IMRT guidance (2021) and RCR anal guidance (2024) were read through a summarising tool. Check against the PDFs: elective groups always mesorectal, presacral, internal iliac and obturator; upper border S1/S2; obturator strip 17 mm; femoral head outline to the lesser trochanter; ischiorectal fossa only with gross infiltration.
+  - The older `mpelvis` obturator note follows Valentini 2016 (obturator nodes by stage). I added one line saying the RCR 2021 guidance differs. Which should the module teach first?
+  - From memory, not re-read: Valentini 2016 (staged use of obturator nodes) and Taylor 2014 (MERCURY five-year results).
+  - Thirds at 5, 10 and 15 cm from the anal verge: some centres use other cut-offs.
 - [ ] Female pelvis MRI (`gmri`), added 2026-12-25 (CMB-CRC MSB-06236, woman with rectal cancer, staging 1.5 T MRI). Please look at:
   - Uterine body, endometrium, cervix and vagina: drawn by me from rough polygons on axial slices and trimmed to non-fat tissue. Least sure of the front edge of the body where it lies on the bladder dome (3 mm slices blur them) and the sides of the cervix at the level of the internal os, where some paracervical tissue may be included.
   - The cervix is cut from the body by a flat level at the top of the bright canal and by a slanted line in front; the fornices are counted as cervix; the lowest vagina near the opening is not outlined. Check on the sagittal view.

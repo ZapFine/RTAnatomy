@@ -3382,5 +3382,1115 @@
 "internal_iliac_artery_right",
 "internal_iliac_vein_left"
 ]
+},
+{
+"id": "rc-rectum",
+"group": "Rectum and anal canal",
+"title": "The rectum: thirds, peritoneum and relations",
+"mins": 7,
+"case": "rmri",
+"phase": 1,
+"intro": "Where the rectum starts and ends, how its height is measured, and what lies in front of and behind it.",
+"steps": [
+{
+"h": "The rectum from the side",
+"view": "sag",
+"at": {
+"key": "rectum_mid"
+},
+"phase": 1,
+"show": [
+"rectum_low",
+"rectum_mid",
+"rectum_upper",
+"sacrum",
+"prostate_rmr",
+"urinary_bladder_rmr"
+],
+"text": "A **sagittal T2** of a man with a rectal cancer. The **rectum** follows the curve of the **sacrum** and is about **12 to 15 cm** long. In front, from top to bottom: **bladder**, **seminal vesicles**, **prostate**. Fat is bright, muscle is dark, and the bowel was filled with bright gel.",
+"notes": [
+{
+"arrow": "rectum_mid",
+"text": "Rectum"
+},
+{
+"arrow": "sacrum",
+"text": "Sacrum"
+},
+{
+"arrow": "urinary_bladder_rmr",
+"text": "Bladder"
+},
+{
+"arrow": "prostate_rmr",
+"text": "Prostate"
+}
+]
+},
+{
+"h": "Three thirds",
+"view": "sag",
+"at": {
+"key": "rectum_mid"
+},
+"phase": 1,
+"show": [
+"rectum_low",
+"rectum_mid",
+"rectum_upper",
+"anal_canal_inner"
+],
+"text": "Height is measured **along the bowel from the anal verge**. **Lower third:** up to 5 cm. **Middle third:** 5 to 10 cm. **Upper third:** 10 to 15 cm. The third matters: it changes the lymph drainage, the relation to the peritoneum and the operation.",
+"notes": [
+{
+"arrow": "rectum_low",
+"text": "Lower"
+},
+{
+"arrow": "rectum_mid",
+"text": "Middle"
+},
+{
+"arrow": "rectum_upper",
+"text": "Upper"
+},
+{
+"arrow": "anal_canal_inner",
+"text": "Anal canal"
+}
+],
+"task": {
+"tap": "rectum_low",
+"ask": "Tap the lower third of the rectum.",
+"ok": "Yes: just above the anal canal.",
+"no": "It is the short part just above the anal canal."
+}
+},
+{
+"h": "Where the rectum ends: the sigmoid take-off",
+"view": "sag",
+"at": {
+"key": "rectum_upper"
+},
+"phase": 1,
+"show": [
+"rectum_upper",
+"colon_sigmoid_rmr",
+"sacrum"
+],
+"text": "The rectum is held against the sacrum. The **sigmoid** swings **forwards**, away from it. That turn is the **sigmoid take-off**, the landmark an expert panel chose for the top of the rectum (Rutten 2019). Vertebral levels such as S3 are only a rough guide.",
+"notes": [
+{
+"arrow": "rectum_upper",
+"text": "Upper rectum"
+},
+{
+"arrow": "colon_sigmoid_rmr",
+"text": "Sigmoid (gel)"
+},
+{
+"arrow": "sacrum",
+"text": "Sacrum"
+}
+]
+},
+{
+"h": "The wall, normal and abnormal",
+"view": "ax",
+"at": {
+"key": "rectum_upper"
+},
+"phase": 0,
+"atz": 143,
+"show": [
+"rectum_upper"
+],
+"text": "On axial T2 the **normal wall** is thin with a **dark outer line**, the muscle (muscularis propria). Compare the thin wall at the front and the patient's left with the thick **grey** tissue on the right and at the back: that is **tumour**. Scroll down and the grey tissue goes all the way round. Stage depends on whether it breaks through the dark muscle line into bright fat.",
+"notes": [
+{
+"arrow": "rectum_upper",
+"text": "Upper rectum"
+}
+]
+},
+{
+"h": "The peritoneal reflection",
+"view": "sag",
+"at": {
+"key": "seminal_vesicles_rmr"
+},
+"phase": 1,
+"show": [
+"seminal_vesicles_rmr",
+"urinary_bladder_rmr",
+"rectum_upper"
+],
+"text": "Peritoneum covers the **front and sides** of the upper third, the **front only** of the middle third and **none** of the lower third. Look for a **thin dark line** from the top of the bladder back to the rectum. In men it lands at about the **tips of the seminal vesicles**, some 7 cm above the anorectal junction (Gollub 2013). Front wall tumour **above** it reaches peritoneum, not mesorectal fascia.",
+"notes": [
+{
+"arrow": "seminal_vesicles_rmr",
+"text": "Seminal vesicles"
+},
+{
+"arrow": "urinary_bladder_rmr",
+"text": "Bladder"
+},
+{
+"arrow": "rectum_upper",
+"text": "Upper rectum"
+}
+]
+},
+{
+"h": "In front of the rectum",
+"view": "ax",
+"at": {
+"key": "seminal_vesicles_rmr"
+},
+"phase": 0,
+"atz": 112,
+"show": [
+"seminal_vesicles_rmr",
+"urinary_bladder_rmr",
+"rectum_mid",
+"space_mesorectum_mr"
+],
+"text": "In men: **bladder and seminal vesicles** (middle third), **prostate** (lower third). In women: **uterus, cervix and vagina**; open **Female pelvis MRI** in this module to compare. The fat is thinnest in front, so front wall tumours are closest to the margin.",
+"notes": [
+{
+"arrow": "seminal_vesicles_rmr",
+"text": "Seminal vesicles"
+},
+{
+"arrow": "rectum_mid",
+"text": "Rectum (tumour)"
+},
+{
+"arrow": "urinary_bladder_rmr",
+"text": "Bladder"
+}
+],
+"task": {
+"tap": "seminal_vesicles_rmr",
+"ask": "Tap a seminal vesicle.",
+"ok": "Yes: the thin bow between bladder and rectum.",
+"no": "Look for the thin, bow-shaped band just behind the bladder."
+}
+}
+]
+},
+{
+"id": "rc-mesorectum",
+"group": "Rectum and anal canal",
+"title": "Mesorectum and mesorectal fascia",
+"mins": 7,
+"case": "rmri",
+"phase": 0,
+"intro": "The fat envelope round the rectum, the thin line that bounds it, and why the distance to that line matters.",
+"steps": [
+{
+"h": "The mesorectum",
+"view": "ax",
+"at": {
+"key": "space_mesorectum_mr"
+},
+"phase": 0,
+"atz": 122,
+"show": [
+"space_mesorectum_mr",
+"rectum_mid"
+],
+"text": "The **mesorectum** is the bright **fat round the rectum**. It holds the **superior rectal vessels**, the lymphatics and the **first lymph nodes**. It is thick **behind and at the sides** and thin **in front**.",
+"notes": [
+{
+"arrow": "space_mesorectum_mr",
+"text": "Mesorectum"
+},
+{
+"arrow": "rectum_mid",
+"text": "Rectum (tumour)"
+}
+]
+},
+{
+"h": "The mesorectal fascia",
+"view": "ax",
+"at": {
+"key": "mesorectal_fascia"
+},
+"phase": 0,
+"atz": 100,
+"show": [
+"mesorectal_fascia",
+"rectum_mid"
+],
+"text": "A **thin dark line** in the bright fat bounds the mesorectum: the **mesorectal fascia**. The surgeon follows it in **total mesorectal excision (TME)**, so it becomes the edge of the specimen. It is clear on T2 MRI and usually invisible on CT. The outline here is a 2 mm band. Hide the outlines to look for the line itself.",
+"notes": [
+{
+"arrow": "mesorectal_fascia",
+"text": "Mesorectal fascia"
+},
+{
+"arrow": "rectum_mid",
+"text": "Rectum (tumour)"
+}
+],
+"task": {
+"tap": "mesorectal_fascia",
+"ask": "Tap the mesorectal fascia.",
+"ok": "Yes: the edge of the mesorectum.",
+"no": "Go out from the rectum, across the bright fat, to the thin dark line."
+}
+},
+{
+"h": "Why the margin matters",
+"view": "ax",
+"at": {
+"key": "rectum_mid"
+},
+"phase": 0,
+"atz": 106,
+"show": [
+"rectum_mid",
+"mesorectal_fascia",
+"seminal_vesicles_rmr"
+],
+"text": "Measure the **shortest distance** from tumour to the mesorectal fascia. **1 mm or less** counts as involved (ESGAR 2018). In the MERCURY study, an involved margin on MRI predicted more local recurrence and worse survival (Taylor 2014). So this one measurement helps to decide who needs treatment before surgery. Scroll up and down: where is the tumour closest?",
+"notes": [
+{
+"arrow": "rectum_mid",
+"text": "Tumour in the wall"
+},
+{
+"arrow": "mesorectal_fascia",
+"text": "Mesorectal fascia"
+},
+{
+"arrow": "seminal_vesicles_rmr",
+"text": "Seminal vesicles"
+}
+]
+},
+{
+"h": "It tapers to nothing",
+"view": "cor",
+"at": {
+"key": "space_mesorectum_mr"
+},
+"phase": 2,
+"show": [
+"space_mesorectum_mr",
+"levator_ani",
+"rectum_low",
+"rectum_mid",
+"rectum_upper"
+],
+"text": "On the **coronal** view the mesorectum is wide above and **tapers to nothing** where **levator ani** meets the rectal wall. In the lower third there is almost no fat between tumour and muscle. That is why **low tumours** are more often close to the margin.",
+"notes": [
+{
+"arrow": "space_mesorectum_mr",
+"text": "Mesorectum"
+},
+{
+"arrow": "levator_ani",
+"text": "Levator ani"
+},
+{
+"arrow": "rectum_mid",
+"text": "Rectum"
+}
+]
+},
+{
+"h": "Vessels and nodes in the fat",
+"view": "ax",
+"at": {
+"key": "space_mesorectum_mr"
+},
+"phase": 0,
+"atz": 134,
+"show": [
+"space_mesorectum_mr",
+"rectum_upper"
+],
+"text": "The dots in the fat are **vessels and small nodes**. **Scroll**: a vessel becomes a tube, a node appears and disappears. Size alone is a poor guide. ESGAR (2018) calls a node suspicious at **9 mm or more** in short axis; from **5 to 8 mm** it needs two of three features, and **under 5 mm** all three: **round shape, irregular edge, mixed signal**.",
+"notes": [
+{
+"arrow": "rectum_upper",
+"text": "Upper rectum"
+},
+{
+"arrow": "space_mesorectum_mr",
+"text": "Mesorectal fat"
+}
+]
+},
+{
+"h": "Behind it: the presacral space",
+"view": "sag",
+"at": {
+"key": "rectum_mid"
+},
+"phase": 1,
+"show": [
+"space_mesorectum_mr",
+"mesorectal_fascia",
+"sacrum",
+"rectum_low",
+"rectum_mid",
+"rectum_upper"
+],
+"text": "Behind the mesorectal fascia lies the **presacral space**, then the **sacrum**. It holds the presacral veins, the median sacral vessels and a few nodes. Tumour that crosses the fascia at the back enters this space, and it is a common place for **local recurrence** after surgery.",
+"notes": [
+{
+"arrow": "space_mesorectum_mr",
+"text": "Mesorectum"
+},
+{
+"arrow": "mesorectal_fascia",
+"text": "Fascia"
+},
+{
+"arrow": "sacrum",
+"text": "Sacrum"
+}
+],
+"task": {
+"tap": "space_mesorectum_mr",
+"ask": "Tap the mesorectum behind the rectum.",
+"ok": "Yes: the fat between rectum and sacrum.",
+"no": "It is the bright fat between the rectum and the sacrum."
+}
+}
+]
+},
+{
+"id": "rc-anal",
+"group": "Rectum and anal canal",
+"title": "Anal canal, sphincters and pelvic floor",
+"mins": 7,
+"case": "rmri",
+"phase": 2,
+"intro": "The funnel of levator ani, the two sphincters, the dentate line and the ischioanal fossae.",
+"steps": [
+{
+"h": "The funnel",
+"view": "cor",
+"at": {
+"key": "anal_canal_inner"
+},
+"phase": 2,
+"show": [
+"levator_ani",
+"external_sphincter",
+"anal_canal_inner",
+"rectum_low",
+"rectum_mid",
+"space_ischioanal_mr_right",
+"space_ischioanal_mr_left"
+],
+"text": "On the **coronal T2** the pelvic floor is a **funnel**. **Levator ani** slopes down and in from each side wall and becomes the **external sphincter** round the **anal canal**. Fat **above** the funnel is mesorectum. Fat **below** it is the **ischioanal fossa**.",
+"notes": [
+{
+"arrow": "levator_ani",
+"text": "Levator ani"
+},
+{
+"arrow": "external_sphincter",
+"text": "External sphincter"
+},
+{
+"arrow": "anal_canal_inner",
+"text": "Anal canal"
+},
+{
+"arrow": "rectum_mid",
+"text": "Rectum"
+}
+]
+},
+{
+"h": "The anorectal junction",
+"view": "sag",
+"at": {
+"key": "rectum_low"
+},
+"phase": 1,
+"show": [
+"rectum_low",
+"rectum_mid",
+"anal_canal_inner",
+"external_sphincter"
+],
+"text": "From the side the bowel **bends** where rectum becomes anal canal: the **anorectal angle**. **Puborectalis**, the lowest part of levator ani, makes the bend. It runs from the pubis round the **back** of the bowel like a **sling** and pulls it forwards. The anal canal then runs down and **back** for about 4 cm.",
+"notes": [
+{
+"arrow": "rectum_low",
+"text": "Lower rectum"
+},
+{
+"arrow": "anal_canal_inner",
+"text": "Anal canal"
+},
+{
+"arrow": "external_sphincter",
+"text": "External sphincter"
+}
+]
+},
+{
+"h": "Two rings",
+"view": "ax",
+"at": {
+"key": "external_sphincter"
+},
+"phase": 0,
+"atz": 13,
+"show": [
+"external_sphincter",
+"anal_canal_inner"
+],
+"text": "Just above the verge there are **two rings**. **Internal sphincter:** smooth muscle, gives most of the resting tone. **External sphincter:** voluntary, supplied by the **pudendal nerve**. The bright fat between them is the **intersphincteric plane**.",
+"notes": [
+{
+"arrow": "external_sphincter",
+"text": "External sphincter"
+},
+{
+"arrow": "anal_canal_inner",
+"text": "Internal sphincter and lining"
+}
+],
+"task": {
+"tap": "external_sphincter",
+"ask": "Tap the external sphincter.",
+"ok": "Yes: the outer ring.",
+"no": "It is the outer of the two rings."
+}
+},
+{
+"h": "The dentate line",
+"view": "sag",
+"at": {
+"key": "anal_canal_inner"
+},
+"phase": 1,
+"show": [
+"anal_canal_inner",
+"external_sphincter",
+"rectum_low"
+],
+"text": "The **dentate line** is inside the canal and **cannot be seen on CT or MRI**. **Above it:** columnar lining; lymph to **mesorectal and internal iliac** nodes. **Below it:** squamous lining that feels pain; lymph to the **inguinal** nodes. So check the **groins** in anal cancer and very low rectal cancer.",
+"notes": [
+{
+"arrow": "anal_canal_inner",
+"text": "Anal canal"
+}
+]
+},
+{
+"h": "The ischioanal fossa",
+"view": "ax",
+"at": {
+"key": "space_ischioanal_mr_right"
+},
+"phase": 0,
+"atz": 52,
+"show": [
+"space_ischioanal_mr_right",
+"space_ischioanal_mr_left",
+"levator_ani",
+"obturator_internus_right",
+"obturator_internus_left",
+"rectum_low"
+],
+"text": "The bright triangle on each side. **Inner wall and roof:** levator ani and external sphincter. **Outer wall:** **obturator internus**, with the **pudendal canal** on it. **Behind:** gluteus maximus. The two sides join behind the canal, so an abscess can cross.",
+"notes": [
+{
+"arrow": "space_ischioanal_mr_right",
+"text": "Ischioanal fossa"
+},
+{
+"arrow": "obturator_internus_left",
+"text": "Obturator internus"
+},
+{
+"arrow": "levator_ani",
+"text": "Levator ani"
+}
+],
+"task": {
+"tap": "space_ischioanal_mr_left",
+"ask": "Tap the left ischioanal fossa.",
+"ok": "Yes: the bright fat below the pelvic floor.",
+"no": "The patient's left is on the right of the screen."
+}
+},
+{
+"h": "Low tumours: read layer by layer",
+"view": "cor",
+"at": {
+"key": "rectum_low"
+},
+"phase": 2,
+"show": [
+"rectum_low",
+"rectum_mid",
+"anal_canal_inner",
+"external_sphincter",
+"levator_ani"
+],
+"text": "Ask in order: **internal sphincter** only? **Intersphincteric plane? External sphincter? Levator ani?** Internal sphincter alone is still **T3**; levator ani is **T4** (ESGAR 2018). The panel did not agree on the external sphincter: describe it in words. The answer decides if the sphincter can be saved.",
+"notes": [
+{
+"arrow": "rectum_low",
+"text": "Lower rectum"
+},
+{
+"arrow": "levator_ani",
+"text": "Levator ani"
+},
+{
+"arrow": "external_sphincter",
+"text": "External sphincter"
+}
+],
+"task": {
+"tap": "levator_ani",
+"ask": "Tap levator ani.",
+"ok": "Yes: the sloping dark band.",
+"no": "Find the thin dark band sloping down to the anal canal."
+}
+}
+]
+},
+{
+"id": "rc-nodes",
+"group": "Rectum and anal canal",
+"title": "Vessels, nodal regions and drainage",
+"mins": 9,
+"case": "mpelvis",
+"intro": "Follow the lymph from the rectum and anal canal, and find each nodal region on CT.",
+"steps": [
+{
+"h": "Three ways out",
+"view": "cor",
+"at": {
+"key": "nodes_internal_iliac_male_right"
+},
+"win": "soft",
+"show": [
+"nodes_internal_iliac_male_right",
+"nodes_internal_iliac_male_left",
+"nodes_obturator_male_right",
+"nodes_obturator_male_left",
+"nodes_presacral_male",
+"space_mesorectum_male",
+"nodes_external_iliac_male_right",
+"nodes_external_iliac_male_left",
+"nodes_inguinal_male_right",
+"nodes_inguinal_male_left"
+],
+"text": "Lymph follows the vessels. **Up:** mesorectal nodes, then the superior rectal vessels to the **inferior mesenteric** nodes (the whole rectum). **Sideways:** **internal iliac and obturator** nodes (mainly the lower rectum and upper anal canal). **Down:** **inguinal** nodes (the anal canal below the dentate line). This is a normal pelvis on contrast CT.",
+"notes": [
+{
+"arrow": "nodes_internal_iliac_male_right",
+"text": "Internal iliac"
+},
+{
+"arrow": "nodes_inguinal_male_right",
+"text": "Inguinal"
+},
+{
+"arrow": "nodes_obturator_male_left",
+"text": "Obturator"
+}
+]
+},
+{
+"h": "Mesorectal nodes on CT",
+"view": "ax",
+"at": {
+"key": "space_mesorectum_male"
+},
+"win": "soft",
+"show": [
+"space_mesorectum_male",
+"rectum_male"
+],
+"text": "The first stop for the whole rectum. On CT the fat is **dark grey**, and the **mesorectal fascia is usually not visible**: judge the edge from the muscles and organs round it. Compare with the MRI lessons. The region stops below where **levator ani** meets the bowel and the fat runs out.",
+"notes": [
+{
+"arrow": "space_mesorectum_male",
+"text": "Mesorectum"
+},
+{
+"arrow": "rectum_male",
+"text": "Rectum"
+}
+],
+"task": {
+"tap": "space_mesorectum_male",
+"ask": "Tap the mesorectum.",
+"ok": "Yes: the fat round the rectum.",
+"no": "It is the fat round the rectum, not the rectum itself."
+}
+},
+{
+"h": "Presacral",
+"view": "sag",
+"at": {
+"key": "nodes_presacral_male"
+},
+"win": "soft",
+"show": [
+"nodes_presacral_male",
+"sacrum",
+"rectum_male"
+],
+"text": "A band about **1 cm** deep on the front of the sacrum, **behind** the mesorectum. In the RCR rectal guidance (2021) it starts at the front of the **S1/S2 junction**, or 2 cm above the highest involved node if that is higher, and runs down to the lower end of the mesorectum. The outline here stops at about S3, so it is shorter than that.",
+"notes": [
+{
+"arrow": "nodes_presacral_male",
+"text": "Presacral"
+},
+{
+"arrow": "sacrum",
+"text": "Sacrum"
+},
+{
+"arrow": "rectum_male",
+"text": "Rectum"
+}
+]
+},
+{
+"h": "Internal iliac",
+"view": "ax",
+"at": {
+"key": "nodes_internal_iliac_male_right"
+},
+"win": "soft",
+"show": [
+"nodes_internal_iliac_male_right",
+"nodes_internal_iliac_male_left",
+"internal_iliac_artery_right",
+"internal_iliac_artery_left",
+"space_mesorectum_male"
+],
+"text": "Round the **internal iliac vessels** as they run back and down from the sacroiliac joint. They lie **outside** the mesorectal fascia, so a standard TME does **not** remove them. The region is about **7 mm round the vessels**, with **piriformis** and the sacrum behind.",
+"notes": [
+{
+"arrow": "nodes_internal_iliac_male_right",
+"text": "Internal iliac"
+},
+{
+"arrow": "space_mesorectum_male",
+"text": "Mesorectum"
+}
+],
+"task": {
+"tap": "nodes_internal_iliac_male_left",
+"ask": "Tap the left internal iliac region.",
+"ok": "Yes: on the back part of the side wall.",
+"no": "The patient's left is on the right of the screen. Look beside the sacrum."
+}
+},
+{
+"h": "Obturator",
+"view": "ax",
+"at": {
+"key": "nodes_obturator_male_right"
+},
+"win": "soft",
+"show": [
+"nodes_obturator_male_right",
+"nodes_obturator_male_left",
+"external_iliac_vein_right",
+"external_iliac_vein_left"
+],
+"text": "A strip on the inner side of **obturator internus**, below and in front of the internal iliac region. It ends where the **obturator artery leaves the pelvis**. The RCR guidance (2021) draws it 17 mm wide and includes it for **every** rectal cancer. Valentini (2016) adds it by stage. **Know which guideline your department uses.**",
+"notes": [
+{
+"arrow": "nodes_obturator_male_right",
+"text": "Obturator"
+},
+{
+"arrow": "external_iliac_vein_left",
+"text": "External iliac vein"
+}
+]
+},
+{
+"h": "External iliac",
+"view": "ax",
+"at": {
+"key": "nodes_external_iliac_male_right"
+},
+"win": "soft",
+"show": [
+"nodes_external_iliac_male_right",
+"nodes_external_iliac_male_left",
+"external_iliac_artery_right",
+"external_iliac_artery_left",
+"external_iliac_vein_right",
+"external_iliac_vein_left"
+],
+"text": "Along the **external iliac artery and vein**, on the inner edge of psoas. They drain the bladder, prostate, cervix and the groin nodes, **not** the rectum directly. In rectal cancer they matter when tumour grows **forwards into those organs**, or when the groin nodes are involved.",
+"notes": [
+{
+"arrow": "nodes_external_iliac_male_right",
+"text": "External iliac"
+},
+{
+"arrow": "external_iliac_artery_left",
+"text": "Artery"
+},
+{
+"arrow": "external_iliac_vein_left",
+"text": "Vein"
+}
+]
+},
+{
+"h": "Inguinal",
+"view": "ax",
+"at": {
+"key": "nodes_inguinal_male_right"
+},
+"win": "soft",
+"show": [
+"nodes_inguinal_male_right",
+"nodes_inguinal_male_left",
+"femoral_artery_right",
+"femoral_artery_left",
+"femoral_vein_right",
+"femoral_vein_left",
+"anal_canal"
+],
+"text": "In front of and medial to the **femoral vessels**. First stop for the **anal canal below the dentate line** and the perianal skin. A standard part of the volume in anal cancer (RCR anal guidance 2024). In rectal cancer they are not routine: think of them when the tumour reaches the anal canal.",
+"notes": [
+{
+"arrow": "nodes_inguinal_male_right",
+"text": "Inguinal"
+},
+{
+"arrow": "femoral_artery_left",
+"text": "Femoral artery"
+},
+{
+"arrow": "femoral_vein_left",
+"text": "Femoral vein"
+}
+],
+"task": {
+"tap": "nodes_inguinal_male_left",
+"ask": "Tap the left inguinal region.",
+"ok": "Yes: the fat round the left femoral vessels.",
+"no": "The patient's left is on the right of the screen, in the groin."
+}
+},
+{
+"h": "Which nodes for which tumour?",
+"view": "cor",
+"at": {
+"key": "nodes_obturator_male_right"
+},
+"win": "soft",
+"show": [
+"nodes_internal_iliac_male_right",
+"nodes_internal_iliac_male_left",
+"nodes_obturator_male_right",
+"nodes_obturator_male_left",
+"nodes_presacral_male",
+"space_mesorectum_male",
+"nodes_inguinal_male_right",
+"nodes_inguinal_male_left",
+"anal_canal"
+],
+"text": "**Upper rectum:** mesorectal and inferior mesenteric. **Lower rectum:** the same, plus **internal iliac and obturator**. **Below the dentate line:** **inguinal**, then external iliac. Side wall nodes of **7 mm or more** (short axis) on the first MRI carried a higher risk of recurrence on the side wall in low rectal cancer (Ogura 2019). These regions were drawn by geometry for teaching: **follow your department's guideline when you contour.**",
+"notes": [
+{
+"arrow": "nodes_obturator_male_right",
+"text": "Obturator"
+},
+{
+"arrow": "anal_canal",
+"text": "Anal canal"
+},
+{
+"arrow": "nodes_inguinal_male_left",
+"text": "Inguinal"
+}
+]
+}
+]
+},
+{
+"id": "rc-oar",
+"group": "Rectum and anal canal",
+"title": "Organs at risk in rectal radiotherapy",
+"mins": 5,
+"case": "mpelvis",
+"intro": "The bowel, bladder, femoral heads and the organs in front: where they are and how they move.",
+"steps": [
+{
+"h": "Small bowel",
+"view": "cor",
+"at": {
+"key": "small_bowel_male"
+},
+"win": "soft",
+"show": [
+"small_bowel_male",
+"colon_sigmoid",
+"urinary_bladder_male"
+],
+"text": "The organ that limits dose most often. Loops fall into the pelvis **in front of and above the rectum**, and more so after surgery. They move from day to day. The RCR guidance (2021) outlines **individual loops** to at least 2 cm above the target; some centres draw the whole **bowel cavity** instead. Do not mix the two: their dose limits differ.",
+"notes": [
+{
+"arrow": "small_bowel_male",
+"text": "Small bowel"
+},
+{
+"arrow": "colon_sigmoid",
+"text": "Sigmoid"
+},
+{
+"arrow": "urinary_bladder_male",
+"text": "Bladder"
+}
+],
+"task": {
+"tap": "small_bowel_male",
+"ask": "Tap the small bowel.",
+"ok": "Yes.",
+"no": "Look above the bladder for the loops with a feathery pattern."
+}
+},
+{
+"h": "Bladder",
+"view": "sag",
+"at": {
+"key": "urinary_bladder_male"
+},
+"win": "soft",
+"show": [
+"urinary_bladder_male",
+"rectum_male",
+"prostate"
+],
+"text": "A **comfortably full** bladder lifts small bowel out of the pelvis and out of the beam. Outline the **outer wall**, base to dome. Filling changes the front edge of the mesorectum too, so patients follow the **same drinking plan** each day.",
+"notes": [
+{
+"arrow": "urinary_bladder_male",
+"text": "Bladder"
+},
+{
+"arrow": "rectum_male",
+"text": "Rectum"
+},
+{
+"arrow": "prostate",
+"text": "Prostate"
+}
+]
+},
+{
+"h": "Femoral heads",
+"view": "cor",
+"at": {
+"key": "femoral_head_right"
+},
+"win": "soft",
+"show": [
+"femoral_head_right",
+"femoral_head_left",
+"femur_right",
+"femur_left"
+],
+"text": "The **femoral heads and necks** sit level with the lower rectum, at each side. Late effects are pain, avascular necrosis and fracture. The RCR guidance (2021) outlines **head, neck, trochanters and upper shaft as one structure**, down to the lower edge of the **lesser trochanter**. Other atlases stop higher, so check which one your dose limit came from.",
+"notes": [
+{
+"arrow": "femoral_head_right",
+"text": "Femoral head"
+},
+{
+"arrow": "femur_left",
+"text": "Femur"
+}
+],
+"task": {
+"tap": "femoral_head_left",
+"ask": "Tap the left femoral head.",
+"ok": "Correct.",
+"no": "The patient's left is on the right of the screen."
+}
+},
+{
+"h": "Organs in front",
+"view": "ax",
+"at": {
+"key": "seminal_vesicles"
+},
+"win": "soft",
+"show": [
+"seminal_vesicles",
+"rectum_male",
+"urinary_bladder_male"
+],
+"text": "In men: **seminal vesicles** and **prostate**. In women: **vagina, uterus and ovaries**. They lie so close to the front of the mesorectum that they receive most of the dose. Talk about **fertility, menopause, vaginal and erectile effects** before treatment. The testes are outside the beam but still get some scattered dose.",
+"notes": [
+{
+"arrow": "seminal_vesicles",
+"text": "Seminal vesicles"
+},
+{
+"arrow": "rectum_male",
+"text": "Rectum"
+},
+{
+"arrow": "urinary_bladder_male",
+"text": "Bladder"
+}
+]
+},
+{
+"h": "Anal canal and skin",
+"view": "ax",
+"at": {
+"key": "anal_canal"
+},
+"win": "soft",
+"show": [
+"anal_canal",
+"space_ischioanal_male_right",
+"space_ischioanal_male_left",
+"ischial_tuberosity_right",
+"ischial_tuberosity_left"
+],
+"text": "For **upper and middle** tumours the **sphincters** can often be spared, which protects continence. For **low** tumours they are in the high-dose area, along with the **perineal skin** and genitalia. On CT the anal canal is a closed tube of soft tissue between the two ischioanal fossae.",
+"notes": [
+{
+"arrow": "anal_canal",
+"text": "Anal canal"
+},
+{
+"arrow": "ischial_tuberosity_right",
+"text": "Ischial tuberosity"
+}
+]
+}
+]
+},
+{
+"id": "tour-rectal",
+"group": "Rectum and anal canal",
+"title": "Name these: rectum and anal canal",
+"mins": 6,
+"case": "rmri",
+"intro": "Viva-style: an arrow points at a structure, you name it and its relations.",
+"tour": [
+{
+"key": "rectum_mid",
+"view": "ax",
+"phase": 0
+},
+{
+"key": "space_mesorectum_mr",
+"view": "ax",
+"phase": 0
+},
+{
+"key": "mesorectal_fascia",
+"view": "ax",
+"phase": 0
+},
+{
+"key": "seminal_vesicles_rmr",
+"view": "ax",
+"phase": 0
+},
+{
+"key": "obturator_internus_left",
+"view": "ax",
+"phase": 0
+},
+{
+"key": "piriformis_right",
+"view": "ax",
+"phase": 0
+},
+{
+"key": "external_iliac_vein_left",
+"view": "ax",
+"phase": 0
+},
+{
+"key": "internal_iliac_vessels_left",
+"view": "ax",
+"phase": 0
+},
+{
+"key": "space_ischioanal_mr_left",
+"view": "ax",
+"phase": 0
+},
+{
+"key": "external_sphincter",
+"view": "ax",
+"phase": 0
+},
+{
+"key": "penile_bulb",
+"view": "ax",
+"phase": 0
+},
+{
+"key": "femur_right",
+"view": "ax",
+"phase": 0
+},
+{
+"key": "rectum_upper",
+"view": "sag",
+"phase": 1
+},
+{
+"key": "colon_sigmoid_rmr",
+"view": "sag",
+"phase": 1
+},
+{
+"key": "sacrum",
+"view": "sag",
+"phase": 1
+},
+{
+"key": "prostate_rmr",
+"view": "sag",
+"phase": 1
+},
+{
+"key": "urinary_bladder_rmr",
+"view": "sag",
+"phase": 1
+},
+{
+"key": "levator_ani",
+"view": "cor",
+"phase": 2
+},
+{
+"key": "anal_canal_inner",
+"view": "cor",
+"phase": 2
+},
+{
+"key": "rectum_low",
+"view": "cor",
+"phase": 2
+}
+]
 }
 ]
