@@ -171,3 +171,10 @@ One scan per run, fully prepared (image, outlines, labels, credit, case entry, a
 - Contouring guidance per tumour site: where the GTV and CTV (including nodal CTV) go, based on RCR and consensus guidelines
 - Before/after study features: participant codes, consent, confidence ratings, results page
 - [x] 2026-12-17 Admin mode for Omar to check and correct outlines: built (`viewer.html?admin=1`, `tools/admin/apply_corrections.py`). Any agent given a corrections file applies it, re-checks and updates REVIEW.md.
+
+## Contour view (contour.html)
+- [x] 2026-12-25 Contour view with smooth vector contours, planning-style tools and comparison
+- [ ] Omar to try it on an iPad with a Pencil and on a phone (tested only with simulated mouse, touch and pen)
+- [ ] Remove the old contour mode from viewer.html (ctrList to cReset): nothing links to it now
+- [ ] PET colour overlay on the PET-CT scan, and coronal and sagittal previews of the contour
+- [ ] Phase names and best starting sequence are copied in contour.js (`PHASES`, `PHASE0`): add new MRI or multi-phase scans there too

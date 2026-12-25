@@ -239,6 +239,7 @@ header.vh h1 span{font-size:.62em}
       <button type="button" data-m="quiz" aria-pressed="false">Quiz</button>
       <button type="button" data-m="contour" aria-pressed="false">Contour</button>
     </div>
+    <a class="btn" id="ctrLink" href="contour.html" style="text-decoration:none" title="Draw contours on this scan and compare them with the outline">Contour</a>
     <button type="button" class="btn modeback" id="modeBack" hidden></button>
     <button type="button" class="helpbtn" id="helpBtn" aria-expanded="false" aria-label="How to use the viewer">?</button>
     <div class="cases" id="cases" hidden></div>
@@ -248,7 +249,7 @@ header.vh h1 span{font-size:.62em}
     <p><b>Identify a structure:</b> tap it on the scan, tap its name, or pick it from the list. It is named on the scan and its card explains how to recognise it and why it matters for radiotherapy. Tap it again to clear it.</p>
     <p><b>Compare several structures:</b> hold <kbd>Ctrl</kbd> (<kbd>Cmd</kbd> on a Mac) as you click, or turn on <b>Pick several</b> under the scan, then tap each one.</p>
     <p><b>More</b> (above the scan) holds the bone and lung windows, which outlines are shown, names, colour fill, contouring practice and drawing on the scan.</p>
-    <p><b>Guided lessons</b> are under Modules in the top bar. <b>Quizzes</b> and the spotter exam are under Test. <b>Contouring practice</b> (draw a structure with planning-style tools, then compare with the outline) is under More.</p>
+    <p><b>Guided lessons</b> are under Modules in the top bar. <b>Quizzes</b> and the spotter exam are under Test. <b>Contour</b> (at the top) opens this scan for drawing with planning-style tools, to compare with the outline.</p>
     <p class="keys">Keys: <kbd>↑</kbd> <kbd>↓</kbd> slices · <kbd>←</kbd> <kbd>→</kbd> previous or next structure · <kbd>A</kbd> <kbd>C</kbd> <kbd>S</kbd> views · <kbd>O</kbd> all outlines</p>
   </div>
   <div class="grid">
@@ -1239,7 +1240,10 @@ header.vh h1 span{font-size:.62em}
   let inMod = false;   // top bar: Test is lit for quizzes and contouring practice outside a module
   function navMark() { const t = document.querySelector('.stop nav a[href="test.html"]'), cur = inMod ? $('#smods') : (appMode === 'quiz' || appMode === 'contour') && t ? t : $('#sfree'); document.querySelectorAll('.stop nav a').forEach((x) => (x === cur ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'))); }
   $('#modeBack').addEventListener('click', () => { if (CT) setMode('explore'); });
-  $('#ctrGo').addEventListener('click', () => { if (CT) { $('#moreBtn').click(); setMode('contour'); } });
+  // contouring has its own page now: contour.html (the older mode below is no longer linked)
+  const ctrUrl = () => 'contour.html?case=' + (CASE ? CASE.id : $('#caseSel').value) + (byId[sel] ? '&find=' + encodeURIComponent(byId[sel].key) : '');
+  $('#ctrGo').addEventListener('click', () => { location.href = ctrUrl(); });
+  $('#ctrLink').addEventListener('click', (e) => { e.preventDefault(); location.href = ctrUrl(); });
   $('#lesGo').addEventListener('click', () => { if (CT) { $('#moreBtn').click(); setMode('learn'); } });
   $('#modes').addEventListener('click', (e) => { const b = e.target.closest('[data-m]'); if (b && CT) setMode(b.dataset.m); });
 
@@ -1687,6 +1691,7 @@ header.vh h1 span{font-size:.62em}
   $('#cases').addEventListener('click', (e) => { const b = e.target.closest('[data-case]'); if (b && !b.disabled && (!CASE || b.dataset.case !== CASE.id)) { if (LS) { LS = null; teach = null; } openCase(b.dataset.case); } });
   async function start() {
     const QP = new URLSearchParams(location.search);
+    if (QP.get('mode') === 'contour') { location.replace('contour.html' + (QP.get('case') ? '?case=' + encodeURIComponent(QP.get('case')) : '')); return; }
     try { document.getElementById('sbrand').innerHTML = MARK + '<span>' + SITE.name + '</span>'; } catch (e) {}
     let MOD = null;
     if (QP.get('m')) {
