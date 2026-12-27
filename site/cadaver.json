@@ -570,5 +570,389 @@
    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
    "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=186-4"
   }
+ ],
+ "levator_ani": [
+  {
+   "img": "cadaver/bassett_174-7.jpg",
+   "title": "Pelvic floor from above",
+   "view": "Male pelvis with the organs removed, looked into from above and in front. The lumbar spine and sacrum are at the top of the picture, the pubic symphysis at the bottom. The rectum (cut across) and, in front of it, the prostate sit in the middle of the pelvic floor.",
+   "where": "The thin funnel of muscle that closes the bottom of the pelvis. On the left of the picture (the body's right) its bare red-brown fibres sweep down and inwards from the side wall to the rectum. On the other side it is still covered by its grey-purple fascia.",
+   "mark": [
+    0.4,
+    0.68
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 174-7, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=174-7"
+  }
+ ],
+ "piriformis": [
+  {
+   "img": "cadaver/bassett_179-7.jpg",
+   "title": "Piriformis in the buttock",
+   "view": "Left buttock seen from behind and the side. Gluteus maximus has been cut across and its two halves folded back (the large flap on the right is its inner half). The midline of the body is to the right. The right side is the mirror image.",
+   "where": "The smooth muscle belly lying between the two knots of blue veins. Its fibres run outwards (to the left) towards the greater trochanter. The upper knot is the superior gluteal vessels, which leave the pelvis above piriformis; the lower knot is the inferior gluteal vessels, which leave below it with the sciatic nerve.",
+   "mark": [
+    0.455,
+    0.435
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 179-7, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=179-7"
+  }
+ ],
+ "rectum_male": [
+  {
+   "img": "cadaver/bassett_171-6.jpg",
+   "title": "Sigmoid colon and rectum opened, male pelvis",
+   "view": "Male pelvis seen from in front and from the left, with the left hip bone removed. The sigmoid colon and rectum have been cut open along their front wall, so you look into them. The large folded flap at the lower left is the opened bladder. The sacrum is on the right.",
+   "where": "The wide, opened tube running down the right of the picture in front of the sacrum. You are looking at its folded lining. The seminal vesicle (the lobulated body in the centre) and the prostate lie just in front of it.",
+   "mark": [
+    0.76,
+    0.54
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 171-6, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=171-6"
+  }
+ ],
+ "rectum_mmr": [
+  {
+   "img": "cadaver/bassett_171-6.jpg",
+   "title": "Sigmoid colon and rectum opened, male pelvis",
+   "view": "Male pelvis seen from in front and from the left, with the left hip bone removed. The sigmoid colon and rectum have been cut open along their front wall, so you look into them. The large folded flap at the lower left is the opened bladder. The sacrum is on the right.",
+   "where": "The wide, opened tube running down the right of the picture in front of the sacrum. You are looking at its folded lining. The seminal vesicle (the lobulated body in the centre) and the prostate lie just in front of it.",
+   "mark": [
+    0.76,
+    0.54
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 171-6, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=171-6"
+  }
+ ],
+ "rectum_mr": [
+  {
+   "img": "cadaver/bassett_171-6.jpg",
+   "title": "Sigmoid colon and rectum opened, male pelvis",
+   "view": "Male pelvis seen from in front and from the left, with the left hip bone removed. The sigmoid colon and rectum have been cut open along their front wall, so you look into them. The large folded flap at the lower left is the opened bladder. The sacrum is on the right.",
+   "where": "The wide, opened tube running down the right of the picture in front of the sacrum. You are looking at its folded lining. The seminal vesicle (the lobulated body in the centre) and the prostate lie just in front of it.",
+   "mark": [
+    0.76,
+    0.54
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 171-6, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=171-6"
+  }
+ ],
+ "colon_sigmoid": [
+  {
+   "img": "cadaver/bassett_171-6.jpg",
+   "title": "Sigmoid colon and rectum opened, male pelvis",
+   "view": "Male pelvis seen from in front and from the left, with the left hip bone removed. The sigmoid colon and rectum have been cut open along their front wall, so you look into them. The large folded flap at the lower left is the opened bladder. The sacrum is on the right.",
+   "where": "The opened loop of bowel at the top of the picture, with a crinkled lining. It comes down over the pelvic brim and continues, without a sharp change, into the rectum below.",
+   "mark": [
+    0.58,
+    0.165
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 171-6, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=171-6"
+  }
+ ],
+ "colon_sigmoid_rmr": [
+  {
+   "img": "cadaver/bassett_171-6.jpg",
+   "title": "Sigmoid colon and rectum opened, male pelvis",
+   "view": "Male pelvis seen from in front and from the left, with the left hip bone removed. The sigmoid colon and rectum have been cut open along their front wall, so you look into them. The large folded flap at the lower left is the opened bladder. The sacrum is on the right.",
+   "where": "The opened loop of bowel at the top of the picture, with a crinkled lining. It comes down over the pelvic brim and continues, without a sharp change, into the rectum below.",
+   "mark": [
+    0.58,
+    0.165
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 171-6, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=171-6"
+  }
+ ],
+ "cervix_mr": [
+  {
+   "img": "cadaver/bassett_161-3.jpg",
+   "title": "Female pelvis cut in the midline",
+   "view": "Female pelvis cut in the midline and seen from the right. Front of the body (pubic symphysis) is on the right of the picture, the sacrum and rectum on the left. Bladder, uterus and vagina are cut open; the rectum is not.",
+   "where": "The lower end of the uterus: the rounded tip of the thick pale wall, pointing down and back (to the left) into the top of the vagina. The small cleft at its tip is the external os.",
+   "mark": [
+    0.36,
+    0.5
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 161-3, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=161-3"
+  }
+ ],
+ "vagina_mr": [
+  {
+   "img": "cadaver/bassett_161-3.jpg",
+   "title": "Female pelvis cut in the midline",
+   "view": "Female pelvis cut in the midline and seen from the right. Front of the body (pubic symphysis) is on the right of the picture, the sacrum and rectum on the left. Bladder, uterus and vagina are cut open; the rectum is not.",
+   "where": "The flattened, cut-open passage running down and forwards from the cervix to the vestibule. It lies between the bladder and urethra in front (right) and the rectum behind (left). Its front and back walls touch, so the cavity is only a dark slit.",
+   "mark": [
+    0.415,
+    0.625
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 161-3, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=161-3"
+  }
+ ],
+ "sigmoid_colon_fmr": [
+  {
+   "img": "cadaver/bassett_161-3.jpg",
+   "title": "Female pelvis cut in the midline",
+   "view": "Female pelvis cut in the midline and seen from the right. Front of the body (pubic symphysis) is on the right of the picture, the sacrum and rectum on the left. Bladder, uterus and vagina are cut open; the rectum is not.",
+   "where": "The tube of bowel crossing the top of the picture, with yellow tags of fat (appendices epiploicae) hanging from it. It continues down into the rectum at the back of the pelvis.",
+   "mark": [
+    0.446,
+    0.107
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 161-3, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=161-3"
+  }
+ ],
+ "anal_canal": [
+  {
+   "img": "cadaver/bassett_161-3.jpg",
+   "title": "Female pelvis cut in the midline",
+   "view": "Female pelvis cut in the midline and seen from the right. Front of the body (pubic symphysis) is on the right of the picture, the sacrum and rectum on the left. Bladder, uterus and vagina are cut open; the rectum is not. This is a female pelvis; the anal canal looks the same in a man.",
+   "where": "The short, narrow last part of the bowel, below the rectum, at the bottom left of the specimen. It has not been opened: you see its muscle coat from outside, wrapped in the pale external anal sphincter.",
+   "mark": [
+    0.33,
+    0.835
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 161-3, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=161-3"
+  }
+ ],
+ "anal_canal_mr": [
+  {
+   "img": "cadaver/bassett_161-3.jpg",
+   "title": "Female pelvis cut in the midline",
+   "view": "Female pelvis cut in the midline and seen from the right. Front of the body (pubic symphysis) is on the right of the picture, the sacrum and rectum on the left. Bladder, uterus and vagina are cut open; the rectum is not. This is a female pelvis; the anal canal looks the same in a man.",
+   "where": "The short, narrow last part of the bowel, below the rectum, at the bottom left of the specimen. It has not been opened: you see its muscle coat from outside, wrapped in the pale external anal sphincter.",
+   "mark": [
+    0.33,
+    0.835
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 161-3, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=161-3"
+  }
+ ],
+ "anal_canal_mmr": [
+  {
+   "img": "cadaver/bassett_161-3.jpg",
+   "title": "Female pelvis cut in the midline",
+   "view": "Female pelvis cut in the midline and seen from the right. Front of the body (pubic symphysis) is on the right of the picture, the sacrum and rectum on the left. Bladder, uterus and vagina are cut open; the rectum is not. This is a female pelvis; the anal canal looks the same in a man.",
+   "where": "The short, narrow last part of the bowel, below the rectum, at the bottom left of the specimen. It has not been opened: you see its muscle coat from outside, wrapped in the pale external anal sphincter.",
+   "mark": [
+    0.33,
+    0.835
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 161-3, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=161-3"
+  }
+ ],
+ "uterus_body_mr": [
+  {
+   "img": "cadaver/bassett_161-3.jpg",
+   "title": "Female pelvis cut in the midline",
+   "view": "Female pelvis cut in the midline and seen from the right. Front of the body (pubic symphysis) is on the right of the picture, the sacrum and rectum on the left. Bladder, uterus and vagina are cut open; the rectum is not.",
+   "where": "The thick, pale wall cut along its length, tilted forwards over the bladder. The thin dark slit inside it is the uterine cavity. The fundus is the free upper end (right); the cervix is the lower end (left), opening into the vagina.",
+   "mark": [
+    0.45,
+    0.37
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 161-3, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=161-3"
+  }
+ ],
+ "rectum_fmr": [
+  {
+   "img": "cadaver/bassett_161-3.jpg",
+   "title": "Female pelvis cut in the midline",
+   "view": "Female pelvis cut in the midline and seen from the right. Front of the body (pubic symphysis) is on the right of the picture, the sacrum and rectum on the left. Bladder, uterus and vagina are cut open; the rectum is not.",
+   "where": "The tube with lengthwise muscle fibres running down the back of the pelvis, in front of the sacrum and behind the uterus and vagina. It has not been opened. It ends below as the anal canal.",
+   "mark": [
+    0.28,
+    0.33
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 161-3, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=161-3"
+  }
+ ],
+ "urinary_bladder_fmr": [
+  {
+   "img": "cadaver/bassett_161-3.jpg",
+   "title": "Female pelvis cut in the midline",
+   "view": "Female pelvis cut in the midline and seen from the right. Front of the body (pubic symphysis) is on the right of the picture, the sacrum and rectum on the left. Bladder, uterus and vagina are cut open; the rectum is not.",
+   "where": "The opened, empty sac under the uterus and behind the pubic symphysis. Its neck leads down into the urethra.",
+   "mark": [
+    0.53,
+    0.53
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 161-3, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=161-3"
+  }
+ ],
+ "prostate_mmr": [
+  {
+   "img": "cadaver/bassett_170-3.jpg",
+   "title": "Male pelvis from the left side",
+   "view": "Male pelvis seen from the left with the left hip bone removed. Front of the body is on the left of the picture, the sacrum at the top right. The bladder, prostate and seminal vesicle have been pulled forwards and a little upwards.",
+   "where": "The rounded, glistening mass directly below the bladder neck. The smooth yellow sheet behind it is the rectovesical septum, which separates the prostate from the rectum.",
+   "mark": [
+    0.48,
+    0.7
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 170-3, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=170-3"
+  }
+ ],
+ "prostate_rmr": [
+  {
+   "img": "cadaver/bassett_170-3.jpg",
+   "title": "Male pelvis from the left side",
+   "view": "Male pelvis seen from the left with the left hip bone removed. Front of the body is on the left of the picture, the sacrum at the top right. The bladder, prostate and seminal vesicle have been pulled forwards and a little upwards.",
+   "where": "The rounded, glistening mass directly below the bladder neck. The smooth yellow sheet behind it is the rectovesical septum, which separates the prostate from the rectum.",
+   "mark": [
+    0.48,
+    0.7
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 170-3, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=170-3"
+  }
+ ],
+ "seminal_vesicles_mmr": [
+  {
+   "img": "cadaver/bassett_170-3.jpg",
+   "title": "Male pelvis from the left side",
+   "view": "Male pelvis seen from the left with the left hip bone removed. Front of the body is on the left of the picture, the sacrum at the top right. The bladder, prostate and seminal vesicle have been pulled forwards and a little upwards.",
+   "where": "The grey, lobulated, sausage-shaped body standing up behind the bladder base and above the prostate (the left one). The cord running into it from above is the ductus deferens. The rectum is the large smooth bulge behind.",
+   "mark": [
+    0.53,
+    0.51
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 170-3, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=170-3"
+  }
+ ],
+ "seminal_vesicles_mr": [
+  {
+   "img": "cadaver/bassett_170-3.jpg",
+   "title": "Male pelvis from the left side",
+   "view": "Male pelvis seen from the left with the left hip bone removed. Front of the body is on the left of the picture, the sacrum at the top right. The bladder, prostate and seminal vesicle have been pulled forwards and a little upwards.",
+   "where": "The grey, lobulated, sausage-shaped body standing up behind the bladder base and above the prostate (the left one). The cord running into it from above is the ductus deferens. The rectum is the large smooth bulge behind.",
+   "mark": [
+    0.53,
+    0.51
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 170-3, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=170-3"
+  }
+ ],
+ "seminal_vesicles_rmr": [
+  {
+   "img": "cadaver/bassett_170-3.jpg",
+   "title": "Male pelvis from the left side",
+   "view": "Male pelvis seen from the left with the left hip bone removed. Front of the body is on the left of the picture, the sacrum at the top right. The bladder, prostate and seminal vesicle have been pulled forwards and a little upwards.",
+   "where": "The grey, lobulated, sausage-shaped body standing up behind the bladder base and above the prostate (the left one). The cord running into it from above is the ductus deferens. The rectum is the large smooth bulge behind.",
+   "mark": [
+    0.53,
+    0.51
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 170-3, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=170-3"
+  }
+ ],
+ "urinary_bladder_mmr": [
+  {
+   "img": "cadaver/bassett_170-3.jpg",
+   "title": "Male pelvis from the left side",
+   "view": "Male pelvis seen from the left with the left hip bone removed. Front of the body is on the left of the picture, the sacrum at the top right. The bladder, prostate and seminal vesicle have been pulled forwards and a little upwards.",
+   "where": "The large rounded muscular sac filling the front of the pelvis, behind the pubic symphysis. It is seen from outside and has not been opened.",
+   "mark": [
+    0.22,
+    0.52
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 170-3, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=170-3"
+  }
+ ],
+ "urinary_bladder_mr": [
+  {
+   "img": "cadaver/bassett_170-3.jpg",
+   "title": "Male pelvis from the left side",
+   "view": "Male pelvis seen from the left with the left hip bone removed. Front of the body is on the left of the picture, the sacrum at the top right. The bladder, prostate and seminal vesicle have been pulled forwards and a little upwards.",
+   "where": "The large rounded muscular sac filling the front of the pelvis, behind the pubic symphysis. It is seen from outside and has not been opened.",
+   "mark": [
+    0.22,
+    0.52
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 170-3, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=170-3"
+  }
+ ],
+ "urinary_bladder_rmr": [
+  {
+   "img": "cadaver/bassett_170-3.jpg",
+   "title": "Male pelvis from the left side",
+   "view": "Male pelvis seen from the left with the left hip bone removed. Front of the body is on the left of the picture, the sacrum at the top right. The bladder, prostate and seminal vesicle have been pulled forwards and a little upwards.",
+   "where": "The large rounded muscular sac filling the front of the pelvis, behind the pubic symphysis. It is seen from outside and has not been opened.",
+   "mark": [
+    0.22,
+    0.52
+   ],
+   "credit": "Bassett Collection of Stereoscopic Images of Human Anatomy (David L. Bassett and William B. Gruber), image 170-3, left picture of the stereo pair. Copyright Stanford University; Lane Medical Library, Stanford Medicine. Resized, otherwise unchanged.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=170-3"
+  }
  ]
 }
